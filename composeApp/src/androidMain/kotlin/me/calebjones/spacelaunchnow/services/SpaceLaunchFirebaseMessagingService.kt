@@ -1,6 +1,5 @@
 package me.calebjones.spacelaunchnow.services
 
-import androidx.work.Data
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -45,21 +44,16 @@ class SpaceLaunchFirebaseMessagingService : FirebaseMessagingService() {
         // CRITICAL: Delegate to WorkManager immediately to avoid execution timeout
         // FCM onMessageReceived has ~10 second window, but image loading can take longer
         // WorkManager guarantees execution even if app is killed
-        val workData = Data.Builder()
-
-        // Add all FCM data payload
-        remoteMessage.data.forEach { (key, value) ->
-            workData.putString(key, value)
-        }
-
-        // Add FCM notification payload if present (for title/body)
-        remoteMessage.notification?.let { notification ->
-            workData.putString("fcm_title", notification.title)
-            workData.putString("fcm_body", notification.body)
-        }
+        val notification = remoteMessage.notification
+        val workData = PushPayloadParser.buildNotificationWorkData(
+            data = remoteMessage.data,
+            hasNotificationPayload = notification != null,
+            fcmTitle = notification?.title,
+            fcmBody = notification?.body,
+        )
 
         val workRequest = OneTimeWorkRequestBuilder<NotificationWorker>()
-            .setInputData(workData.build())
+            .setInputData(workData)
             .build()
 
         // WorkManager initializes on demand (its androidx.startup auto-initializer is
