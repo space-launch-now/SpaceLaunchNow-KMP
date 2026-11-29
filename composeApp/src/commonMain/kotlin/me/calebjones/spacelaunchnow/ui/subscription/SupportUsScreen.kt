@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.subscription
 
+import androidx.compose.ui.platform.testTag
 import me.calebjones.spacelaunchnow.data.model.ProductInfo
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import androidx.compose.animation.AnimatedVisibility
@@ -75,6 +76,8 @@ import me.calebjones.spacelaunchnow.getPlatform
 import me.calebjones.spacelaunchnow.ui.components.AppIconBox
 import me.calebjones.spacelaunchnow.ui.components.FinePrint
 import me.calebjones.spacelaunchnow.ui.platformShadowGlow
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
+import me.calebjones.spacelaunchnow.ui.testing.testTagOrNone
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import me.calebjones.spacelaunchnow.ui.viewmodel.ProductType
 import me.calebjones.spacelaunchnow.ui.viewmodel.SubscriptionViewModel
@@ -210,7 +213,9 @@ fun SupportUsScreen(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .testTag(TestTags.PAYWALL_SCREEN),
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -223,7 +228,10 @@ fun SupportUsScreen(
 //                    )
                 },
                 navigationIcon = {
-                    IconButton(onClick = leave) {
+                    IconButton(
+                        onClick = leave,
+                        modifier = Modifier.testTag(TestTags.PAYWALL_CLOSE)
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(Res.string.common_back)
@@ -241,7 +249,8 @@ fun SupportUsScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
+                .padding(padding)
+                .testTag(TestTags.PAYWALL_LIST),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Hero Section
@@ -406,7 +415,10 @@ fun SupportUsScreen(
                         },
                         enabled = annualProduct != null,
                         hasFreeTrial = annualProduct?.hasFreeTrial ?: false,
-                        freeTrialPeriodDisplay = annualProduct?.freeTrialPeriodDisplay
+                        freeTrialPeriodDisplay = annualProduct?.freeTrialPeriodDisplay,
+                        cardTag = TestTags.PAYWALL_ANNUAL_CARD,
+                        priceTag = TestTags.PAYWALL_ANNUAL_PRICE,
+                        buttonTag = TestTags.PAYWALL_ANNUAL_BUTTON
                     )
                 }
             }
@@ -429,7 +441,10 @@ fun SupportUsScreen(
                             }
                         },
                         enabled = monthlyProduct != null,
-                        introPriceLine = introPriceText(monthlyProduct)
+                        introPriceLine = introPriceText(monthlyProduct),
+                        cardTag = TestTags.PAYWALL_MONTHLY_CARD,
+                        priceTag = TestTags.PAYWALL_MONTHLY_PRICE,
+                        buttonTag = TestTags.PAYWALL_MONTHLY_BUTTON
                     )
                 }
             }
@@ -466,7 +481,10 @@ fun SupportUsScreen(
                                 viewModel.purchaseProduct(lifetimeProduct, source)
                             }
                         },
-                        enabled = lifetimeProduct != null
+                        enabled = lifetimeProduct != null,
+                        cardTag = TestTags.PAYWALL_LIFETIME_CARD,
+                        priceTag = TestTags.PAYWALL_LIFETIME_PRICE,
+                        buttonTag = TestTags.PAYWALL_LIFETIME_BUTTON
                     )
                 }
             }
@@ -503,7 +521,7 @@ fun SupportUsScreen(
                 // Restore Purchases
                 TextButton(
                     onClick = { viewModel.restorePurchases(source) },
-                    modifier = Modifier.padding(horizontal = 24.dp),
+                    modifier = Modifier.padding(horizontal = 24.dp).testTag(TestTags.PAYWALL_RESTORE),
                     enabled = !uiState.isProcessing
                 ) {
                     Text(
@@ -698,7 +716,10 @@ private fun PricingCard(
     hasFreeTrial: Boolean = false,
     freeTrialPeriodDisplay: String? = null,
     introPriceLine: String? = null,
-    subscribeButtonText: String = if (hasFreeTrial) stringResource(Res.string.common_start_free_trial) else stringResource(Res.string.support_us_subscribe_now)
+    subscribeButtonText: String = if (hasFreeTrial) stringResource(Res.string.common_start_free_trial) else stringResource(Res.string.support_us_subscribe_now),
+    cardTag: String? = null,
+    priceTag: String? = null,
+    buttonTag: String? = null
 ) {
     val glowPrimary = MaterialTheme.colorScheme.primary
     val glowTertiary = MaterialTheme.colorScheme.tertiary
@@ -706,6 +727,7 @@ private fun PricingCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
+            .testTagOrNone(cardTag)
             .then(
                 if (isRecommended) Modifier.platformShadowGlow(
                     gradientColors = listOf(
@@ -770,6 +792,7 @@ private fun PricingCard(
             ) {
                 Text(
                     text = price,
+                    modifier = Modifier.testTagOrNone(priceTag),
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Bold,
                     color = if (isRecommended) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
@@ -826,7 +849,7 @@ private fun PricingCard(
             // Subscribe Button
             Button(
                 onClick = onSubscribe,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTagOrNone(buttonTag),
                 enabled = enabled && !isProcessing,
                 colors = if (isRecommended) {
                     ButtonDefaults.buttonColors(
@@ -1193,7 +1216,10 @@ private fun ProLifetimeCard(
     price: String,
     isProcessing: Boolean,
     onPurchase: () -> Unit,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    cardTag: String? = null,
+    priceTag: String? = null,
+    buttonTag: String? = null
 ) {
     val goldGradient = Brush.linearGradient(
         colors = listOf(
@@ -1216,7 +1242,8 @@ private fun ProLifetimeCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = 24.dp)
+            .testTagOrNone(cardTag),
 //            .platformShadowGlow(
 //                gradientColors = listOf(
 //                    Color(0xFFFFD700).copy(alpha = 0.6f), // Gold
@@ -1273,6 +1300,7 @@ private fun ProLifetimeCard(
             ) {
                 Text(
                     text = price,
+                    modifier = Modifier.testTagOrNone(priceTag),
                     style = MaterialTheme.typography.displayLarge,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFFB8860B) // Dark goldenrod
@@ -1312,7 +1340,8 @@ private fun ProLifetimeCard(
                 onClick = onPurchase,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .height(56.dp)
+                    .testTagOrNone(buttonTag),
                 enabled = enabled && !isProcessing,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFFFD700),
