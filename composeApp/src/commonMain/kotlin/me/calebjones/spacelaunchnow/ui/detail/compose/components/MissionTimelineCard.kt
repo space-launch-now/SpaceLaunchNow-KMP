@@ -53,6 +53,7 @@ import me.calebjones.spacelaunchnow.util.resolve
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_mission_timeline_merged
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_mission_timeline_next
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_mission_timeline_not_scheduled
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_mission_timeline_place_port
@@ -70,10 +71,9 @@ object MissionTimelineTags {
     fun status(key: String) = "mission_timeline_status_$key"
 }
 
-/** The title and card of the mission timeline. Draws nothing when [rows] is empty (no rows, or Terminus has the feature off). */
+/** The title and card of the mission timeline. Callers show it only when there are rows (none, or Terminus has the feature off, means no section). */
 @Composable
 fun MissionTimelineSection(rows: List<MissionTimelineRow>, modifier: Modifier = Modifier) {
-    if (rows.isEmpty()) return
     Column(
         modifier = modifier.fillMaxWidth().testTag(MissionTimelineTags.SECTION),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -237,8 +237,9 @@ private fun MissionRowProgress.statusText() = when (this) {
 }
 
 /** The row name, with the number of merged events when a row stands for several. */
+@Composable
 private fun rowTitle(row: MissionTimelineRow): String =
-    if (row.count > 1) "${row.label} ×${row.count}" else row.label
+    if (row.count > 1) stringResource(Res.string.launch_detail_mission_timeline_merged, row.label, row.count) else row.label
 
 @Composable
 private fun rowTimeText(row: MissionTimelineRow): String {

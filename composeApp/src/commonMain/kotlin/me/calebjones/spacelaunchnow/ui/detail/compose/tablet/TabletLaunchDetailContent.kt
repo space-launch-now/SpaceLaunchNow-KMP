@@ -123,7 +123,9 @@ fun TabletLaunchDetailContent(
             Spacer(Modifier.height(8.dp))
 
             // Mission timeline (Terminus only; empty elsewhere, so nothing shows)
-            MissionTimelineSection(rows = launch.missionTimeline)
+            if (launch.missionTimeline.isNotEmpty()) {
+                MissionTimelineSection(rows = launch.missionTimeline)
+            }
 
             // Timeline Card
             if (launch.timeline.isNotEmpty()) {
