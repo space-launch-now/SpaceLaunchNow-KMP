@@ -15,6 +15,7 @@
 
 package me.calebjones.spacelaunchnow.api.terminus.models
 
+import me.calebjones.spacelaunchnow.api.terminus.models.MissionTimelineRow
 import me.calebjones.spacelaunchnow.api.terminus.models.TimelineEvent
 
 import kotlinx.serialization.*
@@ -22,15 +23,18 @@ import kotlinx.serialization.descriptors.*
 import kotlinx.serialization.encoding.*
 
 /**
- * `launches/{id}/timeline/`: the `timeline` key of the launch detail, and nothing else.
+ * `launches/{id}/timeline/`: the `timeline` key of the launch detail, and the `mission_timeline` key (Tasks#968).  `MISSION_TIMELINE_SERVE` off leaves the answer as it was: the second key is not in it.
  *
  * @param timeline 
+ * @param missionTimeline 
  */
 @Serializable
 
 data class LaunchTimeline (
 
-    @SerialName(value = "timeline") @Required val timeline: kotlin.collections.List<TimelineEvent>
+    @SerialName(value = "timeline") @Required val timeline: kotlin.collections.List<TimelineEvent>,
+
+    @SerialName(value = "mission_timeline") val missionTimeline: kotlin.collections.List<MissionTimelineRow>? = null
 
 ) {
 

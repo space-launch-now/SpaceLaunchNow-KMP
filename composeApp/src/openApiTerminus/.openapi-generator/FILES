@@ -67,6 +67,8 @@ docs/LaunchBasic.md
 docs/LaunchDetailed.md
 docs/LaunchMini.md
 docs/LaunchNormal.md
+docs/LaunchSitemap.md
+docs/LaunchSitemapRow.md
 docs/LaunchStatus.md
 docs/LaunchTimeline.md
 docs/LauncherConfigDetailed.md
@@ -95,6 +97,7 @@ docs/Mission.md
 docs/MissionPatch.md
 docs/MissionPatchDetailed.md
 docs/MissionPatchesApi.md
+docs/MissionTimelineRow.md
 docs/MissionType.md
 docs/NetPrecision.md
 docs/Orbit.md
@@ -386,6 +389,8 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchBas
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchDetailed.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchMini.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchNormal.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemap.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapRow.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchStatus.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchTimeline.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LauncherConfigDetailed.kt
@@ -408,6 +413,7 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LocationS
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/Mission.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionPatch.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionPatchDetailed.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionTimelineRow.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionType.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/NetPrecision.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/Orbit.kt
@@ -582,6 +588,6 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/VidURL.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/VidURLType.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/Viewing.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/ViewingDetail.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchTimelineTest.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/PaginatedRocketDetailedLaunchListTest.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/RocketDetailedLaunchTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapRowTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionTimelineRowTest.kt

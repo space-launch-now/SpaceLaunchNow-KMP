@@ -35,6 +35,7 @@ import me.calebjones.spacelaunchnow.ui.detail.compose.components.QuickStatsGrid
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedEventsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedNewsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.SpacecraftDetailsCard
+import me.calebjones.spacelaunchnow.ui.detail.compose.components.MissionTimelineSection
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.TimelineCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.VideoPlayerCard
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
@@ -120,6 +121,11 @@ fun TabletLaunchDetailContent(
             )
 
             Spacer(Modifier.height(8.dp))
+
+            // Mission timeline (Terminus only; empty elsewhere, so nothing shows)
+            if (launch.missionTimeline.isNotEmpty()) {
+                MissionTimelineSection(rows = launch.missionTimeline)
+            }
 
             // Timeline Card
             if (launch.timeline.isNotEmpty()) {

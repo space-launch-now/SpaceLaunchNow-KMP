@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost*
 
 
 
-#### Filters Parameters - &#x60;payload&#x60;  Example - [/payload_flights/?payload&#x3D;2](./?payload&#x3D;2)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/payload_flights/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/payload_flights/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Filters Parameters - &#x60;payload&#x60;  Example - [/payload_flights/?payload&#x3D;2](./?payload&#x3D;2)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/payload_flights/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/payload_flights/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin
@@ -68,7 +68,7 @@ No authorization required
 
 
 
-#### Filters Parameters - &#x60;payload&#x60;  Example - [/payload_flights/?payload&#x3D;2](./?payload&#x3D;2)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/payload_flights/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/payload_flights/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Filters Parameters - &#x60;payload&#x60;  Example - [/payload_flights/?payload&#x3D;2](./?payload&#x3D;2)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/payload_flights/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/payload_flights/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin

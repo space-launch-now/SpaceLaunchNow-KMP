@@ -211,6 +211,48 @@ class TerminusLaunchRepositoryTest {
         assertEquals(2, launch.timeline.size)
     }
 
+    /** A `timeline/` answer that carries the `mission_timeline` key, as staging does since 2026-11-29. */
+    private val timelineWithMissionRows = JsonObject(
+        Json.parseToJsonElement(timelineBody).jsonObject + ("mission_timeline" to Json.parseToJsonElement("""[
+            {"at":"2026-11-02T16:41:00Z","key":"liftoff","kind":"liftoff","note":null,"port":null,"count":1,
+             "label":"Liftoff","phase":"ascent","place":null,"offset":"P0D","status":"done","approximate":false},
+            {"at":null,"key":"landing:1","kind":"landing","note":null,"port":null,"count":1,
+             "label":"Splashdown","phase":"return","place":"Pacific Ocean","offset":null,"status":null,"approximate":false}
+        ]"""))
+    ).toString()
+
+    @Test
+    fun missionTimelineRowsReachTheDomainLaunchAndTheCache() = runTest {
+        val env = env { path -> served(path, timeline = timelineWithMissionRows) }
+
+        val launch = env.terminusRepository().getLaunchDetailDomain(fixtureId).getOrThrow()
+
+        assertEquals(listOf("liftoff", "landing:1"), launch.missionTimeline.map { it.key })
+        assertEquals(2, launch.timeline.size, "the flight-plan timeline is unchanged")
+        assertEquals(2, assertNotNull(env.local.getTerminusDetailedLaunch(fixtureId)).missionTimeline.size)
+    }
+
+    @Test
+    fun aTimelineAnswerWithoutMissionTimelineGivesNoRows() = runTest {
+        // Production on 2026-11-29: MISSION_TIMELINE_SERVE is off, so the key is absent.
+        val launch = env(okWith()).terminusRepository().getLaunchDetailDomain(fixtureId).getOrThrow()
+
+        assertTrue(launch.missionTimeline.isEmpty())
+        assertEquals(2, launch.timeline.size)
+    }
+
+    @Test
+    fun anEmptyMissionTimelineGivesNoRows() = runTest {
+        val empty = JsonObject(
+            Json.parseToJsonElement(timelineBody).jsonObject + ("mission_timeline" to JsonArray(emptyList()))
+        ).toString()
+
+        val launch = env { path -> served(path, timeline = empty) }
+            .terminusRepository().getLaunchDetailDomain(fixtureId).getOrThrow()
+
+        assertTrue(launch.missionTimeline.isEmpty())
+    }
+
     @Test
     fun slimmedLaunchCallMapsToTheSameLaunchAsTheFullOne() = runTest {
         // After the backend slims `GET /launches/{id}/` the launch carries a short rocket and no
