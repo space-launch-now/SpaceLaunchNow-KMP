@@ -84,10 +84,13 @@ class TerminusLaunchRepositoryImpl(
         val timeline = async { settle { launchesApi.launchesTimelineRetrieve(id).bodyOrThrow() } }
         // The launch decides first: a 404 there is a 404 for the detail, whatever the other reads say.
         val launchBody = launch.await().getOrThrow()
+        val timelineBody = timeline.await().getOrElse { throw sectionFailure("timeline", it) }
         TerminusLaunchDetail(
             launch = launchBody,
             rocket = if (launchBody.rocket == null) null else rocket.await().getOrElse { throw sectionFailure("rocket", it) },
-            timeline = timeline.await().getOrElse { throw sectionFailure("timeline", it) }.timeline
+            timeline = timelineBody.timeline,
+            // Absent while Terminus has MISSION_TIMELINE_SERVE off (production on 2026-11-29): no rows.
+            missionTimeline = timelineBody.missionTimeline.orEmpty()
         )
     }
 
