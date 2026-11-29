@@ -7,9 +7,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import chaintech.videoplayer.model.VideoPlayerConfig
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 
 /**
  * Video player wrapped in a Card for use in Launch Detail view
@@ -26,7 +28,7 @@ fun VideoPlayerCard(
     onExternalVideoOpened: ((String, String) -> Unit)? = null
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_VIDEO_CARD),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {

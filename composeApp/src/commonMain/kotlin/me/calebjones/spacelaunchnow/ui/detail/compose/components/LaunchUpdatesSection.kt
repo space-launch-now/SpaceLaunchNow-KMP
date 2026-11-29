@@ -14,9 +14,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.domain.model.Update
 import me.calebjones.spacelaunchnow.ui.home.components.UpdateCard
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
@@ -46,7 +48,7 @@ fun LaunchUpdatesSection(
     }
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_UPDATES),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         val displayedUpdates = if (showAll) sortedUpdates else sortedUpdates.take(5)

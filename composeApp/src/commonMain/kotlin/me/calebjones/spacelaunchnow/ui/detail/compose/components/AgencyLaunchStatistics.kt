@@ -11,11 +11,13 @@ import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.domain.model.ProviderDetail
 import me.calebjones.spacelaunchnow.ui.components.StatCard
 import me.calebjones.spacelaunchnow.ui.icons.CustomIcons
 import me.calebjones.spacelaunchnow.ui.icons.RocketLaunch
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_failed_launches
@@ -27,6 +29,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.common_total_launches
 fun AgencyLaunchStatistics(providerDetail: ProviderDetail?) {
     if (providerDetail == null) return
     Column(
+        modifier = Modifier.testTag(TestTags.LAUNCH_DETAIL_AGENCY_STATS),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // Launch statistics

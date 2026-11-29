@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.detail.compose
 
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.resources.StringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_agency
@@ -35,3 +36,11 @@ sealed class LaunchDetailTab(val titleRes: StringResource) {
     }
 }
 
+/** Stable test tag of this tab's header in the tab row. */
+val LaunchDetailTab.testTagName: String
+    get() = when (this) {
+        LaunchDetailTab.Overview -> TestTags.LAUNCH_DETAIL_TAB_OVERVIEW
+        LaunchDetailTab.Mission -> TestTags.LAUNCH_DETAIL_TAB_MISSION
+        LaunchDetailTab.Agency -> TestTags.LAUNCH_DETAIL_TAB_AGENCY
+        LaunchDetailTab.Rocket -> TestTags.LAUNCH_DETAIL_TAB_ROCKET
+    }
