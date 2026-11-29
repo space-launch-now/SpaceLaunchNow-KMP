@@ -57,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,6 +78,7 @@ import me.calebjones.spacelaunchnow.ui.layout.AdaptiveLayoutState
 import me.calebjones.spacelaunchnow.ui.layout.rememberAdaptiveLayoutState
 import me.calebjones.spacelaunchnow.ui.schedule.components.ScheduleLaunchView
 import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.ui.viewmodel.SCHEDULE_PAGE_SIZE
 import me.calebjones.spacelaunchnow.ui.viewmodel.ScheduleTab
 import me.calebjones.spacelaunchnow.ui.viewmodel.ScheduleViewModel
@@ -109,7 +111,7 @@ fun ScheduleScreen(
     val layoutState = rememberAdaptiveLayoutState()
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().testTag(TestTags.LAUNCH_LIST_SCREEN),
         color = MaterialTheme.colorScheme.background
     ) {
         if (layoutState.isExpanded) {
@@ -284,16 +286,25 @@ private fun ScheduleContent(
                                     }
                                 }
                             ) {
-                                IconButton(onClick = { viewModel.openFilterSheet() }) {
+                                IconButton(
+                                    onClick = { viewModel.openFilterSheet() },
+                                    modifier = Modifier.testTag(TestTags.LAUNCH_LIST_FILTER_BUTTON)
+                                ) {
                                     Icon(Icons.Default.FilterList, contentDescription = stringResource(Res.string.common_filter))
                                 }
                             }
                         } else {
-                            IconButton(onClick = { viewModel.openFilterSheet() }) {
+                            IconButton(
+                                onClick = { viewModel.openFilterSheet() },
+                                modifier = Modifier.testTag(TestTags.LAUNCH_LIST_FILTER_BUTTON)
+                            ) {
                                 Icon(Icons.Default.FilterList, contentDescription = stringResource(Res.string.common_filter))
                             }
                         }
-                        IconButton(onClick = { viewModel.toggleSearchExpanded(true) }) {
+                        IconButton(
+                            onClick = { viewModel.toggleSearchExpanded(true) },
+                            modifier = Modifier.testTag(TestTags.LAUNCH_LIST_SEARCH_BUTTON)
+                        ) {
                             Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.common_search))
                         }
                     }
@@ -307,6 +318,7 @@ private fun ScheduleContent(
                 Tab(
                     selected = uiState.selectedTab == ScheduleTab.Upcoming,
                     onClick = { onTabSelected(ScheduleTab.Upcoming) },
+                    modifier = Modifier.testTag(TestTags.LAUNCH_LIST_TAB_UPCOMING),
                     text = {
                         val count = uiState.upcomingTab.totalCount
                         val isLoading = uiState.upcomingTab.isLoading
@@ -332,6 +344,7 @@ private fun ScheduleContent(
                 Tab(
                     selected = uiState.selectedTab == ScheduleTab.Previous,
                     onClick = { onTabSelected(ScheduleTab.Previous) },
+                    modifier = Modifier.testTag(TestTags.LAUNCH_LIST_TAB_PREVIOUS),
                     text = {
                         val count = uiState.previousTab.totalCount
                         val isLoading = uiState.previousTab.isLoading
@@ -376,7 +389,9 @@ private fun ScheduleContent(
                     if (tab == ScheduleTab.Upcoming) upcomingListState else previousListState
 
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().testTag(
+                        if (tab == ScheduleTab.Upcoming) TestTags.LAUNCH_LIST_UPCOMING else TestTags.LAUNCH_LIST_PREVIOUS
+                    ),
                     contentPadding = PaddingValues(bottom = 24.dp, top = 8.dp),
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -526,7 +541,8 @@ private fun LazyListScope.launchRows(
     itemsIndexed(launches.subList(from, to)) { _, launch ->
         ScheduleLaunchView(
             launch = launch,
-            onClick = { onLaunchClick(launch.id) }
+            onClick = { onLaunchClick(launch.id) },
+            modifier = Modifier.testTag(TestTags.LAUNCH_LIST_ITEM)
         )
     }
 }
