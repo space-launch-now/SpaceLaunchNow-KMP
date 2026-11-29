@@ -3,12 +3,9 @@ package me.calebjones.spacelaunchnow.debug
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
 import me.calebjones.spacelaunchnow.data.notifications.NotificationDisplayHelper
 import me.calebjones.spacelaunchnow.services.PushPayloadParser
 import me.calebjones.spacelaunchnow.util.logging.logger
-import me.calebjones.spacelaunchnow.workers.NotificationWorker
 
 /**
  * Debug-only: feeds a V5 push payload into the same path as FCM onMessageReceived.
@@ -36,20 +33,10 @@ class FakePushReceiver : BroadcastReceiver() {
             data = payload,
             hasNotificationPayload = false,
         )
-        val workRequest = OneTimeWorkRequestBuilder<NotificationWorker>()
-            .setInputData(workData)
-            .build()
-        runCatching {
-            WorkManager.getInstance(context).enqueue(workRequest)
-        }.onSuccess {
-            log.i { "Fake push delegated to WorkManager - workRequestId: ${workRequest.id}" }
-        }.onFailure { throwable ->
-            log.e(throwable) { "Fake push: WorkManager unavailable - dropping work" }
-        }
+        PushPayloadParser.enqueueNotificationWork(context, workData, messageId = null)
     }
 
     companion object {
-        const val ACTION = "me.calebjones.spacelaunchnow.debug.FAKE_PUSH"
-        const val EXTRA_PAYLOAD = "payload"
+        private const val EXTRA_PAYLOAD = "payload"
     }
 }
