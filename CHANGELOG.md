@@ -1,3 +1,24 @@
+# [5.54.0](https://github.com/space-launch-now/SpaceLaunchNow-KMP/compare/v5.53.1...v5.54.0) (2026-11-29)
+
+
+### Bug Fixes
+
+* move subscription error helper into class and fix tests ([39996d4](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/39996d4e64fa28ef77d227bf094949e0904704e3))
+* name each launch request in error logs ([f2b1b39](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/f2b1b391a04c6c9dfd155f9d28df402ede616731))
+* **offer:** show the holiday sheet for a multi-month intro price ([5aa58e2](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/5aa58e20a4f2d5d3c4f5210cdde468773b04fd63))
+* **release:** drop Play notes translation step from release workflow ([04f9848](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/04f9848167062e5c00a729f2e559d0e9acb3a8de))
+* **release:** keep Play release notes English, drop model translation ([9f9168b](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/9f9168b5ceaa9b89c5fd85cb3f86dca5a1a95175))
+* show fixed error text in EventViewModel ([3b6a57e](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/3b6a57e7e76ffb1bc6ceacc5a5094f6cd43aeaee))
+* show fixed error texts in nine view models ([75e5421](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/75e5421aedc5768cf82d307773491ae0b63fe5fd))
+* **test:** restore Dispatchers import in AgencyViewModelTest ([510e8b1](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/510e8b1d010e5f2753fec887203b38cde18ff727))
+
+
+### Features
+
+* **notifications:** opt in to FCM delivery data export on Android and iOS ([5fb9145](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/5fb9145e9cbcf0c6276c2689392b44e0cc1607df))
+
+
+
 ## [5.53.1](https://github.com/space-launch-now/SpaceLaunchNow-KMP/compare/v5.53.0...v5.53.1) (2026-11-25)
 
 
@@ -202,16 +223,6 @@
 * **terminus:** read launch rocket and timeline from their own endpoints ([a650fac](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/a650fac44d247eb315db1f1866ec90aef9661fbd))
 * **terminus:** serve launch lists from Terminus behind DataBackend ([b794f55](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/b794f557fa90c7c7fc0e4bf10109b966b1f7f16a))
 * **wear:** read launches from Terminus when the phone sends the backend ([d2a639e](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/d2a639e0ce0398e3892790f2a9cdc42f78fc47d1))
-
-
-
-## [5.50.2](https://github.com/space-launch-now/SpaceLaunchNow-KMP/compare/v5.50.1...v5.50.2) (2026-11-03)
-
-
-### Bug Fixes
-
-* **ads:** drop banner chrome before hiding the ad on narrow slots ([e596bfd](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/e596bfd1adeb87f5f41826f973b99698bf657486))
-* **ads:** host Android banners at their loaded size to meet AdMob ad-frame policy ([4a1833d](https://github.com/space-launch-now/SpaceLaunchNow-KMP/commit/4a1833d420c17b0d623772c41d517433f2e6f3d1))
 
 
 
