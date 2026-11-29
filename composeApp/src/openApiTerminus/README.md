@@ -131,6 +131,7 @@ All URIs are relative to *http://localhost*
 | *LaunchesApi* | [**launchesMiniList**](docs/LaunchesApi.md#launchesminilist) | **GET** /api/v1/launches/mini/ |  |
 | *LaunchesApi* | [**launchesRetrieve**](docs/LaunchesApi.md#launchesretrieve) | **GET** /api/v1/launches/{id}/ |  |
 | *LaunchesApi* | [**launchesRocketRetrieve**](docs/LaunchesApi.md#launchesrocketretrieve) | **GET** /api/v1/launches/{id}/rocket/ | The rocket of one launch |
+| *LaunchesApi* | [**launchesSitemapList**](docs/LaunchesApi.md#launchessitemaplist) | **GET** /api/v1/launches/sitemap/ | Every launch as slug and last_updated |
 | *LaunchesApi* | [**launchesTimelineRetrieve**](docs/LaunchesApi.md#launchestimelineretrieve) | **GET** /api/v1/launches/{id}/timeline/ | The timeline of one launch |
 | *LocationsApi* | [**locationsDetailedList**](docs/LocationsApi.md#locationsdetailedlist) | **GET** /api/v1/locations/detailed/ |  |
 | *LocationsApi* | [**locationsList**](docs/LocationsApi.md#locationslist) | **GET** /api/v1/locations/ |  |
@@ -247,6 +248,8 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchDetailed](docs/LaunchDetailed.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchMini](docs/LaunchMini.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchNormal](docs/LaunchNormal.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchSitemap](docs/LaunchSitemap.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchSitemapRow](docs/LaunchSitemapRow.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchStatus](docs/LaunchStatus.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchTimeline](docs/LaunchTimeline.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LauncherConfigDetailed](docs/LauncherConfigDetailed.md)
@@ -269,6 +272,7 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.Mission](docs/Mission.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionPatch](docs/MissionPatch.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionPatchDetailed](docs/MissionPatchDetailed.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.MissionTimelineRow](docs/MissionTimelineRow.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionType](docs/MissionType.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.NetPrecision](docs/NetPrecision.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.Orbit](docs/Orbit.md)

@@ -16,7 +16,7 @@ All URIs are relative to *http://localhost*
 
 
 
-#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/detailed/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/detailed/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/celestial_bodies/detailed/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/detailed/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/detailed/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/detailed/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/celestial_bodies/detailed/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/detailed/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin
@@ -68,7 +68,7 @@ No authorization required
 
 
 
-#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/celestial_bodies/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/celestial_bodies/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin
@@ -120,7 +120,7 @@ No authorization required
 
 
 
-#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/mini/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/mini/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/celestial_bodies/mini/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/mini/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/mini/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/mini/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/celestial_bodies/mini/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/mini/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin
@@ -172,7 +172,7 @@ No authorization required
 
 
 
-#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 100)  Example - [/celestial_bodies/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
+#### Search Fields searched - &#x60;name&#x60;, &#x60;type__name&#x60;  Example - [/celestial_bodies/?search&#x3D;Mars](./?search&#x3D;Mars)  #### Ordering Fields - &#x60;id&#x60;, &#x60;name&#x60;  Example - [/celestial_bodies/?ordering&#x3D;-name](./?ordering&#x3D;-name)  #### Number of results Use &#x60;limit&#x60; to control the number of objects in the response (max 25)  Example - [/celestial_bodies/?limit&#x3D;2](./?limit&#x3D;2)  #### Format Switch to JSON output - [/celestial_bodies/?format&#x3D;json](./?format&#x3D;json)  #### Help Find all the FAQs and support links on the documentation homepage - [staging-terminus.spacelaunchnow.app/docs](https://staging-terminus.spacelaunchnow.app/docs/)
 
 ### Example
 ```kotlin
