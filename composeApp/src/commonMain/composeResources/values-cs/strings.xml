@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">O aplikaci Space Launch Now</string>
     <string name="about_sln_description">Space Launch Now začala v roce 2016 jako víkendový projekt a vyrostla v nejlepší harmonogram kosmických startů, díky kterému budeš mít přehled o raketových startech z celého světa. Získávej aktuality a oznámení o startech od SpaceX, NASA, ULA, Roscosmos, ISRO a mnoha dalších! </string>
     <string name="about_sln_link">Zjistit více</string>

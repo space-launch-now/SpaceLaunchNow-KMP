@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">Про Space Launch Now</string>
     <string name="about_sln_description">Space Launch Now почався 2016 року як проєкт вихідного дня й виріс у найкращий розклад космічних пусків, щоб бути в курсі пусків ракет з усього світу. Отримуй оновлення та сповіщення про пуски від SpaceX, NASA, ULA, Roscosmos, ISRO та багатьох інших! </string>
     <string name="about_sln_link">Дізнатися більше</string>

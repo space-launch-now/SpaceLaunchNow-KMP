@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">O Space Launch Now</string>
     <string name="about_sln_description">Space Launch Now zaczęło się w 2016 roku jako weekendowy projekt, a dziś jest najlepszym harmonogramem startów kosmicznych, dzięki któremu jesteś na bieżąco ze startami rakiet z całego świata. Otrzymuj aktualizacje i powiadomienia o startach SpaceX, NASA, ULA, Roscosmos, ISRO i wielu innych! </string>
     <string name="about_sln_link">Dowiedz się więcej</string>
