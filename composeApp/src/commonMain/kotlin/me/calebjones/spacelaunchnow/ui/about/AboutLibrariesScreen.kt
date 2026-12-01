@@ -45,6 +45,9 @@ import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Brands
 import compose.icons.fontawesomeicons.brands.Discord
 import compose.icons.fontawesomeicons.brands.Github
+import me.calebjones.spacelaunchnow.ui.icons.Bluesky
+import me.calebjones.spacelaunchnow.ui.icons.CustomIcons
+import me.calebjones.spacelaunchnow.util.BLUESKY_PROFILE_URL
 import me.calebjones.spacelaunchnow.util.BuildConfig
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,6 +60,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.about_header_logo_descr
 import spacelaunchnow_kmp.composeapp.generated.resources.about_header_version
 import spacelaunchnow_kmp.composeapp.generated.resources.about_libraries_heading
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_changelog
+import spacelaunchnow_kmp.composeapp.generated.resources.about_link_bluesky
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_discord
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_github
 import spacelaunchnow_kmp.composeapp.generated.resources.about_sln_description
@@ -217,6 +221,17 @@ private fun AboutHeader(modifier: Modifier = Modifier) {
                     )
                 }
                 Text(stringResource(Res.string.about_link_discord), fontSize = 12.sp)
+            }
+            Spacer(modifier = Modifier.size(16.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                IconButton(onClick = { uriHandler.openUri(BLUESKY_PROFILE_URL) }) {
+                    Icon(
+                        imageVector = CustomIcons.Bluesky,
+                        contentDescription = stringResource(Res.string.about_link_bluesky),
+                        modifier = Modifier.size(40.dp).padding(4.dp)
+                    )
+                }
+                Text(stringResource(Res.string.about_link_bluesky), fontSize = 12.sp)
             }
         }
     }

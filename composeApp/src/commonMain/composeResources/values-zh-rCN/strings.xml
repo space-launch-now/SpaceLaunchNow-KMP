@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">关于 Space Launch Now</string>
     <string name="about_sln_description">Space Launch Now 于 2016 年起步，最初只是一个周末小项目，如今已成为了解全球火箭发射动态的最佳发射日程应用。获取 SpaceX、NASA、ULA、Roscosmos、ISRO 等众多机构的发射更新和通知！ </string>
     <string name="about_sln_link">了解更多</string>

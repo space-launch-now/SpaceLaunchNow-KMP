@@ -342,6 +342,8 @@
     <string name="about_link_changelog">Changelog</string>
     <!-- Label under the Discord icon button and its content description. One word. -->
     <string name="about_link_discord">Discord</string>
+    <!-- Label under the Bluesky icon button and its content description. Brand name; keep as is. One word. -->
+    <string name="about_link_bluesky">Bluesky</string>
     <!-- Section heading, above the app description. One line. -->
     <string name="about_sln_title">About Space Launch Now</string>
     <!-- Section body about the app. Several lines; ends with a space. -->
