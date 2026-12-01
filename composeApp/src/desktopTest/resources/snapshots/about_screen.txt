@@ -10,6 +10,9 @@ text="Changelog"
 click
   description="Discord"
 text="Discord"
+click
+  description="Bluesky"
+text="Bluesky"
 text="About Space Launch Now"
 text="Space Launch Now started as a weekend project in 2016 and has grown into the best space launch schedule for keeping up to date on rocket launches from around the world. Get updates and notifications for launches from SpaceX, NASA, ULA, Roscosmos, ISRO, and many more! "
 click
