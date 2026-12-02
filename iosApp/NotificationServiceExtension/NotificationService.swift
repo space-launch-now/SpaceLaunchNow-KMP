@@ -51,6 +51,39 @@ private enum NSEBreadcrumb {
             log = Array(log.suffix(maxEntries))
         }
         defaults.set(log, forKey: key)
+
+        // The Datadog drain above clears its buffer and is gated on remote logging, so GA4 keeps
+        // its own queue (see NSEShownQueue).
+        if decision == "shown" {
+            NSEShownQueue.append(notificationType: notificationType)
+        }
+    }
+}
+
+/// Queue of "notification shown" events for GA4.
+///
+/// The NSE runs in its own process and cannot log to Firebase Analytics. It appends one
+/// "ts|type" entry per notification it lets through; the main app logs `notification_shown`
+/// for each entry the next time it becomes active and then removes them
+/// (see AppDelegate.logPendingNseShownEvents). Bounded so it cannot grow without limit when the
+/// app is rarely opened. The key is separate from NSEBreadcrumb.key because that buffer is
+/// drained and cleared by the Kotlin Datadog path.
+private enum NSEShownQueue {
+    static let appGroup = "group.me.spacelaunchnow.spacelaunchnow"
+    static let key = "nse_shown_pending"
+    static let maxEntries = 200
+
+    static func append(notificationType: String) {
+        guard let defaults = UserDefaults(suiteName: appGroup) else { return }
+        let ts = Int(Date().timeIntervalSince1970)
+        let type = notificationType.replacingOccurrences(of: "|", with: "/")
+            .replacingOccurrences(of: "\n", with: " ")
+        var queue = defaults.stringArray(forKey: key) ?? []
+        queue.append("\(ts)|\(type)")
+        if queue.count > maxEntries {
+            queue = Array(queue.suffix(maxEntries))
+        }
+        defaults.set(queue, forKey: key)
     }
 }
 
