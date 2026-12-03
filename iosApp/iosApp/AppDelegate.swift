@@ -101,6 +101,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         print("4️⃣.5 Re-registering for APNs if notifications are already authorized...")
         registerForRemoteNotificationsIfAuthorized()
 
+        // SwiftUI scene lifecycle: UIKit does not call applicationDidBecomeActive on the
+        // app delegate, so observe the notification to drain the NSE shown queue.
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.logPendingNseShownEvents()
+        }
+
         // Clear badge when app launches
         if #available(iOS 16.0, *) {
             UNUserNotificationCenter.current().setBadgeCount(0)
