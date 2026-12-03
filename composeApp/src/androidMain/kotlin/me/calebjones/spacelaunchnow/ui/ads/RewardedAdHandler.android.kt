@@ -61,10 +61,12 @@ actual fun RewardedAdHandler(
     var finished by remember { mutableStateOf(false) }
 
     // 🚀 ON-DEMAND LOAD: only requested once the user has tapped "Watch Ad".
+    val revenueCatEvents = remember { FullScreenAdEvents(AdType.REWARDED) }
     val rewardedAd by rememberRewardedAd(
         adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.REWARDED),
         onFailure = { e ->
             AdTelemetry.failed("rewarded", e)
+            revenueCatEvents.failedToLoad(e.message)
             log.e { "Rewarded ad failed to load: ${e.message}" }
             if (!finished) {
                 finished = true
@@ -78,6 +80,7 @@ actual fun RewardedAdHandler(
             AdState.READY -> {
                 log.d { "Rewarded ad loaded and ready to show" }
                 AdTelemetry.loaded("rewarded")
+                revenueCatEvents.loaded()
             }
             AdState.LOADING -> log.d { "Rewarded ad is loading..." }
             AdState.FAILING -> {
@@ -103,8 +106,10 @@ actual fun RewardedAdHandler(
             },
             onShown = {
                 AdTelemetry.impression("rewarded")
+                revenueCatEvents.displayed()
                 onAdShown?.invoke()
             },
+            onClick = { revenueCatEvents.opened() },
             onDismissed = {
                 log.d { "Rewarded ad dismissed" }
                 if (!finished) {

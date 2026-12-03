@@ -67,6 +67,7 @@ actual fun InterstitialAdHandler(
     var adShownThisSession by remember { mutableStateOf(false) }
 
     // 🚀 ON-DEMAND LOAD: Only request the ad now that the gate has opened.
+    val revenueCatEvents = remember { FullScreenAdEvents(AdType.INTERSTITIAL) }
     val interstitialAd by rememberInterstitialAd(
         adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.INTERSTITIAL)
     )
@@ -100,10 +101,12 @@ actual fun InterstitialAdHandler(
             AdState.READY -> {
                 log.d { "🎯 InterstitialAd: Ad loaded successfully and ready to show" }
                 AdTelemetry.loaded("interstitial")
+                revenueCatEvents.loaded()
             }
             AdState.SHOWING -> {
                 log.d { "✅ InterstitialAd: Ad is showing!" }
                 AdTelemetry.impression("interstitial")
+                revenueCatEvents.displayed()
                 onAdShown?.invoke()
             }
 
@@ -115,6 +118,7 @@ actual fun InterstitialAdHandler(
             AdState.FAILING -> {
                 log.w { "❌ InterstitialAd: Ad failed to load" }
                 AdTelemetry.failed("interstitial", null)
+                revenueCatEvents.failedToLoad(null)
                 onAdFailed?.invoke("Failed to load")
                 adShownThisSession = true
             }
@@ -138,7 +142,7 @@ actual fun InterstitialAdHandler(
         !subscriptionState.isSubscribed
     ) {
         log.d { "🎯 InterstitialAd: FINAL GATE - Showing ad to free user" }
-        InterstitialAd(loadedAd = interstitialAd)
+        InterstitialAd(loadedAd = interstitialAd, onClick = { revenueCatEvents.opened() })
     } else if (!adShownThisSession && interstitialAd.state == AdState.READY) {
         val reason = when {
             hasAdFree -> "hasAdFree=true"
