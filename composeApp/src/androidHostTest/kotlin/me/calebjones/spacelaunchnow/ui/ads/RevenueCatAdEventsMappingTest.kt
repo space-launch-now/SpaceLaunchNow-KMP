@@ -3,6 +3,7 @@ package me.calebjones.spacelaunchnow.ui.ads
 import com.revenuecat.purchases.kmp.models.AdFormat
 import com.revenuecat.purchases.kmp.models.AdMediatorName
 import com.revenuecat.purchases.kmp.models.AdRevenuePrecision
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -64,5 +65,18 @@ class RevenueCatAdEventsMappingTest {
         assertEquals("BANNER", data.placement)
         assertEquals("ca-app-pub-1/2", data.adUnitId)
         assertEquals(3, data.mediatorErrorCode)
+    }
+
+    /**
+     * purchases-kmp is on the Android and iOS targets only and the project has no source set for
+     * those two alone, so the mapping lives in two files. They must stay the same text.
+     */
+    @Test
+    fun androidAndIosMappingFilesAreTheSame() {
+        val ads = "kotlin/me/calebjones/spacelaunchnow/ui/ads"
+        val android = File("src/androidMain/$ads/RevenueCatAdEvents.android.kt")
+        val ios = File("src/iosMain/$ads/RevenueCatAdEvents.ios.kt")
+
+        assertEquals(android.readText(), ios.readText())
     }
 }
