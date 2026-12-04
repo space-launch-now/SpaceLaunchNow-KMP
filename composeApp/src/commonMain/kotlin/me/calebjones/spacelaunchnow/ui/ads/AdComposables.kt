@@ -52,23 +52,16 @@ expect fun SmartBannerAd(
 )
 
 /**
- * Interstitial ad handler that shows full-screen ads.
- * 
- * On Android/iOS:
- * - Shows interstitial ads every Nth visit based on GlobalAdManager logic
- * - Respects minimum time intervals between ads
- * 
- * On Desktop:
- * - Does nothing (no-op)
- * 
- * @param onAdShown Called when an interstitial ad is successfully shown
- * @param onAdFailed Called when an interstitial ad fails to load or show
+ * Interstitial ad handler for detail screens. Place it once per detail screen.
+ *
+ * On Android/iOS it counts the visit with the pacing gate (every Nth visit, minimum interval).
+ * The ad then loads, and [InterstitialAdHost] shows it only at the break after the last detail
+ * screen closes, never over a screen the user is using.
+ *
+ * On Desktop it does nothing.
  */
 @Composable
-expect fun InterstitialAdHandler(
-    onAdShown: (() -> Unit)? = null,
-    onAdFailed: ((String) -> Unit)? = null
-)
+expect fun InterstitialAdHandler()
 
 /**
  * Rewarded ad handler that loads an ad on demand and shows it.

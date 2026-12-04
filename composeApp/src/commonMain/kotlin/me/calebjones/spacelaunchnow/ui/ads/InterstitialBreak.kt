@@ -1,0 +1,99 @@
+package me.calebjones.spacelaunchnow.ui.ads
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.koin.compose.koinInject
+
+/** Where an interstitial is in its life, from the pacing gate to the break in use. */
+enum class InterstitialPhase {
+    /** No interstitial is wanted. */
+    Idle,
+
+    /** The gate opened on a detail screen. The ad loads, but never shows over a detail screen. */
+    Armed,
+
+    /** The user left the last detail screen. A loaded ad may show now. */
+    Break,
+}
+
+/**
+ * Keeps an interstitial away from screens the user is using.
+ *
+ * Detail screens report when they enter and leave. The ad shows only at the break after the
+ * last detail screen closes (back press or the up arrow), never while one is on screen.
+ * Main-thread only: called from composition effects.
+ */
+class InterstitialBreakController {
+    private val _phase = MutableStateFlow(InterstitialPhase.Idle)
+    val phase: StateFlow<InterstitialPhase> = _phase.asStateFlow()
+
+    private var detailDepth = 0
+
+    fun detailEntered() {
+        detailDepth++
+    }
+
+    /** Moves an armed interstitial to [InterstitialPhase.Break] once no detail screen is left. */
+    fun detailLeft() {
+        detailDepth = maxOf(0, detailDepth - 1)
+        if (detailDepth == 0 && _phase.value == InterstitialPhase.Armed) {
+            _phase.value = InterstitialPhase.Break
+        }
+    }
+
+    /** The gate opened on a detail screen. Ignored while an earlier interstitial is pending. */
+    fun arm() {
+        if (_phase.value == InterstitialPhase.Idle) _phase.value = InterstitialPhase.Armed
+    }
+
+    /** The ad shown, dismissed, failed or dropped. */
+    fun finish() {
+        _phase.value = InterstitialPhase.Idle
+    }
+}
+
+/** What the host knows about the loaded ad. */
+enum class HostAdStatus { Loading, Ready, Showing, Ended }
+
+enum class HostAction { Wait, Present, Finish }
+
+/**
+ * Decides what the host does for the current [phase] and ad status.
+ * An ad that is not ready at the break is dropped, so it never lands on a screen in use.
+ */
+fun hostAction(phase: InterstitialPhase, ad: HostAdStatus, eligible: Boolean): HostAction = when {
+    phase == InterstitialPhase.Idle -> HostAction.Wait
+    ad == HostAdStatus.Ended -> HostAction.Finish
+    ad == HostAdStatus.Showing -> HostAction.Wait
+    phase == InterstitialPhase.Armed -> HostAction.Wait
+    ad == HostAdStatus.Ready && eligible -> HostAction.Present
+    else -> HostAction.Finish
+}
+
+/**
+ * Counts a detail visit with the gate and reports the screen's enter and leave to the
+ * [InterstitialBreakController]. Call it once per detail screen, for users who can see ads.
+ */
+@Composable
+internal fun TrackInterstitialVisit() {
+    val globalAdManager: GlobalAdManager = koinInject()
+    val breaks: InterstitialBreakController = koinInject()
+    // Counts the visit as a side effect, so only users who can see ads reach it.
+    val gateOpen = remember { globalAdManager.shouldShowInterstitialOnDetailView() }
+    DisposableEffect(breaks) {
+        breaks.detailEntered()
+        if (gateOpen) breaks.arm()
+        onDispose { breaks.detailLeft() }
+    }
+}
+
+/**
+ * Loads and shows the interstitial the gate asked for, once the user leaves the detail screens.
+ * Place it once, above the navigation host. No-op on desktop.
+ */
+@Composable
+expect fun InterstitialAdHost()
