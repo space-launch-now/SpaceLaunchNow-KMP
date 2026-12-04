@@ -196,6 +196,9 @@ kotlin {
                 // Google AdMob and UMP for Android
                 implementation(libs.googleAds)
                 implementation(libs.androidUmp)
+                // Lets Meta Audience Network bid in AdMob mediation. No code: the Google
+                // Mobile Ads SDK finds the adapter and starts it in MobileAds.initialize.
+                implementation(libs.googleAdsMediationMeta)
 
                 // JDK cryptography provider for Android
                 implementation(libs.cryptography.provider.jdk)
