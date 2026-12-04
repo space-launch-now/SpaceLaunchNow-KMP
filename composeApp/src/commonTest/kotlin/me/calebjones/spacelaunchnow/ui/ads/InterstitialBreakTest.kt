@@ -45,12 +45,15 @@ class InterstitialBreakTest {
     }
 
     @Test
-    fun armIsIgnoredWhileAnAdIsPending() {
+    fun openingADetailScreenAtTheBreakMovesTheAdBackToWaiting() {
         controller.detailEntered()
         controller.arm()
         controller.detailLeft()
         controller.detailEntered()
-        controller.arm()
+        controller.arm() // ignored: an ad is pending
+        assertEquals(InterstitialPhase.Armed, phase)
+        assertEquals(HostAction.Wait, hostAction(phase, HostAdStatus.Ready, eligible = true))
+        controller.detailLeft()
         assertEquals(InterstitialPhase.Break, phase)
     }
 

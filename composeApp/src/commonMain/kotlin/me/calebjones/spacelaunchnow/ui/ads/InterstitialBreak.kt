@@ -33,8 +33,10 @@ class InterstitialBreakController {
 
     private var detailDepth = 0
 
+    /** A detail screen opened. A pending break goes back to waiting, so the ad never covers it. */
     fun detailEntered() {
         detailDepth++
+        if (_phase.value == InterstitialPhase.Break) _phase.value = InterstitialPhase.Armed
     }
 
     /** Moves an armed interstitial to [InterstitialPhase.Break] once no detail screen is left. */
