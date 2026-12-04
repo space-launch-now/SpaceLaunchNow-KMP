@@ -80,6 +80,8 @@ import me.calebjones.spacelaunchnow.ui.viewmodel.ProductType
 import me.calebjones.spacelaunchnow.ui.viewmodel.SubscriptionViewModel
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
+import androidx.compose.material.icons.filled.LockClock
 import org.koin.compose.koinInject
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.launcher
@@ -250,6 +252,18 @@ fun SupportUsScreen(
                     isSubscribed = subscriptionState.isSubscribed,
                     subscriptionType = subscriptionState.subscriptionType
                 )
+            }
+
+            // Rewarded offer: a free user who hit a locked theme or widget control can
+            // take 24 h of premium instead of subscribing.
+            if (RewardedOfferPolicy.shouldOffer(source, hasPermanentPremium = hasCurrentSubscription)) {
+                item {
+                    TemporaryPremiumCard(
+                        temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
+                        source = RewardedOfferPolicy.analyticsSource(source),
+                        icon = Icons.Default.LockClock
+                    )
+                }
             }
 
             // Products status (subtle indicator)
