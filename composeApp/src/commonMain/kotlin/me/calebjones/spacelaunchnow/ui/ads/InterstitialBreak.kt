@@ -2,10 +2,18 @@ package me.calebjones.spacelaunchnow.ui.ads
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import me.calebjones.spacelaunchnow.LocalContextFactory
+import me.calebjones.spacelaunchnow.data.model.PremiumFeature
+import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
+import me.calebjones.spacelaunchnow.getPlatform
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
 import org.koin.compose.koinInject
 
 /** Where an interstitial is in its life, from the pacing gate to the break in use. */
@@ -78,10 +86,21 @@ fun hostAction(phase: InterstitialPhase, ad: HostAdStatus, eligible: Boolean): H
 
 /**
  * Counts a detail visit with the gate and reports the screen's enter and leave to the
- * [InterstitialBreakController]. Call it once per detail screen, for users who can see ads.
+ * [InterstitialBreakController]. Call it once per detail screen. It does nothing for users who
+ * see no ads: while the subscription state loads, with ad-free, off mobile, or with no context.
  */
 @Composable
 internal fun TrackInterstitialVisit() {
+    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val subscriptionState by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
+    if (subscriptionState.isLoading ||
+        hasAdFree ||
+        !getPlatform().type.isMobile ||
+        LocalContextFactory.current == null
+    ) {
+        return
+    }
+
     val globalAdManager: GlobalAdManager = koinInject()
     val breaks: InterstitialBreakController = koinInject()
     // Counts the visit as a side effect, so only users who can see ads reach it.
@@ -91,6 +110,23 @@ internal fun TrackInterstitialVisit() {
         if (gateOpen) breaks.arm()
         onDispose { breaks.detailLeft() }
     }
+}
+
+/**
+ * The host's decision for the current [phase] and ad [status]. Re-checks at display time that the
+ * user still sees ads, and ends the interstitial when the action is [HostAction.Finish].
+ */
+@Composable
+internal fun rememberHostAction(phase: InterstitialPhase, status: HostAdStatus): HostAction {
+    val breaks: InterstitialBreakController = koinInject()
+    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val subscriptionState by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
+    val eligible = !hasAdFree && !subscriptionState.isLoading && !subscriptionState.isSubscribed
+    val action = hostAction(phase, status, eligible)
+    LaunchedEffect(action) {
+        if (action == HostAction.Finish) breaks.finish()
+    }
+    return action
 }
 
 /**

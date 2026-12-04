@@ -8,13 +8,7 @@ import app.lexilabs.basic.ads.AdState
 import app.lexilabs.basic.ads.DependsOnGoogleMobileAds
 import app.lexilabs.basic.ads.composable.InterstitialAd
 import app.lexilabs.basic.ads.composable.rememberInterstitialAd
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
-import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
-import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.koinInject
-
-private val log by lazy { SpaceLogger.getLogger("InterstitialAdHost") }
 
 /**
  * Android host for the interstitial. It loads when a detail screen opens the gate and
@@ -26,9 +20,6 @@ actual fun InterstitialAdHost() {
     val breaks: InterstitialBreakController = koinInject()
     val phase by breaks.phase.collectAsStateWithLifecycle()
     if (phase == InterstitialPhase.Idle) return
-
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
-    val subscriptionState by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
 
     // On-demand load: only now that the gate has opened.
     val interstitialAd by rememberInterstitialAd(
@@ -43,21 +34,12 @@ actual fun InterstitialAdHost() {
         AdState.DISMISSED, AdState.SHOWN, AdState.FAILING -> HostAdStatus.Ended
         else -> HostAdStatus.Loading
     }
-    // Re-checked at display time, so users who upgraded mid-session see no ad.
-    val eligible = !hasAdFree && !subscriptionState.isLoading && !subscriptionState.isSubscribed
-    val action = hostAction(phase, status, eligible)
+    val action = rememberHostAction(phase, status)
 
     LaunchedEffect(status) {
         if (status == HostAdStatus.Showing) AdTelemetry.impression("interstitial")
     }
-    LaunchedEffect(action) {
-        if (action == HostAction.Finish) {
-            log.d { "Interstitial done or dropped: phase=$phase, ad=${interstitialAd.state}" }
-            breaks.finish()
-        }
-    }
     if (action == HostAction.Present) {
-        log.d { "Showing interstitial at the break after a detail screen" }
         InterstitialAd(loadedAd = interstitialAd)
     }
 }
