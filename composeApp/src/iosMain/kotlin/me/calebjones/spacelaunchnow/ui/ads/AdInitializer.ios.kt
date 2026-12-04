@@ -4,6 +4,20 @@ import app.lexilabs.basic.ads.BasicAds
 import app.lexilabs.basic.ads.DependsOnGoogleMobileAds
 import app.lexilabs.basic.ads.RequestConfiguration
 import me.calebjones.spacelaunchnow.util.logging.logger
+import platform.AppTrackingTransparency.ATTrackingManager
+import platform.AppTrackingTransparency.ATTrackingManagerAuthorizationStatusAuthorized
+
+/**
+ * Receives the App Tracking Transparency decision for mediated ad networks that need it before
+ * the Google Mobile Ads SDK starts (Meta: `FBAdSettings.setAdvertiserTrackingEnabled`).
+ *
+ * The shared framework cannot link FBAudienceNetwork, so Swift implements this and registers it
+ * from AppDelegate before the Compose view controller exists:
+ *   AdInitializer.shared.advertiserTrackingFlagSetter = MetaAdvertiserTrackingFlagSetter()
+ */
+interface AdvertiserTrackingFlagSetter {
+    fun setAdvertiserTrackingEnabled(enabled: Boolean)
+}
 
 /**
  * iOS implementation of AdInitializer using BasicAds library
@@ -12,16 +26,21 @@ import me.calebjones.spacelaunchnow.util.logging.logger
 actual object AdInitializer {
     private val log = logger()
     actual val isSupported: Boolean = true
-    
+
     private var isInitialized = false
-    
+
+    /** Swift-side hook; see [AdvertiserTrackingFlagSetter]. */
+    var advertiserTrackingFlagSetter: AdvertiserTrackingFlagSetter? = null
+
     actual fun initialize(context: Any?): Boolean {
         if (isInitialized) {
             log.w { "⚠️ AdInitializer (iOS): Already initialized" }
             return true
         }
-        
+
         return try {
+            // Meta reads this flag at SDK start, so it has to be set before BasicAds.initialize.
+            syncAdvertiserTrackingFlag()
             log.d { "🎯 AdInitializer (iOS): Initializing BasicAds (no context required)" }
             BasicAds.initialize(null) // iOS doesn't require context
             isInitialized = true
@@ -32,7 +51,28 @@ actual object AdInitializer {
             false
         }
     }
-    
+
+    /**
+     * Pushes the current ATT status to the registered [AdvertiserTrackingFlagSetter]. Only
+     * `authorized` enables advertiser tracking; not determined, restricted and denied all disable
+     * it. Runs before [initialize] starts the SDK and again when the ATT prompt resolves.
+     */
+    fun syncAdvertiserTrackingFlag() {
+        val setter = advertiserTrackingFlagSetter
+        if (setter == null) {
+            log.w { "AdInitializer (iOS): No AdvertiserTrackingFlagSetter registered, Meta keeps its default" }
+            return
+        }
+        val authorized =
+            ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized
+        try {
+            setter.setAdvertiserTrackingEnabled(authorized)
+            log.d { "AdInitializer (iOS): Advertiser tracking flag set to $authorized" }
+        } catch (e: Exception) {
+            log.w(e) { "AdInitializer (iOS): Failed to set advertiser tracking flag: ${e.message}" }
+        }
+    }
+
     actual fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
         try {
             BasicAds.configuration = RequestConfiguration(
