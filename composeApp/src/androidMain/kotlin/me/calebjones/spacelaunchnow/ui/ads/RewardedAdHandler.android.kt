@@ -46,12 +46,23 @@ actual fun RewardedAdHandler(
         koinInject<me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository>()
     val subscriptionState by subscriptionRepo.state.collectAsStateWithLifecycle()
 
-    if (subscriptionState.isLoading ||
-        hasAdFree ||
-        !getPlatform().type.isMobile ||
-        contextFactory == null
-    ) {
-        log.w { "Not showing rewarded ad due to conditions" }
+    // A silent return leaves the card spinning until its 30 s timeout. Name the reason so the
+    // card stops and rewarded_ad_failed says why. Loading is the only transient case: wait for it.
+    val blockedReason = when {
+        hasAdFree -> "ad_free"
+        !getPlatform().type.isMobile -> "not_mobile"
+        contextFactory == null -> "no_context"
+        else -> null
+    }
+    if (blockedReason != null) {
+        LaunchedEffect(blockedReason) {
+            log.w { "Not showing rewarded ad: $blockedReason" }
+            onAdFailed?.invoke(blockedReason)
+        }
+        return
+    }
+    if (subscriptionState.isLoading) {
+        log.d { "Rewarded ad waiting for subscription state" }
         return
     }
 
