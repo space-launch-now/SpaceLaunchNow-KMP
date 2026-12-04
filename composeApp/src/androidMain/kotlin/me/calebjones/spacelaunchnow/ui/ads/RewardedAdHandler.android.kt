@@ -62,7 +62,7 @@ actual fun RewardedAdHandler(
         return
     }
     if (subscriptionState.isLoading) {
-        log.w { "Rewarded ad waiting for subscription state" }
+        log.d { "Rewarded ad waiting for subscription state" }
         return
     }
 

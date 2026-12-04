@@ -17,6 +17,10 @@ object RewardedOfferPolicy {
         PaywallSource.WIDGET_LOCK.value,
     )
 
+    /** Paid access as the theme screen reads it. Legacy counts as paid: its plan has AD_FREE, so no rewarded ad can load. */
+    fun hasPaidAccess(isSubscribed: Boolean, isExpired: Boolean, isLegacy: Boolean): Boolean =
+        (isSubscribed && !isExpired) || isLegacy
+
     fun shouldOffer(paywallSource: String, hasPermanentPremium: Boolean): Boolean =
         !hasPermanentPremium && paywallSource in gateSources
 

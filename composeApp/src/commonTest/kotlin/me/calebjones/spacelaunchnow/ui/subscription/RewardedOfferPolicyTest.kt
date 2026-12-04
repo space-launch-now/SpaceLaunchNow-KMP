@@ -51,4 +51,12 @@ class RewardedOfferPolicyTest {
         sources.forEach { assertTrue(it.startsWith("paywall_")) }
         assertEquals("paywall_widget_lock", RewardedOfferPolicy.analyticsSource("widget_lock"))
     }
+
+    @Test
+    fun paidAccessMatchesThemeScreenAndCoversLegacy() {
+        assertTrue(RewardedOfferPolicy.hasPaidAccess(isSubscribed = true, isExpired = false, isLegacy = false))
+        assertFalse(RewardedOfferPolicy.hasPaidAccess(isSubscribed = true, isExpired = true, isLegacy = false))
+        assertFalse(RewardedOfferPolicy.hasPaidAccess(isSubscribed = false, isExpired = false, isLegacy = false))
+        assertTrue(RewardedOfferPolicy.hasPaidAccess(isSubscribed = true, isExpired = false, isLegacy = true))
+    }
 }

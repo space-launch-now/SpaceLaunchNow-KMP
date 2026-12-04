@@ -204,6 +204,12 @@ fun SupportUsScreen(
     val isLegacy = subscriptionState.subscriptionType.isLegacy
     val hasCurrentSubscription = subscriptionState.isSubscribed
     val canUpgrade = !subscriptionState.isSubscribed || isLegacy
+    // Same test as the theme screen. Legacy plans hold AD_FREE, so the rewarded handler would refuse them.
+    val hasPaidAccess = RewardedOfferPolicy.hasPaidAccess(
+        isSubscribed = subscriptionState.isSubscribed,
+        isExpired = subscriptionState.isExpired(),
+        isLegacy = isLegacy
+    )
 
     // Determine which packages to show based on user's current state
     val userState = determineUserState(subscriptionState)
@@ -256,12 +262,13 @@ fun SupportUsScreen(
 
             // Rewarded offer: a free user who hit a locked theme or widget control can
             // take 24 h of premium instead of subscribing.
-            if (RewardedOfferPolicy.shouldOffer(source, hasPermanentPremium = hasCurrentSubscription)) {
+            if (RewardedOfferPolicy.shouldOffer(source, hasPermanentPremium = hasPaidAccess)) {
                 item {
                     TemporaryPremiumCard(
                         temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
                         source = RewardedOfferPolicy.analyticsSource(source),
-                        icon = Icons.Default.LockClock
+                        icon = Icons.Default.LockClock,
+                        hasPermanentPremium = hasPaidAccess
                     )
                 }
             }
