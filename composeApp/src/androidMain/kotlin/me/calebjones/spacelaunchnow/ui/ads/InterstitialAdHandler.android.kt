@@ -75,10 +75,17 @@ actual fun InterstitialAdHandler(
     // 🚀 ON-DEMAND LOAD: Only request the ad now that the gate has opened.
     // Previously this was preloaded at app start which produced ~159K wasted matched
     // requests/month against ~422 actual impressions on Android.
+    val revenueCatEvents = remember { FullScreenAdEvents(AdType.INTERSTITIAL) }
     val interstitialAd by rememberInterstitialAd(
         adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.INTERSTITIAL),
-        onLoad = { AdTelemetry.loaded("interstitial") },
-        onFailure = { AdTelemetry.failed("interstitial", it) }
+        onLoad = {
+            AdTelemetry.loaded("interstitial")
+            revenueCatEvents.loaded()
+        },
+        onFailure = {
+            AdTelemetry.failed("interstitial", it)
+            revenueCatEvents.failedToLoad(it.message)
+        }
     )
 
     if (BuildConfig.IS_DEBUG) {
@@ -111,6 +118,7 @@ actual fun InterstitialAdHandler(
             AdState.SHOWING -> {
                 log.d { "Ad is showing!" }
                 AdTelemetry.impression("interstitial")
+                revenueCatEvents.displayed()
                 onAdShown?.invoke()
             }
 
@@ -145,7 +153,7 @@ actual fun InterstitialAdHandler(
         !subscriptionState.isSubscribed
     ) {
         log.d { "FINAL GATE - Showing ad to free user" }
-        InterstitialAd(loadedAd = interstitialAd)
+        InterstitialAd(loadedAd = interstitialAd, onClick = { revenueCatEvents.opened() })
     } else if (!adShownThisSession && interstitialAd.state == AdState.READY) {
         val reason = when {
             hasAdFree -> "hasAdFree=true"
