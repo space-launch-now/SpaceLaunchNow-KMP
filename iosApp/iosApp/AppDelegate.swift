@@ -73,6 +73,13 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         WidgetKitBridge.shared.reloader = SwiftWidgetTimelineReloader()
         print("✅ WidgetKit reload bridge registered\n")
 
+        // Register the Meta advertiser-tracking hook before any Kotlin ad code runs. Kotlin's
+        // AdInitializer calls it with the real ATT status before BasicAds.initialize and again
+        // after the ATT prompt resolves.
+        print("2️⃣.7 Registering Meta advertiser tracking bridge...")
+        AdInitializer.shared.advertiserTrackingFlagSetter = MetaAdvertiserTrackingFlagSetter()
+        print("✅ Meta advertiser tracking bridge registered\n")
+
         // Set delegates
         print("3️⃣ Setting notification delegates...")
         UNUserNotificationCenter.current().delegate = self

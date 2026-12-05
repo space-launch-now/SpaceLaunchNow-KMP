@@ -41,6 +41,8 @@ object AppTracking {
                 suspendCancellableCoroutine<Unit> { cont ->
                     ATTrackingManager.requestTrackingAuthorizationWithCompletionHandler { status ->
                         AdTelemetry.trackingStatus(attStatusLabel(status.toLong()))
+                        // Meta read the pre-prompt status at SDK start; hand it the decision.
+                        AdInitializer.syncAdvertiserTrackingFlag()
                         if (cont.isActive) cont.resume(Unit)
                     }
                 }
