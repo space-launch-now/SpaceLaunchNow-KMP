@@ -92,6 +92,9 @@ sqldelight = "2.3.2"
 # Basic Ads (Google AdMob for KMP)
 basic-ads = "1.2.1"
 google-play-services-ads = "25.2.0"
+# Meta Audience Network mediation adapter. Each adapter release is built on one
+# play-services-ads version: 6.21.0.3 pairs with 25.2.0. Move both versions together.
+google-ads-mediation-meta = "6.21.0.3"
 android-ump = "4.0.0"
 
 # Datadog RUM & Logs for KMP
@@ -275,6 +278,7 @@ sqldelight-sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", versi
 # Basic Ads (Google AdMob for KMP)
 basicAds = { module = "app.lexilabs.basic:basic-ads", version.ref = "basic-ads" }
 googleAds = { module = "com.google.android.gms:play-services-ads", version.ref = "google-play-services-ads" }
+googleAdsMediationMeta = { module = "com.google.ads.mediation:facebook", version.ref = "google-ads-mediation-meta" }
 androidUmp = { module = "com.google.android.ump:user-messaging-platform", version.ref = "android-ump" }
 
 # Datadog RUM & Logs
