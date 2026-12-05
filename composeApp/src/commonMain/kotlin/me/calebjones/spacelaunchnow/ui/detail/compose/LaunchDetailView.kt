@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.domain.model.Event
 import me.calebjones.spacelaunchnow.domain.model.Launch
@@ -25,6 +26,7 @@ import me.calebjones.spacelaunchnow.ui.compose.SharedDetailScaffold
 import me.calebjones.spacelaunchnow.ui.detail.compose.phone.PhoneLaunchDetailContent
 import me.calebjones.spacelaunchnow.ui.detail.compose.tablet.TabletLaunchDetailContent
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.util.StatusColorUtil.getLaunchStatusColor
 
 // Height constants for spacing adjustments
@@ -174,6 +176,8 @@ private fun TabletLaunchDetailView(
         onNavigateBack = onNavigateBack,
         scrollEnabled = true, // Tablet uses scrollable layout
         actions = { LaunchShareButton(launch, compact = true) },
+        scrollTag = TestTags.LAUNCH_DETAIL_SCROLL,
+        backTag = TestTags.LAUNCH_DETAIL_BACK,
         backgroundColors = listOf(
             getLaunchStatusColor(launch.status?.id),
             MaterialTheme.colorScheme.primaryContainer,
@@ -184,6 +188,7 @@ private fun TabletLaunchDetailView(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp)
+                .testTag(TestTags.LAUNCH_DETAIL_SCREEN)
         ) {
             Spacer(Modifier.height(CompactHeight))
 
@@ -247,12 +252,15 @@ private fun PhoneLaunchDetailView(
         logoUrl = launch.provider?.socialLogo ?: launch.provider?.logoUrl,
         onNavigateBack = onNavigateBack,
         actions = { LaunchShareButton(launch) },
+        scrollTag = TestTags.LAUNCH_DETAIL_SCROLL,
+        backTag = TestTags.LAUNCH_DETAIL_BACK,
     ) {
         // Column provides layout for content, parent scaffold handles scrolling
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
+                .testTag(TestTags.LAUNCH_DETAIL_SCREEN)
         ) {
             PhoneLaunchDetailContent(
                 launch = launch,

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.valentinilk.shimmer.shimmer
+import me.calebjones.spacelaunchnow.ui.testing.testTagOrNone
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_back
 import spacelaunchnow_kmp.composeapp.generated.resources.common_image_placeholder
@@ -78,6 +79,8 @@ fun HeroDetailScaffold(
     onNavigateBack: (() -> Unit)? = null,
     scrollEnabled: Boolean = true,
     actions: @Composable RowScope.() -> Unit = {},
+    scrollTag: String? = null,
+    backTag: String? = null,
     content: @Composable () -> Unit,
 ) {
     val scroll = rememberScrollState(0)
@@ -91,6 +94,7 @@ fun HeroDetailScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .let { if (scrollEnabled) it.verticalScroll(scroll) else it }
+                .testTagOrNone(scrollTag)
         ) {
             HeroImage(imageUrl = imageUrl, scrollValueProvider = { scroll.value })
 
@@ -150,6 +154,7 @@ fun HeroDetailScaffold(
                         color = Color(0xff121212).copy(alpha = 0.32f),
                         shape = CircleShape
                     )
+                    .testTagOrNone(backTag)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.ArrowBack,

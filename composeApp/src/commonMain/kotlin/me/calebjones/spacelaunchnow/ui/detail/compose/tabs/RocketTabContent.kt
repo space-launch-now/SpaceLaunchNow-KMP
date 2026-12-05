@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -18,6 +19,7 @@ import me.calebjones.spacelaunchnow.ui.ads.SmartBannerAd
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.LaunchVehicleDetailedStatistics
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.LaunchVehicleDetailsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.SpacecraftDetailsCard
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_rocket_tab_empty
@@ -40,7 +42,7 @@ fun RocketTabContent(
     val hasSpacecraft = !launch.rocketDetail?.spacecraftFlights.isNullOrEmpty()
 
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_TAB_ROCKET_CONTENT)
     ) {
         if (!hasRocket && !hasSpacecraft) {
             // Empty state
