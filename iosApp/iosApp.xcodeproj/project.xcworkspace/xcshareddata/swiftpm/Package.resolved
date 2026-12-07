@@ -1,5 +1,5 @@
 {
-  "originHash" : "1e3ca5f9539e2b90053fa9c2d379dc65a179dcf04e4870e439a2813eae4171ce",
+  "originHash" : "4845ba3d41712d721ccc2d970711dd869e4433d0f11d1c1d9ba103bc420ea0e7",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -29,6 +29,15 @@
       }
     },
     {
+      "identity" : "fbaudiencenetwork",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/facebook/FBAudienceNetwork.git",
+      "state" : {
+        "revision" : "3e98441be0aef2148a9604e7b8bac238fa886f45",
+        "version" : "6.21.0"
+      }
+    },
+    {
       "identity" : "firebase-ios-sdk",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/firebase/firebase-ios-sdk",
@@ -44,6 +53,15 @@
       "state" : {
         "revision" : "2ba031f43ef88a7f6631c84d23794eb99751e891",
         "version" : "3.1.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-meta",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-meta",
+      "state" : {
+        "revision" : "84949110bd8b3ad2d49136678486a16e470d6a3d",
+        "version" : "6.21.0"
       }
     },
     {

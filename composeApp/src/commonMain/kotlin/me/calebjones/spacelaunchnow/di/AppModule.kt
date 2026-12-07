@@ -35,6 +35,7 @@ import me.calebjones.spacelaunchnow.data.services.LaunchFilterService
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.rating.NotificationRatingPrompter
 import me.calebjones.spacelaunchnow.rating.NotificationRatingTrigger
+import me.calebjones.spacelaunchnow.ui.ads.InterstitialBreakController
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialGate
 import me.calebjones.spacelaunchnow.ui.ads.createInterstitialGate
 import me.calebjones.spacelaunchnow.data.storage.DebugPreferences
@@ -268,6 +269,9 @@ val appModule = module {
 
     // Interstitial pacing gate - persisted counters, Remote Config thresholds
     single { createInterstitialGate(get<AppPreferences>(), get<RemoteConfigRepository>()) }
+
+    // Keeps the interstitial off screens in use: shows only after the last detail screen closes
+    single { InterstitialBreakController() }
 
     // Global Ad Manager - Singleton managed by Koin
     single {

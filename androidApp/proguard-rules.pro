@@ -48,3 +48,7 @@
 
 # Keep annotations
 -keepattributes *Annotation*
+
+# Meta Audience Network SDK (comes with the Meta mediation adapter). The SDK refers to
+# this build-time annotation but does not ship it. Nothing reads it at run time.
+-dontwarn com.facebook.infer.annotation.**
