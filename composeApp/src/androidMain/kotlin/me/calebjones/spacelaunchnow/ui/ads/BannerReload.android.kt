@@ -8,6 +8,7 @@ import co.touchlab.kermit.Logger
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.OnPaidEventListener
 
 private val log = Logger.withTag("BannerReload")
 
@@ -44,14 +45,17 @@ internal fun BannerAdHandler.reloadBannerView(placement: String, loadSize: AdSiz
 }
 
 /**
- * Wraps the handler's AdView listener so ad_failed carries the AdMob error code. Every callback
- * still reaches the library's listener, which drives the handler state. Safe to call twice.
+ * Wraps the handler's AdView listener so ad_failed carries the AdMob error code, and so the
+ * banner's events (with its paid event) reach RevenueCat. Every callback still reaches the
+ * library's listener, which drives the handler state. Safe to call twice.
  */
 @OptIn(DependsOnGoogleMobileAds::class)
 internal fun BannerAdHandler.installCodeReporting(size: String, placement: String) {
     val view = bannerView ?: return
     if (view.adListener is CodeReportingAdListener) return
-    view.adListener = CodeReportingAdListener(view.adListener, size, placement)
+    val events = BannerAdEvents(view, placement)
+    view.adListener = CodeReportingAdListener(view.adListener, size, placement, events)
+    view.onPaidEventListener = OnPaidEventListener(events::paid)
 }
 
 /** Destroys a replaced AdView. No-op for null or when it is still the current view. */
@@ -61,13 +65,18 @@ internal fun retireBannerView(previous: AdView?, current: AdView?) {
     previous.destroy()
 }
 
-/** Forwards every callback to [original] and reports a failed load with its error code. */
+/**
+ * Forwards every callback to [original], reports a failed load with its error code and sends
+ * the banner's lifecycle to RevenueCat through [events].
+ */
 internal class CodeReportingAdListener(
     private val original: AdListener?,
     private val size: String,
-    private val placement: String
+    private val placement: String,
+    private val events: BannerAdEvents
 ) : AdListener() {
     override fun onAdClicked() {
+        events.opened()
         original?.onAdClicked()
     }
 
@@ -77,14 +86,17 @@ internal class CodeReportingAdListener(
 
     override fun onAdFailedToLoad(error: LoadAdError) {
         AdTelemetry.failed("banner", error.message, error.code, size, placement)
+        events.failedToLoad(error.code)
         original?.onAdFailedToLoad(error)
     }
 
     override fun onAdImpression() {
+        events.displayed()
         original?.onAdImpression()
     }
 
     override fun onAdLoaded() {
+        events.loaded()
         original?.onAdLoaded()
     }
 

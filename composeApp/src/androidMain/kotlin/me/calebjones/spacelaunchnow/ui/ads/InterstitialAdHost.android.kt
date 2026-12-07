@@ -3,6 +3,7 @@ package me.calebjones.spacelaunchnow.ui.ads
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lexilabs.basic.ads.AdState
 import app.lexilabs.basic.ads.DependsOnGoogleMobileAds
@@ -22,10 +23,17 @@ actual fun InterstitialAdHost() {
     if (phase == InterstitialPhase.Idle) return
 
     // On-demand load: only now that the gate has opened.
+    val revenueCatEvents = remember { FullScreenAdEvents(AdType.INTERSTITIAL) }
     val interstitialAd by rememberInterstitialAd(
         adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.INTERSTITIAL),
-        onLoad = { AdTelemetry.loaded("interstitial") },
-        onFailure = { AdTelemetry.failed("interstitial", it) }
+        onLoad = {
+            AdTelemetry.loaded("interstitial")
+            revenueCatEvents.loaded()
+        },
+        onFailure = {
+            AdTelemetry.failed("interstitial", it)
+            revenueCatEvents.failedToLoad(it.message)
+        }
     )
 
     val status = when (interstitialAd.state) {
@@ -37,9 +45,12 @@ actual fun InterstitialAdHost() {
     val action = rememberHostAction(phase, status)
 
     LaunchedEffect(status) {
-        if (status == HostAdStatus.Showing) AdTelemetry.impression("interstitial")
+        if (status == HostAdStatus.Showing) {
+            AdTelemetry.impression("interstitial")
+            revenueCatEvents.displayed()
+        }
     }
     if (action == HostAction.Present) {
-        InterstitialAd(loadedAd = interstitialAd)
+        InterstitialAd(loadedAd = interstitialAd, onClick = { revenueCatEvents.opened() })
     }
 }
