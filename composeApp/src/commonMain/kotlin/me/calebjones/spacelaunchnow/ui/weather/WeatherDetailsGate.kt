@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
@@ -88,15 +89,7 @@ fun WeatherDetailsUnlocked(
             PremiumBadge()
         } else {
             // A 24 h unlock: the bar shows the time left and Extend.
-            TemporaryPremiumCard(
-                temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
-                source = WEATHER_DETAILS_SOURCE,
-                features = listOf(PremiumFeature.WEATHER_DETAILS),
-                description = stringResource(Res.string.weather_unlock_ad_description),
-                icon = Icons.Default.LockClock,
-                onWatchAdClick = actions.onWatchAd,
-                modifier = Modifier.padding(horizontal = 0.dp)
-            )
+            WeatherUnlockOffer(actions)
         }
         WeatherDetailsBody(weather, system, showAge = true)
     }
@@ -112,16 +105,7 @@ fun WeatherDetailsLocked(
     system: MeasurementSystem,
     actions: WeatherDetailsActions,
     modifier: Modifier = Modifier,
-    unlockOffer: @Composable () -> Unit = {
-        TemporaryPremiumCard(
-            temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
-            source = WEATHER_DETAILS_SOURCE,
-            features = listOf(PremiumFeature.WEATHER_DETAILS),
-            description = stringResource(Res.string.weather_unlock_ad_description),
-            icon = Icons.Default.LockClock,
-            onWatchAdClick = actions.onWatchAd
-        )
-    }
+    unlockOffer: @Composable () -> Unit = { WeatherUnlockOffer(actions) }
 ) {
     LaunchedEffect(Unit) { actions.onLockedViewed() }
     Box(modifier = modifier.fillMaxWidth()) {
@@ -167,8 +151,21 @@ fun WeatherDetailsLocked(
     }
 }
 
+/** The rewarded-ad card: Watch Ad for 24 h before the unlock, the time left and Extend during it. */
+@Composable
+private fun WeatherUnlockOffer(actions: WeatherDetailsActions) {
+    TemporaryPremiumCard(
+        temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
+        source = WEATHER_DETAILS_SOURCE,
+        features = listOf(PremiumFeature.WEATHER_DETAILS),
+        description = stringResource(Res.string.weather_unlock_ad_description),
+        icon = Icons.Default.LockClock,
+        onWatchAdClick = actions.onWatchAd
+    )
+}
+
 /** The `source` of the rewarded-ad events and of the `weather_details` paywall funnel. */
-internal const val WEATHER_DETAILS_SOURCE = "weather_details"
+internal val WEATHER_DETAILS_SOURCE: String = PaywallSource.WEATHER_DETAILS.value
 
 @Composable
 private fun LockedPreviewOffer() {
