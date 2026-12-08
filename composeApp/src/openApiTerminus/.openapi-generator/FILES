@@ -71,6 +71,7 @@ docs/LaunchSitemap.md
 docs/LaunchSitemapRow.md
 docs/LaunchStatus.md
 docs/LaunchTimeline.md
+docs/LaunchWeather.md
 docs/LauncherConfigDetailed.md
 docs/LauncherConfigDetailedSerializerNoManufacturer.md
 docs/LauncherConfigFamilyDetailed.md
@@ -230,6 +231,7 @@ docs/SearchTop.md
 docs/SearchTopItem.md
 docs/SocialMedia.md
 docs/SocialMediaLink.md
+docs/SourceEnum.md
 docs/SpaceStationDetailed.md
 docs/SpaceStationDetailedEndpoint.md
 docs/SpaceStationEndpoint.md
@@ -272,6 +274,7 @@ docs/StageRef.md
 docs/StageStandaloneDetailed.md
 docs/StageStandaloneNormal.md
 docs/StagesApi.md
+docs/StateA80Enum.md
 docs/StateEnum.md
 docs/TimelineEvent.md
 docs/TimelineEventType.md
@@ -287,6 +290,9 @@ docs/VidURLType.md
 docs/Viewing.md
 docs/ViewingApi.md
 docs/ViewingDetail.md
+docs/WeatherCredit.md
+docs/WeatherHour.md
+docs/WeatherReadingDetailed.md
 settings.gradle.kts
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/apis/AgenciesApi.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/apis/AstronautsApi.kt
@@ -393,6 +399,7 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSit
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapRow.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchStatus.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchTimeline.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchWeather.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LauncherConfigDetailed.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LauncherConfigDetailedSerializerNoManufacturer.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LauncherConfigFamilyDetailed.kt
@@ -540,6 +547,7 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SearchTop
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SearchTopItem.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SocialMedia.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SocialMediaLink.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SourceEnum.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SpaceStationDetailed.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SpaceStationDetailedEndpoint.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SpaceStationEndpoint.kt
@@ -575,6 +583,7 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/Spacewalk
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StageRef.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StageStandaloneDetailed.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StageStandaloneNormal.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StateA80Enum.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StateEnum.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/TimelineEvent.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/TimelineEventType.kt
@@ -588,6 +597,12 @@ src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/VidURL.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/VidURLType.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/Viewing.kt
 src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/ViewingDetail.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapRowTest.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchSitemapTest.kt
-src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/MissionTimelineRowTest.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherCredit.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherHour.kt
+src/commonMain/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherReadingDetailed.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/LaunchWeatherTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/SourceEnumTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/StateA80EnumTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherCreditTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherHourTest.kt
+src/test/kotlin/me/calebjones/spacelaunchnow/api/terminus/models/WeatherReadingDetailedTest.kt

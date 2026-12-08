@@ -18,6 +18,7 @@ package me.calebjones.spacelaunchnow.api.terminus.apis
 import me.calebjones.spacelaunchnow.api.terminus.models.LaunchDetailed
 import me.calebjones.spacelaunchnow.api.terminus.models.LaunchSitemap
 import me.calebjones.spacelaunchnow.api.terminus.models.LaunchTimeline
+import me.calebjones.spacelaunchnow.api.terminus.models.LaunchWeather
 import me.calebjones.spacelaunchnow.api.terminus.models.PaginatedLaunchBasicList
 import me.calebjones.spacelaunchnow.api.terminus.models.PaginatedLaunchDetailedList
 import me.calebjones.spacelaunchnow.api.terminus.models.PaginatedLaunchNormalList
@@ -878,6 +879,39 @@ open class LaunchesApi : ApiClient {
         val localVariableConfig = RequestConfig<kotlin.Any?>(
             RequestMethod.GET,
             "/api/v1/launches/{id}/timeline/".replace("{" + "id" + "}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = false,
+        )
+
+        return request(
+            localVariableConfig,
+            localVariableBody,
+            localVariableAuthNames
+        ).wrap()
+    }
+
+
+    /**
+     * The weather of one launch
+     * The best reading of the launch: its &#x60;liftoff&#x60; row, else its &#x60;now&#x60; row, else its &#x60;forecast&#x60; row. The answer is &#x60;{\&quot;launch_id\&quot;, \&quot;weather\&quot;}&#x60;. &#x60;weather&#x60; is &#x60;null&#x60; when the launch has no reading (a launch the weather service does not cover); the status is still 200. An unknown launch id is 404. &#x60;hourly&#x60; holds the hours around the NET of a forecast row and is empty on any other row. &#x60;is_day&#x60; is true when the sun is above -0.833 degrees. Cache lifetime: 24 hours for a liftoff row; 30 minutes for a forecast of a launch more than 24 hours away; 5 minutes for any other reading and for a launch with no reading and a recent NET.
+     * @param id 
+     * @return LaunchWeather
+     */
+    @Suppress("UNCHECKED_CAST")
+    open suspend fun launchesWeatherRetrieve(id: kotlin.String): HttpResponse<LaunchWeather> {
+
+        val localVariableAuthNames = listOf<String>()
+
+        val localVariableBody = 
+            io.ktor.client.utils.EmptyContent
+
+        val localVariableQuery = mutableMapOf<String, List<String>>()
+        val localVariableHeaders = mutableMapOf<String, String>()
+
+        val localVariableConfig = RequestConfig<kotlin.Any?>(
+            RequestMethod.GET,
+            "/api/v1/launches/{id}/weather/".replace("{" + "id" + "}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = false,
