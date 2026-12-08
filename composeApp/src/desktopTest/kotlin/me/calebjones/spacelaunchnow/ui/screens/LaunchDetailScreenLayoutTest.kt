@@ -9,7 +9,7 @@ import kotlin.test.Test
 @OptIn(ExperimentalTestApi::class)
 class LaunchDetailScreenLayoutTest {
     @Test
-    fun launchDetailLayout() = ScreenLayoutHarness.assertLayout("launch_detail", koinModules = { listOf(ScreenKoin.common) }) {
+    fun launchDetailLayout() = ScreenLayoutHarness.assertLayout("launch_detail", koinModules = { listOf(ScreenKoin.common, ScreenKoin.launchDetail) }) {
         LaunchDetailView(
             launch = ScreenFixtures.launch,
             videoPlayerState = VideoPlayerState(),

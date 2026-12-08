@@ -250,11 +250,11 @@ private fun WeatherFacts(weather: LaunchWeather, system: MeasurementSystem) {
             add(Fact(stringResource(Res.string.weather_sheet_gusts), stringResource(Res.string.weather_sheet_speed, WeatherUnits.speed(it, system), unit)))
         }
         weather.precipProbabilityPct?.let {
-            add(Fact(stringResource(Res.string.weather_sheet_rain_chance), "${WeatherUnits.percent(it)}%"))
+            add(Fact(stringResource(Res.string.weather_sheet_rain_chance), percentText(it)))
         }
-        weather.cloudLowPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_low), "${WeatherUnits.percent(it)}%")) }
-        weather.cloudMidPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_mid), "${WeatherUnits.percent(it)}%")) }
-        weather.cloudHighPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_high), "${WeatherUnits.percent(it)}%")) }
+        weather.cloudLowPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_low), percentText(it))) }
+        weather.cloudMidPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_mid), percentText(it))) }
+        weather.cloudHighPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_high), percentText(it))) }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         facts.chunked(2).forEach { row ->
@@ -336,7 +336,7 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
                 modifier = Modifier.size(20.dp)
             )
             hour.temperatureC?.let { Text(temperatureShortText(it, system), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
-            hour.precipProbabilityPct?.let { Text("${WeatherUnits.percent(it)}%", style = MaterialTheme.typography.labelSmall) }
+            hour.precipProbabilityPct?.let { Text(percentText(it), style = MaterialTheme.typography.labelSmall) }
         }
     }
 }

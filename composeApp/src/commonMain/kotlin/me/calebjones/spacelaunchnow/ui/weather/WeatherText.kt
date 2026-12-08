@@ -124,6 +124,11 @@ internal fun CompassPoint.labelRes(): StringResource = when (this) {
     CompassPoint.NNW -> Res.string.weather_compass_nnw
 }
 
+/** A percent with its sign, such as "92%". The sign is the same in every language the app ships. */
+internal fun percentText(value: Int): String = "$value%"
+
+internal fun percentText(value: Double): String = percentText(WeatherUnits.percent(value))
+
 /** The amber of "Thunderstorm": the light theme needs a darker amber to read on a pale band. */
 @Composable
 internal fun thunderstormColor(): Color =
@@ -164,8 +169,8 @@ internal fun windText(weather: LaunchWeather, system: MeasurementSystem): String
 
 @Composable
 internal fun extraFactText(fact: WeatherExtraFact): String = when (fact) {
-    is WeatherExtraFact.RainChance -> stringResource(Res.string.weather_fact_rain_chance, "${fact.percent}%")
-    is WeatherExtraFact.CloudCover -> stringResource(Res.string.weather_fact_cloud_cover, "${fact.percent}%")
+    is WeatherExtraFact.RainChance -> stringResource(Res.string.weather_fact_rain_chance, percentText(fact.percent))
+    is WeatherExtraFact.CloudCover -> stringResource(Res.string.weather_fact_cloud_cover, percentText(fact.percent))
 }
 
 /** Every text of the weather line, read once. */

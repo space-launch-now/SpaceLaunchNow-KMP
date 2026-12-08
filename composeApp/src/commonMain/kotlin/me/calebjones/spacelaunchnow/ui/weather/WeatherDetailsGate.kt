@@ -15,6 +15,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,7 +37,9 @@ import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
 import me.calebjones.spacelaunchnow.ui.subscription.PremiumBadge
 import me.calebjones.spacelaunchnow.ui.subscription.PremiumFeatureGate
 import me.calebjones.spacelaunchnow.ui.subscription.TemporaryPremiumCard
+import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_ad_description
@@ -166,3 +169,24 @@ fun WeatherDetailsLocked(
 
 /** The `source` of the rewarded-ad events and of the `weather_details` paywall funnel. */
 internal const val WEATHER_DETAILS_SOURCE = "weather_details"
+
+@Composable
+private fun LockedPreviewOffer() {
+    Text(stringResource(Res.string.weather_unlock_ad_description), style = MaterialTheme.typography.bodyMedium)
+}
+
+@Preview
+@Composable
+private fun WeatherDetailsLockedPreviewLight() {
+    SpaceLaunchNowPreviewTheme {
+        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.METRIC, WeatherDetailsActions(), unlockOffer = { LockedPreviewOffer() }) }
+    }
+}
+
+@Preview
+@Composable
+private fun WeatherDetailsLockedPreviewDark() {
+    SpaceLaunchNowPreviewTheme(isDark = true) {
+        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.IMPERIAL, WeatherDetailsActions(), unlockOffer = { LockedPreviewOffer() }) }
+    }
+}

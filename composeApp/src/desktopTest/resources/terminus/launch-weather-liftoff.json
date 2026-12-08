@@ -1,0 +1,26 @@
+{
+ "launch_id": "548df42c-ae26-4cc9-921a-f0042941911a",
+ "weather": {
+  "state": "liftoff",
+  "valid_time": "2026-12-11T06:00:00Z",
+  "fetched_at": "2026-12-08T21:01:55Z",
+  "is_day": true,
+  "temperature_c": 22.0,
+  "wind_speed_ms": 6.7,
+  "wind_gust_ms": 14.5,
+  "wind_direction_deg": 344.0,
+  "cloud_cover_pct": 99.0,
+  "cloud_low_pct": 70.0,
+  "cloud_mid_pct": 59.0,
+  "cloud_high_pct": 95.0,
+  "precip_probability_pct": 27.0,
+  "weather_code": 51,
+  "source": "archive",
+  "provider": "open_meteo",
+  "credit": {
+   "text": "Weather: Open-Meteo",
+   "url": "https://open-meteo.com/"
+  },
+  "hourly": []
+ }
+}

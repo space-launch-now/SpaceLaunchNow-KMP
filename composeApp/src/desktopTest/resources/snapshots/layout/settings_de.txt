@@ -1,2 +1,2 @@
-texts=38
+texts=40
 findings=0
