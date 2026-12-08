@@ -25,6 +25,8 @@ import me.calebjones.spacelaunchnow.data.repository.InfoRepository
 import me.calebjones.spacelaunchnow.data.repository.InfoRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.LaunchRepository
 import me.calebjones.spacelaunchnow.di.terminus.terminusApiModule
+import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
+import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusLaunchWeatherRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.RemoteConfigRepository
@@ -184,6 +186,11 @@ val appModule = module {
     viewModelOf(::SpaceStationViewModel)
     viewModelOf(::RocketViewModel)
     singleOf(::LaunchCache)
+
+    // Launch weather (Tasks#1691): the public Terminus weather route, whichever backend serves the launch.
+    single<LaunchWeatherRepository> {
+        TerminusLaunchWeatherRepositoryImpl(launchesApi = get<me.calebjones.spacelaunchnow.api.terminus.apis.LaunchesApi>())
+    }
 
     // Data source switch (LL or Terminus): resolved once per Koin graph (app-restart
     // granularity, no hot swap). The DebugPreferences override wins when set (debug builds

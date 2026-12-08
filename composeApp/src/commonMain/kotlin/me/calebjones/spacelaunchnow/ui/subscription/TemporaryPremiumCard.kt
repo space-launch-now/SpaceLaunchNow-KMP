@@ -74,6 +74,8 @@ fun TemporaryPremiumCard(
     description: String = stringResource(Res.string.temp_premium_default_description),
     icon: ImageVector,
     hasPermanentPremium: Boolean = false,
+    /** Runs on a tap of the Watch Ad or Extend button, before the ad loads. */
+    onWatchAdClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var temporaryAccess by remember {
@@ -220,6 +222,7 @@ fun TemporaryPremiumCard(
                 OutlinedButton(
                     onClick = {
                         wasExtensionAtClick = true
+                        onWatchAdClick?.invoke()
                         analyticsManager.track(
                             AnalyticsEvent.RewardedAdRequested(
                                 source = source,
@@ -256,6 +259,7 @@ fun TemporaryPremiumCard(
                 Button(
                     onClick = {
                         wasExtensionAtClick = false
+                        onWatchAdClick?.invoke()
                         analyticsManager.track(
                             AnalyticsEvent.RewardedAdRequested(
                                 source = source,

@@ -16,6 +16,7 @@ import me.calebjones.spacelaunchnow.data.model.NotificationLocation
 import me.calebjones.spacelaunchnow.data.model.NotificationState
 import me.calebjones.spacelaunchnow.data.model.NotificationTopic
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
+import me.calebjones.spacelaunchnow.data.model.UnitPreference
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
@@ -33,6 +34,7 @@ data class SettingsUiState(
     val useUtc: Boolean = false,
     val notificationsEnabled: Boolean = true,
     val hideTbdLaunches: Boolean = false,
+    val units: UnitPreference = UnitPreference.DEVICE,
     val hasNotificationCustomization: Boolean = false,
     val hasCalendarSync: Boolean = false,
     val snackbarMessage: String? = null
@@ -60,6 +62,12 @@ class AppSettingsViewModel(
         initialValue = false
     )
 
+    val unitsFlow = appPreferences.unitsFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = UnitPreference.DEVICE
+    )
+
     val hideTbdLaunchesFlow = appPreferences.hideTbdLaunchesFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
@@ -68,6 +76,10 @@ class AppSettingsViewModel(
 
     suspend fun updateHideTbdLaunches(hide: Boolean) {
         appPreferences.updateHideTbdLaunches(hide)
+    }
+
+    suspend fun updateUnits(units: UnitPreference) {
+        appPreferences.updateUnits(units)
     }
 
     suspend fun updateTheme(theme: ThemeOption) {
@@ -113,7 +125,8 @@ class SettingsViewModel(
         appSettingsViewModel.hideTbdLaunchesFlow,
         _hasNotificationCustomization,
         _hasCalendarSync,
-        _snackbarMessage
+        _snackbarMessage,
+        appSettingsViewModel.unitsFlow
     ) { flows ->
         val notificationState = flows[0] as NotificationState
         val agencies = flows[1] as List<NotificationAgency>
@@ -124,6 +137,7 @@ class SettingsViewModel(
         val hasNotificationCustomization = flows[6] as Boolean
         val hasCalendarSync = flows[7] as Boolean
         val snackbarMessage = flows[8] as String?
+        val units = flows[9] as UnitPreference
 
         SettingsUiState(
             notificationSettings = notificationState,
@@ -135,6 +149,7 @@ class SettingsViewModel(
             theme = theme,
             useUtc = useUtc,
             hideTbdLaunches = hideTbdLaunches,
+            units = units,
             hasNotificationCustomization = hasNotificationCustomization,
             hasCalendarSync = hasCalendarSync,
             snackbarMessage = snackbarMessage
@@ -307,6 +322,16 @@ class SettingsViewModel(
                 appSettingsViewModel.updateUseUtc(useUtc)
             } catch (e: Exception) {
                 log.e(e) { "Failed to update UTC setting" }
+            }
+        }
+    }
+
+    fun updateUnits(units: UnitPreference) {
+        viewModelScope.launch {
+            try {
+                appSettingsViewModel.updateUnits(units)
+            } catch (e: Exception) {
+                log.e(e) { "Failed to update units setting" }
             }
         }
     }
