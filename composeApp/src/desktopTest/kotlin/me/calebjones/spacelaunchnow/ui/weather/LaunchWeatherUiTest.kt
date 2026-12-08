@@ -170,7 +170,7 @@ class LaunchWeatherUiTest {
     }
 
     @Test
-    fun `a missing sky or temperature still reads and never shows a GO percent`() = runComposeUiTest {
+    fun `a missing sky or temperature still reads`() = runComposeUiTest {
         setContent {
             SpaceLaunchNowPreviewTheme {
                 LaunchWeatherLine(previewWeather(code = null, temperatureC = null), MeasurementSystem.METRIC, {})
@@ -178,6 +178,15 @@ class LaunchWeatherUiTest {
         }
         onNodeWithText("Forecast at liftoff", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("8 km/h ENE, gusts 20 · Rain 92%", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `the line never shows the GO percent of the launch`() = runComposeUiTest {
+        val env = newEnv(previewWeather())
+        setContent { WithEnv(env) { LaunchWeatherSection(ScreenFixtures.launch, onNavigateToPaywall = null) } }
+        waitForIdle()
+        // ScreenFixtures.launch has probability 80; the line must not show it.
+        onNodeWithText("80%", substring = true, useUnmergedTree = true).assertDoesNotExist()
     }
 
     // -- The section on the card: hidden cases and Units ---------------------------------------

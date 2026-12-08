@@ -99,6 +99,14 @@ class TerminusLaunchWeatherRepositoryTest {
     }
 
     @Test
+    fun `a credit link that is not http or https is dropped`() = runTest {
+        val body = resource("launch-weather-forecast.json").replace("https://open-meteo.com/", "intent://evil")
+        val weather = assertNotNull(repository(reply = { HttpStatusCode.OK to body }).repository.getLaunchWeather(launchId))
+        assertNull(weather.creditUrl)
+        assertEquals("Weather: Open-Meteo", weather.creditText)
+    }
+
+    @Test
     fun `a launch with no reading gives null`() = runTest {
         val f = repository(reply = { HttpStatusCode.OK to resource("launch-weather-null.json") })
         assertNull(f.repository.getLaunchWeather(launchId))

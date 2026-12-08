@@ -13,7 +13,7 @@ import me.calebjones.spacelaunchnow.domain.model.WeatherState
 private fun kotlin.time.Instant.toDatetimeInstant(): Instant =
     Instant.fromEpochMilliseconds(toEpochMilliseconds())
 
-/** The Terminus weather reading of one launch as the domain model. An empty credit link becomes `null`. */
+/** The Terminus weather reading of one launch as the domain model. A credit link that is empty or is not http or https becomes `null`. */
 fun WeatherReadingDetailed.toDomain(): LaunchWeather = LaunchWeather(
     state = when (state) {
         StateA80Enum.forecast -> WeatherState.FORECAST
@@ -38,7 +38,7 @@ fun WeatherReadingDetailed.toDomain(): LaunchWeather = LaunchWeather(
         SourceEnum.archive -> WeatherSource.ARCHIVE
     },
     creditText = credit.text,
-    creditUrl = credit.url.takeIf { it.isNotBlank() },
+    creditUrl = credit.url.trim().takeIf { it.startsWith("https://", ignoreCase = true) || it.startsWith("http://", ignoreCase = true) },
     hourly = hourly.map { it.toDomain() }
 )
 
