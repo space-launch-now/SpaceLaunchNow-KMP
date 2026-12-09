@@ -289,7 +289,7 @@ private fun FactTile(fact: Fact, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)
+        color = weatherTileColor()
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -338,7 +338,7 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
     val scheme = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (isT0) scheme.primaryContainer else scheme.surfaceVariant.copy(alpha = 0.8f),
+        color = if (isT0) scheme.primaryContainer else weatherTileColor(),
         contentColor = if (isT0) scheme.onPrimaryContainer else scheme.onSurface
     ) {
         Column(
@@ -369,6 +369,10 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
         }
     }
 }
+
+/** The app's tile colour, as `InfoTile` uses it, for the fact tiles and the hour cards. */
+@Composable
+private fun weatherTileColor() = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)
 
 /**
  * The footer beside the credit. A forecast shows only its age, and only with [showAge] (Premium).

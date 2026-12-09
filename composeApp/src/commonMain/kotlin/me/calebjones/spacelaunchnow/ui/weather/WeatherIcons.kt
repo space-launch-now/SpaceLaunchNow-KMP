@@ -67,11 +67,13 @@ internal fun WeatherSkyIcon(
 ) {
     val drawable = skyDrawable(sky, isDay)
     val scheme = MaterialTheme.colorScheme
-    if (!onStrongColor && scheme.surface.luminance() >= 0.5f) {
-        Image(painterResource(drawable.mono), contentDescription = null, colorFilter = ColorFilter.tint(scheme.onSurfaceVariant), modifier = modifier)
-    } else {
-        Image(painterResource(drawable.colour), contentDescription = null, modifier = modifier)
-    }
+    val mono = !onStrongColor && scheme.surface.luminance() >= 0.5f
+    Image(
+        painter = painterResource(if (mono) drawable.mono else drawable.colour),
+        contentDescription = null,
+        colorFilter = if (mono) ColorFilter.tint(scheme.onSurfaceVariant) else null,
+        modifier = modifier
+    )
 }
 
 /** The wind arrow. It points where the wind blows to; [fromDegrees] is where it comes from. */
