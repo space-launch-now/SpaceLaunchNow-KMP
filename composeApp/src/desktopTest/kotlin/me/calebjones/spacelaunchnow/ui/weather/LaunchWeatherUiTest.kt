@@ -240,6 +240,7 @@ class LaunchWeatherUiTest {
     }
 
     private fun ComposeUiTest.assertTopOfSheetIsFree() {
+        onNodeWithText("Model forecast", substring = true).assertDoesNotExist()
         // The state, the sky, the temperature, the unit switch and the credit are open to everyone.
         onNodeWithText("Forecast at liftoff").assertIsDisplayed()
         onNodeWithText("Drizzle, overcast").assertIsDisplayed()
@@ -258,7 +259,7 @@ class LaunchWeatherUiTest {
         onNodeWithText("High cloud").assertIsDisplayed()
         onNodeWithText("Hour by hour, local time").assertIsDisplayed()
         onNodeWithText("T-0").assertIsDisplayed()
-        onNodeWithText("Model forecast · updated", substring = true).assertExists()
+        onNodeWithText("Updated ", substring = true).assertExists()
         onNodeWithText("Full weather at the pad").assertDoesNotExist()
     }
 
@@ -269,8 +270,7 @@ class LaunchWeatherUiTest {
         // The blurred block is drawn, but a screen reader skips it.
         onNodeWithText("Gusts").assertDoesNotExist()
         onNodeWithText("Hour by hour, local time").assertDoesNotExist()
-        onNodeWithText("Model forecast").assertExists()
-        onNodeWithText("updated", substring = true).assertDoesNotExist()
+        onNodeWithText("Updated", substring = true).assertDoesNotExist()
     }
 
     @Test

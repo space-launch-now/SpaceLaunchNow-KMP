@@ -1,0 +1,16 @@
+<!-- Meteocons clear-night (monochrome, drawn in black; the app tints it with a theme colour), @meteocons/svg-static 0.1.0, MIT, (c) Bas Milius. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <group android:translateX="-16" android:translateY="-16">
+        <path
+            android:pathData="M58.4004 34.416C54.9191 55.2254 72.5264 74.4529 93.2227 74.1201C88.98 85.6985 77.7637 93.9998 64.5361 94C47.6469 94 34.0001 80.497 34 63.8984C34 49.3677 44.4604 37.2181 58.4004 34.416Z"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
