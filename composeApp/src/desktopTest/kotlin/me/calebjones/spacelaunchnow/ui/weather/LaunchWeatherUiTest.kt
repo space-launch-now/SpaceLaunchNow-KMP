@@ -3,6 +3,8 @@ package me.calebjones.spacelaunchnow.ui.weather
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import kotlinx.datetime.TimeZone
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -190,6 +192,69 @@ class LaunchWeatherUiTest {
     }
 
     @Test
+    fun `the hour cards use the pad's clock when the pad names its zone`() = runComposeUiTest {
+        setContent {
+            SpaceLaunchNowPreviewTheme {
+                Surface {
+                    CompositionLocalProvider(LocalPadTimeZone provides TimeZone.of("America/Los_Angeles")) {
+                        LaunchWeatherSheetContent(previewWeather(), null, MeasurementSystem.METRIC, {}) {
+                            WeatherDetailsBody(previewWeather(), MeasurementSystem.METRIC)
+                        }
+                    }
+                }
+            }
+        }
+        onNodeWithText("Hour by hour, time at the pad").assertExists()
+        // previewWeather's hours start at 13:00 UTC: 5 AM in Los Angeles, written as the platform writes a 5 AM.
+        val fiveAm = shortHour(me.calebjones.spacelaunchnow.util.formatLocalTime(kotlinx.datetime.LocalDateTime(2025, 12, 10, 5, 0)))
+        onNodeWithText(fiveAm).assertExists()
+    }
+
+    @Test
+    fun `the subtitle names the user's zone and the time at the pad`() = runComposeUiTest {
+        val previous = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("America/New_York"))
+        try {
+            val net = kotlinx.datetime.Instant.parse("2026-12-10T14:00:00Z")
+            setContent {
+                SpaceLaunchNowPreviewTheme {
+                    androidx.compose.material3.Text(sheetWhenText(net, useUtc = false, padZone = TimeZone.of("America/Los_Angeles")).joinToString(" · "))
+                }
+            }
+            onNodeWithText("9:00", substring = true).assertExists()
+            onNodeWithText("EST", substring = true).assertExists()
+            onNodeWithText("6:00", substring = true).assertExists()
+            onNodeWithText("at the pad", substring = true).assertExists()
+        } finally {
+            java.util.TimeZone.setDefault(previous)
+        }
+    }
+
+    @Test
+    fun `a pad on the user's clock adds no second time`() = runComposeUiTest {
+        val previous = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("America/New_York"))
+        try {
+            val net = kotlinx.datetime.Instant.parse("2026-12-10T14:00:00Z")
+            setContent {
+                SpaceLaunchNowPreviewTheme {
+                    androidx.compose.material3.Text(sheetWhenText(net, useUtc = false, padZone = TimeZone.of("America/New_York")).joinToString(" · "))
+                }
+            }
+            onNodeWithText("at the pad", substring = true).assertDoesNotExist()
+        } finally {
+            java.util.TimeZone.setDefault(previous)
+        }
+    }
+
+    @Test
+    fun `an unknown zone name gives no pad clock`() {
+        assertEquals(null, padTimeZone("Not/AZone"))
+        assertEquals(null, padTimeZone(" "))
+        assertEquals(TimeZone.of("America/Los_Angeles"), padTimeZone("America/Los_Angeles"))
+    }
+
+    @Test
     fun `a whole hour of a 12 hour clock drops its minutes`() {
         assertEquals("1 PM", shortHour("1:00 PM"))
         assertEquals("12 AM", shortHour("12:00 AM"))
@@ -257,7 +322,7 @@ class LaunchWeatherUiTest {
         onNodeWithText("Low cloud").assertIsDisplayed()
         onNodeWithText("Mid cloud").assertIsDisplayed()
         onNodeWithText("High cloud").assertIsDisplayed()
-        onNodeWithText("Hour by hour, local time").assertIsDisplayed()
+        onNodeWithText("Hour by hour, your time").assertIsDisplayed()
         onNodeWithText("T-0").assertIsDisplayed()
         onNodeWithText("Updated ", substring = true).assertExists()
         onNodeWithText("Full weather at the pad").assertDoesNotExist()
@@ -269,7 +334,7 @@ class LaunchWeatherUiTest {
         onNodeWithText("Watch Ad for 24h Premium Access").assertIsDisplayed()
         // The blurred block is drawn, but a screen reader skips it.
         onNodeWithText("Gusts").assertDoesNotExist()
-        onNodeWithText("Hour by hour, local time").assertDoesNotExist()
+        onNodeWithText("Hour by hour, your time").assertDoesNotExist()
         onNodeWithText("Updated", substring = true).assertDoesNotExist()
     }
 

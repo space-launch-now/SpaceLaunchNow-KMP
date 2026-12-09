@@ -8,6 +8,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.offsetAt
+import kotlinx.datetime.toLocalDateTime
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
 import me.calebjones.spacelaunchnow.domain.model.WeatherState
@@ -16,6 +19,9 @@ import me.calebjones.spacelaunchnow.domain.weather.WeatherExtraFact
 import me.calebjones.spacelaunchnow.domain.weather.WeatherSky
 import me.calebjones.spacelaunchnow.domain.weather.WeatherUnits
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
+import me.calebjones.spacelaunchnow.util.formatLocalDate
+import me.calebjones.spacelaunchnow.util.formatLocalTime
+import me.calebjones.spacelaunchnow.util.timeZoneAbbreviation
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -39,6 +45,9 @@ import spacelaunchnow_kmp.composeapp.generated.resources.weather_fact_cloud_cove
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_fact_rain_chance
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_join_facts
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_line_a11y
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_date_time
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_time_at_pad
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_time_zone
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_line_a11y_no_fact
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_line_a11y_short
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_and_temperature
@@ -106,9 +115,36 @@ private val WholeHour12 = Regex("^(\\d{1,2}):00([ \u00A0\u202F]?[AaPp][Mm])$")
 internal fun shortHour(clock: String): String =
     WholeHour12.find(clock)?.let { it.groupValues[1] + it.groupValues[2] } ?: clock
 
-/** The label of an hour card. The row title names UTC, so the card leaves the suffix out. */
-internal fun hourLabel(time: Instant, useUtc: Boolean): String =
-    shortHour(DateTimeUtil.formatLaunchTime(time, useUtc).removeSuffix(" UTC"))
+/**
+ * The label of an hour card: on the clock at the pad when [padZone] is known, else on the user's clock. The row title
+ * names the clock, so the card leaves any UTC suffix out.
+ */
+internal fun hourLabel(time: Instant, useUtc: Boolean, padZone: TimeZone? = null): String = shortHour(
+    if (padZone != null) formatLocalTime(time.toLocalDateTime(padZone)) else DateTimeUtil.formatLaunchTime(time, useUtc).removeSuffix(" UTC")
+)
+
+/**
+ * The time part of the sheet subtitle: "December 10, 2026, 9:00 AM EST" on the user's clock, then "6:00 AM at the pad"
+ * when the pad's clock reads a different time.
+ */
+@Composable
+internal fun sheetWhenText(net: Instant, useUtc: Boolean, padZone: TimeZone?): List<String> {
+    val shown = if (useUtc) TimeZone.UTC else TimeZone.currentSystemDefault()
+    val local = net.toLocalDateTime(shown)
+    val zone = if (useUtc) "UTC" else timeZoneAbbreviation(shown.id, net.toEpochMilliseconds())
+    val yours = stringResource(
+        Res.string.weather_sheet_date_time,
+        formatLocalDate(local),
+        stringResource(Res.string.weather_sheet_time_zone, formatLocalTime(local), zone)
+    )
+    val atPad = padZone?.takeIf { it.offsetAt(net) != shown.offsetAt(net) }
+        ?.let { stringResource(Res.string.weather_sheet_time_at_pad, formatLocalTime(net.toLocalDateTime(it))) }
+    return listOfNotNull(yours, atPad)
+}
+
+/** The pad's time zone from its IANA name, or null when it is missing or unknown on this device. */
+internal fun padTimeZone(name: String?): TimeZone? =
+    name?.takeIf { it.isNotBlank() }?.let { runCatching { TimeZone.of(it) }.getOrNull() }
 
 internal fun CompassPoint.labelRes(): StringResource = when (this) {
     CompassPoint.N -> Res.string.weather_compass_n

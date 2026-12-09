@@ -91,8 +91,16 @@
     <string name="weather_sheet_cloud_high">High cloud</string>
     <!-- Wind or gust speed in a fact tile. %1$d is the speed, %2$s is the unit (km/h or mph). -->
     <string name="weather_sheet_speed">%1$d %2$s</string>
-    <!-- Title of the hour cards row: the weather in the hours around the launch time, in the time zone of the device. -->
-    <string name="weather_sheet_hourly_title">Hour by hour, local time</string>
+    <!-- Title of the hour cards row: the weather in the hours around the launch time, on the clock of the device. Used when the pad's time zone is not known. -->
+    <string name="weather_sheet_hourly_title">Hour by hour, your time</string>
+    <!-- Title of the hour cards row when the hours are on the clock at the launch pad. -->
+    <string name="weather_sheet_hourly_title_pad">Hour by hour, time at the pad</string>
+    <!-- Sheet subtitle: the launch date and time on the user's clock. %1$s is a date such as "December 10, 2026", %2$s a time with its zone such as "9:00 AM EST". -->
+    <string name="weather_sheet_date_time">%1$s, %2$s</string>
+    <!-- A clock time with the short name of its time zone. %1$s is a time such as "9:00 AM", %2$s a zone such as "EST". -->
+    <string name="weather_sheet_time_zone">%1$s %2$s</string>
+    <!-- Sheet subtitle: the launch time on the clock at the pad, when it differs from the user's clock. %1$s is a time such as "6:00 AM". -->
+    <string name="weather_sheet_time_at_pad">%1$s at the pad</string>
     <!-- Title of the hour cards row when the app shows times in UTC. Keep "UTC". -->
     <string name="weather_sheet_hourly_title_utc">Hour by hour, UTC</string>
     <!-- Small label on the hour card of the launch time. T-0 is the moment of liftoff. -->

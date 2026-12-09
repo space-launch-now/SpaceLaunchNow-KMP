@@ -79,3 +79,8 @@ actual fun formatLocalTime(localDateTime: LocalDateTime, useUtc: Boolean): Strin
         if (useUtc) "$formatted UTC" else formatted
     }
 }
+
+actual fun timeZoneAbbreviation(zoneId: String, epochMs: Long): String {
+    val zone = java.util.TimeZone.getTimeZone(zoneId)
+    return zone.getDisplayName(zone.inDaylightTime(java.util.Date(epochMs)), java.util.TimeZone.SHORT, Locale.forLanguageTag(LocaleUtil.getLocaleTag()))
+}

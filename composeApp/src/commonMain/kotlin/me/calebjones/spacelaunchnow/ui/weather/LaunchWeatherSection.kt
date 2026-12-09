@@ -1,6 +1,7 @@
 package me.calebjones.spacelaunchnow.ui.weather
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +21,6 @@ import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
 import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
-import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import org.koin.compose.koinInject
 
 /**
@@ -74,36 +74,37 @@ fun LaunchWeatherSection(
                 onWatchAd = { analytics.track(AnalyticsEvent.WeatherDetailsAction(ACTION_WATCH_AD_TAPPED)) }
             )
         }
-        val subtitle = listOfNotNull(
-            launch.pad?.name?.takeIf { it.isNotBlank() },
-            launch.net?.let { DateTimeUtil.formatLaunchDateTime(it, useUtc) }
-        ).joinToString(" · ").ifBlank { null }
-        LaunchWeatherSheet(
-            weather = reading,
-            subtitle = subtitle,
-            system = system,
-            onSystemChange = { chosen ->
-                scope.launch {
-                    preferences.updateUnits(
-                        if (chosen == MeasurementSystem.METRIC) UnitPreference.METRIC else UnitPreference.IMPERIAL
+        val padZone = remember(launch.pad?.location?.timezoneName) { padTimeZone(launch.pad?.location?.timezoneName) }
+        val subtitle = (listOfNotNull(launch.pad?.name?.takeIf { it.isNotBlank() }) + (launch.net?.let { sheetWhenText(it, useUtc, padZone) } ?: emptyList()))
+            .joinToString(" · ").ifBlank { null }
+        CompositionLocalProvider(LocalPadTimeZone provides padZone) {
+            LaunchWeatherSheet(
+                weather = reading,
+                subtitle = subtitle,
+                system = system,
+                onSystemChange = { chosen ->
+                    scope.launch {
+                        preferences.updateUnits(
+                            if (chosen == MeasurementSystem.METRIC) UnitPreference.METRIC else UnitPreference.IMPERIAL
+                        )
+                    }
+                },
+                onDismiss = { showSheet = false },
+                badge = { WeatherPremiumBadge() },
+                source = {
+                    WeatherDetailsGate(
+                        locked = { WeatherSourceText(reading, showAge = false) },
+                        content = { WeatherSourceText(reading, showAge = true) }
+                    )
+                },
+                details = {
+                    WeatherDetailsGate(
+                        locked = { WeatherDetailsLocked(reading, system, actions) },
+                        content = { WeatherDetailsUnlocked(reading, system, actions) }
                     )
                 }
-            },
-            onDismiss = { showSheet = false },
-            badge = { WeatherPremiumBadge() },
-            source = {
-                WeatherDetailsGate(
-                    locked = { WeatherSourceText(reading, showAge = false) },
-                    content = { WeatherSourceText(reading, showAge = true) }
-                )
-            },
-            details = {
-                WeatherDetailsGate(
-                    locked = { WeatherDetailsLocked(reading, system, actions) },
-                    content = { WeatherDetailsUnlocked(reading, system, actions) }
-                )
-            }
-        )
+            )
+        }
     }
 }
 

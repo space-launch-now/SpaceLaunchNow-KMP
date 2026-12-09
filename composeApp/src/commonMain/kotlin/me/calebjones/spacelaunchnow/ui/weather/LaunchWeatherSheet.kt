@@ -30,6 +30,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -63,6 +64,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_cloud_mid
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_credit_a11y
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_gusts
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_hourly_title
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_hourly_title_pad
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_hourly_title_utc
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_chance
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_short
@@ -77,6 +79,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_units_a11
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_wind
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_wind_from
 import kotlin.math.abs
+import kotlinx.datetime.TimeZone
 
 /**
  * The details sheet of the launch weather (Tasks#1691). The free part is the state, the sky, the
@@ -308,14 +311,22 @@ private fun FactTile(fact: Fact, modifier: Modifier = Modifier) {
     }
 }
 
+/** The launch pad's time zone, for the hour cards; null when the launch does not name one. */
+internal val LocalPadTimeZone = staticCompositionLocalOf<TimeZone?> { null }
+
 @Composable
 private fun WeatherHours(weather: LaunchWeather, system: MeasurementSystem) {
     if (weather.hourly.isEmpty()) return
     val useUtc = LocalUseUtc.current
+    val padZone = LocalPadTimeZone.current
     // T-0 is the hour nearest the reading's own time, when it is within half an hour.
     val t0Index = weather.hourly.indices.minByOrNull { abs(weather.hourly[it].validTime.toEpochMilliseconds() - weather.validTime.toEpochMilliseconds()) }
         ?.takeIf { abs(weather.hourly[it].validTime.toEpochMilliseconds() - weather.validTime.toEpochMilliseconds()) <= 30 * 60_000L }
-    val title = if (useUtc) Res.string.weather_sheet_hourly_title_utc else Res.string.weather_sheet_hourly_title
+    val title = when {
+        padZone != null -> Res.string.weather_sheet_hourly_title_pad
+        useUtc -> Res.string.weather_sheet_hourly_title_utc
+        else -> Res.string.weather_sheet_hourly_title
+    }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
@@ -327,14 +338,14 @@ private fun WeatherHours(weather: LaunchWeather, system: MeasurementSystem) {
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             weather.hourly.forEachIndexed { index, hour ->
-                HourCard(hour, isT0 = index == t0Index, system = system, useUtc = useUtc)
+                HourCard(hour, isT0 = index == t0Index, system = system, useUtc = useUtc, padZone = padZone)
             }
         }
     }
 }
 
 @Composable
-private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem, useUtc: Boolean) {
+private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem, useUtc: Boolean, padZone: TimeZone?) {
     val scheme = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -346,7 +357,7 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = if (isT0) stringResource(Res.string.weather_sheet_t0) else hourLabel(hour.validTime, useUtc),
+                text = if (isT0) stringResource(Res.string.weather_sheet_t0) else hourLabel(hour.validTime, useUtc, padZone),
                 style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp),
                 maxLines = 1
             )
