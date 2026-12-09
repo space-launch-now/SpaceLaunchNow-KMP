@@ -81,6 +81,8 @@ import me.calebjones.spacelaunchnow.util.isWearOsConnected
 import me.calebjones.spacelaunchnow.util.ShopLink
 import me.calebjones.spacelaunchnow.util.isWearOsSupportedPlatform
 import me.calebjones.spacelaunchnow.util.logging.LoggingPreferences
+import me.calebjones.spacelaunchnow.data.model.UnitPreference
+import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -150,6 +152,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_earl
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_early_release_body
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_theme_tab_label
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_theme_title
+import spacelaunchnow_kmp.composeapp.generated.resources.settings_units_title
 
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -172,6 +175,11 @@ fun SettingsScreen(
     val appRatingViewModel: me.calebjones.spacelaunchnow.ui.viewmodel.AppRatingViewModel =
         koinViewModel()
     val shouldShowFeedback by appRatingViewModel.shouldShowFeedbackDialog.collectAsState()
+
+    // Units (launch weather): Device default follows the country of the device
+    val deviceCountry = koinInject<AppEnvironmentInfo>().country
+    val deviceUnitSystem = remember(deviceCountry) { UnitPreference.deviceSystem(deviceCountry) }
+    var showUnitsDialog by remember { mutableStateOf(false) }
 
     // Tap counter for debug unlock
     var tapCount by remember { mutableStateOf(0) }
@@ -266,6 +274,12 @@ fun SettingsScreen(
                             description = stringResource(Res.string.settings_main_hide_tbd_subtitle),
                             checked = uiState.hideTbdLaunches,
                             onCheckedChange = viewModel::updateHideTbdLaunches
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        SettingsNavigationRow(
+                            title = stringResource(Res.string.settings_units_title),
+                            subtitle = unitsRowSubtitle(uiState.units, deviceUnitSystem),
+                            onClick = { showUnitsDialog = true },
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         SettingsNavigationRow(
@@ -612,6 +626,15 @@ fun SettingsScreen(
                 Spacer(Modifier.height(32.dp))
             }
         }
+    }
+
+    if (showUnitsDialog) {
+        UnitsChoiceDialog(
+            selected = uiState.units,
+            deviceSystem = deviceUnitSystem,
+            onSelect = viewModel::updateUnits,
+            onDismiss = { showUnitsDialog = false }
+        )
     }
 
     // Password dialog for debug unlock

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
+import me.calebjones.spacelaunchnow.data.model.UnitPreference
 import me.calebjones.spacelaunchnow.ui.newsevents.NewsEventsFilterState
 import me.calebjones.spacelaunchnow.ui.schedule.ScheduleFilterState
 import me.calebjones.spacelaunchnow.ui.viewmodel.ThemeOption
@@ -23,6 +24,7 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
         private val THEME_OPTION = stringPreferencesKey("theme_option")
         private val USE_UTC = booleanPreferencesKey("use_utc")
         private val HIDE_TBD_LAUNCHES = booleanPreferencesKey("hide_tbd_launches")
+        private val UNITS = stringPreferencesKey("units")
 
         // Premium theme customization
         private val CUSTOM_PRIMARY_COLOR = longPreferencesKey("custom_primary_color")
@@ -90,6 +92,11 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
         preferences[USE_UTC] ?: false
     }
 
+    /** Settings, General, Units. Device default until the user picks one. */
+    val unitsFlow: Flow<UnitPreference> = dataStore.data.map { preferences ->
+        UnitPreference.fromStored(preferences[UNITS])
+    }
+
     val hideTbdLaunchesFlow: Flow<Boolean> = dataStore.data.map { preferences ->
         preferences[HIDE_TBD_LAUNCHES] ?: false
     }
@@ -115,6 +122,12 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
     suspend fun updateUseUtc(useUtc: Boolean) {
         dataStore.edit { preferences ->
             preferences[USE_UTC] = useUtc
+        }
+    }
+
+    suspend fun updateUnits(units: UnitPreference) {
+        dataStore.edit { preferences ->
+            preferences[UNITS] = units.name
         }
     }
 

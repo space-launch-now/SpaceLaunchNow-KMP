@@ -84,6 +84,7 @@ fun TabletLaunchDetailContent(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -105,7 +106,10 @@ fun TabletLaunchDetailContent(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
-            CombinedLaunchOverviewCard(launch = launch)
+            CombinedLaunchOverviewCard(
+                launch = launch,
+                onNavigateToWeatherPaywall = onNavigateToWeatherPaywall
+            )
             Spacer(Modifier.height(16.dp))
 
             // 2. Quick Stats Grid

@@ -40,6 +40,7 @@ import me.calebjones.spacelaunchnow.ui.components.InfoTile
 import me.calebjones.spacelaunchnow.ui.compose.LaunchCountdown
 import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowNotAnnounced
 import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowSkyStrip
+import me.calebjones.spacelaunchnow.ui.weather.LaunchWeatherSection
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import me.calebjones.spacelaunchnow.util.resolve
 import kotlin.time.Clock
@@ -66,14 +67,19 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_landing_a
  * - Launch countdown timer
  * - Launch date and time
  * - Launch window as a sky strip, with the light at the pad
- * - Weather probability (if available)
+ * - Weather line from the Terminus weather route (if the launch has a reading), with its details sheet
+ * - Launch Library GO % in the "Weather" tiles (if available)
  * - Mission and location quick info tiles
  * - Precision info dialog trigger
  *
  * @param launch The detailed launch information to display
+ * @param onNavigateToWeatherPaywall opens the paywall from the locked weather sheet
  */
 @Composable
-fun CombinedLaunchOverviewCard(launch: Launch) {
+fun CombinedLaunchOverviewCard(
+    launch: Launch,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null
+) {
     var showPrecisionDialog by remember { mutableStateOf(false) }
     val useUtc = LocalUseUtc.current
 
@@ -181,6 +187,12 @@ fun CombinedLaunchOverviewCard(launch: Launch) {
                                         LaunchWindowNotAnnounced(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                                     }
                                 }
+
+                                // Weather line (Tasks#1691): hidden until the weather route answers with a reading
+                                LaunchWeatherSection(
+                                    launch = launch,
+                                    onNavigateToPaywall = onNavigateToWeatherPaywall
+                                )
                             }
 
                             // Info icon in top-right corner of the surface

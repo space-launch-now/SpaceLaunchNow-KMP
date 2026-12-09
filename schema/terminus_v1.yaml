@@ -9260,6 +9260,37 @@ paths:
               schema:
                 $ref: '#/components/schemas/LaunchTimeline'
           description: ''
+  /api/v1/launches/{id}/weather/:
+    get:
+      operationId: launches_weather_retrieve
+      description: 'The best reading of the launch: its `liftoff` row, else its `now`
+        row, else its `forecast` row. The answer is `{"launch_id", "weather"}`. `weather`
+        is `null` when the launch has no reading (a launch the weather service does
+        not cover); the status is still 200. An unknown launch id is 404. `hourly`
+        holds the hours around the NET of a forecast row and is empty on any other
+        row. `is_day` is true when the sun is above -0.833 degrees. Cache lifetime:
+        24 hours for a liftoff row; 30 minutes for a forecast of a launch more than
+        24 hours away; 5 minutes for any other reading and for a launch with no reading
+        and a recent NET.'
+      summary: The weather of one launch
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - launches
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaunchWeather'
+          description: ''
   /api/v1/launches/{id}/:
     get:
       operationId: launches_retrieve
@@ -17887,6 +17918,19 @@ components:
             $ref: '#/components/schemas/MissionTimelineRow'
       required:
       - timeline
+    LaunchWeather:
+      type: object
+      properties:
+        launch_id:
+          type: string
+          format: uuid
+        weather:
+          allOf:
+          - $ref: '#/components/schemas/WeatherReadingDetailed'
+          nullable: true
+      required:
+      - launch_id
+      - weather
     LauncherConfigDetailed:
       type: object
       properties:
@@ -22427,6 +22471,14 @@ components:
       - id
       - social_media
       - url
+    SourceEnum:
+      enum:
+      - model
+      - archive
+      type: string
+      description: |-
+        * `model` - Model
+        * `archive` - Archive
     SpaceStationDetailed:
       type: object
       properties:
@@ -24201,6 +24253,16 @@ components:
         * `not_found` - Not found
         * `withdrawn` - Withdrawn
         * `past` - Past
+    StateA80Enum:
+      enum:
+      - forecast
+      - now
+      - liftoff
+      type: string
+      description: |-
+        * `forecast` - Forecast
+        * `now` - Now
+        * `liftoff` - Liftoff
     TimelineEvent:
       type: object
       properties:
@@ -24582,6 +24644,161 @@ components:
       - stale
       - window_end
       - window_start
+    WeatherCredit:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The credit line to show beside the data.
+        url:
+          type: string
+          description: The link of the credit. Empty when the provider has none.
+      required:
+      - text
+      - url
+    WeatherHour:
+      type: object
+      properties:
+        valid_time:
+          type: string
+          format: date-time
+        is_day:
+          type: boolean
+        temperature_c:
+          type: number
+          format: double
+          nullable: true
+        wind_speed_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_gust_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_direction_deg:
+          type: number
+          format: double
+          nullable: true
+        cloud_cover_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_low_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_mid_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_high_pct:
+          type: number
+          format: double
+          nullable: true
+        precip_probability_pct:
+          type: number
+          format: double
+          nullable: true
+        weather_code:
+          type: integer
+          nullable: true
+      required:
+      - cloud_cover_pct
+      - cloud_high_pct
+      - cloud_low_pct
+      - cloud_mid_pct
+      - is_day
+      - precip_probability_pct
+      - temperature_c
+      - valid_time
+      - weather_code
+      - wind_direction_deg
+      - wind_gust_ms
+      - wind_speed_ms
+    WeatherReadingDetailed:
+      type: object
+      description: 'The `weather` object of the route for one launch: the reading
+        and its hours (empty when the row has none).'
+      properties:
+        state:
+          $ref: '#/components/schemas/StateA80Enum'
+        valid_time:
+          type: string
+          format: date-time
+        fetched_at:
+          type: string
+          format: date-time
+        is_day:
+          type: boolean
+        temperature_c:
+          type: number
+          format: double
+          nullable: true
+        wind_speed_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_gust_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_direction_deg:
+          type: number
+          format: double
+          nullable: true
+        cloud_cover_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_low_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_mid_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_high_pct:
+          type: number
+          format: double
+          nullable: true
+        precip_probability_pct:
+          type: number
+          format: double
+          nullable: true
+        weather_code:
+          type: integer
+          nullable: true
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        provider:
+          type: string
+        credit:
+          $ref: '#/components/schemas/WeatherCredit'
+        hourly:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeatherHour'
+      required:
+      - cloud_cover_pct
+      - cloud_high_pct
+      - cloud_low_pct
+      - cloud_mid_pct
+      - credit
+      - fetched_at
+      - hourly
+      - is_day
+      - precip_probability_pct
+      - provider
+      - source
+      - state
+      - temperature_c
+      - valid_time
+      - weather_code
+      - wind_direction_deg
+      - wind_gust_ms
+      - wind_speed_ms
     _PayloadFlightRef:
       type: object
       properties:
