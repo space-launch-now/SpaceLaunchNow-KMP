@@ -368,3 +368,6 @@ object DateTimeUtil {
 expect fun formatLocalDateTime(localDateTime: LocalDateTime, useUtc: Boolean = false): String
 expect fun formatLocalDate(localDateTime: LocalDateTime, useUtc: Boolean = false): String
 expect fun formatLocalTime(localDateTime: LocalDateTime, useUtc: Boolean = false): String
+
+/** The short name of a time zone at one instant, such as "EST" or "PDT"; a zone with none reads as its offset ("GMT+8"). */
+expect fun timeZoneAbbreviation(zoneId: String, epochMs: Long): String
