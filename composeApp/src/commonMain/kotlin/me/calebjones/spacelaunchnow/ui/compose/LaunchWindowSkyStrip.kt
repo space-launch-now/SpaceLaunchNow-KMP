@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.offsetAt
+import kotlinx.datetime.toLocalDateTime
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.sky.EventPlace
 import me.calebjones.spacelaunchnow.domain.sky.SkyCaption
@@ -48,6 +50,9 @@ import me.calebjones.spacelaunchnow.domain.sky.SkyStripSun
 import me.calebjones.spacelaunchnow.domain.sky.SunEventKind
 import me.calebjones.spacelaunchnow.domain.sky.SunPhase
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
+import me.calebjones.spacelaunchnow.util.formatLocalTime
+import me.calebjones.spacelaunchnow.util.timeZoneAbbreviation
+import me.calebjones.spacelaunchnow.ui.weather.padTimeZone
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -56,6 +61,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.app_compose_launch_wind
 import spacelaunchnow_kmp.composeapp.generated.resources.app_compose_launch_window_title
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_at
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_pad_time
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_hours
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_hours_minutes
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_minutes
@@ -80,6 +86,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_range
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_sunrise
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_sunset
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_t0
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_title_pad_time
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_time_left
 import kotlin.math.ceil
 import kotlin.random.Random
@@ -105,6 +112,8 @@ private val BoxOverhang = 4.dp
 /**
  * @param net T-0. A tick marks it only when it falls inside the window and is not the open.
  * @param latitude the pad's latitude; without it the strip is plain and there is no caption
+ * @param padTimeZone the pad's IANA zone. The strip shows the sky at the pad, so every time on it is on the pad's clock;
+ *   the header names that clock when it differs from the user's. Without it, the times are on the user's clock.
  */
 @Composable
 fun LaunchWindowSkyStrip(
@@ -113,6 +122,7 @@ fun LaunchWindowSkyStrip(
     net: Instant?,
     latitude: Double?,
     longitude: Double?,
+    padTimeZone: String?,
     modifier: Modifier = Modifier
 ) {
     val now by produceState(Clock.System.now().toEpochMilliseconds()) {
@@ -131,13 +141,26 @@ fun LaunchWindowSkyStrip(
         else SkyStrip.sun(windowStart.toEpochMilliseconds(), windowEnd.toEpochMilliseconds(), net?.toEpochMilliseconds(), latitude, longitude)
     }
     val useUtc = LocalUseUtc.current
+    val userZone = if (useUtc) TimeZone.UTC else TimeZone.currentSystemDefault()
+    val padZone = remember(padTimeZone) { padTimeZone(padTimeZone) }
+    // The strip's clock: the pad's when it is known, else the user's.
+    val clock = padZone ?: userZone
+    val timeOf: (Long) -> String = { ms ->
+        if (padZone != null) formatLocalTime(Instant.fromEpochMilliseconds(ms).toLocalDateTime(padZone))
+        else DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(ms), useUtc)
+    }
+    // Named only when the pad's clock reads differently from the user's.
+    val padClockName = padZone
+        ?.takeIf { it.offsetAt(windowStart) != userZone.offsetAt(windowStart) }
+        ?.let { timeZoneAbbreviation(it.id, layout.windowStartMs) }
     // From the layout, which puts the window in order.
-    val open = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(layout.windowStartMs), useUtc)
-    val close = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(layout.windowEndMs), useUtc)
-    val caption = sun?.let { captionText(it.caption, useUtc) }
+    val open = timeOf(layout.windowStartMs)
+    val close = timeOf(layout.windowEndMs)
+    val caption = sun?.let { captionText(it.caption, timeOf) }
+    val spokenTimes = if (layout.instantaneous) stringResource(Res.string.launch_window_a11y_at, open) else stringResource(Res.string.launch_window_a11y_range, open, close)
     val spoken = stringResource(
         Res.string.launch_window_a11y,
-        if (layout.instantaneous) stringResource(Res.string.launch_window_a11y_at, open) else stringResource(Res.string.launch_window_a11y_range, open, close),
+        padClockName?.let { stringResource(Res.string.launch_window_a11y_pad_time, spokenTimes, it) } ?: spokenTimes,
         if (layout.instantaneous) stringResource(Res.string.app_compose_launch_window_instantaneous).lowercase() else spokenLength(layout.lengthMs),
         caption?.text ?: ""
     ).trim()
@@ -145,8 +168,14 @@ fun LaunchWindowSkyStrip(
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val ink = MaterialTheme.colorScheme.onSurface
     Column(modifier = modifier.clearAndSetSemantics { contentDescription = spoken }) {
-        Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(Res.string.app_compose_launch_window_title), style = HeaderStyle, color = muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = padClockName?.let { stringResource(Res.string.launch_window_title_pad_time, stringResource(Res.string.app_compose_launch_window_title), it) }
+                    ?: stringResource(Res.string.app_compose_launch_window_title),
+                style = HeaderStyle,
+                color = muted,
+                modifier = Modifier.weight(1f)
+            )
             Text(
                 text = when {
                     layout.msLeft != null -> stringResource(Res.string.launch_window_time_left, lengthText(layout.msLeft))
@@ -159,12 +188,11 @@ fun LaunchWindowSkyStrip(
         }
         SkyCanvas(layout, sun, Modifier.padding(top = 10.dp - TickOverhang).fillMaxWidth().height(StripHeight + TickOverhang * 2))
         val timesStyle = TimesStyle.copy(color = ink)
-        val zone = if (useUtc) TimeZone.UTC else TimeZone.currentSystemDefault()
-        val hours = remember(layout.spanStartMs, layout.spanEndMs, zone) { SkyStrip.hourMarks(layout.spanStartMs, layout.spanEndMs, zone) }
+        val hours = remember(layout.spanStartMs, layout.spanEndMs, clock) { SkyStrip.hourMarks(layout.spanStartMs, layout.spanEndMs, clock) }
         val hourStyle = HourStyle.copy(color = muted)
         PinnedRow(Modifier.padding(top = 8.dp - TickOverhang)) {
             // The hour labels give the strip a scale; the window times win where they meet.
-            hours.forEach { (ms, f) -> Pinned(hourLabel(Instant.fromEpochMilliseconds(ms), useUtc), f, Anchor.CENTER, hourStyle, optional = true) }
+            hours.forEach { (ms, f) -> Pinned(hourLabel(timeOf(ms)), f, Anchor.CENTER, hourStyle, optional = true) }
             when {
                 layout.instantaneous -> Pinned(open, layout.boxStart, Anchor.CENTER, timesStyle)
                 layout.timesMerged -> Pinned(stringResource(Res.string.launch_window_range, open, close), (layout.boxStart + layout.boxEnd) / 2, Anchor.CENTER, timesStyle)
@@ -176,7 +204,7 @@ fun LaunchWindowSkyStrip(
         }
         layout.t0?.let { t0 ->
             PinnedRow {
-                Pinned(stringResource(Res.string.launch_window_t0, DateTimeUtil.formatLaunchTime(net!!, useUtc)), t0, Anchor.CENTER, timesStyle.copy(color = MaterialTheme.colorScheme.primary))
+                Pinned(stringResource(Res.string.launch_window_t0, timeOf(net!!.toEpochMilliseconds())), t0, Anchor.CENTER, timesStyle.copy(color = MaterialTheme.colorScheme.primary))
             }
         }
         caption?.let { (text, dot) ->
@@ -203,9 +231,9 @@ private val HourStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
 // (U+202F) before the marker: the hour and the first letter of the marker.
 private val WholeHour12 = Regex("""^(\d{1,2}):00[ \u00A0\u202F]?([AaPp])\.?[ \u00A0\u202F]?[Mm]\.?$""")
 
-/** "8a", "12p" on a 12 hour clock, as the website's sky strip; a 24 hour clock keeps "14:00". The UTC suffix is dropped. */
-internal fun hourLabel(time: Instant, useUtc: Boolean): String {
-    val clock = DateTimeUtil.formatLaunchTime(time, useUtc).removeSuffix(" UTC")
+/** "8a", "12p" from a clock time on a 12 hour clock, as the website's sky strip; a 24 hour clock keeps "14:00". */
+internal fun hourLabel(clockTime: String): String {
+    val clock = clockTime.removeSuffix(" UTC")
     return WholeHour12.find(clock)?.let { it.groupValues[1] + it.groupValues[2].lowercase() } ?: clock
 }
 
@@ -353,7 +381,7 @@ private data class Caption(val text: AnnotatedString, val dot: Dot)
 
 /** The caption, with its first fact in the text colour and weight: "**Daylight** at T-0 · sun 21° up". */
 @Composable
-private fun captionText(caption: SkyCaption, useUtc: Boolean): Caption {
+private fun captionText(caption: SkyCaption, timeOf: (Long) -> String): Caption {
     val ink = SpanStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Medium)
     return when (caption) {
         is SkyCaption.AtT0 -> {
@@ -371,7 +399,7 @@ private fun captionText(caption: SkyCaption, useUtc: Boolean): Caption {
             Caption(emphasise(text, word, ink), dot)
         }
         is SkyCaption.Event -> {
-            val time = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(caption.event.epochMs), useUtc)
+            val time = timeOf(caption.event.epochMs)
             val event = stringResource(if (caption.event.kind == SunEventKind.SUNRISE) Res.string.launch_window_sunrise else Res.string.launch_window_sunset, time)
             val text = stringResource(
                 when (caption.where) {

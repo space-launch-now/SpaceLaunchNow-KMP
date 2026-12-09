@@ -46,6 +46,10 @@
 
     <!-- Screen reader label of the whole block. %1$s is the times such as "from 9:00 AM to 10:20 AM", %2$s the length such as "1 hour 20 minutes", %3$s the caption. -->
     <string name="launch_window_a11y">Launch window %1$s, %2$s. %3$s</string>
+    <!-- Header left of the strip when its times are on the clock at the launch pad, which differs from the user's. %1$s is "Launch window", %2$s a time zone such as "PST". -->
+    <string name="launch_window_title_pad_time">%1$s · pad time (%2$s)</string>
+    <!-- Screen reader: the window times on the pad's clock. %1$s is the times such as "from 6:00 AM to 7:20 AM", %2$s a time zone such as "PST". -->
+    <string name="launch_window_a11y_pad_time">%1$s, pad time %2$s</string>
     <!-- Screen reader: the window times. %1$s and %2$s are clock times. -->
     <string name="launch_window_a11y_range">from %1$s to %2$s</string>
     <!-- Screen reader: the time of an instantaneous window. %1$s is a clock time. -->

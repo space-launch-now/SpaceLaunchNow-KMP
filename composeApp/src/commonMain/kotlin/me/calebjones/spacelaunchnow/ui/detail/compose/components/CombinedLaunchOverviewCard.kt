@@ -178,6 +178,7 @@ fun CombinedLaunchOverviewCard(
                                             net = launch.net,
                                             latitude = launch.pad?.latitude,
                                             longitude = launch.pad?.longitude,
+                                            padTimeZone = launch.pad?.location?.timezoneName,
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
