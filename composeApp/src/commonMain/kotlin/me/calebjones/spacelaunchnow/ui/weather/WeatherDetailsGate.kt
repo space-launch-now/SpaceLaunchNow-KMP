@@ -123,7 +123,7 @@ fun WeatherDetailsUnlocked(
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (!hasPaidWeatherDetails()) {
-            WeatherRewardedOffer { offer -> UnlockTimeBar(offer, actions) }
+            WeatherRewardedOffer(actions) { offer, onWatchAd -> UnlockTimeBar(offer, onWatchAd) }
         }
         WeatherDetailsBody(weather, system)
     }
@@ -139,7 +139,7 @@ fun WeatherDetailsLocked(
     system: MeasurementSystem,
     actions: WeatherDetailsActions,
     modifier: Modifier = Modifier,
-    watchAd: @Composable () -> Unit = { WeatherRewardedOffer { offer -> WatchAdButton(offer, actions) } }
+    watchAd: @Composable () -> Unit = { WeatherRewardedOffer(actions) { offer, onWatchAd -> WatchAdButton(offer, onWatchAd) } }
 ) {
     LaunchedEffect(Unit) { actions.onLockedViewed() }
     val sheetColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -193,24 +193,28 @@ fun WeatherDetailsLocked(
 
 /** The app's rewarded 24 h unlock, for the weather details only. */
 @Composable
-private fun WeatherRewardedOffer(content: @Composable (RewardedPremiumOfferState) -> Unit) {
+private fun WeatherRewardedOffer(
+    actions: WeatherDetailsActions,
+    content: @Composable (offer: RewardedPremiumOfferState, onWatchAd: () -> Unit) -> Unit
+) {
     RewardedPremiumOffer(
         temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
         source = WEATHER_DETAILS_SOURCE,
-        features = WeatherFeatures,
-        content = content
-    )
+        features = WeatherFeatures
+    ) { offer ->
+        content(offer) {
+            actions.onWatchAd()
+            offer.requestAd()
+        }
+    }
 }
 
 private val WeatherFeatures = listOf(PremiumFeature.WEATHER_DETAILS)
 
 @Composable
-private fun WatchAdButton(offer: RewardedPremiumOfferState, actions: WeatherDetailsActions) {
+private fun WatchAdButton(offer: RewardedPremiumOfferState, onClick: () -> Unit) {
     FilledTonalButton(
-        onClick = {
-            actions.onWatchAd()
-            offer.requestAd()
-        },
+        onClick = onClick,
         enabled = !offer.isLoadingAd,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         modifier = Modifier.padding(top = 4.dp).fillMaxWidth()
@@ -224,7 +228,7 @@ private fun WatchAdButton(offer: RewardedPremiumOfferState, actions: WeatherDeta
 
 /** The bar of a 24 h unlock: the time left, and Extend. */
 @Composable
-private fun UnlockTimeBar(offer: RewardedPremiumOfferState, actions: WeatherDetailsActions) {
+private fun UnlockTimeBar(offer: RewardedPremiumOfferState, onExtend: () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -243,10 +247,7 @@ private fun UnlockTimeBar(offer: RewardedPremiumOfferState, actions: WeatherDeta
                 modifier = Modifier.weight(1f)
             )
             TextButton(
-                onClick = {
-                    actions.onWatchAd()
-                    offer.requestAd()
-                },
+                onClick = onExtend,
                 enabled = !offer.isLoadingAd,
                 colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)
             ) {

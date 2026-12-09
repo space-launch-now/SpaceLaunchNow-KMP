@@ -17,7 +17,14 @@ import me.calebjones.spacelaunchnow.data.storage.TemporaryAccessStatus
 import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
 import me.calebjones.spacelaunchnow.ui.ads.RewardedAdHandler
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import spacelaunchnow_kmp.composeapp.generated.resources.Res
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_time_hours
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_time_hours_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_time_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_time_none
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_time_under_minute
 
 /** What a rewarded 24 h offer shows, and the one action it has. */
 class RewardedPremiumOfferState(
@@ -47,7 +54,7 @@ fun RewardedPremiumOffer(
     var showRewardedAd by remember { mutableStateOf(false) }
     var adShowing by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
-    val log = SpaceLogger.getLogger("TemporaryPremiumCard")
+    val log = SpaceLogger.getLogger("RewardedPremiumOffer")
     val analyticsManager = koinInject<AnalyticsManager>()
     var wasExtensionAtClick by remember { mutableStateOf(false) }
 
@@ -155,5 +162,24 @@ fun RewardedPremiumOffer(
                 showRewardedAd = false
             }
         )
+    }
+}
+
+/**
+ * Formats time remaining in a user-friendly format.
+ * Examples: "23h 45m", "2h 15m", "45m", "5m"
+ */
+@Composable
+internal fun formatTimeRemaining(period: DateTimePeriod?): String {
+    if (period == null) return stringResource(Res.string.temp_premium_time_none)
+
+    val hours = period.hours
+    val minutes = period.minutes
+
+    return when {
+        hours > 0 && minutes > 0 -> stringResource(Res.string.temp_premium_time_hours_minutes, hours, minutes)
+        hours > 0 -> stringResource(Res.string.temp_premium_time_hours, hours)
+        minutes > 0 -> stringResource(Res.string.temp_premium_time_minutes, minutes)
+        else -> stringResource(Res.string.temp_premium_time_under_minute)
     }
 }
