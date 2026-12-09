@@ -170,6 +170,13 @@ fun LaunchDetailScreen(
                             )
                         )
                     },
+                    onNavigateToWeatherPaywall = {
+                        navController?.navigate(
+                            me.calebjones.spacelaunchnow.navigation.SupportUs(
+                                me.calebjones.spacelaunchnow.analytics.events.PaywallSource.WEATHER_DETAILS.value
+                            )
+                        )
+                    },
                     onEventClick = { eventId ->
                         navController?.navigate(EventDetail(eventId = eventId))
                     },

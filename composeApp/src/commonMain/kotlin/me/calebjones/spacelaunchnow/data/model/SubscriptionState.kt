@@ -131,7 +131,14 @@ enum class PremiumFeature {
     ADVANCED_WIDGETS,
     WIDGETS_CUSTOMIZATION,
     NOTIFICATION_CUSTOMIZATION,
-    WEAR_OS;
+    WEAR_OS,
+
+    /**
+     * The details of the launch weather sheet: six facts, the hour-by-hour cards and the age of
+     * the reading (Tasks#1691). The weather line and the top of the sheet stay free. Premium and
+     * Lifetime have it through [getPremiumFeatures]; Legacy does not ([getBasicFeatures] omits it).
+     */
+    WEATHER_DETAILS;
 
     companion object {
         /**

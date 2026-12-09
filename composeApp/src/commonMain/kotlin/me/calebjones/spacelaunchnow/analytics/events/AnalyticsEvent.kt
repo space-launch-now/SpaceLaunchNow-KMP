@@ -426,6 +426,21 @@ sealed class AnalyticsEvent(val name: String) {
         )
     }
 
+    /**
+     * The launch weather sheet (Tasks#1691). [feature] is always `weather_details`. [action] is
+     * `sheet_opened`, `locked_viewed`, `get_premium_tapped` or `watch_ad_tapped`. No launch id,
+     * no weather value and no location goes in: the event counts use of the gate only.
+     */
+    data class WeatherDetailsAction(
+        val action: String,
+        val feature: String = "weather_details"
+    ) : AnalyticsEvent("weather_details_action") {
+        override fun toParameters() = mapOf(
+            "feature" to feature,
+            "action" to action
+        )
+    }
+
     data class TemporaryAccessGranted(
         val feature: String,
         val source: String,

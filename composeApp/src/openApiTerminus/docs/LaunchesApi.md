@@ -11,6 +11,7 @@ All URIs are relative to *http://localhost*
 | [**launchesRocketRetrieve**](LaunchesApi.md#launchesRocketRetrieve) | **GET** /api/v1/launches/{id}/rocket/ | The rocket of one launch |
 | [**launchesSitemapList**](LaunchesApi.md#launchesSitemapList) | **GET** /api/v1/launches/sitemap/ | Every launch as slug and last_updated |
 | [**launchesTimelineRetrieve**](LaunchesApi.md#launchesTimelineRetrieve) | **GET** /api/v1/launches/{id}/timeline/ | The timeline of one launch |
+| [**launchesWeatherRetrieve**](LaunchesApi.md#launchesWeatherRetrieve) | **GET** /api/v1/launches/{id}/weather/ | The weather of one launch |
 
 
 <a id="launchesDetailedList"></a>
@@ -933,6 +934,52 @@ try {
 ### Return type
 
 [**LaunchTimeline**](LaunchTimeline.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="launchesWeatherRetrieve"></a>
+# **launchesWeatherRetrieve**
+> LaunchWeather launchesWeatherRetrieve(id)
+
+The weather of one launch
+
+The best reading of the launch: its &#x60;liftoff&#x60; row, else its &#x60;now&#x60; row, else its &#x60;forecast&#x60; row. The answer is &#x60;{\&quot;launch_id\&quot;, \&quot;weather\&quot;}&#x60;. &#x60;weather&#x60; is &#x60;null&#x60; when the launch has no reading (a launch the weather service does not cover); the status is still 200. An unknown launch id is 404. &#x60;hourly&#x60; holds the hours around the NET of a forecast row and is empty on any other row. &#x60;is_day&#x60; is true when the sun is above -0.833 degrees. Cache lifetime: 24 hours for a liftoff row; 30 minutes for a forecast of a launch more than 24 hours away; 5 minutes for any other reading and for a launch with no reading and a recent NET.
+
+### Example
+```kotlin
+// Import classes:
+//import me.calebjones.spacelaunchnow.api.terminus.infrastructure.*
+//import me.calebjones.spacelaunchnow.api.terminus.models.*
+
+val apiInstance = LaunchesApi()
+val id : kotlin.String = 38400000-8cf0-11bd-b23e-10b96e4ef00d // kotlin.String | 
+try {
+    val result : LaunchWeather = apiInstance.launchesWeatherRetrieve(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling LaunchesApi#launchesWeatherRetrieve")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling LaunchesApi#launchesWeatherRetrieve")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**|  | |
+
+### Return type
+
+[**LaunchWeather**](LaunchWeather.md)
 
 ### Authorization
 

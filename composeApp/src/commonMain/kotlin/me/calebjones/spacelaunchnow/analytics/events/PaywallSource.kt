@@ -19,6 +19,8 @@ enum class PaywallSource(val value: String) {
     CALENDAR_SYNC("calendar_sync"),
     SETTINGS_ROW("settings_row"),
     WIDGET_LOCK("widget_lock"),
+    /** A free user tapped Get Premium on the locked part of the launch weather sheet. */
+    WEATHER_DETAILS("weather_details"),
     /** A free user tapped a locked notification control (flag `paywall_locked_notification_tap_enabled`). */
     LOCKED_NOTIFICATION_CONTROL("locked_notification_control"),
     WINBACK("winback"),

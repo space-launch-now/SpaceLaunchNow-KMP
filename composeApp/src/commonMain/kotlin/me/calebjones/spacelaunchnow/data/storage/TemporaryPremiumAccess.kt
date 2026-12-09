@@ -31,6 +31,7 @@ class TemporaryPremiumAccess(
         private val TEMP_CUSTOM_THEMES_EXPIRES_AT = longPreferencesKey("temp_custom_themes_expires_at")
         private val TEMP_ADVANCED_WIDGETS_EXPIRES_AT = longPreferencesKey("temp_advanced_widgets_expires_at")
         private val TEMP_WIDGETS_CUSTOMIZATION_EXPIRES_AT = longPreferencesKey("temp_widgets_customization_expires_at")
+        private val TEMP_WEATHER_DETAILS_EXPIRES_AT = longPreferencesKey("temp_weather_details_expires_at")
         private val TEMP_GRANTS_TOTAL = longPreferencesKey("temp_grants_total")
         private val REWARDED_ADS_SHOWN_TOTAL = longPreferencesKey("rewarded_ads_shown_total")
 
@@ -80,6 +81,10 @@ class TemporaryPremiumAccess(
                     preferences[TEMP_WIDGETS_CUSTOMIZATION_EXPIRES_AT] = expiresAt.toEpochMilliseconds()
                     log.d { "✅ Saved TEMP_WIDGETS_CUSTOMIZATION_EXPIRES_AT = ${expiresAt.toEpochMilliseconds()}" }
                 }
+                PremiumFeature.WEATHER_DETAILS -> {
+                    preferences[TEMP_WEATHER_DETAILS_EXPIRES_AT] = expiresAt.toEpochMilliseconds()
+                    log.d { "Saved TEMP_WEATHER_DETAILS_EXPIRES_AT = ${expiresAt.toEpochMilliseconds()}" }
+                }
                 else -> {
                     // Only specific features are supported for temporary access
                     log.w { "❌ Feature $feature not supported for temporary access" }
@@ -105,6 +110,7 @@ class TemporaryPremiumAccess(
             PremiumFeature.CUSTOM_THEMES -> preferences[TEMP_CUSTOM_THEMES_EXPIRES_AT]
             PremiumFeature.ADVANCED_WIDGETS -> preferences[TEMP_ADVANCED_WIDGETS_EXPIRES_AT]
             PremiumFeature.WIDGETS_CUSTOMIZATION -> preferences[TEMP_WIDGETS_CUSTOMIZATION_EXPIRES_AT]
+            PremiumFeature.WEATHER_DETAILS -> preferences[TEMP_WEATHER_DETAILS_EXPIRES_AT]
             else -> null
         }
         
@@ -230,6 +236,16 @@ class TemporaryPremiumAccess(
                     log.i { "Cleaned up expired widgets customization access" }
                 }
             }
+
+            // Check and remove expired weather details access
+            preferences[TEMP_WEATHER_DETAILS_EXPIRES_AT]?.let { expiresAtMs ->
+                val expiresAt = Instant.fromEpochMilliseconds(expiresAtMs)
+                if (now >= expiresAt) {
+                    preferences.remove(TEMP_WEATHER_DETAILS_EXPIRES_AT)
+                    expiredFeatures.add(PremiumFeature.WEATHER_DETAILS)
+                    log.i { "Cleaned up expired weather details access" }
+                }
+            }
         }
         
         // Reset settings for expired features (outside of dataStore.edit to avoid conflicts)
@@ -251,6 +267,7 @@ class TemporaryPremiumAccess(
             preferences.remove(TEMP_CUSTOM_THEMES_EXPIRES_AT)
             preferences.remove(TEMP_ADVANCED_WIDGETS_EXPIRES_AT)
             preferences.remove(TEMP_WIDGETS_CUSTOMIZATION_EXPIRES_AT)
+            preferences.remove(TEMP_WEATHER_DETAILS_EXPIRES_AT)
         }
         log.i { "Cleared all temporary access" }
         notifyAccessChanged()  // Notify listeners that access has changed
