@@ -6,6 +6,8 @@ import me.calebjones.spacelaunchnow.domain.model.WeatherSource
 import me.calebjones.spacelaunchnow.domain.model.WeatherState
 import kotlinx.datetime.Instant
 import kotlin.test.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
@@ -114,5 +116,13 @@ class WeatherUnitsTest {
         assertEquals(WeatherExtraFact.CloudCover(10), WeatherUnits.extraFact(reading(rain = 29.0, cloud = 10.0)))
         assertEquals(WeatherExtraFact.CloudCover(0), WeatherUnits.extraFact(reading(rain = null, cloud = 0.0)))
         assertNull(WeatherUnits.extraFact(reading(rain = 5.0, cloud = null)))
+    }
+
+    @Test
+    fun overcastIsAddedOnlyToRainOrSnowUnderACoveredSky() {
+        assertTrue(WeatherUnits.addsOvercast(WeatherSky.DRIZZLE, 98.0))
+        assertFalse(WeatherUnits.addsOvercast(WeatherSky.DRIZZLE, 60.0))
+        assertFalse(WeatherUnits.addsOvercast(WeatherSky.RAIN, null))
+        assertFalse(WeatherUnits.addsOvercast(WeatherSky.OVERCAST, 100.0))
     }
 }

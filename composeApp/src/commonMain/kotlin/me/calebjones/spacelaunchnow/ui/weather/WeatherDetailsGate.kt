@@ -1,22 +1,30 @@
 package me.calebjones.spacelaunchnow.ui.weather
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockClock
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -25,27 +33,35 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
-import me.calebjones.spacelaunchnow.ui.subscription.PremiumBadge
 import me.calebjones.spacelaunchnow.ui.subscription.PremiumFeatureGate
-import me.calebjones.spacelaunchnow.ui.subscription.TemporaryPremiumCard
+import me.calebjones.spacelaunchnow.ui.subscription.RewardedPremiumOffer
+import me.calebjones.spacelaunchnow.ui.subscription.RewardedPremiumOfferState
+import me.calebjones.spacelaunchnow.ui.subscription.formatTimeRemaining
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
-import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_ad_description
+import spacelaunchnow_kmp.composeapp.generated.resources.common_premium
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_loading_ad
+import spacelaunchnow_kmp.composeapp.generated.resources.temp_premium_watch_ad_button
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_body
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_extend
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_get_premium
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_time_left
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_unlock_title
 
 /** What the weather sheet logs and where it sends a free user. */
@@ -73,7 +89,31 @@ fun WeatherDetailsGate(
     )
 }
 
-/** What a user with access sees: a Premium chip or the 24 h bar, then the details. */
+/** A small "Premium" chip under the sheet title, for a user whose plan has the details. */
+@Composable
+fun WeatherPremiumBadge() {
+    if (!hasPaidWeatherDetails()) return
+    val color = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .padding(top = 8.dp)
+            .border(1.dp, color.copy(alpha = 0.5f), CircleShape)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Icon(Icons.Default.Star, contentDescription = null, tint = color, modifier = Modifier.size(12.dp))
+        Text(stringResource(Res.string.common_premium), style = MaterialTheme.typography.labelSmall, color = color)
+    }
+}
+
+@Composable
+private fun hasPaidWeatherDetails(): Boolean {
+    val subscription by koinInject<SubscriptionRepository>().state.collectAsState()
+    return subscription.hasFeature(PremiumFeature.WEATHER_DETAILS)
+}
+
+/** What a user with access sees: the details, under the time-left bar during a 24 h unlock. */
 @Composable
 fun WeatherDetailsUnlocked(
     weather: LaunchWeather,
@@ -81,23 +121,17 @@ fun WeatherDetailsUnlocked(
     actions: WeatherDetailsActions,
     modifier: Modifier = Modifier
 ) {
-    val subscriptionRepository = koinInject<SubscriptionRepository>()
-    val subscription by subscriptionRepository.state.collectAsState()
-    val hasPaidAccess = subscription.hasFeature(PremiumFeature.WEATHER_DETAILS)
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (hasPaidAccess) {
-            PremiumBadge()
-        } else {
-            // A 24 h unlock: the bar shows the time left and Extend.
-            WeatherUnlockOffer(actions)
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        if (!hasPaidWeatherDetails()) {
+            WeatherRewardedOffer { offer -> UnlockTimeBar(offer, actions) }
         }
-        WeatherDetailsBody(weather, system, showAge = true)
+        WeatherDetailsBody(weather, system)
     }
 }
 
 /**
- * What a free user sees: the real values, blurred, behind the unlock card. A screen reader skips
- * the blurred block. The card offers Get Premium and the 24 h rewarded unlock.
+ * What a free user sees: the real values, blurred, behind the unlock offer. A screen reader skips
+ * the blurred block. The offer has Get Premium and the 24 h rewarded unlock.
  */
 @Composable
 fun WeatherDetailsLocked(
@@ -105,78 +139,131 @@ fun WeatherDetailsLocked(
     system: MeasurementSystem,
     actions: WeatherDetailsActions,
     modifier: Modifier = Modifier,
-    unlockOffer: @Composable () -> Unit = { WeatherUnlockOffer(actions) }
+    watchAd: @Composable () -> Unit = { WeatherRewardedOffer { offer -> WatchAdButton(offer, actions) } }
 ) {
     LaunchedEffect(Unit) { actions.onLockedViewed() }
-    Box(modifier = modifier.fillMaxWidth()) {
+    val sheetColor = MaterialTheme.colorScheme.surfaceContainerLow
+    Box(modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
         WeatherDetailsBody(
             weather = weather,
             system = system,
-            showAge = false,
             modifier = Modifier
                 .blur(6.dp)
                 .alpha(0.55f)
                 .clearAndSetSemantics { }
         )
-        Card(
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 4.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+        // The veil also takes the touches, so the blurred hour cards do not scroll.
+        Box(
+            Modifier
+                .matchParentSize()
+                .background(Brush.verticalGradient(listOf(sheetColor.copy(alpha = 0.35f), sheetColor.copy(alpha = 0.88f))))
+                .pointerInput(Unit) {}
+        )
+        Column(
+            modifier = Modifier.padding(horizontal = 22.dp, vertical = 12.dp).widthIn(max = 300.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            Box(
+                modifier = Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
-                Text(
-                    text = stringResource(Res.string.weather_unlock_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = stringResource(Res.string.weather_unlock_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-                Button(onClick = actions.onGetPremium, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(stringResource(Res.string.weather_unlock_get_premium), modifier = Modifier.padding(start = 8.dp))
-                }
-                unlockOffer()
+                Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
+            }
+            Text(
+                text = stringResource(Res.string.weather_unlock_title),
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
+            )
+            Text(
+                text = stringResource(Res.string.weather_unlock_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(bottom = 10.dp)
+            )
+            Button(onClick = actions.onGetPremium, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(stringResource(Res.string.weather_unlock_get_premium), modifier = Modifier.padding(start = 8.dp))
+            }
+            watchAd()
+        }
+    }
+}
+
+/** The app's rewarded 24 h unlock, for the weather details only. */
+@Composable
+private fun WeatherRewardedOffer(content: @Composable (RewardedPremiumOfferState) -> Unit) {
+    RewardedPremiumOffer(
+        temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
+        source = WEATHER_DETAILS_SOURCE,
+        features = WeatherFeatures,
+        content = content
+    )
+}
+
+private val WeatherFeatures = listOf(PremiumFeature.WEATHER_DETAILS)
+
+@Composable
+private fun WatchAdButton(offer: RewardedPremiumOfferState, actions: WeatherDetailsActions) {
+    FilledTonalButton(
+        onClick = {
+            actions.onWatchAd()
+            offer.requestAd()
+        },
+        enabled = !offer.isLoadingAd,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier.padding(top = 4.dp).fillMaxWidth()
+    ) {
+        Text(
+            text = stringResource(if (offer.isLoadingAd) Res.string.temp_premium_loading_ad else Res.string.temp_premium_watch_ad_button),
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+/** The bar of a 24 h unlock: the time left, and Extend. */
+@Composable
+private fun UnlockTimeBar(offer: RewardedPremiumOfferState, actions: WeatherDetailsActions) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(
+                text = stringResource(Res.string.weather_unlock_time_left, formatTimeRemaining(offer.timeRemaining)),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(
+                onClick = {
+                    actions.onWatchAd()
+                    offer.requestAd()
+                },
+                enabled = !offer.isLoadingAd,
+                colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)
+            ) {
+                Text(stringResource(if (offer.isLoadingAd) Res.string.temp_premium_loading_ad else Res.string.weather_unlock_extend))
             }
         }
     }
 }
 
-/** The rewarded-ad card: Watch Ad for 24 h before the unlock, the time left and Extend during it. */
-@Composable
-private fun WeatherUnlockOffer(actions: WeatherDetailsActions) {
-    TemporaryPremiumCard(
-        temporaryPremiumAccess = koinInject<TemporaryPremiumAccess>(),
-        source = WEATHER_DETAILS_SOURCE,
-        features = listOf(PremiumFeature.WEATHER_DETAILS),
-        description = stringResource(Res.string.weather_unlock_ad_description),
-        icon = Icons.Default.LockClock,
-        onWatchAdClick = actions.onWatchAd
-    )
-}
-
 /** The `source` of the rewarded-ad events and of the `weather_details` paywall funnel. */
 internal val WEATHER_DETAILS_SOURCE: String = PaywallSource.WEATHER_DETAILS.value
-
-@Composable
-private fun LockedPreviewOffer() {
-    Text(stringResource(Res.string.weather_unlock_ad_description), style = MaterialTheme.typography.bodyMedium)
-}
 
 @Preview
 @Composable
 private fun WeatherDetailsLockedPreviewLight() {
     SpaceLaunchNowPreviewTheme {
-        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.METRIC, WeatherDetailsActions(), unlockOffer = { LockedPreviewOffer() }) }
+        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.METRIC, WeatherDetailsActions(), watchAd = {}) }
     }
 }
 
@@ -184,6 +271,6 @@ private fun WeatherDetailsLockedPreviewLight() {
 @Composable
 private fun WeatherDetailsLockedPreviewDark() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
-        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.IMPERIAL, WeatherDetailsActions(), unlockOffer = { LockedPreviewOffer() }) }
+        Surface { WeatherDetailsLocked(previewWeather(), MeasurementSystem.IMPERIAL, WeatherDetailsActions(), watchAd = {}) }
     }
 }

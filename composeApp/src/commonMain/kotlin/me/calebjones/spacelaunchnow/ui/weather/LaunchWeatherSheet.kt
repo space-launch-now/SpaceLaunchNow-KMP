@@ -5,19 +5,21 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -30,13 +32,16 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
@@ -48,16 +53,17 @@ import me.calebjones.spacelaunchnow.ui.ads.AdCoveringModalBottomSheet
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import me.calebjones.spacelaunchnow.util.openUriSafely
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
-import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_close_a11y
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_cloud_high
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_cloud_low
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_cloud_mid
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_credit_a11y
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_gusts
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_hourly_title
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_hourly_title_utc
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_chance
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_short
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_source_archive
@@ -75,8 +81,9 @@ import kotlin.math.abs
 
 /**
  * The details sheet of the launch weather (Tasks#1691). The free part is the state, the sky, the
- * temperature, the unit switch and the credit. [details] is the Premium part (six facts, the hour
- * cards, the age of the reading); the caller passes it through the one gate, [WeatherDetailsGate].
+ * temperature, the unit switch and the credit. [details] is the Premium part (six facts and the hour
+ * cards), [badge] sits under the title, and [source] is the footer text beside the credit. The
+ * caller passes the Premium parts through the one gate, [WeatherDetailsGate].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,13 +93,15 @@ fun LaunchWeatherSheet(
     system: MeasurementSystem,
     onSystemChange: (MeasurementSystem) -> Unit,
     onDismiss: () -> Unit,
+    badge: @Composable () -> Unit,
+    source: @Composable () -> Unit,
     details: @Composable ColumnScope.() -> Unit
 ) {
     AdCoveringModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
-        LaunchWeatherSheetContent(weather, subtitle, system, onSystemChange, details)
+        LaunchWeatherSheetContent(weather, subtitle, system, onSystemChange, badge, source, details)
     }
 }
 
@@ -103,62 +112,60 @@ fun LaunchWeatherSheetContent(
     subtitle: String?,
     system: MeasurementSystem,
     onSystemChange: (MeasurementSystem) -> Unit,
+    badge: @Composable () -> Unit = {},
+    source: @Composable () -> Unit = { WeatherSourceText(weather, showAge = true) },
     details: @Composable ColumnScope.() -> Unit
 ) {
     val sky = WeatherSky.fromCode(weather.weatherCode)
-    val skyColor = if (sky == WeatherSky.THUNDERSTORM) thunderstormColor() else MaterialTheme.colorScheme.onSurface
+    val skyColor = if (sky == WeatherSky.THUNDERSTORM) thunderstormColor() else MaterialTheme.colorScheme.onSurfaceVariant
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
             .padding(bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(weather.state.labelRes()),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleLarge
                 )
                 subtitle?.let {
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                badge()
             }
             UnitSwitch(system, onSystemChange)
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(
-                imageVector = sky?.icon(weather.isDay) ?: UnknownSkyIcon,
-                contentDescription = null,
-                tint = skyColor,
-                modifier = Modifier.size(40.dp)
-            )
-            weather.temperatureC?.let {
-                Text(
-                    text = temperatureShortText(it, system),
-                    style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            sky?.let {
-                Text(
-                    text = stringResource(it.labelRes()),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = skyColor
-                )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            WeatherSkyIcon(sky, weather.isDay, Modifier.size(64.dp))
+            Column {
+                weather.temperatureC?.let {
+                    Text(
+                        text = temperatureShortText(it, system),
+                        style = MaterialTheme.typography.displayLarge.copy(fontSize = 52.sp, lineHeight = 56.sp, letterSpacing = 0.sp),
+                        fontWeight = FontWeight.Light
+                    )
+                }
+                sky?.let {
+                    Text(text = skySummaryText(it, weather.cloudCoverPct), style = MaterialTheme.typography.bodyLarge, color = skyColor)
+                }
             }
         }
 
         details()
 
-        CreditLink(weather)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(modifier = Modifier.weight(1f)) { source() }
+            CreditLink(weather)
+        }
     }
 }
 
@@ -169,11 +176,13 @@ private fun UnitSwitch(system: MeasurementSystem, onSystemChange: (MeasurementSy
         SegmentedButton(
             selected = system == MeasurementSystem.METRIC,
             onClick = { onSystemChange(MeasurementSystem.METRIC) },
+            icon = {},
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
         ) { Text(stringResource(Res.string.weather_sheet_unit_celsius)) }
         SegmentedButton(
             selected = system == MeasurementSystem.IMPERIAL,
             onClick = { onSystemChange(MeasurementSystem.IMPERIAL) },
+            icon = {},
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
         ) { Text(stringResource(Res.string.weather_sheet_unit_fahrenheit)) }
     }
@@ -217,73 +226,84 @@ private fun CreditLink(weather: LaunchWeather) {
 }
 
 /**
- * The Premium part of the sheet: the six facts, the hour cards and the footer with the age of the
- * reading. The locked view draws this same block, blurred, so a free user sees what Premium gives.
+ * The Premium part of the sheet: the six facts and the hour cards. The locked view draws this same
+ * block, blurred, so a free user sees what Premium gives.
  */
 @Composable
 fun WeatherDetailsBody(
     weather: LaunchWeather,
     system: MeasurementSystem,
-    showAge: Boolean,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
         WeatherFacts(weather, system)
         WeatherHours(weather, system)
-        WeatherSourceFooter(weather, showAge)
     }
 }
 
-private class Fact(val label: String, val value: String, val windFromDegrees: Double? = null)
+private class Fact(val label: String, val value: AnnotatedString, val windFromDegrees: Double? = null)
 
 @Composable
 private fun WeatherFacts(weather: LaunchWeather, system: MeasurementSystem) {
-    val unit = speedUnitText(system)
     val facts = buildList {
         weather.windSpeedMs?.let { speed ->
             val label = weather.windDirectionDeg
                 ?.let { stringResource(Res.string.weather_sheet_wind_from, stringResource(WeatherUnits.compass(it).labelRes())) }
                 ?: stringResource(Res.string.weather_sheet_wind)
-            add(Fact(label, stringResource(Res.string.weather_sheet_speed, WeatherUnits.speed(speed, system), unit), weather.windDirectionDeg))
+            add(Fact(label, speedText(speed, system), weather.windDirectionDeg))
         }
-        weather.windGustMs?.let {
-            add(Fact(stringResource(Res.string.weather_sheet_gusts), stringResource(Res.string.weather_sheet_speed, WeatherUnits.speed(it, system), unit)))
-        }
-        weather.precipProbabilityPct?.let {
-            add(Fact(stringResource(Res.string.weather_sheet_rain_chance), percentText(it)))
-        }
-        weather.cloudLowPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_low), percentText(it))) }
-        weather.cloudMidPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_mid), percentText(it))) }
-        weather.cloudHighPct?.let { add(Fact(stringResource(Res.string.weather_sheet_cloud_high), percentText(it))) }
+        weather.windGustMs?.let { add(Fact(stringResource(Res.string.weather_sheet_gusts), speedText(it, system))) }
+        weather.precipProbabilityPct?.let { add(percentFact(Res.string.weather_sheet_rain_chance, it)) }
+        weather.cloudLowPct?.let { add(percentFact(Res.string.weather_sheet_cloud_low, it)) }
+        weather.cloudMidPct?.let { add(percentFact(Res.string.weather_sheet_cloud_mid, it)) }
+        weather.cloudHighPct?.let { add(percentFact(Res.string.weather_sheet_cloud_high, it)) }
     }
+    // Three narrow tiles do not hold large text.
+    val columns = if (LocalDensity.current.fontScale > 1.3f) 2 else 3
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        facts.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { FactTile(it, Modifier.weight(1f)) }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+        facts.chunked(columns).forEach { row ->
+            Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { FactTile(it, Modifier.weight(1f).fillMaxHeight()) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
+
+/** "8 km/h" with the unit small and muted. */
+@Composable
+private fun speedText(metresPerSecond: Double, system: MeasurementSystem): AnnotatedString {
+    val unit = speedUnitText(system)
+    return withPartStyled(
+        text = stringResource(Res.string.weather_sheet_speed, WeatherUnits.speed(metresPerSecond, system), unit),
+        part = unit,
+        style = SpanStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    )
+}
+
+@Composable
+private fun percentFact(label: StringResource, percent: Double) =
+    Fact(stringResource(label), AnnotatedString(percentText(percent)))
 
 @Composable
 private fun FactTile(fact: Fact, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)
+        color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(fact.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                fact.windFromDegrees?.let {
-                    Icon(
-                        Icons.Filled.ArrowUpward,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp).rotate(WeatherUnits.arrowRotation(it))
-                    )
-                }
-                Text(fact.value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(fact.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(
+                modifier = Modifier.padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                fact.windFromDegrees?.let { WindArrow(it, Modifier.size(14.dp)) }
+                Text(fact.value, style = MaterialTheme.typography.titleMedium)
             }
         }
     }
@@ -296,14 +316,16 @@ private fun WeatherHours(weather: LaunchWeather, system: MeasurementSystem) {
     // T-0 is the hour nearest the reading's own time, when it is within half an hour.
     val t0Index = weather.hourly.indices.minByOrNull { abs(weather.hourly[it].validTime.toEpochMilliseconds() - weather.validTime.toEpochMilliseconds()) }
         ?.takeIf { abs(weather.hourly[it].validTime.toEpochMilliseconds() - weather.validTime.toEpochMilliseconds()) <= 30 * 60_000L }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(Res.string.weather_sheet_hourly_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(Res.string.weather_sheet_rain_short), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val title = if (useUtc) Res.string.weather_sheet_hourly_title_utc else Res.string.weather_sheet_hourly_title
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(title), style = MaterialTheme.typography.labelMedium, color = muted, modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.weather_sheet_rain_short), style = MaterialTheme.typography.labelMedium, color = muted)
         }
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             weather.hourly.forEachIndexed { index, hour ->
                 HourCard(hour, isT0 = index == t0Index, system = system, useUtc = useUtc)
@@ -314,35 +336,44 @@ private fun WeatherHours(weather: LaunchWeather, system: MeasurementSystem) {
 
 @Composable
 private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem, useUtc: Boolean) {
-    val sky = WeatherSky.fromCode(hour.weatherCode)
+    val scheme = MaterialTheme.colorScheme
+    val iconColors = weatherIconColors().let { if (isT0) it.onContainer(scheme.onPrimaryContainer) else it }
     Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = if (isT0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
-        contentColor = if (isT0) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+        shape = RoundedCornerShape(14.dp),
+        color = if (isT0) scheme.primaryContainer else scheme.surfaceContainerHigh,
+        contentColor = if (isT0) scheme.onPrimaryContainer else scheme.onSurface
     ) {
         Column(
-            modifier = Modifier.width(72.dp).padding(vertical = 10.dp, horizontal = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            modifier = Modifier.widthIn(min = 52.dp).padding(vertical = 8.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = if (isT0) stringResource(Res.string.weather_sheet_t0) else DateTimeUtil.formatLaunchTime(hour.validTime, useUtc),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = if (isT0) FontWeight.Bold else FontWeight.Normal
+                text = if (isT0) stringResource(Res.string.weather_sheet_t0) else hourLabel(hour.validTime, useUtc),
+                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp),
+                maxLines = 1
             )
-            Icon(
-                imageVector = sky?.icon(hour.isDay) ?: UnknownSkyIcon,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+            WeatherSkyIcon(
+                sky = WeatherSky.fromCode(hour.weatherCode),
+                isDay = hour.isDay,
+                modifier = Modifier.padding(vertical = 4.dp).size(24.dp),
+                colors = iconColors
             )
-            hour.temperatureC?.let { Text(temperatureShortText(it, system), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
-            hour.precipProbabilityPct?.let { Text(percentText(it), style = MaterialTheme.typography.labelSmall) }
+            hour.temperatureC?.let { Text(temperatureShortText(it, system), style = MaterialTheme.typography.titleSmall) }
+            hour.precipProbabilityPct?.let {
+                Text(
+                    text = percentText(it),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Normal,
+                    color = if (isT0) scheme.onPrimaryContainer else scheme.primary
+                )
+            }
         }
     }
 }
 
+/** Where the reading comes from, and with [showAge] (Premium) when it was taken. */
 @Composable
-private fun WeatherSourceFooter(weather: LaunchWeather, showAge: Boolean) {
+internal fun WeatherSourceText(weather: LaunchWeather, showAge: Boolean) {
     val useUtc = LocalUseUtc.current
     val text = if (showAge) {
         val time = DateTimeUtil.formatLaunchTime(weather.fetchedAt, useUtc)
@@ -356,7 +387,7 @@ private fun WeatherSourceFooter(weather: LaunchWeather, showAge: Boolean) {
             WeatherSource.ARCHIVE -> stringResource(Res.string.weather_sheet_source_archive)
         }
     }
-    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Preview
@@ -365,7 +396,7 @@ private fun LaunchWeatherSheetPreviewLight() {
     SpaceLaunchNowPreviewTheme {
         Surface {
             LaunchWeatherSheetContent(previewWeather(), "Wenchang · Commercial LC-2", MeasurementSystem.METRIC, {}) {
-                WeatherDetailsBody(previewWeather(), MeasurementSystem.METRIC, showAge = true)
+                WeatherDetailsBody(previewWeather(), MeasurementSystem.METRIC)
             }
         }
     }
@@ -377,7 +408,7 @@ private fun LaunchWeatherSheetPreviewDark() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
         Surface {
             LaunchWeatherSheetContent(previewWeather(code = 95), "Cape Canaveral · SLC-40", MeasurementSystem.IMPERIAL, {}) {
-                WeatherDetailsBody(previewWeather(code = 95), MeasurementSystem.IMPERIAL, showAge = true)
+                WeatherDetailsBody(previewWeather(code = 95), MeasurementSystem.IMPERIAL)
             }
         }
     }

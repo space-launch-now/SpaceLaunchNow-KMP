@@ -21,28 +21,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimePeriod
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
-import me.calebjones.spacelaunchnow.data.storage.TemporaryAccessStatus
 import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
-import me.calebjones.spacelaunchnow.analytics.core.AnalyticsManager
-import me.calebjones.spacelaunchnow.analytics.events.AnalyticsEvent
-import me.calebjones.spacelaunchnow.ui.ads.RewardedAdHandler
-import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
-import org.koin.compose.koinInject
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_24h_premium_access
@@ -74,69 +60,25 @@ fun TemporaryPremiumCard(
     description: String = stringResource(Res.string.temp_premium_default_description),
     icon: ImageVector,
     hasPermanentPremium: Boolean = false,
-    /** Runs on a tap of the Watch Ad or Extend button, before the ad loads. */
-    onWatchAdClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    var temporaryAccess by remember {
-        mutableStateOf<Map<PremiumFeature, TemporaryAccessStatus?>>(
-            emptyMap()
-        )
-    }
-    var showRewardedAd by remember { mutableStateOf(false) }
-    var adShowing by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
-    val log = SpaceLogger.getLogger("TemporaryPremiumCard")
-    val analyticsManager = koinInject<AnalyticsManager>()
-    var wasExtensionAtClick by remember { mutableStateOf(false) }
-
-    // Give up if the on-demand ad hasn't resolved within 30s so the button
-    // doesn't spin forever (covers SDK hangs that never reach FAILING).
-    LaunchedEffect(showRewardedAd) {
-        if (showRewardedAd) {
-            delay(30_000)
-            if (showRewardedAd && !adShowing) {
-                log.w { "Rewarded ad load timed out" }
-                analyticsManager.track(
-                    AnalyticsEvent.RewardedAdFailed(source = source, error = "timeout")
-                )
-                showRewardedAd = false
-            }
+    RewardedPremiumOffer(temporaryPremiumAccess, source, features) { offer ->
+        // Don't show the card if user has permanent premium and no temporary access
+        if (!hasPermanentPremium || offer.hasAccess) {
+            TemporaryPremiumCardContent(offer, title, description, icon, modifier)
         }
     }
+}
 
-    // Check temporary access status for all features
-    LaunchedEffect(features) {
-        val accessMap = features.associateWith { feature ->
-            temporaryPremiumAccess.getTemporaryAccessInfo(feature)
-        }
-        temporaryAccess = accessMap
-    }
-
-    // Update every minute to refresh time remaining
-    LaunchedEffect(temporaryAccess) {
-        if (temporaryAccess.values.any { it != null }) {
-            while (true) {
-                delay(60_000) // Update every minute
-                val accessMap = features.associateWith { feature ->
-                    temporaryPremiumAccess.getTemporaryAccessInfo(feature)
-                }
-                temporaryAccess = accessMap
-            }
-        }
-    }
-
-    // Check if user has any temporary access
-    val hasAnyAccess = temporaryAccess.values.any { it != null }
-    val earliestExpiration = temporaryAccess.values.filterNotNull().minByOrNull { accessInfo ->
-        accessInfo.expiresAt ?: kotlinx.datetime.Instant.DISTANT_FUTURE
-    }
-
-    // Don't show the card if user has permanent premium and no temporary access
-    if (hasPermanentPremium && !hasAnyAccess) {
-        return
-    }
-
+@Composable
+private fun TemporaryPremiumCardContent(
+    offer: RewardedPremiumOfferState,
+    title: String,
+    description: String,
+    icon: ImageVector,
+    modifier: Modifier
+) {
+    val hasAnyAccess = offer.hasAccess
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -209,7 +151,7 @@ fun TemporaryPremiumCard(
                     Text(
                         text = stringResource(
                             Res.string.temp_premium_time_remaining,
-                            formatTimeRemaining(earliestExpiration?.timeRemaining)
+                            formatTimeRemaining(offer.timeRemaining)
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
@@ -220,21 +162,11 @@ fun TemporaryPremiumCard(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedButton(
-                    onClick = {
-                        wasExtensionAtClick = true
-                        onWatchAdClick?.invoke()
-                        analyticsManager.track(
-                            AnalyticsEvent.RewardedAdRequested(
-                                source = source,
-                                isExtension = true
-                            )
-                        )
-                        showRewardedAd = true
-                    },
-                    enabled = !showRewardedAd,
+                    onClick = offer.requestAd,
+                    enabled = !offer.isLoadingAd,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    if (showRewardedAd) {
+                    if (offer.isLoadingAd) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(18.dp),
                             strokeWidth = 2.dp
@@ -257,21 +189,11 @@ fun TemporaryPremiumCard(
             } else {
                 // User doesn't have temporary access - show option to get it
                 Button(
-                    onClick = {
-                        wasExtensionAtClick = false
-                        onWatchAdClick?.invoke()
-                        analyticsManager.track(
-                            AnalyticsEvent.RewardedAdRequested(
-                                source = source,
-                                isExtension = false
-                            )
-                        )
-                        showRewardedAd = true
-                    },
-                    enabled = !showRewardedAd,
+                    onClick = offer.requestAd,
+                    enabled = !offer.isLoadingAd,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    if (showRewardedAd) {
+                    if (offer.isLoadingAd) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(18.dp),
                             strokeWidth = 2.dp
@@ -291,55 +213,6 @@ fun TemporaryPremiumCard(
             }
         }
     }
-
-    // Handle rewarded ad
-    if (showRewardedAd) {
-        RewardedAdHandler(
-            shouldShow = true,
-            onRewardEarned = { rewardAmount, rewardType ->
-                coroutineScope.launch {
-                    val isExtensionSnapshot = wasExtensionAtClick
-                    features.forEach { feature ->
-                        temporaryPremiumAccess.grantTemporaryAccess(feature)
-                        analyticsManager.track(
-                            AnalyticsEvent.TemporaryAccessGranted(
-                                feature = feature.name,
-                                source = source,
-                                isExtension = isExtensionSnapshot
-                            )
-                        )
-                    }
-                    val accessMap = features.associateWith { feature ->
-                        temporaryPremiumAccess.getTemporaryAccessInfo(feature)
-                    }
-                    temporaryAccess = accessMap
-                }
-                adShowing = false
-                showRewardedAd = false
-            },
-            onAdShown = {
-                adShowing = true
-                analyticsManager.track(AnalyticsEvent.RewardedAdShown(source = source))
-                coroutineScope.launch {
-                    temporaryPremiumAccess.incrementAdsShownTotal()
-                }
-                log.i { "✅ Rewarded ad shown for temporary premium access" }
-            },
-            onAdFailed = { error ->
-                analyticsManager.track(
-                    AnalyticsEvent.RewardedAdFailed(source = source, error = error)
-                )
-                log.e { "❌ Failed to show rewarded ad: $error" }
-                adShowing = false
-                showRewardedAd = false
-            },
-            onAdDismissed = {
-                log.i { "Rewarded ad dismissed before reward" }
-                adShowing = false
-                showRewardedAd = false
-            }
-        )
-    }
 }
 
 /**
@@ -347,7 +220,7 @@ fun TemporaryPremiumCard(
  * Examples: "23h 45m", "2h 15m", "45m", "5m"
  */
 @Composable
-private fun formatTimeRemaining(period: DateTimePeriod?): String {
+internal fun formatTimeRemaining(period: DateTimePeriod?): String {
     if (period == null) return stringResource(Res.string.temp_premium_time_none)
 
     val hours = period.hours

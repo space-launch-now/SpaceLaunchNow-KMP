@@ -90,6 +90,13 @@ fun LaunchWeatherSection(
                 }
             },
             onDismiss = { showSheet = false },
+            badge = { WeatherPremiumBadge() },
+            source = {
+                WeatherDetailsGate(
+                    locked = { WeatherSourceText(reading, showAge = false) },
+                    content = { WeatherSourceText(reading, showAge = true) }
+                )
+            },
             details = {
                 WeatherDetailsGate(
                     locked = { WeatherDetailsLocked(reading, system, actions) },

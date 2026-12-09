@@ -49,6 +49,8 @@ sealed interface WeatherExtraFact {
 /** Conversions from the SI values the API sends, and the rules of the weather line. Pure, so unit tested. */
 object WeatherUnits {
     const val RAIN_THRESHOLD_PCT = 30
+    private const val OVERCAST_PCT = 88.0
+    private val FALLING = setOf(WeatherSky.DRIZZLE, WeatherSky.RAIN, WeatherSky.SHOWERS, WeatherSky.SNOW)
     private const val MS_TO_KMH = 3.6
     private const val MS_TO_MPH = 2.2369362920544
 
@@ -74,6 +76,10 @@ object WeatherUnits {
 
     /** Clockwise degrees to turn an up arrow so it points where the wind blows TO. */
     fun arrowRotation(windFromDegrees: Double): Float = (((windFromDegrees + 180.0) % 360.0 + 360.0) % 360.0).toFloat()
+
+    /** Rain or snow under a sky at least seven eighths covered, which is "overcast". */
+    fun addsOvercast(sky: WeatherSky, cloudCoverPct: Double?): Boolean =
+        sky in FALLING && cloudCoverPct != null && cloudCoverPct >= OVERCAST_PCT
 
     /** Rain chance when it is [RAIN_THRESHOLD_PCT] or more, else cloud cover, else nothing. */
     fun extraFact(weather: LaunchWeather): WeatherExtraFact? {

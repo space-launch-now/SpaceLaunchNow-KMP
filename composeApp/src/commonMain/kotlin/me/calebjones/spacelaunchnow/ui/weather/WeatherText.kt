@@ -1,20 +1,13 @@
 package me.calebjones.spacelaunchnow.ui.weather
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.CloudQueue
-import androidx.compose.material.icons.filled.Dehaze
-import androidx.compose.material.icons.filled.Grain
-import androidx.compose.material.icons.filled.NightsStay
-import androidx.compose.material.icons.filled.Thunderstorm
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import kotlinx.datetime.Instant
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
 import me.calebjones.spacelaunchnow.domain.model.WeatherState
@@ -22,6 +15,7 @@ import me.calebjones.spacelaunchnow.domain.weather.CompassPoint
 import me.calebjones.spacelaunchnow.domain.weather.WeatherExtraFact
 import me.calebjones.spacelaunchnow.domain.weather.WeatherSky
 import me.calebjones.spacelaunchnow.domain.weather.WeatherUnits
+import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -58,6 +52,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_rain
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_showers
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_snow
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_thunderstorm
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sky_with_overcast
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_state_forecast
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_state_liftoff
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_state_now
@@ -90,20 +85,30 @@ internal fun WeatherSky.labelRes(): StringResource = when (this) {
     WeatherSky.THUNDERSTORM -> Res.string.weather_sky_thunderstorm
 }
 
-/** The sky icon. [isDay] comes from the API; the app does no sun maths. A clear night shows the moon. */
-internal fun WeatherSky.icon(isDay: Boolean): ImageVector = when (this) {
-    WeatherSky.CLEAR, WeatherSky.MOSTLY_CLEAR -> if (isDay) Icons.Filled.WbSunny else Icons.Filled.NightsStay
-    WeatherSky.PARTLY_CLOUDY -> Icons.Filled.CloudQueue
-    WeatherSky.OVERCAST -> Icons.Filled.Cloud
-    WeatherSky.FOG -> Icons.Filled.Dehaze
-    WeatherSky.DRIZZLE -> Icons.Filled.Grain
-    WeatherSky.RAIN, WeatherSky.SHOWERS -> Icons.Filled.WaterDrop
-    WeatherSky.SNOW -> Icons.Filled.AcUnit
-    WeatherSky.THUNDERSTORM -> Icons.Filled.Thunderstorm
+/** The sky words of the sheet: "Drizzle, overcast" when it rains or snows from a covered sky. */
+@Composable
+internal fun skySummaryText(sky: WeatherSky, cloudCoverPct: Double?): String {
+    val words = stringResource(sky.labelRes())
+    return if (WeatherUnits.addsOvercast(sky, cloudCoverPct)) stringResource(Res.string.weather_sky_with_overcast, words) else words
 }
 
-/** The icon of a reading whose weather code is unknown: cloud cover words are not claimed. */
-internal val UnknownSkyIcon: ImageVector get() = Icons.Filled.CloudQueue
+/** [text] with its last [part] in [style], such as the unit of "8 km/h" in a smaller size. */
+internal fun withPartStyled(text: String, part: String, style: SpanStyle): AnnotatedString = buildAnnotatedString {
+    append(text)
+    val start = text.lastIndexOf(part)
+    if (part.isNotEmpty() && start >= 0) addStyle(style, start, start + part.length)
+}
+
+// A platform may put a no-break space (U+00A0) or a narrow one (U+202F) before AM and PM.
+private val WholeHour12 = Regex("^(\\d{1,2}):00([ \u00A0\u202F]?[AaPp][Mm])$")
+
+/** "1 PM" for a whole hour of a 12 hour clock; every other clock text stays as it is ("13:00", "1:30 PM"). */
+internal fun shortHour(clock: String): String =
+    WholeHour12.find(clock)?.let { it.groupValues[1] + it.groupValues[2] } ?: clock
+
+/** The label of an hour card. The row title names UTC, so the card leaves the suffix out. */
+internal fun hourLabel(time: Instant, useUtc: Boolean): String =
+    shortHour(DateTimeUtil.formatLaunchTime(time, useUtc).removeSuffix(" UTC"))
 
 internal fun CompassPoint.labelRes(): StringResource = when (this) {
     CompassPoint.N -> Res.string.weather_compass_n
@@ -177,6 +182,7 @@ internal fun extraFactText(fact: WeatherExtraFact): String = when (fact) {
 internal class WeatherLineText(
     val stateLabel: String,
     val sky: WeatherSky?,
+    val skyWords: String?,
     val skyAndTemperature: String?,
     val windAndFact: String?,
     val spoken: String
@@ -211,5 +217,5 @@ internal fun rememberWeatherLineText(weather: LaunchWeather, system: Measurement
             listOfNotNull(skyAndTemperature, windAndFact).joinToString(". ")
         )
     }
-    return WeatherLineText(stateLabel, sky, skyAndTemperature, windAndFact, spoken)
+    return WeatherLineText(stateLabel, sky, skyWords, skyAndTemperature, windAndFact, spoken)
 }

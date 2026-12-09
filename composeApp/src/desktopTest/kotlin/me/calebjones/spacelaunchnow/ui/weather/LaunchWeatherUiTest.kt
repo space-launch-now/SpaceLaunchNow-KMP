@@ -121,7 +121,7 @@ class LaunchWeatherUiTest {
     @Test
     fun `the forecast line shows state, sky, temperature, wind, gusts and rain`() = runComposeUiTest {
         setContent { SpaceLaunchNowPreviewTheme { LaunchWeatherLine(previewWeather(), MeasurementSystem.METRIC, {}) } }
-        onNodeWithText("Forecast at liftoff", useUnmergedTree = true).assertIsDisplayed()
+        onNodeWithText("FORECAST AT LIFTOFF", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("Drizzle · 26°C", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("8 km/h ENE, gusts 20 · Rain 92%", useUnmergedTree = true).assertIsDisplayed()
     }
@@ -136,10 +136,10 @@ class LaunchWeatherUiTest {
                 }
             }
         }
-        onNodeWithText("Now at the pad", useUnmergedTree = true).assertIsDisplayed()
+        onNodeWithText("NOW AT THE PAD", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("Clear · 26°C", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("8 km/h ENE, gusts 20 · Clouds 12%", useUnmergedTree = true).assertIsDisplayed()
-        onNodeWithText("Weather at liftoff", useUnmergedTree = true).assertIsDisplayed()
+        onNodeWithText("WEATHER AT LIFTOFF", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("Overcast · 26°C", useUnmergedTree = true).assertIsDisplayed()
     }
 
@@ -176,7 +176,7 @@ class LaunchWeatherUiTest {
                 LaunchWeatherLine(previewWeather(code = null, temperatureC = null), MeasurementSystem.METRIC, {})
             }
         }
-        onNodeWithText("Forecast at liftoff", useUnmergedTree = true).assertIsDisplayed()
+        onNodeWithText("FORECAST AT LIFTOFF", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText("8 km/h ENE, gusts 20 · Rain 92%", useUnmergedTree = true).assertIsDisplayed()
     }
 
@@ -189,6 +189,14 @@ class LaunchWeatherUiTest {
         onNodeWithText("80%", substring = true, useUnmergedTree = true).assertDoesNotExist()
     }
 
+    @Test
+    fun `a whole hour of a 12 hour clock drops its minutes`() {
+        assertEquals("1 PM", shortHour("1:00 PM"))
+        assertEquals("12 AM", shortHour("12:00 AM"))
+        assertEquals("1:30 PM", shortHour("1:30 PM"))
+        assertEquals("13:00", shortHour("13:00"))
+    }
+
     // -- The section on the card: hidden cases and Units ---------------------------------------
 
     @Test
@@ -196,7 +204,7 @@ class LaunchWeatherUiTest {
         val env = newEnv(weather = null)
         setContent { WithEnv(env) { LaunchWeatherSection(ScreenFixtures.launch, onNavigateToPaywall = null) } }
         waitForIdle()
-        onNodeWithText("Forecast at liftoff", useUnmergedTree = true).assertDoesNotExist()
+        onNodeWithText("FORECAST AT LIFTOFF", useUnmergedTree = true).assertDoesNotExist()
         assertEquals(listOf(ScreenFixtures.launch.id), env.weatherRepository.requestedIds)
         assertTrue(env.events.isEmpty())
     }
@@ -234,7 +242,7 @@ class LaunchWeatherUiTest {
     private fun ComposeUiTest.assertTopOfSheetIsFree() {
         // The state, the sky, the temperature, the unit switch and the credit are open to everyone.
         onNodeWithText("Forecast at liftoff").assertIsDisplayed()
-        onNodeWithText("Drizzle").assertIsDisplayed()
+        onNodeWithText("Drizzle, overcast").assertIsDisplayed()
         onAllNodesWithText("26°").onFirst().assertIsDisplayed()
         onNodeWithText("°C").assertIsDisplayed()
         onNodeWithText("°F").assertIsDisplayed()
@@ -248,10 +256,9 @@ class LaunchWeatherUiTest {
         onNodeWithText("Low cloud").assertIsDisplayed()
         onNodeWithText("Mid cloud").assertIsDisplayed()
         onNodeWithText("High cloud").assertIsDisplayed()
-        onNodeWithText("Hour by hour").assertIsDisplayed()
+        onNodeWithText("Hour by hour, local time").assertIsDisplayed()
         onNodeWithText("T-0").assertIsDisplayed()
-        onNodeWithText("Model forecast", substring = true).assertIsDisplayed()
-        onNodeWithText("updated", substring = true).assertIsDisplayed()
+        onNodeWithText("Model forecast · updated", substring = true).assertExists()
         onNodeWithText("Full weather at the pad").assertDoesNotExist()
     }
 
@@ -261,7 +268,8 @@ class LaunchWeatherUiTest {
         onNodeWithText("Watch Ad for 24h Premium Access").assertIsDisplayed()
         // The blurred block is drawn, but a screen reader skips it.
         onNodeWithText("Gusts").assertDoesNotExist()
-        onNodeWithText("Hour by hour").assertDoesNotExist()
+        onNodeWithText("Hour by hour, local time").assertDoesNotExist()
+        onNodeWithText("Model forecast").assertExists()
         onNodeWithText("updated", substring = true).assertDoesNotExist()
     }
 
@@ -310,8 +318,8 @@ class LaunchWeatherUiTest {
         sheetTest(env, SubscriptionType.FREE, unlock24h = true) {
             assertTopOfSheetIsFree()
             assertDetailsShown()
-            onNodeWithText("Time remaining", substring = true).assertIsDisplayed()
-            onNodeWithText("Extend", substring = true).assertIsDisplayed()
+            onNodeWithText("Premium access · 2", substring = true).assertIsDisplayed()
+            onNodeWithText("Extend (+24h)").assertIsDisplayed()
             onNodeWithText("Get Premium").assertDoesNotExist()
         }
     }

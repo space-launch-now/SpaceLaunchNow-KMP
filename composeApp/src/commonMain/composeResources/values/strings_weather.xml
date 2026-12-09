@@ -19,6 +19,9 @@
     <string name="weather_sky_showers">Showers</string>
     <string name="weather_sky_thunderstorm">Thunderstorm</string>
 
+    <!-- Sky words in the details sheet when rain, drizzle or snow falls from a fully covered sky. %1$s is the sky words such as "Drizzle". -->
+    <string name="weather_sky_with_overcast">%1$s, overcast</string>
+
     <!-- Sky words and temperature on one line. %1$s is the sky words such as "Drizzle", %2$s is the temperature such as "26°C". Keep the dot. -->
     <string name="weather_sky_and_temperature">%1$s · %2$s</string>
     <!-- Two parts of the weather line joined: %1$s is the wind text, %2$s is one more fact such as "Rain 92%". Keep the dot. -->
@@ -88,12 +91,14 @@
     <string name="weather_sheet_cloud_high">High cloud</string>
     <!-- Wind or gust speed in a fact tile. %1$d is the speed, %2$s is the unit (km/h or mph). -->
     <string name="weather_sheet_speed">%1$d %2$s</string>
-    <!-- Title of the hour cards row: the weather in the hours around the launch time. -->
-    <string name="weather_sheet_hourly_title">Hour by hour</string>
+    <!-- Title of the hour cards row: the weather in the hours around the launch time, in the time zone of the device. -->
+    <string name="weather_sheet_hourly_title">Hour by hour, local time</string>
+    <!-- Title of the hour cards row when the app shows times in UTC. Keep "UTC". -->
+    <string name="weather_sheet_hourly_title_utc">Hour by hour, UTC</string>
     <!-- Small label on the hour card of the launch time. T-0 is the moment of liftoff. -->
     <string name="weather_sheet_t0">T-0</string>
-    <!-- Small header of the rain chance on an hour card. One word. -->
-    <string name="weather_sheet_rain_short">Rain</string>
+    <!-- Small header at the end of the hour cards row: the last number on each card is the chance of rain in percent. -->
+    <string name="weather_sheet_rain_short">Rain %</string>
     <!-- Footer of the sheet for a model reading, with its age. %1$s is a clock time such as "3:59 AM". -->
     <string name="weather_sheet_source_model_updated">Model forecast · updated %1$s</string>
     <!-- Footer of the sheet for a record kept after liftoff, with the time it was taken. %1$s is a clock time. -->
@@ -119,8 +124,10 @@
     <string name="weather_unlock_body">Wind and gusts, cloud at three heights, and the hour by hour forecast around T-0.</string>
     <!-- Button on the unlock card that opens the paywall. Short. -->
     <string name="weather_unlock_get_premium">Get Premium</string>
-    <!-- Description of the rewarded ad card under the unlock card: watching an ad opens the weather details for a day. -->
-    <string name="weather_unlock_ad_description">Or watch an ad to see the full weather for 24 hours.</string>
+    <!-- Bar in the details sheet during a 24 hour unlock. %1$s is the time left such as "17h 42m". -->
+    <string name="weather_unlock_time_left">Premium access · %1$s left</string>
+    <!-- Button in that bar: watch one more ad to add 24 hours. Short. -->
+    <string name="weather_unlock_extend">Extend (+24h)</string>
 
     <!-- Premium feature name, shown where features are listed. -->
     <string name="premium_feature_title_weather_details">Full weather details</string>
