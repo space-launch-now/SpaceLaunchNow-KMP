@@ -1,0 +1,23 @@
+<!-- Meteocons clear-night (fill), @meteocons/svg-static 0.1.0, MIT, (c) Bas Milius. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <group android:translateX="-16" android:translateY="-16">
+        <path
+            android:pathData="M60.3018 32.582C55.2817 53.6999 73.6001 74.3477 95.3252 72.5146C91.5193 85.7702 79.1986 95.4998 64.5361 95.5C46.8375 95.5 32.5001 81.3444 32.5 63.8984C32.5 47.8688 44.6066 34.6278 60.3018 32.582Z"
+            android:strokeColor="#FF72B9D5"
+            android:strokeWidth="1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="64" android:startY="32" android:endX="64" android:endY="96">
+                    <item android:offset="0" android:color="#FF86C3DB" />
+                    <item android:offset="1" android:color="#FF72B9D5" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

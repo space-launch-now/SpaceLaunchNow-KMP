@@ -99,12 +99,10 @@
     <string name="weather_sheet_t0">T-0</string>
     <!-- Small header at the end of the hour cards row: the last number on each card is the chance of rain in percent. -->
     <string name="weather_sheet_rain_short">Rain %</string>
-    <!-- Footer of the sheet for a model reading, with its age. %1$s is a clock time such as "3:59 AM". -->
-    <string name="weather_sheet_source_model_updated">Model forecast · updated %1$s</string>
+    <!-- Footer of the sheet for a forecast, with the time it was last updated. %1$s is a clock time such as "3:59 AM". -->
+    <string name="weather_sheet_updated">Updated %1$s</string>
     <!-- Footer of the sheet for a record kept after liftoff, with the time it was taken. %1$s is a clock time. -->
     <string name="weather_sheet_source_archive_updated">Record of the weather at liftoff · taken %1$s</string>
-    <!-- Footer of the sheet for a model reading, with no age. -->
-    <string name="weather_sheet_source_model">Model forecast</string>
     <!-- Footer of the sheet for a record kept after liftoff, with no age. -->
     <string name="weather_sheet_source_archive">Record of the weather at liftoff</string>
     <!-- Switch in the sheet that sets the unit system to Celsius and km/h. Short. -->

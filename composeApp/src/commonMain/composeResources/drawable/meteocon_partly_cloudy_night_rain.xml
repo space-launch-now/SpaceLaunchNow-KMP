@@ -1,0 +1,55 @@
+<!-- Meteocons partly-cloudy-night-rain (fill), @meteocons/svg-static 0.1.0, MIT, (c) Bas Milius. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <group android:translateX="-16" android:translateY="-16">
+        <path
+            android:pathData="M35.1152 34.5947C33.3777 43.1625 40.7532 51.2141 49.3135 50.7832C47.6732 55.8338 42.8891 59.4999 37.2178 59.5C30.188 59.5 24.5002 53.8786 24.5 46.959C24.5 40.7451 29.0879 35.5838 35.1152 34.5947Z"
+            android:strokeColor="#FF72B9D5"
+            android:strokeWidth="1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="37" android:startY="34" android:endX="37" android:endY="60">
+                    <item android:offset="0" android:color="#FF86C3DB" />
+                    <item android:offset="1" android:color="#FF72B9D5" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M55.2623 48.4746C60.1227 40.6111 70.2975 37.38 78.8151 40.9434C87.3214 44.5023 92.138 54.0026 89.903 62.9648L89.7418 63.6143L90.4108 63.585C97.4203 63.2791 103.5 68.9917 103.5 76.0283C103.5 82.8395 97.7717 88.4997 90.9772 88.5H37.9537C31.1275 88.5018 25.2029 83.1709 24.5592 76.3604C23.9158 69.5518 28.7369 63.2124 35.443 61.9453L35.9264 61.8535L35.8424 61.3691C35.0256 56.6239 37.1258 51.7168 41.1051 49.0127C45.0951 46.3014 50.4459 46.1537 54.5797 48.6396L55.0026 48.8945L55.2623 48.4746Z"
+            android:strokeColor="#FFE6EFFC"
+            android:strokeWidth="1">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="64.0008" android:startY="39" android:endX="64.0008" android:endY="89">
+                    <item android:offset="0" android:color="#FFF3F7FE" />
+                    <item android:offset="1" android:color="#FFE6EFFC" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:translateX="0" android:translateY="8">
+            <path
+                android:pathData="M52 83V95"
+                android:strokeColor="#FF0A5AD4"
+                android:strokeWidth="4"
+                android:strokeLineCap="round" />
+        </group>
+        <group android:translateX="0" android:translateY="0">
+            <path
+                android:pathData="M64 83V95"
+                android:strokeColor="#FF0A5AD4"
+                android:strokeWidth="4"
+                android:strokeLineCap="round" />
+        </group>
+        <group android:translateX="0" android:translateY="8">
+            <path
+                android:pathData="M76 83V95"
+                android:strokeColor="#FF0A5AD4"
+                android:strokeWidth="4"
+                android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>

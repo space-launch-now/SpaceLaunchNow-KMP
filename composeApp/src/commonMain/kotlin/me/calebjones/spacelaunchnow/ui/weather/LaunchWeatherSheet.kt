@@ -68,10 +68,9 @@ import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_chan
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_rain_short
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_source_archive
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_source_archive_updated
-import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_source_model
-import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_source_model_updated
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_speed
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_t0
+import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_updated
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_unit_celsius
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_unit_fahrenheit
 import spacelaunchnow_kmp.composeapp.generated.resources.weather_sheet_units_a11y
@@ -290,7 +289,7 @@ private fun FactTile(fact: Fact, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -337,10 +336,9 @@ private fun WeatherHours(weather: LaunchWeather, system: MeasurementSystem) {
 @Composable
 private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem, useUtc: Boolean) {
     val scheme = MaterialTheme.colorScheme
-    val iconColors = weatherIconColors().let { if (isT0) it.onContainer(scheme.onPrimaryContainer) else it }
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (isT0) scheme.primaryContainer else scheme.surfaceContainerHigh,
+        color = if (isT0) scheme.primaryContainer else scheme.surfaceVariant.copy(alpha = 0.8f),
         contentColor = if (isT0) scheme.onPrimaryContainer else scheme.onSurface
     ) {
         Column(
@@ -355,8 +353,9 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
             WeatherSkyIcon(
                 sky = WeatherSky.fromCode(hour.weatherCode),
                 isDay = hour.isDay,
-                modifier = Modifier.padding(vertical = 4.dp).size(24.dp),
-                colors = iconColors
+                modifier = Modifier.padding(vertical = 2.dp).size(28.dp),
+                // The T-0 card is a strong blue in both themes, where the colour icons read best.
+                onStrongColor = isT0
             )
             hour.temperatureC?.let { Text(temperatureShortText(it, system), style = MaterialTheme.typography.titleSmall) }
             hour.precipProbabilityPct?.let {
@@ -371,19 +370,22 @@ private fun HourCard(hour: WeatherHour, isT0: Boolean, system: MeasurementSystem
     }
 }
 
-/** Where the reading comes from, and with [showAge] (Premium) when it was taken. */
+/**
+ * The footer beside the credit. A forecast shows only its age, and only with [showAge] (Premium).
+ * A record kept after liftoff names itself, with the time it was taken under [showAge].
+ */
 @Composable
 internal fun WeatherSourceText(weather: LaunchWeather, showAge: Boolean) {
     val useUtc = LocalUseUtc.current
     val text = if (showAge) {
         val time = DateTimeUtil.formatLaunchTime(weather.fetchedAt, useUtc)
         when (weather.source) {
-            WeatherSource.MODEL -> stringResource(Res.string.weather_sheet_source_model_updated, time)
+            WeatherSource.MODEL -> stringResource(Res.string.weather_sheet_updated, time)
             WeatherSource.ARCHIVE -> stringResource(Res.string.weather_sheet_source_archive_updated, time)
         }
     } else {
         when (weather.source) {
-            WeatherSource.MODEL -> stringResource(Res.string.weather_sheet_source_model)
+            WeatherSource.MODEL -> return
             WeatherSource.ARCHIVE -> stringResource(Res.string.weather_sheet_source_archive)
         }
     }
