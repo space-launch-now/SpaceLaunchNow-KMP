@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch window sky strip (Tasks#1821). Length of the launch window, right of the "Launch window" header. %1$d is hours, %2$d is minutes, such as "1 h 20 min". -->
+    <string name="launch_window_length_hours_minutes">%1$d h %2$d min</string>
+    <!-- Length of the launch window in whole hours, such as "2 h". -->
+    <string name="launch_window_length_hours">%1$d h</string>
+    <!-- Length of the launch window in minutes, such as "45 min". -->
+    <string name="launch_window_length_minutes">%1$d min</string>
+    <!-- Right of the header while the window is open: the time left before it closes. %1$s is a length such as "54 min". -->
+    <string name="launch_window_time_left">%1$s left</string>
+    <!-- Open and close times of the window as one range under the strip. %1$s and %2$s are clock times such as "9:00 AM". -->
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <!-- Label under the T-0 tick when T-0 falls inside the window. %1$s is a clock time such as "9:30 AM". Keep "T-0". -->
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <!-- One quiet line where the window would be, when the launch date is known but the window times are not. -->
+    <string name="launch_window_not_announced">Window not announced</string>
+
+    <!-- The light at the pad, first word of the caption under the strip. Sun 6 degrees or more above the horizon. -->
+    <string name="launch_window_phase_daylight">Daylight</string>
+    <!-- The Sun is up but less than 6 degrees above the horizon. -->
+    <string name="launch_window_phase_low_sun">Low sun</string>
+    <!-- The Sun is 0 to 6 degrees below the horizon. -->
+    <string name="launch_window_phase_civil">Civil twilight</string>
+    <!-- The Sun is 6 to 12 degrees below the horizon. -->
+    <string name="launch_window_phase_nautical">Nautical twilight</string>
+    <!-- The Sun is 12 to 18 degrees below the horizon. -->
+    <string name="launch_window_phase_astronomical">Astronomical twilight</string>
+    <!-- The Sun is more than 18 degrees below the horizon. -->
+    <string name="launch_window_phase_night">Night</string>
+    <!-- Caption: the light at T-0 with the Sun up. %1$s is the light such as "Daylight", %2$d is whole degrees such as 21. -->
+    <string name="launch_window_caption_up">%1$s at T-0 · sun %2$d° up</string>
+    <!-- Caption: the light at T-0 with the Sun down (twilight). %1$s is the light such as "Civil twilight", %2$d is whole degrees below the horizon. -->
+    <string name="launch_window_caption_below">%1$s at T-0 · sun %2$d° below</string>
+    <!-- Caption at night. %1$s is "Night", %2$d is whole degrees below the horizon, such as 52. -->
+    <string name="launch_window_caption_night">%1$s · sun %2$d° below</string>
+    <!-- The time of sunrise at the pad. %1$s is a clock time such as "6:56 AM". -->
+    <string name="launch_window_sunrise">Sunrise %1$s</string>
+    <!-- The time of sunset at the pad. %1$s is a clock time such as "4:49 PM". -->
+    <string name="launch_window_sunset">Sunset %1$s</string>
+    <!-- Caption when the sunrise or sunset falls inside the window. %1$s is "Sunset 4:49 PM". -->
+    <string name="launch_window_event_inside">%1$s, inside the window</string>
+    <!-- Caption when the sunrise or sunset comes up to an hour before the window opens. %1$s is "Sunrise 6:12 AM". -->
+    <string name="launch_window_event_before">%1$s, before the window opens</string>
+    <!-- Caption when the sunrise or sunset comes up to an hour after the window closes. %1$s is "Sunset 5:25 PM". -->
+    <string name="launch_window_event_after">%1$s, after the window closes</string>
+
+    <!-- Screen reader label of the whole block. %1$s is the times such as "from 9:00 AM to 10:20 AM", %2$s the length such as "1 hour 20 minutes", %3$s the caption. -->
+    <string name="launch_window_a11y">Launch window %1$s, %2$s. %3$s</string>
+    <!-- Screen reader: the window times. %1$s and %2$s are clock times. -->
+    <string name="launch_window_a11y_range">from %1$s to %2$s</string>
+    <!-- Screen reader: the time of an instantaneous window. %1$s is a clock time. -->
+    <string name="launch_window_a11y_at">at %1$s</string>
+    <!-- Screen reader: a length of hours and minutes joined. %1$s is hours such as "1 hour", %2$s minutes such as "20 minutes". -->
+    <string name="launch_window_a11y_hours_minutes">%1$s %2$s</string>
+    <!-- Screen reader: a length in hours. -->
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <!-- Screen reader: a length in minutes. -->
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+</resources>

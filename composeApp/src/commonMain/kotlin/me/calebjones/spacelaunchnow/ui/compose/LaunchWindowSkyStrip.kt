@@ -1,0 +1,367 @@
+package me.calebjones.spacelaunchnow.ui.compose
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.datetime.Instant
+import me.calebjones.spacelaunchnow.LocalUseUtc
+import me.calebjones.spacelaunchnow.domain.sky.EventPlace
+import me.calebjones.spacelaunchnow.domain.sky.SkyCaption
+import me.calebjones.spacelaunchnow.domain.sky.SkyStrip
+import me.calebjones.spacelaunchnow.domain.sky.SkyStripLayout
+import me.calebjones.spacelaunchnow.domain.sky.SunEventKind
+import me.calebjones.spacelaunchnow.domain.sky.SunPhase
+import me.calebjones.spacelaunchnow.util.DateTimeUtil
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import spacelaunchnow_kmp.composeapp.generated.resources.Res
+import spacelaunchnow_kmp.composeapp.generated.resources.app_compose_launch_window_instantaneous
+import spacelaunchnow_kmp.composeapp.generated.resources.app_compose_launch_window_title
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_at
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_hours
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_hours_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_a11y_range
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_caption_below
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_caption_night
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_caption_up
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_event_after
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_event_before
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_event_inside
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_length_hours
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_length_hours_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_length_minutes
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_not_announced
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_astronomical
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_civil
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_daylight
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_low_sun
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_nautical
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_phase_night
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_range
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_sunrise
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_sunset
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_t0
+import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_time_left
+import kotlin.math.ceil
+import kotlin.time.Clock
+
+/*
+ * The launch window as a sky strip, option E1 (Tasks#1821; KMP Mockups, "E, tidied: four rows, nothing floating").
+ * Four rows on one left edge: the header, the sky strip, the open and close times, and one caption. The strip keeps the
+ * website's sky colours in both themes; every text follows the app theme.
+ */
+
+// Illustration colours from the board, the same in both themes, like the sky itself.
+private val SunMark = Color(0xB3FFECC8)
+private val Outline = Color(0x73030916)
+private val DotSun = Color(0xFFF6C25C)
+private val DotDusk = Color(0xFF5E436A)
+private val DotMoon = Color(0xFFC9D4FF)
+
+private val StripHeight = 28.dp
+private val TickOverhang = 7.dp
+private val BoxOverhang = 4.dp
+
+/**
+ * @param net T-0. A tick marks it only when it falls inside the window and is not the open.
+ * @param latitude the pad's latitude; without it the strip is plain and there is no caption
+ */
+@Composable
+fun LaunchWindowSkyStrip(
+    windowStart: Instant,
+    windowEnd: Instant,
+    net: Instant?,
+    latitude: Double?,
+    longitude: Double?,
+    modifier: Modifier = Modifier
+) {
+    val now by produceState(Clock.System.now().toEpochMilliseconds()) {
+        while (true) {
+            delay(30_000)
+            value = Clock.System.now().toEpochMilliseconds()
+        }
+    }
+    // A new layout each minute is enough for the live tick; the sun maths does not change.
+    val minute = now / 60_000
+    val layout = remember(windowStart, windowEnd, net, latitude, longitude, minute) {
+        SkyStrip.layout(windowStart.toEpochMilliseconds(), windowEnd.toEpochMilliseconds(), net?.toEpochMilliseconds(), now, latitude, longitude)
+    }
+    val useUtc = LocalUseUtc.current
+    val open = DateTimeUtil.formatLaunchTime(windowStart, useUtc)
+    val close = DateTimeUtil.formatLaunchTime(windowEnd, useUtc)
+    val caption = layout.caption?.let { captionText(it, useUtc) }
+    val spoken = stringResource(
+        Res.string.launch_window_a11y,
+        if (layout.instantaneous) stringResource(Res.string.launch_window_a11y_at, open) else stringResource(Res.string.launch_window_a11y_range, open, close),
+        if (layout.instantaneous) stringResource(Res.string.app_compose_launch_window_instantaneous).lowercase() else spokenLength(windowEnd.toEpochMilliseconds() - windowStart.toEpochMilliseconds()),
+        caption?.text ?: ""
+    ).trim()
+
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val ink = MaterialTheme.colorScheme.onSurface
+    Column(modifier = modifier.clearAndSetSemantics { contentDescription = spoken }) {
+        Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.app_compose_launch_window_title), style = HeaderStyle, color = muted)
+            Text(
+                text = when {
+                    layout.msLeft != null -> stringResource(Res.string.launch_window_time_left, lengthText(layout.msLeft))
+                    layout.instantaneous -> stringResource(Res.string.app_compose_launch_window_instantaneous)
+                    else -> lengthText(windowEnd.toEpochMilliseconds() - windowStart.toEpochMilliseconds())
+                },
+                style = HeaderStyle,
+                color = ink
+            )
+        }
+        SkyCanvas(layout, Modifier.padding(top = 10.dp - TickOverhang).fillMaxWidth().height(StripHeight + TickOverhang * 2))
+        val timesStyle = TimesStyle.copy(color = ink)
+        PinnedRow(Modifier.padding(top = 8.dp - TickOverhang)) {
+            when {
+                layout.instantaneous -> Pinned(open, layout.boxStart, Anchor.CENTER, timesStyle)
+                layout.timesMerged -> Pinned(stringResource(Res.string.launch_window_range, open, close), (layout.boxStart + layout.boxEnd) / 2, Anchor.CENTER, timesStyle)
+                else -> {
+                    Pinned(open, layout.boxStart, Anchor.START, timesStyle)
+                    Pinned(close, layout.boxEnd, Anchor.END, timesStyle)
+                }
+            }
+        }
+        layout.t0?.let { t0 ->
+            PinnedRow {
+                Pinned(stringResource(Res.string.launch_window_t0, DateTimeUtil.formatLaunchTime(net!!, useUtc)), t0, Anchor.CENTER, timesStyle.copy(color = MaterialTheme.colorScheme.primary))
+            }
+        }
+        caption?.let { (text, dot) ->
+            Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                CaptionDot(dot)
+                Text(text, style = CaptionStyle, color = muted)
+            }
+        }
+    }
+}
+
+/** The quiet line in place of the strip when the launch date is set but the window is not (option B6). */
+@Composable
+fun LaunchWindowNotAnnounced(modifier: Modifier = Modifier) {
+    Text(stringResource(Res.string.launch_window_not_announced), style = CaptionStyle.copy(fontSize = 13.sp), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+}
+
+private val HeaderStyle = TextStyle(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
+private val TimesStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
+private val CaptionStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
+
+@Composable
+private fun SkyCanvas(layout: SkyStripLayout, modifier: Modifier) {
+    val plain = MaterialTheme.colorScheme.surfaceVariant
+    Canvas(modifier) {
+        val top = TickOverhang.toPx()
+        val h = StripHeight.toPx()
+        val w = size.width
+        val radius = CornerRadius(8.dp.toPx())
+        val strip = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, top, w, top + h, radius)) }
+        clipPath(strip) {
+            if (layout.sky.isEmpty()) {
+                drawRect(plain, Offset(0f, top), Size(w, h))
+            } else {
+                val stops = layout.sky.mapIndexed { i, rgb -> i.toFloat() / (layout.sky.size - 1) to Color(0xFF000000 or rgb.toLong()) }
+                drawRect(Brush.horizontalGradient(*stops.toTypedArray()), Offset(0f, top), Size(w, h))
+            }
+            val dash = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))
+            layout.sunMarks.forEach { f ->
+                drawLine(SunMark, Offset(f * w, top), Offset(f * w, top + h), strokeWidth = 1.dp.toPx(), pathEffect = dash)
+            }
+        }
+        val boxTop = top - BoxOverhang.toPx()
+        val boxBottom = top + h + BoxOverhang.toPx()
+        if (layout.instantaneous) {
+            drawLine(Color.White, Offset(layout.boxStart * w, boxTop), Offset(layout.boxStart * w, boxBottom), strokeWidth = 3.dp.toPx())
+        } else {
+            drawWindowBox(layout.boxStart * w, layout.boxEnd * w, boxTop, boxBottom)
+        }
+        (layout.now ?: layout.t0)?.let { f ->
+            drawLine(Color.White, Offset(f * w, 0f), Offset(f * w, size.height), strokeWidth = 2.dp.toPx())
+        }
+    }
+}
+
+/** The window: a white outlined box with a faint white fill and a thin dark edge, so it reads on day blue and night navy. */
+private fun DrawScope.drawWindowBox(left: Float, right: Float, top: Float, bottom: Float) {
+    val stroke = 2.dp.toPx()
+    val radius = CornerRadius(7.dp.toPx())
+    val half = stroke / 2
+    val boxSize = Size(right - left - stroke, bottom - top - stroke)
+    val origin = Offset(left + half, top + half)
+    drawRoundRect(Color.White.copy(alpha = 0.10f), origin, boxSize, radius)
+    drawRoundRect(Outline, Offset(left - half, top - half), Size(right - left + stroke, bottom - top + stroke), CornerRadius(radius.x + half), style = Stroke(1.dp.toPx()))
+    drawRoundRect(Color.White, origin, boxSize, radius, style = Stroke(stroke))
+}
+
+private enum class Anchor { START, CENTER, END }
+
+private class PinnedLabel(val text: String, val fraction: Float, val anchor: Anchor, val style: TextStyle)
+
+private class PinnedScope {
+    val labels = mutableListOf<PinnedLabel>()
+
+    @Suppress("FunctionName")
+    fun Pinned(text: String, fraction: Float, anchor: Anchor, style: TextStyle) {
+        labels += PinnedLabel(text, fraction, anchor, style)
+    }
+}
+
+/** One row of labels pinned to points on the strip, each kept inside the row. */
+@Composable
+private fun PinnedRow(modifier: Modifier = Modifier, build: @Composable PinnedScope.() -> Unit) {
+    val scope = PinnedScope().apply { build() }
+    Layout(
+        content = { scope.labels.forEach { Text(it.text, style = it.style, maxLines = 1) } },
+        modifier = modifier.fillMaxWidth()
+    ) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
+        val height = placeables.maxOfOrNull { it.height } ?: 0
+        layout(width, height) {
+            placeables.forEachIndexed { i, p ->
+                val label = scope.labels[i]
+                val at = label.fraction * width
+                val x = when (label.anchor) {
+                    Anchor.START -> at
+                    Anchor.CENTER -> at - p.width / 2f
+                    Anchor.END -> at - p.width
+                }
+                p.place(x.toInt().coerceIn(0, (width - p.width).coerceAtLeast(0)), 0)
+            }
+        }
+    }
+}
+
+private enum class Dot { SUN, TWILIGHT, MOON }
+
+@Composable
+private fun CaptionDot(dot: Dot) {
+    Canvas(Modifier.size(8.dp)) {
+        when (dot) {
+            Dot.SUN -> drawCircle(DotSun)
+            Dot.MOON -> drawCircle(DotMoon)
+            Dot.TWILIGHT -> {
+                drawCircle(DotDusk)
+                drawArc(DotSun, startAngle = 90f, sweepAngle = 180f, useCenter = true)
+            }
+        }
+    }
+}
+
+private data class Caption(val text: AnnotatedString, val dot: Dot)
+
+/** The caption, with its first fact in the text colour and weight: "**Daylight** at T-0 · sun 21° up". */
+@Composable
+private fun captionText(caption: SkyCaption, useUtc: Boolean): Caption {
+    val ink = SpanStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Medium)
+    return when (caption) {
+        is SkyCaption.AtT0 -> {
+            val word = stringResource(caption.phase.label())
+            val text = when {
+                caption.phase == SunPhase.NIGHT -> stringResource(Res.string.launch_window_caption_night, word, -caption.elevationDeg)
+                caption.elevationDeg >= 0 -> stringResource(Res.string.launch_window_caption_up, word, caption.elevationDeg)
+                else -> stringResource(Res.string.launch_window_caption_below, word, -caption.elevationDeg)
+            }
+            val dot = when (caption.phase) {
+                SunPhase.DAYLIGHT, SunPhase.LOW_SUN -> Dot.SUN
+                SunPhase.NIGHT -> Dot.MOON
+                else -> Dot.TWILIGHT
+            }
+            Caption(emphasise(text, word, ink), dot)
+        }
+        is SkyCaption.Event -> {
+            val time = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(caption.event.epochMs), useUtc)
+            val event = stringResource(if (caption.event.kind == SunEventKind.SUNRISE) Res.string.launch_window_sunrise else Res.string.launch_window_sunset, time)
+            val text = stringResource(
+                when (caption.where) {
+                    EventPlace.INSIDE -> Res.string.launch_window_event_inside
+                    EventPlace.BEFORE -> Res.string.launch_window_event_before
+                    EventPlace.AFTER -> Res.string.launch_window_event_after
+                },
+                event
+            )
+            Caption(emphasise(text, event, ink), Dot.TWILIGHT)
+        }
+    }
+}
+
+private fun emphasise(text: String, part: String, style: SpanStyle) = buildAnnotatedString {
+    append(text)
+    val start = text.indexOf(part)
+    if (start >= 0) addStyle(style, start, start + part.length)
+}
+
+private fun SunPhase.label(): StringResource = when (this) {
+    SunPhase.DAYLIGHT -> Res.string.launch_window_phase_daylight
+    SunPhase.LOW_SUN -> Res.string.launch_window_phase_low_sun
+    SunPhase.CIVIL_TWILIGHT -> Res.string.launch_window_phase_civil
+    SunPhase.NAUTICAL_TWILIGHT -> Res.string.launch_window_phase_nautical
+    SunPhase.ASTRONOMICAL_TWILIGHT -> Res.string.launch_window_phase_astronomical
+    SunPhase.NIGHT -> Res.string.launch_window_phase_night
+}
+
+/** "1 h 20 min", "2 h", "45 min". The minutes round up, so an open window never reads "0 min left". */
+@Composable
+private fun lengthText(ms: Long): String {
+    val total = ceil(ms / 60_000.0).toInt()
+    val h = total / 60
+    val m = total % 60
+    return when {
+        h > 0 && m > 0 -> stringResource(Res.string.launch_window_length_hours_minutes, h, m)
+        h > 0 -> stringResource(Res.string.launch_window_length_hours, h)
+        else -> stringResource(Res.string.launch_window_length_minutes, m)
+    }
+}
+
+/** "1 hour 20 minutes", for a screen reader. */
+@Composable
+private fun spokenLength(ms: Long): String {
+    val total = ceil(ms / 60_000.0).toInt()
+    val h = total / 60
+    val m = total % 60
+    val hours = pluralStringResource(Res.plurals.launch_window_a11y_hours, h, h)
+    val minutes = pluralStringResource(Res.plurals.launch_window_a11y_minutes, m, m)
+    return when {
+        h > 0 && m > 0 -> stringResource(Res.string.launch_window_a11y_hours_minutes, hours, minutes)
+        h > 0 -> hours
+        else -> minutes
+    }
+}

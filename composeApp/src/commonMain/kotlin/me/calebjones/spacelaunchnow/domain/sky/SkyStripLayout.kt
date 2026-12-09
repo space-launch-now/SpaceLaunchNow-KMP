@@ -1,0 +1,106 @@
+package me.calebjones.spacelaunchnow.domain.sky
+
+/** What the caption under the strip says (option E1, Tasks#1821). */
+sealed interface SkyCaption {
+    /** The light at T-0: "Daylight at T-0 · sun 21° up", "Night · sun 52° below". */
+    data class AtT0(val phase: SunPhase, val elevationDeg: Int) : SkyCaption
+
+    /** A sunrise or sunset inside the window, or within an hour of it. */
+    data class Event(val event: SunEvent, val where: EventPlace) : SkyCaption
+}
+
+enum class EventPlace { INSIDE, BEFORE, AFTER }
+
+/**
+ * Where everything sits on the sky strip, as fractions of its width (0 = left edge, 1 = right edge). Pure, so tested.
+ *
+ * @property sky the sky colours across the strip, left to right, as 0xRRGGBB; empty without pad coordinates
+ * @property sunMarks sunrise and sunset inside the span: the dashed lines
+ * @property t0 the T-0 tick, only when T-0 is inside the window and is not its open
+ * @property now the live tick, only while the window is open; it replaces T-0
+ * @property timesMerged the open and close times read as one range centred under the box
+ */
+data class SkyStripLayout(
+    val spanStartMs: Long,
+    val spanEndMs: Long,
+    val boxStart: Float,
+    val boxEnd: Float,
+    val instantaneous: Boolean,
+    val t0: Float?,
+    val now: Float?,
+    val timesMerged: Boolean,
+    val sky: List<Int>,
+    val sunMarks: List<Float>,
+    val caption: SkyCaption?,
+    /** Milliseconds left in the open window, or null when it is not open. */
+    val msLeft: Long?,
+)
+
+object SkyStrip {
+    const val PAD_MS = 150 * 60_000L
+    const val MIN_SPAN_MS = 6 * 60 * 60_000L
+    const val SKY_SAMPLES = 61
+    private const val MINUTE_MS = 60_000L
+    private const val EVENT_NEAR_MINUTES = 60
+
+    /**
+     * @param netMs T-0; when it is outside the window it is not drawn
+     * @param lat the pad's latitude, or null: no sky, sun marks or caption
+     */
+    fun layout(windowStartMs: Long, windowEndMs: Long, netMs: Long?, nowMs: Long, lat: Double?, lon: Double?): SkyStripLayout {
+        val start = minOf(windowStartMs, windowEndMs)
+        val end = maxOf(windowStartMs, windowEndMs)
+        val length = end - start
+        // The window plus 2.5 h either side, and at least 6 h, centred on the window.
+        val span = maxOf(length + 2 * PAD_MS, MIN_SPAN_MS)
+        val spanStart = start + length / 2 - span / 2
+        val spanEnd = spanStart + span
+        fun at(ms: Long) = ((ms - spanStart).toDouble() / span).toFloat().coerceIn(0f, 1f)
+
+        val instantaneous = length < MINUTE_MS
+        val isOpen = !instantaneous && nowMs in start until end
+        val t0 = netMs?.takeIf { !isOpen && !instantaneous && it - start >= MINUTE_MS && it <= end }?.let(::at)
+        val boxStart = at(start)
+        val boxEnd = at(end)
+
+        val hasSun = lat != null && lon != null
+        val sky = if (hasSun) {
+            (0 until SKY_SAMPLES).map { i -> SkyRamp.rgb(Sun.elevation(spanStart + span * i / (SKY_SAMPLES - 1), lat!!, lon!!)) }
+        } else emptyList()
+        val events = if (hasSun) Sun.events(spanStart, spanEnd, lat!!, lon!!) else emptyList()
+        val caption = if (hasSun) caption(start, end, netMs ?: start, events, lat!!, lon!!) else null
+
+        return SkyStripLayout(
+            spanStartMs = spanStart,
+            spanEndMs = spanEnd,
+            boxStart = boxStart,
+            boxEnd = boxEnd,
+            instantaneous = instantaneous,
+            t0 = t0,
+            now = if (isOpen) at(nowMs) else null,
+            // Under a third of the strip, two labels would collide: one range, centred.
+            timesMerged = boxEnd - boxStart < 1f / 3f,
+            sky = sky,
+            sunMarks = events.map { at(it.epochMs) },
+            caption = caption,
+            msLeft = if (isOpen) end - nowMs else null,
+        )
+    }
+
+    /** A sunrise or sunset is said only when it matters: inside the window or within an hour of it. */
+    private fun caption(start: Long, end: Long, t0: Long, events: List<SunEvent>, lat: Double, lon: Double): SkyCaption {
+        val near = events
+            .filter { it.epochMs >= start - EVENT_NEAR_MINUTES * MINUTE_MS && it.epochMs <= end + EVENT_NEAR_MINUTES * MINUTE_MS }
+            .minByOrNull { if (it.epochMs in start..end) 0L else minOf(kotlin.math.abs(it.epochMs - start), kotlin.math.abs(it.epochMs - end)) }
+        if (near != null) {
+            val where = when {
+                near.epochMs < start -> EventPlace.BEFORE
+                near.epochMs > end -> EventPlace.AFTER
+                else -> EventPlace.INSIDE
+            }
+            return SkyCaption.Event(near, where)
+        }
+        val elevation = Sun.elevation(t0, lat, lon)
+        return SkyCaption.AtT0(Sun.phase(elevation), Sun.wholeDegrees(elevation))
+    }
+}

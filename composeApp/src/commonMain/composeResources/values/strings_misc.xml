@@ -46,10 +46,10 @@
     <string name="app_compose_launch_card_header_agency_logo_description">Agency Logo</string>
     <!-- Content description of the agency logo placeholder on a launch card header. Read by screen readers. -->
     <string name="app_compose_launch_card_header_agency_placeholder_description">Agency placeholder</string>
-    <!-- Value under the duration label when the launch window has zero length. One word. -->
+    <!-- Right of the launch window header when the window has zero length. One word. -->
     <string name="app_compose_launch_window_instantaneous">Instantaneous</string>
-    <!-- Small bold title above the launch window timeline. One line. -->
-    <string name="app_compose_launch_window_title">Launch Window</string>
+    <!-- Header left of the launch window sky strip. One line. -->
+    <string name="app_compose_launch_window_title">Launch window</string>
     <!-- Content description of the pulsing live badge. Read by screen readers. -->
     <string name="app_compose_live_indicator_description">Live broadcast indicator</string>
     <!-- Default message in the video error box. One or two lines, bold. -->

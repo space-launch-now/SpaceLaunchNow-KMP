@@ -38,7 +38,8 @@ import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.ui.components.InfoTile
 import me.calebjones.spacelaunchnow.ui.compose.LaunchCountdown
-import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowIndicator
+import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowNotAnnounced
+import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowSkyStrip
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import me.calebjones.spacelaunchnow.util.resolve
 import me.calebjones.spacelaunchnow.util.DateTimeUtil.formatLaunchTime
@@ -63,7 +64,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_landing_a
  * of the left column on tablet layouts. It includes:
  * - Launch countdown timer
  * - Launch date and time
- * - Launch window indicator
+ * - Launch window as a sky strip, with the light at the pad
  * - Weather probability (if available)
  * - Mission and location quick info tiles
  * - Precision info dialog trigger
@@ -161,19 +162,22 @@ fun CombinedLaunchOverviewCard(launch: Launch) {
                                 }
                                 val windowAllowed = launch.netPrecision?.id in 0..4
 
-                                // Window indicator (if window exists) - now inside the same surface
-                                if (launch.windowStart != null && launch.windowEnd != null && windowAllowed) {
-                                    LaunchWindowIndicator(
-                                        launchTime = launch.net ?: launch.windowStart,
-                                        windowStart = launch.windowStart,
-                                        windowEnd = launch.windowEnd,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(bottom = 16.dp)
-                                    )
-                                } else {
-                                    // Add some bottom padding when there's no window indicator
-                                    Spacer(modifier = Modifier.height(0.dp))
+                                // Launch window as a sky strip (Tasks#1821), only when the date is set to the hour or finer
+                                if (windowAllowed) {
+                                    if (launch.windowStart != null && launch.windowEnd != null) {
+                                        LaunchWindowSkyStrip(
+                                            windowStart = launch.windowStart,
+                                            windowEnd = launch.windowEnd,
+                                            net = launch.net,
+                                            latitude = launch.pad?.latitude,
+                                            longitude = launch.pad?.longitude,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                                        )
+                                    } else {
+                                        LaunchWindowNotAnnounced(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
+                                    }
                                 }
                             }
 
