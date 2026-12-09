@@ -49,8 +49,9 @@ data class SkyStripLayout(
  *
  * @property sky the sky colours across the strip, left to right, as 0xRRGGBB
  * @property sunMarks sunrise and sunset inside the span, as fractions: the dashed lines
+ * @property night how dark the sky is at each sky sample, 0 (sun 6° below or higher) to 1 (18° below): the stars' strength
  */
-data class SkyStripSun(val sky: List<Int>, val sunMarks: List<Float>, val caption: SkyCaption)
+data class SkyStripSun(val sky: List<Int>, val sunMarks: List<Float>, val caption: SkyCaption, val night: List<Float>)
 
 object SkyStrip {
     const val PAD_MS = 150 * 60_000L
@@ -107,11 +108,14 @@ object SkyStrip {
         val start = minOf(windowStartMs, windowEndMs)
         val end = maxOf(windowStartMs, windowEndMs)
         val (spanStart, spanEnd) = span(start, end)
-        val sky = (0 until SKY_SAMPLES).map { i ->
-            SkyRamp.rgb(Sun.elevation(spanStart + (spanEnd - spanStart) * i / (SKY_SAMPLES - 1), lat, lon))
-        }
+        val elevations = (0 until SKY_SAMPLES).map { i -> Sun.elevation(spanStart + (spanEnd - spanStart) * i / (SKY_SAMPLES - 1), lat, lon) }
         val events = Sun.events(spanStart, spanEnd, lat, lon)
-        return SkyStripSun(sky, events.map { fraction(it.epochMs, spanStart, spanEnd) }, caption(start, end, netMs ?: start, events, lat, lon))
+        return SkyStripSun(
+            sky = elevations.map(SkyRamp::rgb),
+            sunMarks = events.map { fraction(it.epochMs, spanStart, spanEnd) },
+            caption = caption(start, end, netMs ?: start, events, lat, lon),
+            night = elevations.map(::nightness),
+        )
     }
 
     /**
@@ -138,6 +142,9 @@ object SkyStrip {
         }
         return out
     }
+
+    /** 0 with the sun 6° below the horizon or higher, rising to 1 at 18° below (astronomical night). */
+    fun nightness(elevationDeg: Double): Float = ((-6 - elevationDeg) / 12).toFloat().coerceIn(0f, 1f)
 
     /** A sunrise or sunset is said only when it matters: inside the window or within an hour of it. */
     private fun caption(start: Long, end: Long, t0: Long, events: List<SunEvent>, lat: Double, lon: Double): SkyCaption {

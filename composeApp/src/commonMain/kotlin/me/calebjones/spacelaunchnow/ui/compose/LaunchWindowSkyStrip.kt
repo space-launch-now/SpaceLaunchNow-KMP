@@ -82,6 +82,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_sunset
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_t0
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_window_time_left
 import kotlin.math.ceil
+import kotlin.random.Random
 import kotlin.time.Clock
 
 /*
@@ -223,6 +224,7 @@ private fun SkyCanvas(layout: SkyStripLayout, sun: SkyStripSun?, modifier: Modif
             } else {
                 val stops = sun.sky.mapIndexed { i, rgb -> i.toFloat() / (sun.sky.size - 1) to Color(0xFF000000 or rgb.toLong()) }
                 drawRect(Brush.horizontalGradient(*stops.toTypedArray()), Offset(0f, top), Size(w, h))
+                drawStars(sun.night, top, h)
             }
             val dash = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))
             sun?.sunMarks?.forEach { f ->
@@ -243,6 +245,29 @@ private fun SkyCanvas(layout: SkyStripLayout, sun: SkyStripSun?, modifier: Modif
         }
     }
 }
+
+/**
+ * Faint stars where the sky is dark: fixed places from a fixed seed, so they do not move when the window does, and each
+ * one only as bright as the night at its place ([night] is 0 to 1 across the strip).
+ */
+private fun DrawScope.drawStars(night: List<Float>, top: Float, h: Float) {
+    if (night.none { it > 0f }) return
+    val w = size.width
+    val random = Random(STAR_SEED)
+    val count = (w / 7.dp.toPx()).toInt()
+    repeat(count) {
+        val f = random.nextFloat()
+        val y = top + h * (0.12f + 0.76f * random.nextFloat())
+        val radius = (0.4f + 0.4f * random.nextFloat()).dp.toPx()
+        val brightness = 0.12f + 0.23f * random.nextFloat()
+        val at = f * (night.size - 1)
+        val i = at.toInt().coerceAtMost(night.size - 2)
+        val dark = night[i] + (night[i + 1] - night[i]) * (at - i)
+        if (dark > 0f) drawCircle(Color.White.copy(alpha = brightness * dark), radius, Offset(f * w, y))
+    }
+}
+
+private const val STAR_SEED = 1821
 
 /** The window: a white outlined box with a faint white fill and a thin dark edge, so it reads on day blue and night navy. */
 private fun DrawScope.drawWindowBox(left: Float, right: Float, top: Float, bottom: Float) {

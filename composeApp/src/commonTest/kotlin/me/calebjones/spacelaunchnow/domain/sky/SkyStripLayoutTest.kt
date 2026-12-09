@@ -131,4 +131,14 @@ class SkyStripLayoutTest {
         val marks = SkyStrip.hourMarks(l.spanStartMs, l.spanEndMs, TimeZone.UTC)
         assertTrue(marks.zipWithNext().all { (a, b) -> b.first - a.first == 3 * hour })
     }
+
+    @Test
+    fun starsFadeInFromTwilightToNight() {
+        assertEquals(0f, SkyStrip.nightness(10.0))
+        assertEquals(0f, SkyStrip.nightness(-6.0))
+        assertEquals(0.5f, SkyStrip.nightness(-12.0), 0.0001f)
+        assertEquals(1f, SkyStrip.nightness(-40.0))
+        val t = ms("2026-11-30T05:00:00Z")
+        assertTrue(SkyStrip.sun(t, t, t, lat, lon).night.all { it == 1f })
+    }
 }
