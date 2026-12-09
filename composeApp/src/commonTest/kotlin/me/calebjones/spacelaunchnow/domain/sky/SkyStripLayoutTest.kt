@@ -22,7 +22,7 @@ class SkyStripLayoutTest {
     @Test
     fun shortWindowSpansSixHoursCentredOnTheWindow() {
         val open = ms("2026-11-29T15:00:00Z")
-        val l = SkyStrip.layout(open, open + 30 * min, open, longAgo, lat, lon)
+        val l = SkyStrip.layout(open, open + 30 * min, open, longAgo)
         assertEquals(6 * hour, l.spanEndMs - l.spanStartMs)
         assertEquals((l.boxStart + l.boxEnd) / 2, 0.5f, 0.0001f)
     }
@@ -30,14 +30,14 @@ class SkyStripLayoutTest {
     @Test
     fun anEightyMinuteWindowAddsTwoAndAHalfHoursEitherSide() {
         val open = ms("2026-11-29T15:00:00Z")
-        val l = SkyStrip.layout(open, open + 80 * min, open, longAgo, lat, lon)
+        val l = SkyStrip.layout(open, open + 80 * min, open, longAgo)
         assertEquals(6 * hour + 20 * min, l.spanEndMs - l.spanStartMs)
     }
 
     @Test
     fun longWindowAddsTwoAndAHalfHoursEitherSide() {
         val open = ms("2026-11-29T15:00:00Z")
-        val l = SkyStrip.layout(open, open + 4 * hour, open, longAgo, lat, lon)
+        val l = SkyStrip.layout(open, open + 4 * hour, open, longAgo)
         assertEquals(9 * hour, l.spanEndMs - l.spanStartMs)
         assertEquals(2.5f / 9f, l.boxStart, 0.0001f)
     }
@@ -45,24 +45,24 @@ class SkyStripLayoutTest {
     @Test
     fun timesMergeUnderAThirdAndSplitAbove() {
         val open = ms("2026-11-29T15:00:00Z")
-        assertTrue(SkyStrip.layout(open, open + 80 * min, open, longAgo, lat, lon).timesMerged)
-        assertFalse(SkyStrip.layout(open, open + 4 * hour, open, longAgo, lat, lon).timesMerged)
+        assertTrue(SkyStrip.layout(open, open + 80 * min, open, longAgo).timesMerged)
+        assertFalse(SkyStrip.layout(open, open + 4 * hour, open, longAgo).timesMerged)
     }
 
     @Test
     fun t0TickOnlyWhenT0IsInsideTheWindowAndNotItsOpen() {
         val open = ms("2026-11-29T15:00:00Z")
         val close = open + 80 * min
-        assertNull(SkyStrip.layout(open, close, open, longAgo, lat, lon).t0)
-        assertNotNull(SkyStrip.layout(open, close, open + 30 * min, longAgo, lat, lon).t0)
-        assertNull(SkyStrip.layout(open, close, close + hour, longAgo, lat, lon).t0)
-        assertNull(SkyStrip.layout(open, open, open, longAgo, lat, lon).t0)
+        assertNull(SkyStrip.layout(open, close, open, longAgo).t0)
+        assertNotNull(SkyStrip.layout(open, close, open + 30 * min, longAgo).t0)
+        assertNull(SkyStrip.layout(open, close, close + hour, longAgo).t0)
+        assertNull(SkyStrip.layout(open, open, open, longAgo).t0)
     }
 
     @Test
     fun anOpenWindowShowsNowAndTimeLeftInsteadOfT0() {
         val open = ms("2026-11-29T15:00:00Z")
-        val l = SkyStrip.layout(open, open + 80 * min, open + 30 * min, open + 26 * min, lat, lon)
+        val l = SkyStrip.layout(open, open + 80 * min, open + 30 * min, open + 26 * min)
         assertNull(l.t0)
         assertNotNull(l.now)
         assertEquals(54 * min, l.msLeft)
@@ -71,7 +71,7 @@ class SkyStripLayoutTest {
     @Test
     fun instantaneousWindowIsOneLine() {
         val t = ms("2026-11-30T03:00:00Z")
-        val l = SkyStrip.layout(t, t, t, t, lat, lon)
+        val l = SkyStrip.layout(t, t, t, t)
         assertTrue(l.instantaneous)
         assertEquals(l.boxStart, l.boxEnd)
         assertNull(l.now)
@@ -80,7 +80,7 @@ class SkyStripLayoutTest {
     @Test
     fun captionNamesASunsetInsideTheWindow() {
         val open = ms("2026-11-29T22:00:00Z")
-        val caption = SkyStrip.layout(open, open + hour, open, longAgo, lat, lon).caption
+        val caption = SkyStrip.sun(open, open + hour, open, lat, lon).caption
         assertIs<SkyCaption.Event>(caption)
         assertEquals(SunEventKind.SUNSET, caption.event.kind)
         assertEquals(EventPlace.INSIDE, caption.where)
@@ -88,28 +88,28 @@ class SkyStripLayoutTest {
 
     @Test
     fun captionGivesTheLightAtT0WhenNoSunEventIsNear() {
-        val day = SkyStrip.layout(ms("2026-11-29T15:00:00Z"), ms("2026-11-29T16:20:00Z"), null, longAgo, lat, lon).caption
+        val day = SkyStrip.sun(ms("2026-11-29T15:00:00Z"), ms("2026-11-29T16:20:00Z"), null, lat, lon).caption
         assertEquals(SkyCaption.AtT0(SunPhase.DAYLIGHT, 31), day)
-        val night = SkyStrip.layout(ms("2026-11-30T05:00:00Z"), ms("2026-11-30T05:00:00Z"), null, longAgo, lat, lon).caption
+        val night = SkyStrip.sun(ms("2026-11-30T05:00:00Z"), ms("2026-11-30T05:00:00Z"), null, lat, lon).caption
         assertIs<SkyCaption.AtT0>(night)
         assertEquals(SunPhase.NIGHT, night.phase)
         assertTrue(night.elevationDeg < -18)
     }
 
     @Test
-    fun noCoordinatesMeansNoSky() {
+    fun aCloseBeforeTheOpenIsPutInOrder() {
         val open = ms("2026-11-29T15:00:00Z")
-        val l = SkyStrip.layout(open, open + hour, open, longAgo, null, null)
-        assertTrue(l.sky.isEmpty())
-        assertTrue(l.sunMarks.isEmpty())
-        assertNull(l.caption)
+        val l = SkyStrip.layout(open + hour, open, null, longAgo)
+        assertEquals(open, l.windowStartMs)
+        assertEquals(hour, l.lengthMs)
+        assertTrue(l.boxStart < l.boxEnd)
     }
 
     @Test
     fun sunMarksSitWhereTheSunCrossesTheHorizon() {
         val open = ms("2026-11-29T12:00:00Z")
-        val l = SkyStrip.layout(open, open + hour, open, longAgo, lat, lon)
-        assertEquals(1, l.sunMarks.size)
-        assertTrue(l.sunMarks[0] < l.boxStart)
+        val marks = SkyStrip.sun(open, open + hour, open, lat, lon).sunMarks
+        assertEquals(1, marks.size)
+        assertTrue(marks[0] < SkyStrip.layout(open, open + hour, open, longAgo).boxStart)
     }
 }

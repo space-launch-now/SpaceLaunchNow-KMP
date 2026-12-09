@@ -1,7 +1,6 @@
 package me.calebjones.spacelaunchnow.domain.sky
 
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.asin
 import kotlin.math.cos
@@ -100,9 +99,6 @@ object Sun {
         }
         return out
     }
-
-    /** True when the two times are at most [minutes] apart. */
-    internal fun near(a: Long, b: Long, minutes: Int) = abs(a - b) <= minutes * MINUTE_MS
 }
 
 /**

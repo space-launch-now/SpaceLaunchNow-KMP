@@ -43,6 +43,7 @@ import me.calebjones.spacelaunchnow.domain.sky.EventPlace
 import me.calebjones.spacelaunchnow.domain.sky.SkyCaption
 import me.calebjones.spacelaunchnow.domain.sky.SkyStrip
 import me.calebjones.spacelaunchnow.domain.sky.SkyStripLayout
+import me.calebjones.spacelaunchnow.domain.sky.SkyStripSun
 import me.calebjones.spacelaunchnow.domain.sky.SunEventKind
 import me.calebjones.spacelaunchnow.domain.sky.SunPhase
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
@@ -118,19 +119,24 @@ fun LaunchWindowSkyStrip(
             value = Clock.System.now().toEpochMilliseconds()
         }
     }
-    // A new layout each minute is enough for the live tick; the sun maths does not change.
+    // The live tick needs a new layout each minute; the sun maths changes only with the window and the pad.
     val minute = now / 60_000
-    val layout = remember(windowStart, windowEnd, net, latitude, longitude, minute) {
-        SkyStrip.layout(windowStart.toEpochMilliseconds(), windowEnd.toEpochMilliseconds(), net?.toEpochMilliseconds(), now, latitude, longitude)
+    val layout = remember(windowStart, windowEnd, net, minute) {
+        SkyStrip.layout(windowStart.toEpochMilliseconds(), windowEnd.toEpochMilliseconds(), net?.toEpochMilliseconds(), now)
+    }
+    val sun = remember(windowStart, windowEnd, net, latitude, longitude) {
+        if (latitude == null || longitude == null) null
+        else SkyStrip.sun(windowStart.toEpochMilliseconds(), windowEnd.toEpochMilliseconds(), net?.toEpochMilliseconds(), latitude, longitude)
     }
     val useUtc = LocalUseUtc.current
-    val open = DateTimeUtil.formatLaunchTime(windowStart, useUtc)
-    val close = DateTimeUtil.formatLaunchTime(windowEnd, useUtc)
-    val caption = layout.caption?.let { captionText(it, useUtc) }
+    // From the layout, which puts the window in order.
+    val open = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(layout.windowStartMs), useUtc)
+    val close = DateTimeUtil.formatLaunchTime(Instant.fromEpochMilliseconds(layout.windowEndMs), useUtc)
+    val caption = sun?.let { captionText(it.caption, useUtc) }
     val spoken = stringResource(
         Res.string.launch_window_a11y,
         if (layout.instantaneous) stringResource(Res.string.launch_window_a11y_at, open) else stringResource(Res.string.launch_window_a11y_range, open, close),
-        if (layout.instantaneous) stringResource(Res.string.app_compose_launch_window_instantaneous).lowercase() else spokenLength(windowEnd.toEpochMilliseconds() - windowStart.toEpochMilliseconds()),
+        if (layout.instantaneous) stringResource(Res.string.app_compose_launch_window_instantaneous).lowercase() else spokenLength(layout.lengthMs),
         caption?.text ?: ""
     ).trim()
 
@@ -143,13 +149,13 @@ fun LaunchWindowSkyStrip(
                 text = when {
                     layout.msLeft != null -> stringResource(Res.string.launch_window_time_left, lengthText(layout.msLeft))
                     layout.instantaneous -> stringResource(Res.string.app_compose_launch_window_instantaneous)
-                    else -> lengthText(windowEnd.toEpochMilliseconds() - windowStart.toEpochMilliseconds())
+                    else -> lengthText(layout.lengthMs)
                 },
                 style = HeaderStyle,
                 color = ink
             )
         }
-        SkyCanvas(layout, Modifier.padding(top = 10.dp - TickOverhang).fillMaxWidth().height(StripHeight + TickOverhang * 2))
+        SkyCanvas(layout, sun, Modifier.padding(top = 10.dp - TickOverhang).fillMaxWidth().height(StripHeight + TickOverhang * 2))
         val timesStyle = TimesStyle.copy(color = ink)
         PinnedRow(Modifier.padding(top = 8.dp - TickOverhang)) {
             when {
@@ -186,7 +192,7 @@ private val TimesStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWei
 private val CaptionStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
 
 @Composable
-private fun SkyCanvas(layout: SkyStripLayout, modifier: Modifier) {
+private fun SkyCanvas(layout: SkyStripLayout, sun: SkyStripSun?, modifier: Modifier) {
     val plain = MaterialTheme.colorScheme.surfaceVariant
     Canvas(modifier) {
         val top = TickOverhang.toPx()
@@ -195,21 +201,23 @@ private fun SkyCanvas(layout: SkyStripLayout, modifier: Modifier) {
         val radius = CornerRadius(8.dp.toPx())
         val strip = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, top, w, top + h, radius)) }
         clipPath(strip) {
-            if (layout.sky.isEmpty()) {
+            if (sun == null) {
                 drawRect(plain, Offset(0f, top), Size(w, h))
             } else {
-                val stops = layout.sky.mapIndexed { i, rgb -> i.toFloat() / (layout.sky.size - 1) to Color(0xFF000000 or rgb.toLong()) }
+                val stops = sun.sky.mapIndexed { i, rgb -> i.toFloat() / (sun.sky.size - 1) to Color(0xFF000000 or rgb.toLong()) }
                 drawRect(Brush.horizontalGradient(*stops.toTypedArray()), Offset(0f, top), Size(w, h))
             }
             val dash = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))
-            layout.sunMarks.forEach { f ->
+            sun?.sunMarks?.forEach { f ->
                 drawLine(SunMark, Offset(f * w, top), Offset(f * w, top + h), strokeWidth = 1.dp.toPx(), pathEffect = dash)
             }
         }
         val boxTop = top - BoxOverhang.toPx()
         val boxBottom = top + h + BoxOverhang.toPx()
-        if (layout.instantaneous) {
-            drawLine(Color.White, Offset(layout.boxStart * w, boxTop), Offset(layout.boxStart * w, boxBottom), strokeWidth = 3.dp.toPx())
+        // A window too short to hold a box (a minute or two in a 6 h strip) draws as the one line.
+        val tooNarrow = (layout.boxEnd - layout.boxStart) * w < 4 * 2.dp.toPx()
+        if (layout.instantaneous || tooNarrow) {
+            drawLine(Color.White, Offset((layout.boxStart + layout.boxEnd) / 2 * w, boxTop), Offset((layout.boxStart + layout.boxEnd) / 2 * w, boxBottom), strokeWidth = 3.dp.toPx())
         } else {
             drawWindowBox(layout.boxStart * w, layout.boxEnd * w, boxTop, boxBottom)
         }
@@ -338,12 +346,16 @@ private fun SunPhase.label(): StringResource = when (this) {
     SunPhase.NIGHT -> Res.string.launch_window_phase_night
 }
 
-/** "1 h 20 min", "2 h", "45 min". The minutes round up, so an open window never reads "0 min left". */
+/** Whole hours and minutes, the minutes rounded up so an open window never reads "0 min left". */
+private fun hoursAndMinutes(ms: Long): Pair<Int, Int> {
+    val total = ceil(ms.coerceAtLeast(0) / 60_000.0).toInt()
+    return total / 60 to total % 60
+}
+
+/** "1 h 20 min", "2 h", "45 min". */
 @Composable
 private fun lengthText(ms: Long): String {
-    val total = ceil(ms / 60_000.0).toInt()
-    val h = total / 60
-    val m = total % 60
+    val (h, m) = hoursAndMinutes(ms)
     return when {
         h > 0 && m > 0 -> stringResource(Res.string.launch_window_length_hours_minutes, h, m)
         h > 0 -> stringResource(Res.string.launch_window_length_hours, h)
@@ -354,9 +366,7 @@ private fun lengthText(ms: Long): String {
 /** "1 hour 20 minutes", for a screen reader. */
 @Composable
 private fun spokenLength(ms: Long): String {
-    val total = ceil(ms / 60_000.0).toInt()
-    val h = total / 60
-    val m = total % 60
+    val (h, m) = hoursAndMinutes(ms)
     val hours = pluralStringResource(Res.plurals.launch_window_a11y_hours, h, h)
     val minutes = pluralStringResource(Res.plurals.launch_window_a11y_minutes, m, m)
     return when {

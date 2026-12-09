@@ -42,6 +42,7 @@ import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowNotAnnounced
 import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowSkyStrip
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
 import me.calebjones.spacelaunchnow.util.resolve
+import kotlin.time.Clock
 import me.calebjones.spacelaunchnow.util.DateTimeUtil.formatLaunchTime
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -175,7 +176,8 @@ fun CombinedLaunchOverviewCard(launch: Launch) {
                                                 .fillMaxWidth()
                                                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                                         )
-                                    } else {
+                                    } else if (launch.net?.let { it > Clock.System.now() } == true) {
+                                        // Only for a launch still to come; a past launch with no window shows nothing.
                                         LaunchWindowNotAnnounced(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                                     }
                                 }
