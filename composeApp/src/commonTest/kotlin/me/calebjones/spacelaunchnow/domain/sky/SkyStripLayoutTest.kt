@@ -8,6 +8,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
 
 class SkyStripLayoutTest {
     private val min = 60_000L
@@ -111,5 +112,23 @@ class SkyStripLayoutTest {
         val marks = SkyStrip.sun(open, open + hour, open, lat, lon).sunMarks
         assertEquals(1, marks.size)
         assertTrue(marks[0] < SkyStrip.layout(open, open + hour, open, longAgo).boxStart)
+    }
+
+    @Test
+    fun hourMarksFallOnWholeEvenHoursInsideTheStrip() {
+        val open = ms("2026-11-29T15:00:00Z")
+        val l = SkyStrip.layout(open, open + 80 * min, open, longAgo)
+        val marks = SkyStrip.hourMarks(l.spanStartMs, l.spanEndMs, TimeZone.of("America/New_York"))
+        // Span 7:20 AM to 1:40 PM Eastern: 8, 10 and 12, every 2 h.
+        assertEquals(listOf("2026-11-29T13:00:00Z", "2026-11-29T15:00:00Z", "2026-11-29T17:00:00Z").map(::ms), marks.map { it.first })
+        assertTrue(marks.all { it.second in 0.04f..0.96f })
+    }
+
+    @Test
+    fun longStripsSpaceTheHoursWider() {
+        val open = ms("2026-11-29T12:00:00Z")
+        val l = SkyStrip.layout(open, open + 6 * hour, open, longAgo)
+        val marks = SkyStrip.hourMarks(l.spanStartMs, l.spanEndMs, TimeZone.UTC)
+        assertTrue(marks.zipWithNext().all { (a, b) -> b.first - a.first == 3 * hour })
     }
 }

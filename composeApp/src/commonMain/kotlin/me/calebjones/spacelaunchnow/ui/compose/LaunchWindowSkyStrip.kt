@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.sky.EventPlace
 import me.calebjones.spacelaunchnow.domain.sky.SkyCaption
@@ -157,7 +158,12 @@ fun LaunchWindowSkyStrip(
         }
         SkyCanvas(layout, sun, Modifier.padding(top = 10.dp - TickOverhang).fillMaxWidth().height(StripHeight + TickOverhang * 2))
         val timesStyle = TimesStyle.copy(color = ink)
+        val zone = if (useUtc) TimeZone.UTC else TimeZone.currentSystemDefault()
+        val hours = remember(layout.spanStartMs, layout.spanEndMs, zone) { SkyStrip.hourMarks(layout.spanStartMs, layout.spanEndMs, zone) }
+        val hourStyle = HourStyle.copy(color = muted)
         PinnedRow(Modifier.padding(top = 8.dp - TickOverhang)) {
+            // The hour labels give the strip a scale; the window times win where they meet.
+            hours.forEach { (ms, f) -> Pinned(hourLabel(Instant.fromEpochMilliseconds(ms), useUtc), f, Anchor.CENTER, hourStyle, optional = true) }
             when {
                 layout.instantaneous -> Pinned(open, layout.boxStart, Anchor.CENTER, timesStyle)
                 layout.timesMerged -> Pinned(stringResource(Res.string.launch_window_range, open, close), (layout.boxStart + layout.boxEnd) / 2, Anchor.CENTER, timesStyle)
@@ -190,6 +196,17 @@ fun LaunchWindowNotAnnounced(modifier: Modifier = Modifier) {
 private val HeaderStyle = TextStyle(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
 private val TimesStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
 private val CaptionStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
+private val HourStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
+
+// A whole hour of a 12 hour clock, "8:00 AM", "8:00 a. m.", with a space, a no-break space (U+00A0) or a narrow one
+// (U+202F) before the marker: the hour and the first letter of the marker.
+private val WholeHour12 = Regex("""^(\d{1,2}):00[ \u00A0\u202F]?([AaPp])\.?[ \u00A0\u202F]?[Mm]\.?$""")
+
+/** "8a", "12p" on a 12 hour clock, as the website's sky strip; a 24 hour clock keeps "14:00". The UTC suffix is dropped. */
+internal fun hourLabel(time: Instant, useUtc: Boolean): String {
+    val clock = DateTimeUtil.formatLaunchTime(time, useUtc).removeSuffix(" UTC")
+    return WholeHour12.find(clock)?.let { it.groupValues[1] + it.groupValues[2].lowercase() } ?: clock
+}
 
 @Composable
 private fun SkyCanvas(layout: SkyStripLayout, sun: SkyStripSun?, modifier: Modifier) {
@@ -241,14 +258,15 @@ private fun DrawScope.drawWindowBox(left: Float, right: Float, top: Float, botto
 
 private enum class Anchor { START, CENTER, END }
 
-private class PinnedLabel(val text: String, val fraction: Float, val anchor: Anchor, val style: TextStyle)
+/** An [optional] label is left out where it would touch another label or the row's edge. */
+private class PinnedLabel(val text: String, val fraction: Float, val anchor: Anchor, val style: TextStyle, val optional: Boolean)
 
 private class PinnedScope {
     val labels = mutableListOf<PinnedLabel>()
 
     @Suppress("FunctionName")
-    fun Pinned(text: String, fraction: Float, anchor: Anchor, style: TextStyle) {
-        labels += PinnedLabel(text, fraction, anchor, style)
+    fun Pinned(text: String, fraction: Float, anchor: Anchor, style: TextStyle, optional: Boolean = false) {
+        labels += PinnedLabel(text, fraction, anchor, style, optional)
     }
 }
 
@@ -263,17 +281,29 @@ private fun PinnedRow(modifier: Modifier = Modifier, build: @Composable PinnedSc
         val width = constraints.maxWidth
         val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
         val height = placeables.maxOfOrNull { it.height } ?: 0
+        fun x(i: Int): Int {
+            val label = scope.labels[i]
+            val p = placeables[i]
+            val at = label.fraction * width
+            return when (label.anchor) {
+                Anchor.START -> at
+                Anchor.CENTER -> at - p.width / 2f
+                Anchor.END -> at - p.width
+            }.toInt()
+        }
+        val gap = 8.dp.roundToPx()
+        val required = scope.labels.indices.filter { !scope.labels[it].optional }
+            .map { it to x(it).coerceIn(0, (width - placeables[it].width).coerceAtLeast(0)) }
+        val placed = required.map { (i, left) -> left to left + placeables[i].width }.toMutableList()
+        val optional = scope.labels.indices.filter { scope.labels[it].optional }.mapNotNull { i ->
+            val left = x(i)
+            val right = left + placeables[i].width
+            val fits = left >= 0 && right <= width && placed.none { (a, b) -> left < b + gap && right > a - gap }
+            if (fits) placed += left to right
+            if (fits) i to left else null
+        }
         layout(width, height) {
-            placeables.forEachIndexed { i, p ->
-                val label = scope.labels[i]
-                val at = label.fraction * width
-                val x = when (label.anchor) {
-                    Anchor.START -> at
-                    Anchor.CENTER -> at - p.width / 2f
-                    Anchor.END -> at - p.width
-                }
-                p.place(x.toInt().coerceIn(0, (width - p.width).coerceAtLeast(0)), 0)
-            }
+            (required + optional).forEach { (i, left) -> placeables[i].place(left, 0) }
         }
     }
 }

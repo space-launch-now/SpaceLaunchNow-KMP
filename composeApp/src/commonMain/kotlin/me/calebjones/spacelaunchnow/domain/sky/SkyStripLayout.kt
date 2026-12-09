@@ -1,5 +1,13 @@
 package me.calebjones.spacelaunchnow.domain.sky
 
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+
 /** What the caption under the strip says (option E1, Tasks#1821). */
 sealed interface SkyCaption {
     /** The light at T-0: "Daylight at T-0 · sun 21° up", "Night · sun 52° below". */
@@ -50,6 +58,8 @@ object SkyStrip {
     const val SKY_SAMPLES = 61
     private const val MINUTE_MS = 60_000L
     private const val EVENT_NEAR_MINUTES = 60
+    private const val HOUR_MS = 60 * MINUTE_MS
+    private const val EDGE = 0.04f
 
     /** The window plus 2.5 h either side, and at least 6 h, centred on the window: start and end of the strip. */
     private fun span(start: Long, end: Long): Pair<Long, Long> {
@@ -102,6 +112,31 @@ object SkyStrip {
         }
         val events = Sun.events(spanStart, spanEnd, lat, lon)
         return SkyStripSun(sky, events.map { fraction(it.epochMs, spanStart, spanEnd) }, caption(start, end, netMs ?: start, events, lat, lon))
+    }
+
+    /**
+     * Whole hours of the clock in [zone] for the hour labels under the strip: every 2 h on a strip up to 10 h, every 3 h up
+     * to 16 h, else every 6 h. Labels too close to either end are left out, so none is cut off.
+     *
+     * @return the epoch milliseconds of each hour with its place on the strip
+     */
+    fun hourMarks(spanStartMs: Long, spanEndMs: Long, zone: TimeZone): List<Pair<Long, Float>> {
+        val span = spanEndMs - spanStartMs
+        val step = when {
+            span <= 10 * HOUR_MS -> 2
+            span <= 16 * HOUR_MS -> 3
+            else -> 6
+        }
+        val start = Instant.fromEpochMilliseconds(spanStartMs).toLocalDateTime(zone)
+        var hour = LocalDateTime(start.year, start.month, start.dayOfMonth, start.hour, 0).toInstant(zone)
+        val out = mutableListOf<Pair<Long, Float>>()
+        while (hour.toEpochMilliseconds() <= spanEndMs) {
+            val ms = hour.toEpochMilliseconds()
+            val f = fraction(ms, spanStartMs, spanEndMs)
+            if (hour.toLocalDateTime(zone).hour % step == 0 && f in EDGE..(1 - EDGE)) out += ms to f
+            hour = hour.plus(1, DateTimeUnit.HOUR)
+        }
+        return out
     }
 
     /** A sunrise or sunset is said only when it matters: inside the window or within an hour of it. */
