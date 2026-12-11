@@ -34,6 +34,7 @@ data class Launch(
     val infoUrls: List<InfoLink> = emptyList(),
     val vidUrls: List<VideoLink> = emptyList(),
     val timeline: List<TimelineEntry> = emptyList(),
+    val missionTimeline: List<MissionTimelineRow> = emptyList(),
     val missionPatches: List<MissionPatchSummary> = emptyList(),
     val rocketDetail: RocketDetail? = null,
     val flightclubUrl: String? = null,

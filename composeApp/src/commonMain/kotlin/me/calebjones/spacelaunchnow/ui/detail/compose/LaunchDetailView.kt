@@ -62,6 +62,7 @@ val snackDetailBoundsTransform = BoundsTransform { _, _ ->
  * @param onNavigateToFullscreen Callback to navigate to fullscreen video
  * @param onVideoSelected Callback when a video is selected from the list
  * @param onNavigateToSettings Optional callback to navigate to settings
+ * @param onNavigateToWeatherPaywall Optional callback that opens the paywall from the locked weather sheet
  */
 @OptIn(
     ExperimentalMaterial3Api::class,
@@ -83,6 +84,7 @@ fun LaunchDetailView(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -110,6 +112,7 @@ fun LaunchDetailView(
             onNavigateToFullscreen = onNavigateToFullscreen,
             onVideoSelected = onVideoSelected,
             onNavigateToSettings = onNavigateToSettings,
+            onNavigateToWeatherPaywall = onNavigateToWeatherPaywall,
             onEventClick = onEventClick,
             onAstronautClick = onAstronautClick,
             onArticleClick = onArticleClick,
@@ -133,6 +136,7 @@ fun LaunchDetailView(
             onNavigateToFullscreen = onNavigateToFullscreen,
             onVideoSelected = onVideoSelected,
             onNavigateToSettings = onNavigateToSettings,
+            onNavigateToWeatherPaywall = onNavigateToWeatherPaywall,
             onEventClick = onEventClick,
             onAstronautClick = onAstronautClick,
             onArticleClick = onArticleClick,
@@ -162,6 +166,7 @@ private fun TabletLaunchDetailView(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -206,6 +211,7 @@ private fun TabletLaunchDetailView(
                 onNavigateToFullscreen = onNavigateToFullscreen,
                 onVideoSelected = onVideoSelected,
                 onNavigateToSettings = onNavigateToSettings,
+                onNavigateToWeatherPaywall = onNavigateToWeatherPaywall,
                 onEventClick = onEventClick,
                 onAstronautClick = onAstronautClick,
                 onArticleClick = onArticleClick,
@@ -238,6 +244,7 @@ private fun PhoneLaunchDetailView(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -276,6 +283,7 @@ private fun PhoneLaunchDetailView(
                 onNavigateToFullscreen = onNavigateToFullscreen,
                 onVideoSelected = onVideoSelected,
                 onNavigateToSettings = onNavigateToSettings,
+                onNavigateToWeatherPaywall = onNavigateToWeatherPaywall,
                 onEventClick = onEventClick,
                 onAstronautClick = onAstronautClick,
                 onArticleClick = onArticleClick,

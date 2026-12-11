@@ -12,6 +12,7 @@
 		058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */; };
 		2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2152FB032600AC8F00CF470E /* iOSApp.swift */; };
 		3C2B8C842EB3C13800CB87C4 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 3C2B8C832EB3C13800CB87C4 /* GoogleMobileAds */; };
+		F2C59C471247366286DDEC8E /* MetaAdapterTarget in Frameworks */ = {isa = PBXBuildFile; productRef = A853768B3FC5FD9DC3D6CE25 /* MetaAdapterTarget */; };
 		3C2F71422E936FBD0026D5CD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F711B2E936F980026D5CD /* WidgetKit.framework */; };
 		3C2F71432E936FBD0026D5CD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F711D2E936F980026D5CD /* SwiftUI.framework */; };
 		3C2F71672E9379750026D5CD /* ComposeApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F71662E9379750026D5CD /* ComposeApp.framework */; };
@@ -39,6 +40,7 @@
 		3CC6E4CD2EAC8A84002F6FE9 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 3CC6E4CC2EAC8A84002F6FE9 /* FirebaseAppCheck */; };
 		3CC6E4D02EAD9BBF002F6FE9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC6E4CE2EAD9BBF002F6FE9 /* AppDelegate.swift */; };
 		3CC6E4D12EAD9BBF002F6FE9 /* FCMBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC6E4CF2EAD9BBF002F6FE9 /* FCMBridge.swift */; };
+		CE54430F99563EE638704211 /* MetaAdsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6AF92CB37B60EE4E45AFEA /* MetaAdsBridge.swift */; };
 		7555FF83242A565900829871 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7555FF82242A565900829871 /* ContentView.swift */; };
 		F90569C72F0889DC009D885A /* ShareHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90569C52F0889DC009D885A /* ShareHelper.swift */; };
 		F907BC472EC389C800C05E19 /* DatadogCore in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC462EC389C800C05E19 /* DatadogCore */; };
@@ -113,6 +115,7 @@
 		3C9137E42E9008320095D5AB /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
 		3CC6E4CE2EAD9BBF002F6FE9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		3CC6E4CF2EAD9BBF002F6FE9 /* FCMBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FCMBridge.swift; sourceTree = "<group>"; };
+		FF6AF92CB37B60EE4E45AFEA /* MetaAdsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetaAdsBridge.swift; sourceTree = "<group>"; };
 		3CE684192E95BB4500AA177C /* iosAppDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosAppDebug.entitlements; sourceTree = "<group>"; };
 		3CE6841A2E95BB5D00AA177C /* LaunchWidgetExtensionDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LaunchWidgetExtensionDebug.entitlements; sourceTree = "<group>"; };
 		7555FF7B242A565900829871 /* SpaceLaunchNow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpaceLaunchNow.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -196,6 +199,7 @@
 				F9FC00012F0E000100000001 /* FirebaseCrashlytics in Frameworks */,
 				F9FC00072F0E000700000007 /* FirebaseRemoteConfig in Frameworks */,
 				3C35B95B2EA97E1B00E28A01 /* GoogleMobileAds in Frameworks */,
+				F2C59C471247366286DDEC8E /* MetaAdapterTarget in Frameworks */,
 				3CC6E4C72EAC8A84002F6FE9 /* FirebaseAnalytics in Frameworks */,
 				F907BC512EC38A3F00C05E19 /* DatadogSessionReplay in Frameworks */,
 				F907BC472EC389C800C05E19 /* DatadogCore in Frameworks */,
@@ -280,6 +284,7 @@
 				3C7AFD372EADC588002FEDEE /* GoogleService-Info.plist */,
 				3CC6E4CE2EAD9BBF002F6FE9 /* AppDelegate.swift */,
 				3CC6E4CF2EAD9BBF002F6FE9 /* FCMBridge.swift */,
+				FF6AF92CB37B60EE4E45AFEA /* MetaAdsBridge.swift */,
 				3C1B898B2EA985DB00FD4471 /* iosApp.entitlements */,
 				3CE684192E95BB4500AA177C /* iosAppDebug.entitlements */,
 				058557BA273AAA24004C7B11 /* Assets.xcassets */,
@@ -358,6 +363,7 @@
 			packageProductDependencies = (
 				3C35B95A2EA97E1B00E28A01 /* GoogleMobileAds */,
 				3C35B95D2EA97ED900E28A01 /* GoogleUserMessagingPlatform */,
+				A853768B3FC5FD9DC3D6CE25 /* MetaAdapterTarget */,
 				3CC6E4C42EAC8A84002F6FE9 /* FirebaseAI */,
 				3CC6E4C62EAC8A84002F6FE9 /* FirebaseAnalytics */,
 				3CC6E4C82EAC8A84002F6FE9 /* FirebaseAnalyticsCore */,
@@ -476,6 +482,7 @@
 				F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */,
 				F9B127142F0C36A5005426E1 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
 				F9FC00102F0E001000000010 /* XCRemoteSwiftPackageReference "GoogleUtilities" */,
+				474889093EB266428059D4CE /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-meta" */,
 			);
 			productRefGroup = 7555FF7C242A565900829871 /* Products */;
 			projectDirPath = "";
@@ -612,6 +619,7 @@
 				AA00CAFE00000000000000C2 /* NotificationBodyText.swift in Sources */,
 				F90569C72F0889DC009D885A /* ShareHelper.swift in Sources */,
 				3CC6E4D12EAD9BBF002F6FE9 /* FCMBridge.swift in Sources */,
+				CE54430F99563EE638704211 /* MetaAdsBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1145,6 +1153,14 @@
 				minimumVersion = 8.1.0;
 			};
 		};
+		474889093EB266428059D4CE /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-meta" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-meta";
+			requirement = {
+				kind = exactVersion;
+				version = 6.21.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1308,6 +1324,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F9FC00102F0E001000000010 /* XCRemoteSwiftPackageReference "GoogleUtilities" */;
 			productName = GULNetwork;
+		};
+		A853768B3FC5FD9DC3D6CE25 /* MetaAdapterTarget */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 474889093EB266428059D4CE /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-meta" */;
+			productName = MetaAdapterTarget;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

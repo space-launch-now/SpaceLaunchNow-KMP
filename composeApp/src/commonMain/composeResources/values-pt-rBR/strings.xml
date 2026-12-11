@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">Sobre o Space Launch Now</string>
     <string name="about_sln_description">O Space Launch Now começou como um projeto de fim de semana em 2016 e se tornou o melhor calendário de lançamentos espaciais para acompanhar os lançamentos de foguetes do mundo todo. Receba atualizações e notificações de lançamentos da SpaceX, NASA, ULA, Roscosmos, ISRO e muito mais! </string>
     <string name="about_sln_link">Saiba mais</string>

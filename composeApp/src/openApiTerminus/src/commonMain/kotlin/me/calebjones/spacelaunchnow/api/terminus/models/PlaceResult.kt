@@ -24,7 +24,7 @@ import kotlinx.serialization.encoding.*
  * 
  *
  * @param name 
- * @param admin1 The GeoNames admin1 code of a city (`FL`), or the region of a place.
+ * @param admin1 The region of a city (the state code `FL` in the US, else the region name) or of a place.
  * @param countryCode ISO 3166 alpha-2 for a city; empty for a viewing place.
  * @param latitude 
  * @param longitude 
@@ -35,7 +35,7 @@ data class PlaceResult (
 
     @SerialName(value = "name") @Required val name: kotlin.String,
 
-    /* The GeoNames admin1 code of a city (`FL`), or the region of a place. */
+    /* The region of a city (the state code `FL` in the US, else the region name) or of a place. */
     @SerialName(value = "admin1") @Required val admin1: kotlin.String,
 
     /* ISO 3166 alpha-2 for a city; empty for a viewing place. */

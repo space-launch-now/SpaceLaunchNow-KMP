@@ -27,7 +27,7 @@ paths:
         Example - [/agencies/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/agencies/?limit=2](./?limit=2)
 
@@ -357,7 +357,7 @@ paths:
         Example - [/agencies/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/agencies/?limit=2](./?limit=2)
 
@@ -404,7 +404,7 @@ paths:
         Example - [/agencies/detailed/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/agencies/detailed/?limit=2](./?limit=2)
 
@@ -734,7 +734,7 @@ paths:
         Example - [/agencies/mini/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/agencies/mini/?limit=2](./?limit=2)
 
@@ -1064,7 +1064,7 @@ paths:
         Example - [/astronauts/?ordering=-time_in_space](./?ordering=-time_in_space)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/astronauts/?limit=2](./?limit=2)
 
@@ -1394,7 +1394,7 @@ paths:
         Example - [/astronauts/?ordering=-time_in_space](./?ordering=-time_in_space)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/astronauts/?limit=2](./?limit=2)
 
@@ -1441,7 +1441,7 @@ paths:
         Example - [/astronauts/detailed/?ordering=-time_in_space](./?ordering=-time_in_space)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/astronauts/detailed/?limit=2](./?limit=2)
 
@@ -1771,7 +1771,7 @@ paths:
         Example - [/astronauts/mini/?ordering=-time_in_space](./?ordering=-time_in_space)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/astronauts/mini/?limit=2](./?limit=2)
 
@@ -2096,7 +2096,7 @@ paths:
         Example - [/celestial_bodies/?ordering=-name](./?ordering=-name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/celestial_bodies/?limit=2](./?limit=2)
 
@@ -2156,7 +2156,7 @@ paths:
         Example - [/celestial_bodies/?ordering=-name](./?ordering=-name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/celestial_bodies/?limit=2](./?limit=2)
 
@@ -2198,7 +2198,7 @@ paths:
         Example - [/celestial_bodies/detailed/?ordering=-name](./?ordering=-name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/celestial_bodies/detailed/?limit=2](./?limit=2)
 
@@ -2258,7 +2258,7 @@ paths:
         Example - [/celestial_bodies/mini/?ordering=-name](./?ordering=-name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/celestial_bodies/mini/?limit=2](./?limit=2)
 
@@ -2308,7 +2308,7 @@ paths:
       operationId: config_agency_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/agency_types/?limit=2](./?limit=2)
 
@@ -2358,7 +2358,7 @@ paths:
       operationId: config_agency_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/agency_types/?limit=2](./?limit=2)
 
@@ -2392,7 +2392,7 @@ paths:
       operationId: config_astronaut_roles_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_roles/?limit=2](./?limit=2)
 
@@ -2442,7 +2442,7 @@ paths:
       operationId: config_astronaut_roles_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_roles/?limit=2](./?limit=2)
 
@@ -2474,7 +2474,7 @@ paths:
       operationId: config_astronaut_statuses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_statuses/?limit=2](./?limit=2)
 
@@ -2524,7 +2524,7 @@ paths:
       operationId: config_astronaut_statuses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_statuses/?limit=2](./?limit=2)
 
@@ -2556,7 +2556,7 @@ paths:
       operationId: config_astronaut_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_types/?limit=2](./?limit=2)
 
@@ -2606,7 +2606,7 @@ paths:
       operationId: config_astronaut_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/astronaut_types/?limit=2](./?limit=2)
 
@@ -2638,7 +2638,7 @@ paths:
       operationId: config_celestial_body_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/celestial_body_types/?limit=2](./?limit=2)
 
@@ -2688,7 +2688,7 @@ paths:
       operationId: config_celestial_body_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/celestial_body_types/?limit=2](./?limit=2)
 
@@ -2722,7 +2722,7 @@ paths:
       operationId: config_countries_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/countries/?limit=2](./?limit=2)
 
@@ -2772,7 +2772,7 @@ paths:
       operationId: config_countries_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/countries/?limit=2](./?limit=2)
 
@@ -2804,7 +2804,7 @@ paths:
       operationId: config_docking_locations_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/docking_locations/?limit=2](./?limit=2)
 
@@ -2870,7 +2870,7 @@ paths:
       operationId: config_docking_locations_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/docking_locations/?limit=2](./?limit=2)
 
@@ -2902,7 +2902,7 @@ paths:
       operationId: config_event_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/event_types/?limit=2](./?limit=2)
 
@@ -2952,7 +2952,7 @@ paths:
       operationId: config_event_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/event_types/?limit=2](./?limit=2)
 
@@ -2986,7 +2986,7 @@ paths:
       operationId: config_first_stage_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/first_stage_types/?limit=2](./?limit=2)
 
@@ -3036,7 +3036,7 @@ paths:
       operationId: config_first_stage_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/first_stage_types/?limit=2](./?limit=2)
 
@@ -3070,7 +3070,7 @@ paths:
       operationId: config_image_licenses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/image_licenses/?limit=2](./?limit=2)
 
@@ -3120,7 +3120,7 @@ paths:
       operationId: config_image_licenses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/image_licenses/?limit=2](./?limit=2)
 
@@ -3152,7 +3152,7 @@ paths:
       operationId: config_image_variant_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/image_variant_types/?limit=2](./?limit=2)
 
@@ -3202,7 +3202,7 @@ paths:
       operationId: config_image_variant_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/image_variant_types/?limit=2](./?limit=2)
 
@@ -3234,7 +3234,7 @@ paths:
       operationId: config_infourl_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/infourl_types/?limit=2](./?limit=2)
 
@@ -3284,7 +3284,7 @@ paths:
       operationId: config_infourl_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/infourl_types/?limit=2](./?limit=2)
 
@@ -3316,7 +3316,7 @@ paths:
       operationId: config_landing_locations_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/landing_locations/?limit=2](./?limit=2)
 
@@ -3382,7 +3382,7 @@ paths:
       operationId: config_landing_locations_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/landing_locations/?limit=2](./?limit=2)
 
@@ -3414,7 +3414,7 @@ paths:
       operationId: config_landing_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/landing_types/?limit=2](./?limit=2)
 
@@ -3464,7 +3464,7 @@ paths:
       operationId: config_landing_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/landing_types/?limit=2](./?limit=2)
 
@@ -3496,7 +3496,7 @@ paths:
       operationId: config_languages_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/languages/?limit=2](./?limit=2)
 
@@ -3546,7 +3546,7 @@ paths:
       operationId: config_languages_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/languages/?limit=2](./?limit=2)
 
@@ -3578,7 +3578,7 @@ paths:
       operationId: config_launch_statuses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/launch_statuses/?limit=2](./?limit=2)
 
@@ -3628,7 +3628,7 @@ paths:
       operationId: config_launch_statuses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/launch_statuses/?limit=2](./?limit=2)
 
@@ -3662,7 +3662,7 @@ paths:
       operationId: config_launcher_statuses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/launcher_statuses/?limit=2](./?limit=2)
 
@@ -3712,7 +3712,7 @@ paths:
       operationId: config_launcher_statuses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/launcher_statuses/?limit=2](./?limit=2)
 
@@ -3744,7 +3744,7 @@ paths:
       operationId: config_mission_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/mission_types/?limit=2](./?limit=2)
 
@@ -3794,7 +3794,7 @@ paths:
       operationId: config_mission_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/mission_types/?limit=2](./?limit=2)
 
@@ -3828,7 +3828,7 @@ paths:
       operationId: config_net_precisions_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/net_precisions/?limit=2](./?limit=2)
 
@@ -3878,7 +3878,7 @@ paths:
       operationId: config_net_precisions_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/net_precisions/?limit=2](./?limit=2)
 
@@ -3912,7 +3912,7 @@ paths:
       operationId: config_orbits_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/orbits/?limit=2](./?limit=2)
 
@@ -3962,7 +3962,7 @@ paths:
       operationId: config_orbits_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/orbits/?limit=2](./?limit=2)
 
@@ -3994,7 +3994,7 @@ paths:
       operationId: config_payload_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/payload_types/?limit=2](./?limit=2)
 
@@ -4044,7 +4044,7 @@ paths:
       operationId: config_payload_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/payload_types/?limit=2](./?limit=2)
 
@@ -4078,7 +4078,7 @@ paths:
       operationId: config_program_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/program_types/?limit=2](./?limit=2)
 
@@ -4128,7 +4128,7 @@ paths:
       operationId: config_program_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/program_types/?limit=2](./?limit=2)
 
@@ -4162,7 +4162,7 @@ paths:
       operationId: config_space_station_statuses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/space_station_statuses/?limit=2](./?limit=2)
 
@@ -4212,7 +4212,7 @@ paths:
       operationId: config_space_station_statuses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/space_station_statuses/?limit=2](./?limit=2)
 
@@ -4244,7 +4244,7 @@ paths:
       operationId: config_spacecraft_configuration_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/spacecraft_configuration_types/?limit=2](./?limit=2)
 
@@ -4294,7 +4294,7 @@ paths:
       operationId: config_spacecraft_configuration_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/spacecraft_configuration_types/?limit=2](./?limit=2)
 
@@ -4327,7 +4327,7 @@ paths:
       operationId: config_spacecraft_statuses_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/spacecraft_statuses/?limit=2](./?limit=2)
 
@@ -4377,7 +4377,7 @@ paths:
       operationId: config_spacecraft_statuses_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/spacecraft_statuses/?limit=2](./?limit=2)
 
@@ -4409,7 +4409,7 @@ paths:
       operationId: config_timeline_event_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/timeline_event_types/?limit=2](./?limit=2)
 
@@ -4459,7 +4459,7 @@ paths:
       operationId: config_timeline_event_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/timeline_event_types/?limit=2](./?limit=2)
 
@@ -4491,7 +4491,7 @@ paths:
       operationId: config_vidurl_types_list
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/vidurl_types/?limit=2](./?limit=2)
 
@@ -4541,7 +4541,7 @@ paths:
       operationId: config_vidurl_types_retrieve
       description: |-
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/config/vidurl_types/?limit=2](./?limit=2)
 
@@ -4588,7 +4588,7 @@ paths:
         Example - [/docking_events/?ordering=-docking](./?ordering=-docking)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/docking_events/?limit=2](./?limit=2)
 
@@ -4720,7 +4720,7 @@ paths:
         Example - [/docking_events/?ordering=-docking](./?ordering=-docking)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/docking_events/?limit=2](./?limit=2)
 
@@ -4767,7 +4767,7 @@ paths:
         Example - [/events/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/events/?limit=2](./?limit=2)
 
@@ -5003,7 +5003,7 @@ paths:
         Example - [/events/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/events/?limit=2](./?limit=2)
 
@@ -5050,7 +5050,7 @@ paths:
         Example - [/events/detailed/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/events/detailed/?limit=2](./?limit=2)
 
@@ -5286,7 +5286,7 @@ paths:
         Example - [/events/mini/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/events/mini/?limit=2](./?limit=2)
 
@@ -5522,7 +5522,7 @@ paths:
         Example - [/expeditions/?ordering=-start](./?ordering=-start)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/expeditions/?limit=2](./?limit=2)
 
@@ -5655,7 +5655,7 @@ paths:
         Example - [/expeditions/?ordering=-start](./?ordering=-start)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/expeditions/?limit=2](./?limit=2)
 
@@ -5702,7 +5702,7 @@ paths:
         Example - [/expeditions/detailed/?ordering=-start](./?ordering=-start)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/expeditions/detailed/?limit=2](./?limit=2)
 
@@ -5835,7 +5835,7 @@ paths:
         Example - [/landings/?ordering=downrange_distance](./?ordering=downrange_distance)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/landings/?limit=2](./?limit=2)
 
@@ -5991,7 +5991,7 @@ paths:
         Example - [/landings/?ordering=downrange_distance](./?ordering=downrange_distance)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/landings/?limit=2](./?limit=2)
 
@@ -6038,7 +6038,7 @@ paths:
         Example - [/landings/detailed/?ordering=downrange_distance](./?ordering=downrange_distance)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/landings/detailed/?limit=2](./?limit=2)
 
@@ -6194,7 +6194,7 @@ paths:
         Example - [/landings/mini/?ordering=downrange_distance](./?ordering=downrange_distance)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/landings/mini/?limit=2](./?limit=2)
 
@@ -6350,7 +6350,7 @@ paths:
         Example - [/launcher_configuration_families/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configuration_families/?limit=2](./?limit=2)
 
@@ -6668,7 +6668,7 @@ paths:
         Example - [/launcher_configuration_families/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configuration_families/?limit=2](./?limit=2)
 
@@ -6716,7 +6716,7 @@ paths:
         Example - [/launcher_configurations/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configurations/?limit=2](./?limit=2)
 
@@ -7123,7 +7123,7 @@ paths:
         Example - [/launcher_configurations/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configurations/?limit=2](./?limit=2)
 
@@ -7170,7 +7170,7 @@ paths:
         Example - [/launcher_configurations/detailed/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configurations/detailed/?limit=2](./?limit=2)
 
@@ -7550,7 +7550,7 @@ paths:
         Example - [/launcher_configurations/mini/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launcher_configurations/mini/?limit=2](./?limit=2)
 
@@ -7930,7 +7930,7 @@ paths:
         Example - [/launchers/?ordering=-flights](./?ordering=-flights)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launchers/?limit=2](./?limit=2)
 
@@ -8149,7 +8149,7 @@ paths:
         Example - [/launchers/?ordering=-flights](./?ordering=-flights)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launchers/?limit=2](./?limit=2)
 
@@ -8196,7 +8196,7 @@ paths:
         Example - [/launchers/detailed/?ordering=-flights](./?ordering=-flights)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launchers/detailed/?limit=2](./?limit=2)
 
@@ -8415,7 +8415,7 @@ paths:
         Example - [/launchers/mini/?ordering=-flights](./?ordering=-flights)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launchers/mini/?limit=2](./?limit=2)
 
@@ -8634,7 +8634,7 @@ paths:
         Example - [/launches/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launches/?limit=2](./?limit=2)
 
@@ -9236,8 +9236,11 @@ paths:
   /api/v1/launches/{id}/timeline/:
     get:
       operationId: launches_timeline_retrieve
-      description: 'The `timeline` key of the launch detail, as `{"timeline": [...]}`.
-        The cache lifetime follows the launch: 30 seconds within 24 hours of its NET.'
+      description: 'The `timeline` key of the launch detail, and the `mission_timeline`
+        key: `{"timeline": [...], "mission_timeline": [...]}`. `mission_timeline`
+        holds at most 8 rows of the mission, distilled by Terminus, and is absent
+        while the server has `MISSION_TIMELINE_SERVE` off. The cache lifetime follows
+        the launch: 30 seconds within 24 hours of its NET.'
       summary: The timeline of one launch
       parameters:
       - in: path
@@ -9256,6 +9259,37 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LaunchTimeline'
+          description: ''
+  /api/v1/launches/{id}/weather/:
+    get:
+      operationId: launches_weather_retrieve
+      description: 'The best reading of the launch: its `liftoff` row, else its `now`
+        row, else its `forecast` row. The answer is `{"launch_id", "weather"}`. `weather`
+        is `null` when the launch has no reading (a launch the weather service does
+        not cover); the status is still 200. An unknown launch id is 404. `hourly`
+        holds the hours around the NET of a forecast row and is empty on any other
+        row. `is_day` is true when the sun is above -0.833 degrees. Cache lifetime:
+        24 hours for a liftoff row; 30 minutes for a forecast of a launch more than
+        24 hours away; 5 minutes for any other reading and for a launch with no reading
+        and a recent NET.'
+      summary: The weather of one launch
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - launches
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaunchWeather'
           description: ''
   /api/v1/launches/{id}/:
     get:
@@ -9277,7 +9311,7 @@ paths:
         Example - [/launches/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launches/?limit=2](./?limit=2)
 
@@ -9325,7 +9359,7 @@ paths:
         Example - [/launches/detailed/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launches/detailed/?limit=2](./?limit=2)
 
@@ -9919,7 +9953,7 @@ paths:
         Example - [/launches/mini/?ordering=-last_updated](./?ordering=-last_updated)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/launches/mini/?limit=2](./?limit=2)
 
@@ -10493,6 +10527,39 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedLaunchBasicList'
           description: ''
+  /api/v1/launches/sitemap/:
+    get:
+      operationId: launches_sitemap_list
+      description: 'Every previous or upcoming launch as `slug` and `last_updated`,
+        in one answer. Not paginated: this route is the one exception to the page
+        limit (it carries about 7,600 short rows for `previous=true`). Set exactly
+        one of `previous=true` and `upcoming=true`; they cut at the same NET as the
+        `/launches/` filters, so the slug set is the same. Order: newest NET first
+        for `previous`, soonest first for `upcoming`. Cached up to 15 minutes, and
+        rebuilt after a sync write to a launch.'
+      summary: Every launch as slug and last_updated
+      parameters:
+      - in: query
+        name: previous
+        schema:
+          type: boolean
+        description: Launches with a NET up to now.
+      - in: query
+        name: upcoming
+        schema:
+          type: boolean
+        description: Launches with a NET from now on.
+      tags:
+      - launches
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaunchSitemap'
+          description: ''
   /api/v1/locations/:
     get:
       operationId: locations_list
@@ -10513,7 +10580,7 @@ paths:
         Example - [/locations/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/locations/?limit=2](./?limit=2)
 
@@ -10651,7 +10718,7 @@ paths:
         Example - [/locations/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/locations/?limit=2](./?limit=2)
 
@@ -10698,7 +10765,7 @@ paths:
         Example - [/locations/detailed/?ordering=-total_launch_count](./?ordering=-total_launch_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/locations/detailed/?limit=2](./?limit=2)
 
@@ -10836,7 +10903,7 @@ paths:
         Example - [/mission_patches/?ordering=priority](./?ordering=priority)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/mission_patches/?limit=2](./?limit=2)
 
@@ -10934,7 +11001,7 @@ paths:
         Example - [/mission_patches/?ordering=priority](./?ordering=priority)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/mission_patches/?limit=2](./?limit=2)
 
@@ -10981,7 +11048,7 @@ paths:
         Example - [/mission_patches/detailed/?ordering=priority](./?ordering=priority)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/mission_patches/detailed/?limit=2](./?limit=2)
 
@@ -11079,7 +11146,7 @@ paths:
         Example - [/pads/?ordering=-orbital_launch_attempt_count](./?ordering=-orbital_launch_attempt_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/pads/?limit=2](./?limit=2)
 
@@ -11277,7 +11344,7 @@ paths:
         Example - [/pads/?ordering=-orbital_launch_attempt_count](./?ordering=-orbital_launch_attempt_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/pads/?limit=2](./?limit=2)
 
@@ -11314,7 +11381,7 @@ paths:
         Example - [/payload_flights/?payload=2](./?payload=2)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payload_flights/?limit=2](./?limit=2)
 
@@ -11373,7 +11440,7 @@ paths:
         Example - [/payload_flights/?payload=2](./?payload=2)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payload_flights/?limit=2](./?limit=2)
 
@@ -11420,7 +11487,7 @@ paths:
         Example - [/payloads/?ordering=-payloadflight__rocket__launch__net](./?ordering=-payloadflight__rocket__launch__net)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payloads/?limit=2](./?limit=2)
 
@@ -11513,7 +11580,7 @@ paths:
         Example - [/payloads/?ordering=-payloadflight__rocket__launch__net](./?ordering=-payloadflight__rocket__launch__net)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payloads/?limit=2](./?limit=2)
 
@@ -11560,7 +11627,7 @@ paths:
         Example - [/payloads/detailed/?ordering=-payloadflight__rocket__launch__net](./?ordering=-payloadflight__rocket__launch__net)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payloads/detailed/?limit=2](./?limit=2)
 
@@ -11653,7 +11720,7 @@ paths:
         Example - [/payloads/mini/?ordering=-payloadflight__rocket__launch__net](./?ordering=-payloadflight__rocket__launch__net)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/payloads/mini/?limit=2](./?limit=2)
 
@@ -11741,7 +11808,7 @@ paths:
         Example - [/programs/?ordering=-start_date](./?ordering=-start_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/programs/?limit=2](./?limit=2)
 
@@ -11801,7 +11868,7 @@ paths:
         Example - [/programs/?ordering=-start_date](./?ordering=-start_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/programs/?limit=2](./?limit=2)
 
@@ -11843,7 +11910,7 @@ paths:
         Example - [/programs/detailed/?ordering=-start_date](./?ordering=-start_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/programs/detailed/?limit=2](./?limit=2)
 
@@ -11903,7 +11970,7 @@ paths:
         Example - [/programs/mini/?ordering=-start_date](./?ordering=-start_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/programs/mini/?limit=2](./?limit=2)
 
@@ -11968,7 +12035,7 @@ paths:
         Example - [/rockets/?ordering=-id](./?ordering=-id)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/rockets/?limit=2](./?limit=2)
 
@@ -12075,7 +12142,7 @@ paths:
         Example - [/rockets/?ordering=-id](./?ordering=-id)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/rockets/?limit=2](./?limit=2)
 
@@ -12212,7 +12279,7 @@ paths:
         Example - [/space_stations/?ordering=founded](./?ordering=founded)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/space_stations/?limit=2](./?limit=2)
 
@@ -12379,7 +12446,7 @@ paths:
         Example - [/space_stations/?ordering=founded](./?ordering=founded)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/space_stations/?limit=2](./?limit=2)
 
@@ -12426,7 +12493,7 @@ paths:
         Example - [/space_stations/detailed/?ordering=founded](./?ordering=founded)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/space_stations/detailed/?limit=2](./?limit=2)
 
@@ -12593,7 +12660,7 @@ paths:
         Example - [/spacecraft/?ordering=-flights_count](./?ordering=-flights_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft/?limit=2](./?limit=2)
 
@@ -12690,7 +12757,7 @@ paths:
         Example - [/spacecraft/?ordering=-flights_count](./?ordering=-flights_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft/?limit=2](./?limit=2)
 
@@ -12737,7 +12804,7 @@ paths:
         Example - [/spacecraft/detailed/?ordering=-flights_count](./?ordering=-flights_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft/detailed/?limit=2](./?limit=2)
 
@@ -12834,7 +12901,7 @@ paths:
         Example - [/spacecraft/mini/?ordering=-flights_count](./?ordering=-flights_count)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft/mini/?limit=2](./?limit=2)
 
@@ -12931,7 +12998,7 @@ paths:
         Example - [/spacecraft_configuration_families/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configuration_families/?limit=2](./?limit=2)
 
@@ -13016,7 +13083,7 @@ paths:
         Example - [/spacecraft_configuration_families/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configuration_families/?limit=2](./?limit=2)
 
@@ -13064,7 +13131,7 @@ paths:
         Example - [/spacecraft_configuration_families/detailed/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configuration_families/detailed/?limit=2](./?limit=2)
 
@@ -13149,7 +13216,7 @@ paths:
         Example - [/spacecraft_configuration_families/mini/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configuration_families/mini/?limit=2](./?limit=2)
 
@@ -13234,7 +13301,7 @@ paths:
         Example - [/spacecraft_configurations/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configurations/?limit=2](./?limit=2)
 
@@ -13327,7 +13394,7 @@ paths:
         Example - [/spacecraft_configurations/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configurations/?limit=2](./?limit=2)
 
@@ -13374,7 +13441,7 @@ paths:
         Example - [/spacecraft_configurations/detailed/?ordering=name](./?ordering=name)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_configurations/detailed/?limit=2](./?limit=2)
 
@@ -13457,7 +13524,7 @@ paths:
         Example - [/spacecraft_flights/?spacecraft=289](./?spacecraft=289)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_flights/?limit=2](./?limit=2)
 
@@ -13568,7 +13635,7 @@ paths:
         Example - [/spacecraft_flights/?spacecraft=289](./?spacecraft=289)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_flights/?limit=2](./?limit=2)
 
@@ -13605,7 +13672,7 @@ paths:
         Example - [/spacecraft_flights/detailed/?spacecraft=289](./?spacecraft=289)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_flights/detailed/?limit=2](./?limit=2)
 
@@ -13716,7 +13783,7 @@ paths:
         Example - [/spacecraft_flights/mini/?spacecraft=289](./?spacecraft=289)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacecraft_flights/mini/?limit=2](./?limit=2)
 
@@ -13837,7 +13904,7 @@ paths:
         Example - [/spacewalks/?ordering=-duration](./?ordering=-duration)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacewalks/?limit=2](./?limit=2)
 
@@ -14058,7 +14125,7 @@ paths:
         Example - [/spacewalks/?ordering=-duration](./?ordering=-duration)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacewalks/?limit=2](./?limit=2)
 
@@ -14105,7 +14172,7 @@ paths:
         Example - [/spacewalks/detailed/?ordering=-duration](./?ordering=-duration)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacewalks/detailed/?limit=2](./?limit=2)
 
@@ -14326,7 +14393,7 @@ paths:
         Example - [/spacewalks/mini/?ordering=-duration](./?ordering=-duration)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/spacewalks/mini/?limit=2](./?limit=2)
 
@@ -14547,7 +14614,7 @@ paths:
         Example - [/stages/?ordering=-previous_flight_date](./?ordering=-previous_flight_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/stages/?limit=2](./?limit=2)
 
@@ -14660,7 +14727,7 @@ paths:
         Example - [/stages/?ordering=-previous_flight_date](./?ordering=-previous_flight_date)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/stages/?limit=2](./?limit=2)
 
@@ -14702,7 +14769,7 @@ paths:
         Example - [/updates/?ordering=-created_on](./?ordering=-created_on)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/updates/?limit=2](./?limit=2)
 
@@ -14822,7 +14889,7 @@ paths:
         Example - [/updates/?ordering=-created_on](./?ordering=-created_on)
 
         #### Number of results
-        Use `limit` to control the number of objects in the response (max 100)
+        Use `limit` to control the number of objects in the response (max 25)
 
         Example - [/updates/?limit=2](./?limit=2)
 
@@ -17792,6 +17859,29 @@ components:
       - status
       - url
       - weather_concerns
+    LaunchSitemap:
+      type: object
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LaunchSitemapRow'
+      required:
+      - count
+      - results
+    LaunchSitemapRow:
+      type: object
+      properties:
+        slug:
+          type: string
+        last_updated:
+          type: string
+          format: date-time
+      required:
+      - last_updated
+      - slug
     LaunchStatus:
       type: object
       properties:
@@ -17813,15 +17903,34 @@ components:
       - name
     LaunchTimeline:
       type: object
-      description: '`launches/{id}/timeline/`: the `timeline` key of the launch detail,
-        and nothing else.'
+      description: |-
+        `launches/{id}/timeline/`: the `timeline` key of the launch detail, and the `mission_timeline` key (Tasks#968).
+
+        `MISSION_TIMELINE_SERVE` off leaves the answer as it was: the second key is not in it.
       properties:
         timeline:
           type: array
           items:
             $ref: '#/components/schemas/TimelineEvent'
+        mission_timeline:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionTimelineRow'
       required:
       - timeline
+    LaunchWeather:
+      type: object
+      properties:
+        launch_id:
+          type: string
+          format: uuid
+        weather:
+          allOf:
+          - $ref: '#/components/schemas/WeatherReadingDetailed'
+          nullable: true
+      required:
+      - launch_id
+      - weather
     LauncherConfigDetailed:
       type: object
       properties:
@@ -18995,6 +19104,67 @@ components:
       - name
       - program
       - response_mode
+    MissionTimelineRow:
+      type: object
+      description: 'One row of the mission timeline. Documentation only: nothing serializes
+        through it.'
+      properties:
+        key:
+          type: string
+          description: The row key. Stable across builds.
+        kind:
+          type: string
+          description: '`liftoff`, `event`, `docking`, `undocking` or `landing`.'
+        label:
+          type: string
+          description: The row name, ready to show.
+        phase:
+          type: string
+          description: '`ascent`, `in_space` or `return`.'
+        at:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null only on a landing row whose date is not known yet.
+        offset:
+          type: string
+          nullable: true
+          description: Time from liftoff (ISO 8601). Null when `at` is null.
+        approximate:
+          type: boolean
+          description: True when the time comes from a NET coarser than an hour.
+        place:
+          type: string
+          nullable: true
+          description: Docking target or landing location.
+        port:
+          type: string
+          nullable: true
+          description: Docking port, docking rows only.
+        count:
+          type: integer
+          description: 1, or the number of merged events.
+        status:
+          type: string
+          nullable: true
+          description: '`done`, `failed`, `partial`, `skipped`, or null when not set.'
+        note:
+          type: string
+          nullable: true
+          description: The status note, at most 200 characters.
+      required:
+      - approximate
+      - at
+      - count
+      - key
+      - kind
+      - label
+      - note
+      - offset
+      - phase
+      - place
+      - port
+      - status
     MissionType:
       type: object
       properties:
@@ -21767,8 +21937,8 @@ components:
           type: string
         admin1:
           type: string
-          description: The GeoNames admin1 code of a city (`FL`), or the region of
-            a place.
+          description: The region of a city (the state code `FL` in the US, else the
+            region name) or of a place.
         country_code:
           type: string
           description: ISO 3166 alpha-2 for a city; empty for a viewing place.
@@ -22301,6 +22471,14 @@ components:
       - id
       - social_media
       - url
+    SourceEnum:
+      enum:
+      - model
+      - archive
+      type: string
+      description: |-
+        * `model` - Model
+        * `archive` - Archive
     SpaceStationDetailed:
       type: object
       properties:
@@ -24075,6 +24253,16 @@ components:
         * `not_found` - Not found
         * `withdrawn` - Withdrawn
         * `past` - Past
+    StateA80Enum:
+      enum:
+      - forecast
+      - now
+      - liftoff
+      type: string
+      description: |-
+        * `forecast` - Forecast
+        * `now` - Now
+        * `liftoff` - Liftoff
     TimelineEvent:
       type: object
       properties:
@@ -24456,6 +24644,161 @@ components:
       - stale
       - window_end
       - window_start
+    WeatherCredit:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The credit line to show beside the data.
+        url:
+          type: string
+          description: The link of the credit. Empty when the provider has none.
+      required:
+      - text
+      - url
+    WeatherHour:
+      type: object
+      properties:
+        valid_time:
+          type: string
+          format: date-time
+        is_day:
+          type: boolean
+        temperature_c:
+          type: number
+          format: double
+          nullable: true
+        wind_speed_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_gust_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_direction_deg:
+          type: number
+          format: double
+          nullable: true
+        cloud_cover_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_low_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_mid_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_high_pct:
+          type: number
+          format: double
+          nullable: true
+        precip_probability_pct:
+          type: number
+          format: double
+          nullable: true
+        weather_code:
+          type: integer
+          nullable: true
+      required:
+      - cloud_cover_pct
+      - cloud_high_pct
+      - cloud_low_pct
+      - cloud_mid_pct
+      - is_day
+      - precip_probability_pct
+      - temperature_c
+      - valid_time
+      - weather_code
+      - wind_direction_deg
+      - wind_gust_ms
+      - wind_speed_ms
+    WeatherReadingDetailed:
+      type: object
+      description: 'The `weather` object of the route for one launch: the reading
+        and its hours (empty when the row has none).'
+      properties:
+        state:
+          $ref: '#/components/schemas/StateA80Enum'
+        valid_time:
+          type: string
+          format: date-time
+        fetched_at:
+          type: string
+          format: date-time
+        is_day:
+          type: boolean
+        temperature_c:
+          type: number
+          format: double
+          nullable: true
+        wind_speed_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_gust_ms:
+          type: number
+          format: double
+          nullable: true
+        wind_direction_deg:
+          type: number
+          format: double
+          nullable: true
+        cloud_cover_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_low_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_mid_pct:
+          type: number
+          format: double
+          nullable: true
+        cloud_high_pct:
+          type: number
+          format: double
+          nullable: true
+        precip_probability_pct:
+          type: number
+          format: double
+          nullable: true
+        weather_code:
+          type: integer
+          nullable: true
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        provider:
+          type: string
+        credit:
+          $ref: '#/components/schemas/WeatherCredit'
+        hourly:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeatherHour'
+      required:
+      - cloud_cover_pct
+      - cloud_high_pct
+      - cloud_low_pct
+      - cloud_mid_pct
+      - credit
+      - fetched_at
+      - hourly
+      - is_day
+      - precip_probability_pct
+      - provider
+      - source
+      - state
+      - temperature_c
+      - valid_time
+      - weather_code
+      - wind_direction_deg
+      - wind_gust_ms
+      - wind_speed_ms
     _PayloadFlightRef:
       type: object
       properties:

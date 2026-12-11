@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +46,9 @@ import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Brands
 import compose.icons.fontawesomeicons.brands.Discord
 import compose.icons.fontawesomeicons.brands.Github
+import me.calebjones.spacelaunchnow.ui.icons.Bluesky
+import me.calebjones.spacelaunchnow.ui.icons.CustomIcons
+import me.calebjones.spacelaunchnow.util.BLUESKY_PROFILE_URL
 import me.calebjones.spacelaunchnow.util.BuildConfig
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,6 +61,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.about_header_logo_descr
 import spacelaunchnow_kmp.composeapp.generated.resources.about_header_version
 import spacelaunchnow_kmp.composeapp.generated.resources.about_libraries_heading
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_changelog
+import spacelaunchnow_kmp.composeapp.generated.resources.about_link_bluesky
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_discord
 import spacelaunchnow_kmp.composeapp.generated.resources.about_link_github
 import spacelaunchnow_kmp.composeapp.generated.resources.about_sln_description
@@ -186,41 +191,48 @@ private fun AboutHeader(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { uriHandler.openUri("https://github.com/ItsCalebJones/SpaceLaunchNow-KMP") }) {
-                    Icon(
-                        imageVector = FontAwesomeIcons.Brands.Github,
-                        contentDescription = stringResource(Res.string.about_link_github),
-                        modifier = Modifier.size(40.dp).padding(4.dp)
-                    )
-                }
-                Text(stringResource(Res.string.about_link_github), fontSize = 12.sp)
-            }
+            AboutLinkButton(
+                icon = FontAwesomeIcons.Brands.Github,
+                label = stringResource(Res.string.about_link_github),
+                url = "https://github.com/ItsCalebJones/SpaceLaunchNow-KMP"
+            )
             Spacer(modifier = Modifier.size(16.dp))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { uriHandler.openUri("https://github.com/ItsCalebJones/SpaceLaunchNow-KMP/releases") }) {
-                    Icon(
-                        imageVector = Icons.Filled.List,
-                        contentDescription = stringResource(Res.string.about_link_changelog),
-                        modifier = Modifier.size(40.dp).padding(4.dp)
-                    )
-                }
-                Text(stringResource(Res.string.about_link_changelog), fontSize = 12.sp)
-            }
+            AboutLinkButton(
+                icon = Icons.Filled.List,
+                label = stringResource(Res.string.about_link_changelog),
+                url = "https://github.com/ItsCalebJones/SpaceLaunchNow-KMP/releases"
+            )
             Spacer(modifier = Modifier.size(16.dp))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { uriHandler.openUri("https://discord.gg/WVfzEDW") }) {
-                    Icon(
-                        imageVector = FontAwesomeIcons.Brands.Discord,
-                        contentDescription = stringResource(Res.string.about_link_discord),
-                        modifier = Modifier.size(40.dp).padding(4.dp)
-                    )
-                }
-                Text(stringResource(Res.string.about_link_discord), fontSize = 12.sp)
-            }
+            AboutLinkButton(
+                icon = FontAwesomeIcons.Brands.Discord,
+                label = stringResource(Res.string.about_link_discord),
+                url = "https://discord.gg/WVfzEDW"
+            )
+            Spacer(modifier = Modifier.size(16.dp))
+            AboutLinkButton(
+                icon = CustomIcons.Bluesky,
+                label = stringResource(Res.string.about_link_bluesky),
+                url = BLUESKY_PROFILE_URL
+            )
         }
     }
 }
+
+@Composable
+private fun AboutLinkButton(icon: ImageVector, label: String, url: String) {
+    val uriHandler = LocalUriHandler.current
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        IconButton(onClick = { uriHandler.openUri(url) }) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                modifier = Modifier.size(40.dp).padding(4.dp)
+            )
+        }
+        Text(label, fontSize = 12.sp)
+    }
+}
+
 
 @Composable
 private fun AboutSection(

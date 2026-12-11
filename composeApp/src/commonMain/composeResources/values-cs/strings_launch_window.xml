@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d h %2$d min</string>
+    <string name="launch_window_length_hours">%1$d h</string>
+    <string name="launch_window_length_minutes">%1$d min</string>
+    <string name="launch_window_time_left">Zbývá %1$s</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">Okno nebylo oznámeno</string>
+    <string name="launch_window_phase_daylight">Denní světlo</string>
+    <string name="launch_window_phase_low_sun">Nízké slunce</string>
+    <string name="launch_window_phase_civil">Občanský soumrak</string>
+    <string name="launch_window_phase_nautical">Námořní soumrak</string>
+    <string name="launch_window_phase_astronomical">Astronomický soumrak</string>
+    <string name="launch_window_phase_night">Noc</string>
+    <string name="launch_window_caption_up">%1$s v T-0 · Slunce %2$d° nad obzorem</string>
+    <string name="launch_window_caption_below">%1$s v T-0 · Slunce %2$d° pod obzorem</string>
+    <string name="launch_window_caption_night">%1$s · Slunce %2$d° pod obzorem</string>
+    <string name="launch_window_sunrise">Východ Slunce %1$s</string>
+    <string name="launch_window_sunset">Západ Slunce %1$s</string>
+    <string name="launch_window_event_inside">%1$s, během okna</string>
+    <string name="launch_window_event_before">%1$s, před otevřením okna</string>
+    <string name="launch_window_event_after">%1$s, po zavření okna</string>
+    <string name="launch_window_a11y">Startovací okno %1$s, %2$s. %3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · čas na rampě (%2$s)</string>
+    <string name="launch_window_a11y_pad_time">%1$s, čas na rampě %2$s</string>
+    <string name="launch_window_a11y_range">od %1$s do %2$s</string>
+    <string name="launch_window_a11y_at">v %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s %2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d hodina</item>
+        <item quantity="few">%1$d hodiny</item>
+        <item quantity="many">%1$d hodiny</item>
+        <item quantity="other">%1$d hodin</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d minuta</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minuty</item>
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+</resources>

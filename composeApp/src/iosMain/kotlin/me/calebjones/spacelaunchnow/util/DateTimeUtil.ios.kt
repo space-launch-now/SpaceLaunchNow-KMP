@@ -124,3 +124,6 @@ actual fun formatLocalTime(localDateTime: LocalDateTime, useUtc: Boolean): Strin
         if (useUtc) "$formatted UTC" else formatted
     }
 }
+
+actual fun timeZoneAbbreviation(zoneId: String, epochMs: Long): String =
+    NSTimeZone.timeZoneWithName(zoneId)?.abbreviationForDate(NSDate.dateWithTimeIntervalSince1970(epochMs / 1000.0)) ?: zoneId

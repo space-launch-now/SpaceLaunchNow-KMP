@@ -73,6 +73,13 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         WidgetKitBridge.shared.reloader = SwiftWidgetTimelineReloader()
         print("✅ WidgetKit reload bridge registered\n")
 
+        // Register the Meta advertiser-tracking hook before any Kotlin ad code runs. Kotlin's
+        // AdInitializer calls it with the real ATT status before BasicAds.initialize and again
+        // after the ATT prompt resolves.
+        print("2️⃣.7 Registering Meta advertiser tracking bridge...")
+        AdInitializer.shared.advertiserTrackingFlagSetter = MetaAdvertiserTrackingFlagSetter()
+        print("✅ Meta advertiser tracking bridge registered\n")
+
         // Set delegates
         print("3️⃣ Setting notification delegates...")
         UNUserNotificationCenter.current().delegate = self
@@ -100,6 +107,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         // only requestAuthorization does.
         print("4️⃣.5 Re-registering for APNs if notifications are already authorized...")
         registerForRemoteNotificationsIfAuthorized()
+
+        // SwiftUI scene lifecycle: UIKit does not call applicationDidBecomeActive on the
+        // app delegate, so observe the notification to drain the NSE shown queue.
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.logPendingNseShownEvents()
+        }
 
         // Clear badge when app launches
         if #available(iOS 16.0, *) {
@@ -168,6 +183,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         DispatchQueue.global(qos: .utility).async {
             IosNotificationBridge.shared.drainNseEventLog()
         }
+
+        // Log notification_shown for pushes the NSE showed while the app was not active.
+        logPendingNseShownEvents()
     }
 
     func applicationDidEnterBackground(_ application: UIApplication) {
@@ -602,8 +620,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         // Spec 018 US5: notification_shown is the CTR denominator — fired only when the
         // notification was actually posted. Name + params match the Kotlin AnalyticsEvent.
-        // Limitation: alert-type pushes rendered by the NotificationServiceExtension do not
-        // pass through here; the data-only → local-schedule path is the primary iOS path.
+        // Alert-type pushes rendered by the NotificationServiceExtension do not pass through
+        // here; the NSE queues them and logPendingNseShownEvents() logs them.
         let shownType = (content.userInfo["notification_type"] as? String) ?? "unknown"
 
         UNUserNotificationCenter.current().add(request) { error in
@@ -904,6 +922,48 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             ? defaults!.bool(forKey: toggleKey)
             : true
         return toggleOn
+    }
+
+    // MARK: - NSE shown events (GA4)
+
+    private static let nseShownQueueKey = "nse_shown_pending"
+    private static let nseShownDrainQueue = DispatchQueue(
+        label: "me.spacelaunchnow.nse-shown-drain", qos: .utility)
+
+    /// Log `notification_shown` for every push the NotificationServiceExtension let through
+    /// since the last drain. The NSE cannot log to Firebase Analytics, so it queues one
+    /// "ts|type" entry per shown push in the App Group (see NSEShownQueue). Alert pushes never
+    /// reach `scheduleNotification`, so they are counted only here and data-only pushes only
+    /// there: no push is counted twice. Entries are removed after logging; entries the NSE
+    /// appends during the drain stay queued for the next one.
+    private func logPendingNseShownEvents() {
+        Self.nseShownDrainQueue.async {
+            guard let defaults = UserDefaults(suiteName: "group.me.spacelaunchnow.spacelaunchnow")
+            else { return }
+            let entries = defaults.stringArray(forKey: Self.nseShownQueueKey) ?? []
+            if entries.isEmpty { return }
+
+            for entry in entries {
+                let type = entry.split(separator: "|", maxSplits: 1).dropFirst().first
+                    .map(String.init) ?? "unknown"
+                Analytics.logEvent(
+                    "notification_shown",
+                    parameters: [
+                        "type": type.isEmpty ? "unknown" : type,
+                        "platform": "ios",
+                    ])
+            }
+
+            // Drop only the entries logged above; keep any the NSE added meanwhile.
+            let current = defaults.stringArray(forKey: Self.nseShownQueueKey) ?? []
+            let remaining = Array(current.dropFirst(entries.count))
+            if remaining.isEmpty {
+                defaults.removeObject(forKey: Self.nseShownQueueKey)
+            } else {
+                defaults.set(remaining, forKey: Self.nseShownQueueKey)
+            }
+            print("📊 Logged \(entries.count) NSE notification_shown event(s)")
+        }
     }
 
     // MARK: - Helper Methods

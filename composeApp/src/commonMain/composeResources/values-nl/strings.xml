@@ -171,6 +171,7 @@
     <string name="about_link_github">GitHub</string>
     <string name="about_link_changelog">Changelog</string>
     <string name="about_link_discord">Discord</string>
+    <string name="about_link_bluesky">Bluesky</string>
     <string name="about_sln_title">Over Space Launch Now</string>
     <string name="about_sln_description">Space Launch Now begon in 2016 als weekendproject en is uitgegroeid tot het beste lanceerschema om op de hoogte te blijven van raketlanceringen over de hele wereld. Ontvang updates en notificaties over lanceringen van SpaceX, NASA, ULA, Roscosmos, ISRO en nog veel meer! </string>
     <string name="about_sln_link">Meer informatie</string>

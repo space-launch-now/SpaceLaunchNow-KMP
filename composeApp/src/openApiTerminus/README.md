@@ -131,7 +131,9 @@ All URIs are relative to *http://localhost*
 | *LaunchesApi* | [**launchesMiniList**](docs/LaunchesApi.md#launchesminilist) | **GET** /api/v1/launches/mini/ |  |
 | *LaunchesApi* | [**launchesRetrieve**](docs/LaunchesApi.md#launchesretrieve) | **GET** /api/v1/launches/{id}/ |  |
 | *LaunchesApi* | [**launchesRocketRetrieve**](docs/LaunchesApi.md#launchesrocketretrieve) | **GET** /api/v1/launches/{id}/rocket/ | The rocket of one launch |
+| *LaunchesApi* | [**launchesSitemapList**](docs/LaunchesApi.md#launchessitemaplist) | **GET** /api/v1/launches/sitemap/ | Every launch as slug and last_updated |
 | *LaunchesApi* | [**launchesTimelineRetrieve**](docs/LaunchesApi.md#launchestimelineretrieve) | **GET** /api/v1/launches/{id}/timeline/ | The timeline of one launch |
+| *LaunchesApi* | [**launchesWeatherRetrieve**](docs/LaunchesApi.md#launchesweatherretrieve) | **GET** /api/v1/launches/{id}/weather/ | The weather of one launch |
 | *LocationsApi* | [**locationsDetailedList**](docs/LocationsApi.md#locationsdetailedlist) | **GET** /api/v1/locations/detailed/ |  |
 | *LocationsApi* | [**locationsList**](docs/LocationsApi.md#locationslist) | **GET** /api/v1/locations/ |  |
 | *LocationsApi* | [**locationsRetrieve**](docs/LocationsApi.md#locationsretrieve) | **GET** /api/v1/locations/{id}/ |  |
@@ -247,8 +249,11 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchDetailed](docs/LaunchDetailed.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchMini](docs/LaunchMini.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchNormal](docs/LaunchNormal.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchSitemap](docs/LaunchSitemap.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchSitemapRow](docs/LaunchSitemapRow.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchStatus](docs/LaunchStatus.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchTimeline](docs/LaunchTimeline.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.LaunchWeather](docs/LaunchWeather.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LauncherConfigDetailed](docs/LauncherConfigDetailed.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LauncherConfigDetailedSerializerNoManufacturer](docs/LauncherConfigDetailedSerializerNoManufacturer.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.LauncherConfigFamilyDetailed](docs/LauncherConfigFamilyDetailed.md)
@@ -269,6 +274,7 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.Mission](docs/Mission.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionPatch](docs/MissionPatch.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionPatchDetailed](docs/MissionPatchDetailed.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.MissionTimelineRow](docs/MissionTimelineRow.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.MissionType](docs/MissionType.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.NetPrecision](docs/NetPrecision.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.Orbit](docs/Orbit.md)
@@ -395,6 +401,7 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.SearchTopItem](docs/SearchTopItem.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.SocialMedia](docs/SocialMedia.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.SocialMediaLink](docs/SocialMediaLink.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.SourceEnum](docs/SourceEnum.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.SpaceStationDetailed](docs/SpaceStationDetailed.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.SpaceStationDetailedEndpoint](docs/SpaceStationDetailedEndpoint.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.SpaceStationEndpoint](docs/SpaceStationEndpoint.md)
@@ -430,6 +437,7 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.StageRef](docs/StageRef.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.StageStandaloneDetailed](docs/StageStandaloneDetailed.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.StageStandaloneNormal](docs/StageStandaloneNormal.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.StateA80Enum](docs/StateA80Enum.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.StateEnum](docs/StateEnum.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.TimelineEvent](docs/TimelineEvent.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.TimelineEventType](docs/TimelineEventType.md)
@@ -443,6 +451,9 @@ All URIs are relative to *http://localhost*
  - [me.calebjones.spacelaunchnow.api.terminus.models.VidURLType](docs/VidURLType.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.Viewing](docs/Viewing.md)
  - [me.calebjones.spacelaunchnow.api.terminus.models.ViewingDetail](docs/ViewingDetail.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.WeatherCredit](docs/WeatherCredit.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.WeatherHour](docs/WeatherHour.md)
+ - [me.calebjones.spacelaunchnow.api.terminus.models.WeatherReadingDetailed](docs/WeatherReadingDetailed.md)
 
 
 <a id="documentation-for-authorization"></a>

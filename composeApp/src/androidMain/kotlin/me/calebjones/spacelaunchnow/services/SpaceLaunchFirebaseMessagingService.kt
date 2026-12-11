@@ -1,8 +1,5 @@
 package me.calebjones.spacelaunchnow.services
 
-import androidx.work.Data
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -15,7 +12,6 @@ import me.calebjones.spacelaunchnow.data.notifications.v6.ReconcileTrigger
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.util.logging.PushDiagnostics
 import me.calebjones.spacelaunchnow.util.logging.logger
-import me.calebjones.spacelaunchnow.workers.NotificationWorker
 import org.koin.mp.KoinPlatform
 
 /**
@@ -45,35 +41,15 @@ class SpaceLaunchFirebaseMessagingService : FirebaseMessagingService() {
         // CRITICAL: Delegate to WorkManager immediately to avoid execution timeout
         // FCM onMessageReceived has ~10 second window, but image loading can take longer
         // WorkManager guarantees execution even if app is killed
-        val workData = Data.Builder()
+        val notification = remoteMessage.notification
+        val workData = PushPayloadParser.buildNotificationWorkData(
+            data = remoteMessage.data,
+            hasNotificationPayload = notification != null,
+            fcmTitle = notification?.title,
+            fcmBody = notification?.body,
+        )
 
-        // Add all FCM data payload
-        remoteMessage.data.forEach { (key, value) ->
-            workData.putString(key, value)
-        }
-
-        // Add FCM notification payload if present (for title/body)
-        remoteMessage.notification?.let { notification ->
-            workData.putString("fcm_title", notification.title)
-            workData.putString("fcm_body", notification.body)
-        }
-
-        val workRequest = OneTimeWorkRequestBuilder<NotificationWorker>()
-            .setInputData(workData.build())
-            .build()
-
-        // WorkManager initializes on demand (its androidx.startup auto-initializer is
-        // removed in the manifest, issue #181), so initialization failures land here.
-        // runCatching, not try/catch (e: Exception): the reported failure mode is a
-        // NoSuchMethodError, which is an Error. A device that cannot init WorkManager
-        // loses this notification rather than crashing the process.
-        runCatching {
-            WorkManager.getInstance(this).enqueue(workRequest)
-        }.onSuccess {
-            log.i { "Notification processing delegated to WorkManager - workRequestId: ${workRequest.id}, messageId: ${remoteMessage.messageId}" }
-        }.onFailure { throwable ->
-            log.e(throwable) { "WorkManager unavailable - dropping FCM notification work - messageId: ${remoteMessage.messageId}" }
-        }
+        PushPayloadParser.enqueueNotificationWork(this, workData, remoteMessage.messageId)
     }
 
     override fun onNewToken(token: String) {

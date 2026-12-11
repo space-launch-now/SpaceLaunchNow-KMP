@@ -187,4 +187,22 @@
     <string name="launch_countdown_status_dialog_title">Launch Status</string>
     <!-- Description of the info icon in the launch status dialog. Read by screen readers. -->
     <string name="launch_countdown_status_info_description">Status information</string>
+    <!-- Heading of the card that lists the main moments of a whole mission, from liftoff to landing. One line. -->
+    <string name="launch_detail_mission_timeline_title">Mission timeline</string>
+    <!-- Shown on a landing row that has no date yet. Short, sits where the time would be. -->
+    <string name="launch_detail_mission_timeline_not_scheduled">Not scheduled yet</string>
+    <!-- Screen reader text for a mission timeline row whose event happened as planned. -->
+    <string name="launch_detail_mission_timeline_status_done">Completed</string>
+    <!-- Screen reader text for a mission timeline row whose event failed. -->
+    <string name="launch_detail_mission_timeline_status_failed">Failed</string>
+    <!-- Screen reader text for a mission timeline row whose event only partly succeeded. -->
+    <string name="launch_detail_mission_timeline_status_partial">Partly completed</string>
+    <!-- Screen reader text for a mission timeline row whose event did not take place. -->
+    <string name="launch_detail_mission_timeline_status_skipped">Skipped</string>
+    <!-- Row name when one row stands for several merged events. %1$s is the name, %2$d the number of events. -->
+    <string name="launch_detail_mission_timeline_merged">%1$s ×%2$d</string>
+    <!-- Marks the next event on the mission timeline. One short word. -->
+    <string name="launch_detail_mission_timeline_next">Next</string>
+    <!-- Where a docking happens. %1$s is the station or spacecraft name, %2$s the docking port. -->
+    <string name="launch_detail_mission_timeline_place_port">%1$s · %2$s</string>
 </resources>

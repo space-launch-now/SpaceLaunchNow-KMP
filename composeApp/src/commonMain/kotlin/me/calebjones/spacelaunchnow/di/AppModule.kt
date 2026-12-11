@@ -25,6 +25,8 @@ import me.calebjones.spacelaunchnow.data.repository.InfoRepository
 import me.calebjones.spacelaunchnow.data.repository.InfoRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.LaunchRepository
 import me.calebjones.spacelaunchnow.di.terminus.terminusApiModule
+import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
+import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusLaunchWeatherRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.RemoteConfigRepository
@@ -35,6 +37,7 @@ import me.calebjones.spacelaunchnow.data.services.LaunchFilterService
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.rating.NotificationRatingPrompter
 import me.calebjones.spacelaunchnow.rating.NotificationRatingTrigger
+import me.calebjones.spacelaunchnow.ui.ads.InterstitialBreakController
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialGate
 import me.calebjones.spacelaunchnow.ui.ads.createInterstitialGate
 import me.calebjones.spacelaunchnow.data.storage.DebugPreferences
@@ -184,6 +187,11 @@ val appModule = module {
     viewModelOf(::RocketViewModel)
     singleOf(::LaunchCache)
 
+    // Launch weather (Tasks#1691): the public Terminus weather route, whichever backend serves the launch.
+    single<LaunchWeatherRepository> {
+        TerminusLaunchWeatherRepositoryImpl(launchesApi = get<me.calebjones.spacelaunchnow.api.terminus.apis.LaunchesApi>())
+    }
+
     // Data source switch (LL or Terminus): resolved once per Koin graph (app-restart
     // granularity, no hot swap). The DebugPreferences override wins when set (debug builds
     // only); otherwise Remote Config's `use_legacy_backend` key, which falls back to Terminus on
@@ -268,6 +276,9 @@ val appModule = module {
 
     // Interstitial pacing gate - persisted counters, Remote Config thresholds
     single { createInterstitialGate(get<AppPreferences>(), get<RemoteConfigRepository>()) }
+
+    // Keeps the interstitial off screens in use: shows only after the last detail screen closes
+    single { InterstitialBreakController() }
 
     // Global Ad Manager - Singleton managed by Koin
     single {

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d u %2$d min</string>
+    <string name="launch_window_length_hours">%1$d u</string>
+    <string name="launch_window_length_minutes">%1$d min</string>
+    <string name="launch_window_time_left">nog %1$s</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">Launchvenster niet bekendgemaakt</string>
+    <string name="launch_window_phase_daylight">Daglicht</string>
+    <string name="launch_window_phase_low_sun">Lage zon</string>
+    <string name="launch_window_phase_civil">Burgerlijke schemering</string>
+    <string name="launch_window_phase_nautical">Nautische schemering</string>
+    <string name="launch_window_phase_astronomical">Astronomische schemering</string>
+    <string name="launch_window_phase_night">Nacht</string>
+    <string name="launch_window_caption_up">%1$s bij T-0 · zon %2$d° boven de horizon</string>
+    <string name="launch_window_caption_below">%1$s bij T-0 · zon %2$d° onder de horizon</string>
+    <string name="launch_window_caption_night">%1$s · zon %2$d° onder de horizon</string>
+    <string name="launch_window_sunrise">Zonsopkomst %1$s</string>
+    <string name="launch_window_sunset">Zonsondergang %1$s</string>
+    <string name="launch_window_event_inside">%1$s, binnen het venster</string>
+    <string name="launch_window_event_before">%1$s, voordat het venster opent</string>
+    <string name="launch_window_event_after">%1$s, nadat het venster sluit</string>
+    <string name="launch_window_a11y">Launchvenster %1$s, %2$s. %3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · tijd bij het platform (%2$s)</string>
+    <string name="launch_window_a11y_pad_time">%1$s, tijd bij het platform %2$s</string>
+    <string name="launch_window_a11y_range">van %1$s tot %2$s</string>
+    <string name="launch_window_a11y_at">om %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s %2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d uur</item>
+        <item quantity="other">%1$d uur</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d minuut</item>
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
+</resources>

@@ -35,6 +35,7 @@ import me.calebjones.spacelaunchnow.ui.detail.compose.components.QuickStatsGrid
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedEventsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedNewsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.SpacecraftDetailsCard
+import me.calebjones.spacelaunchnow.ui.detail.compose.components.MissionTimelineSection
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.TimelineCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.VideoPlayerCard
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
@@ -83,6 +84,7 @@ fun TabletLaunchDetailContent(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -104,7 +106,10 @@ fun TabletLaunchDetailContent(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
-            CombinedLaunchOverviewCard(launch = launch)
+            CombinedLaunchOverviewCard(
+                launch = launch,
+                onNavigateToWeatherPaywall = onNavigateToWeatherPaywall
+            )
             Spacer(Modifier.height(16.dp))
 
             // 2. Quick Stats Grid
@@ -120,6 +125,11 @@ fun TabletLaunchDetailContent(
             )
 
             Spacer(Modifier.height(8.dp))
+
+            // Mission timeline (Terminus only; empty elsewhere, so nothing shows)
+            if (launch.missionTimeline.isNotEmpty()) {
+                MissionTimelineSection(rows = launch.missionTimeline)
+            }
 
             // Timeline Card
             if (launch.timeline.isNotEmpty()) {

@@ -67,6 +67,7 @@ import me.calebjones.spacelaunchnow.ui.about.AboutLibrariesScreen
 import me.calebjones.spacelaunchnow.ui.testTagsAsResourceIds
 import me.calebjones.spacelaunchnow.ui.ads.AdConsentPopup
 import me.calebjones.spacelaunchnow.ui.ads.AdInitializer
+import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHost
 import me.calebjones.spacelaunchnow.ui.ads.WithPreloadedAds
 import me.calebjones.spacelaunchnow.ui.agencies.AgencyDetailScreen
 import me.calebjones.spacelaunchnow.ui.agencies.AgencyListScreen
@@ -332,6 +333,9 @@ fun SpaceLaunchNowApp(
                 },
                 onConsentResolved = { isConsentResolved = true }
             )
+
+            // Shows the interstitial at a break in use, after the last detail screen closes
+            InterstitialAdHost()
 
             // App rating integration - shows enjoyment dialog first, then native review or feedback
             val appRatingViewModel: AppRatingViewModel = koinInject()

@@ -10,10 +10,7 @@ private val log by lazy { SpaceLogger.getLogger("InterstitialAdHandler") }
  * Desktop doesn't support ads, so this is an empty composable.
  */
 @Composable
-actual fun InterstitialAdHandler(
-    onAdShown: (() -> Unit)?,
-    onAdFailed: ((String) -> Unit)?
-) {
+actual fun InterstitialAdHandler() {
     // No-op: Desktop doesn't show ads
     log.d { "🎯 InterstitialAdHandler (Desktop): Ads not supported, skipping" }
 }

@@ -61,14 +61,19 @@ import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_descrip
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_description_custom_themes
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_description_notification_customization
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_description_wear_os
+import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_description_weather_details
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_description_widgets_customization
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_title_advanced_widgets
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_title_custom_themes
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_title_notification_customization
+import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_title_weather_details
 import spacelaunchnow_kmp.composeapp.generated.resources.premium_feature_title_widgets_customization
 
 /**
  * Wrapper composable that gates content behind a premium feature
+ *
+ * Access is a subscription that includes the feature, or a 24 h rewarded unlock of it
+ * ([rememberHasFeature]).
  *
  * Usage:
  * ```kotlin
@@ -95,14 +100,14 @@ fun PremiumFeatureGate(
     content: @Composable () -> Unit
 ) {
     val subscriptionRepo = koinInject<SubscriptionRepository>()
-    val subscriptionState by subscriptionRepo.state.collectAsState()
     val scope = rememberCoroutineScope()
 
     var hasAccessVerified by remember { mutableStateOf(false) }
     var isVerifying by remember { mutableStateOf(false) }
 
-    // Use cached state for instant feedback
-    val hasCachedAccess = subscriptionState.hasFeature(feature)
+    // Use cached state for instant feedback. A 24 h rewarded unlock counts too: it is the
+    // same access the rest of the app reads through rememberHasFeature.
+    val hasCachedAccess by rememberHasFeature(feature)
 
     Box(modifier = modifier) {
         when {
@@ -447,6 +452,7 @@ fun PremiumFeature.getDescription(): String {
         PremiumFeature.CAL_SYNC -> stringResource(Res.string.premium_feature_description_cal_sync)
         PremiumFeature.NOTIFICATION_CUSTOMIZATION -> stringResource(Res.string.premium_feature_description_notification_customization)
         PremiumFeature.WEAR_OS -> stringResource(Res.string.premium_feature_description_wear_os)
+        PremiumFeature.WEATHER_DETAILS -> stringResource(Res.string.premium_feature_description_weather_details)
     }
 }
 
@@ -461,5 +467,6 @@ fun PremiumFeature.getTitle(): String {
         PremiumFeature.CAL_SYNC -> stringResource(Res.string.common_calendar_sync)
         PremiumFeature.NOTIFICATION_CUSTOMIZATION -> stringResource(Res.string.premium_feature_title_notification_customization)
         PremiumFeature.WEAR_OS -> stringResource(Res.string.common_wear_os)
+        PremiumFeature.WEATHER_DETAILS -> stringResource(Res.string.premium_feature_title_weather_details)
     }
 }

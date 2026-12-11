@@ -11,7 +11,10 @@ import me.calebjones.spacelaunchnow.data.repository.MockSubscriptionRepository
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.data.storage.HomeUpgradeRowPreferences
 import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
+import me.calebjones.spacelaunchnow.data.repository.FakeLaunchWeatherRepository
 import me.calebjones.spacelaunchnow.data.repository.FakeNotificationRepository
+import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
+import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.rating.AppRatingManager
@@ -53,9 +56,17 @@ object ScreenKoin {
         single { TemporaryPremiumAccess(newDataStore()) }
     }
 
+    /** What the weather line of the launch overview card injects; the launch has no reading. */
+    val launchDetail: Module get() = module {
+        single<LaunchWeatherRepository> { FakeLaunchWeatherRepository(weather = null) }
+        single { AppPreferences(newDataStore()) }
+        single { AppEnvironmentInfo() }
+    }
+
     /** What `SettingsScreen` and `NotificationSettingsScreen` inject. */
     val settings: Module get() = module {
         single<NotificationRepository> { FakeNotificationRepository() }
+        single { AppEnvironmentInfo() }
         single { AppPreferences(newDataStore()) }
         single { LoggingPreferences(newDataStore()) }
         single { AppRatingManager() }

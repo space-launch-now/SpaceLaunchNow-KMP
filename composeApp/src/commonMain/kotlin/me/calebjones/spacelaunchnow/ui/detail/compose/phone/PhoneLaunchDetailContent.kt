@@ -73,6 +73,7 @@ fun PhoneLaunchDetailContent(
     onNavigateToFullscreen: (String, String) -> Unit,
     onVideoSelected: (Int) -> Unit,
     onNavigateToSettings: (() -> Unit)? = null,
+    onNavigateToWeatherPaywall: (() -> Unit)? = null,
     onEventClick: ((Int) -> Unit)? = null,
     onAstronautClick: ((Int) -> Unit)? = null,
     onArticleClick: ((url: String, title: String) -> Unit)? = null,
@@ -85,7 +86,10 @@ fun PhoneLaunchDetailContent(
 
     Column {
         // Combined Launch Overview Card at the top (always visible above tabs)
-        CombinedLaunchOverviewCard(launch = launch)
+        CombinedLaunchOverviewCard(
+            launch = launch,
+            onNavigateToWeatherPaywall = onNavigateToWeatherPaywall
+        )
         Spacer(Modifier.height(16.dp))
 
         // Ad Banner above video

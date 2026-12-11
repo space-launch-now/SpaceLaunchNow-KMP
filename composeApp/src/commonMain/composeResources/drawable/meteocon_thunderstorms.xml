@@ -1,0 +1,32 @@
+<!-- Meteocons thunderstorms (fill), @meteocons/svg-static 0.1.0, MIT, (c) Bas Milius. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <group android:translateX="-16" android:translateY="-16">
+        <path
+            android:pathData="M55.2625 48.4746C60.1228 40.6111 70.2976 37.38 78.8152 40.9434C87.3215 44.5023 92.1381 54.0026 89.9031 62.9648L89.7419 63.6143L90.4109 63.585C97.4205 63.2791 103.5 68.9917 103.5 76.0283C103.5 82.8395 97.7719 88.4997 90.9773 88.5H37.9539C31.1276 88.5018 25.203 83.1709 24.5593 76.3604C23.9159 69.5518 28.7371 63.2124 35.4431 61.9453L35.9265 61.8535L35.8425 61.3691C35.0258 56.6239 37.1259 51.7168 41.1052 49.0127C45.0952 46.3014 50.4461 46.1537 54.5798 48.6396L55.0027 48.8945L55.2625 48.4746Z"
+            android:strokeColor="#FFE6EFFC"
+            android:strokeWidth="1">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="64.0009" android:startY="39" android:endX="64.0009" android:endY="89">
+                    <item android:offset="0" android:color="#FFF3F7FE" />
+                    <item android:offset="1" android:color="#FFE6EFFC" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M71.1729 68.5L63.5566 83.041L63.1729 83.7725H75.002L56.9521 107.892L60.4893 91.0117L60.6162 90.4092H52.7041L60.3555 68.5H71.1729Z"
+            android:strokeColor="#FFF6A823"
+            android:strokeWidth="1">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="64.528" android:startY="66.0377" android:endX="84.4144" android:endY="77.4572">
+                    <item android:offset="0" android:color="#FFF7B23B" />
+                    <item android:offset="1" android:color="#FFF6A823" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

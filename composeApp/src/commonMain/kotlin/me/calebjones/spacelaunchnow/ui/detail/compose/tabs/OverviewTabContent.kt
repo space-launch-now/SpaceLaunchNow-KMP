@@ -22,6 +22,7 @@ import me.calebjones.spacelaunchnow.ui.detail.compose.components.LaunchUpdatesSe
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.QuickStatsGrid
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedEventsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.RelatedNewsCard
+import me.calebjones.spacelaunchnow.ui.detail.compose.components.MissionTimelineSection
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.TimelineCard
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
 import org.koin.compose.koinInject
@@ -70,6 +71,12 @@ fun OverviewTabContent(
         // Quick Stats Grid
         QuickStatsGrid(launch = launch)
         Spacer(Modifier.height(16.dp))
+
+        // Mission timeline (Terminus only; empty elsewhere, so nothing shows)
+        if (launch.missionTimeline.isNotEmpty()) {
+            MissionTimelineSection(rows = launch.missionTimeline)
+            Spacer(Modifier.height(16.dp))
+        }
 
         // Timeline Card
         if (launch.timeline.isNotEmpty()) {
