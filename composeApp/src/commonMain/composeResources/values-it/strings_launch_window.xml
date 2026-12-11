@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d h %2$d min</string>
+    <string name="launch_window_length_hours">%1$d h</string>
+    <string name="launch_window_length_minutes">%1$d min</string>
+    <string name="launch_window_time_left">Ancora %1$s</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">Finestra non annunciata</string>
+    <string name="launch_window_phase_daylight">Luce diurna</string>
+    <string name="launch_window_phase_low_sun">Sole basso</string>
+    <string name="launch_window_phase_civil">Crepuscolo civile</string>
+    <string name="launch_window_phase_nautical">Crepuscolo nautico</string>
+    <string name="launch_window_phase_astronomical">Crepuscolo astronomico</string>
+    <string name="launch_window_phase_night">Notte</string>
+    <string name="launch_window_caption_up">%1$s a T-0 · sole a %2$d° sopra l'orizzonte</string>
+    <string name="launch_window_caption_below">%1$s a T-0 · sole a %2$d° sotto l'orizzonte</string>
+    <string name="launch_window_caption_night">%1$s · sole a %2$d° sotto l'orizzonte</string>
+    <string name="launch_window_sunrise">Alba %1$s</string>
+    <string name="launch_window_sunset">Tramonto %1$s</string>
+    <string name="launch_window_event_inside">%1$s, durante la finestra</string>
+    <string name="launch_window_event_before">%1$s, prima dell'apertura della finestra</string>
+    <string name="launch_window_event_after">%1$s, dopo la chiusura della finestra</string>
+    <string name="launch_window_a11y">Finestra di lancio %1$s, %2$s. %3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · ora della rampa (%2$s)</string>
+    <string name="launch_window_a11y_pad_time">%1$s, ora della rampa %2$s</string>
+    <string name="launch_window_a11y_range">dalle %1$s alle %2$s</string>
+    <string name="launch_window_a11y_at">alle %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s e %2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d ora</item>
+        <item quantity="many">%1$d ore</item>
+        <item quantity="other">%1$d ore</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minuti</item>
+        <item quantity="other">%1$d minuti</item>
+    </plurals>
+</resources>
