@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+            Debug-only fake push (Tasks#1513). Exported so `adb shell am broadcast` can reach it,
+            but guarded by android.permission.DUMP: the adb shell holds it, ordinary apps do not,
+            so no other app on the device can send this broadcast.
+        -->
+        <receiver
+            android:name="me.calebjones.spacelaunchnow.debug.FakePushReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="me.calebjones.spacelaunchnow.debug.FAKE_PUSH" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
