@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch window sky strip (Tasks#1821). Length of the launch window, right of the "Launch window" header. %1$d is hours, %2$d is minutes, such as "1 h 20 min". -->
+    <!-- Length of the launch window in whole hours, such as "2 h". -->
+    <!-- Length of the launch window in minutes, such as "45 min". -->
+    <!-- Right of the header while the window is open: the time left before it closes. %1$s is a length such as "54 min". -->
+    <!-- Open and close times of the window as one range under the strip. %1$s and %2$s are clock times such as "9:00 AM". -->
+    <!-- Label under the T-0 tick when T-0 falls inside the window. %1$s is a clock time such as "9:30 AM". Keep "T-0". -->
+    <!-- One quiet line where the window would be, when the launch date is known but the window times are not. -->
+    <!-- The light at the pad, first word of the caption under the strip. Sun 6 degrees or more above the horizon. -->
+    <!-- The Sun is up but less than 6 degrees above the horizon. -->
+    <!-- The Sun is 0 to 6 degrees below the horizon. -->
+    <!-- The Sun is 6 to 12 degrees below the horizon. -->
+    <!-- The Sun is 12 to 18 degrees below the horizon. -->
+    <!-- The Sun is more than 18 degrees below the horizon. -->
+    <!-- Caption: the light at T-0 with the Sun up. %1$s is the light such as "Daylight", %2$d is whole degrees such as 21. -->
+    <!-- Caption: the light at T-0 with the Sun down (twilight). %1$s is the light such as "Civil twilight", %2$d is whole degrees below the horizon. -->
+    <!-- Caption at night. %1$s is "Night", %2$d is whole degrees below the horizon, such as 52. -->
+    <!-- The time of sunrise at the pad. %1$s is a clock time such as "6:56 AM". -->
+    <!-- The time of sunset at the pad. %1$s is a clock time such as "4:49 PM". -->
+    <!-- Caption when the sunrise or sunset falls inside the window. %1$s is "Sunset 4:49 PM". -->
+    <!-- Caption when the sunrise or sunset comes up to an hour before the window opens. %1$s is "Sunrise 6:12 AM". -->
+    <!-- Caption when the sunrise or sunset comes up to an hour after the window closes. %1$s is "Sunset 5:25 PM". -->
+    <!-- Screen reader label of the whole block. %1$s is the times such as "from 9:00 AM to 10:20 AM", %2$s the length such as "1 hour 20 minutes", %3$s the caption. -->
+    <!-- Header left of the strip when its times are on the clock at the launch pad, which differs from the user's. %1$s is "Launch window", %2$s a time zone such as "PST". -->
+    <!-- Screen reader: the window times on the pad's clock. %1$s is the times such as "from 6:00 AM to 7:20 AM", %2$s a time zone such as "PST". -->
+    <!-- Screen reader: the window times. %1$s and %2$s are clock times. -->
+    <!-- Screen reader: the time of an instantaneous window. %1$s is a clock time. -->
+    <!-- Screen reader: a length of hours and minutes joined. %1$s is hours such as "1 hour", %2$s minutes such as "20 minutes". -->
+    <!-- Screen reader: a length in hours. -->
+    <!-- Screen reader: a length in minutes. -->
+</resources>
