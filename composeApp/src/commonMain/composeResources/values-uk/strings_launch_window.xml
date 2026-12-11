@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d год %2$d хв</string>
+    <string name="launch_window_length_hours">%1$d год</string>
+    <string name="launch_window_length_minutes">%1$d хв</string>
+    <string name="launch_window_time_left">Залишилось %1$s</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">Вікно не оголошено</string>
+    <string name="launch_window_phase_daylight">Денне світло</string>
+    <string name="launch_window_phase_low_sun">Низьке сонце</string>
+    <string name="launch_window_phase_civil">Цивільні сутінки</string>
+    <string name="launch_window_phase_nautical">Навігаційні сутінки</string>
+    <string name="launch_window_phase_astronomical">Астрономічні сутінки</string>
+    <string name="launch_window_phase_night">Ніч</string>
+    <string name="launch_window_caption_up">%1$s на T-0 · сонце на %2$d° над горизонтом</string>
+    <string name="launch_window_caption_below">%1$s на T-0 · сонце на %2$d° під горизонтом</string>
+    <string name="launch_window_caption_night">%1$s · сонце на %2$d° під горизонтом</string>
+    <string name="launch_window_sunrise">Схід сонця %1$s</string>
+    <string name="launch_window_sunset">Захід сонця %1$s</string>
+    <string name="launch_window_event_inside">%1$s, усередині вікна</string>
+    <string name="launch_window_event_before">%1$s, до відкриття вікна</string>
+    <string name="launch_window_event_after">%1$s, після закриття вікна</string>
+    <string name="launch_window_a11y">Стартове вікно %1$s, %2$s. %3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · час на майданчику (%2$s)</string>
+    <string name="launch_window_a11y_pad_time">%1$s, час на майданчику %2$s</string>
+    <string name="launch_window_a11y_range">з %1$s до %2$s</string>
+    <string name="launch_window_a11y_at">о %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s %2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d година</item>
+        <item quantity="few">%1$d години</item>
+        <item quantity="many">%1$d годин</item>
+        <item quantity="other">%1$d години</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d хвилина</item>
+        <item quantity="few">%1$d хвилини</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хвилини</item>
+    </plurals>
+</resources>

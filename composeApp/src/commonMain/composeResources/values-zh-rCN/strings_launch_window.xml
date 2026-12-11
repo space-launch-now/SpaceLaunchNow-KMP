@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="launch_window_length_hours">%1$d 小时</string>
+    <string name="launch_window_length_minutes">%1$d 分钟</string>
+    <string name="launch_window_time_left">剩余 %1$s</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">发射窗口尚未公布</string>
+    <string name="launch_window_phase_daylight">日间</string>
+    <string name="launch_window_phase_low_sun">低太阳</string>
+    <string name="launch_window_phase_civil">民用曙暮光</string>
+    <string name="launch_window_phase_nautical">航海曙暮光</string>
+    <string name="launch_window_phase_astronomical">天文曙暮光</string>
+    <string name="launch_window_phase_night">夜间</string>
+    <string name="launch_window_caption_up">T-0 时%1$s · 太阳高度 %2$d°</string>
+    <string name="launch_window_caption_below">T-0 时%1$s · 太阳在地平线下 %2$d°</string>
+    <string name="launch_window_caption_night">%1$s · 太阳在地平线下 %2$d°</string>
+    <string name="launch_window_sunrise">日出 %1$s</string>
+    <string name="launch_window_sunset">日落 %1$s</string>
+    <string name="launch_window_event_inside">%1$s，在发射窗口内</string>
+    <string name="launch_window_event_before">%1$s，在发射窗口开启前</string>
+    <string name="launch_window_event_after">%1$s，在发射窗口关闭后</string>
+    <string name="launch_window_a11y">发射窗口%1$s，共%2$s。%3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · 发射台时间（%2$s）</string>
+    <string name="launch_window_a11y_pad_time">%1$s，发射台时间 %2$s</string>
+    <string name="launch_window_a11y_range">从 %1$s 到 %2$s</string>
+    <string name="launch_window_a11y_at">在 %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s%2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="other">%1$d 小时</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+</resources>

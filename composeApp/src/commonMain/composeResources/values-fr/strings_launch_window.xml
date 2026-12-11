@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launch_window_length_hours_minutes">%1$d h %2$d min</string>
+    <string name="launch_window_length_hours">%1$d h</string>
+    <string name="launch_window_length_minutes">%1$d min</string>
+    <string name="launch_window_time_left">%1$s restantes</string>
+    <string name="launch_window_range">%1$s – %2$s</string>
+    <string name="launch_window_t0">T-0 %1$s</string>
+    <string name="launch_window_not_announced">Fenêtre non annoncée</string>
+    <string name="launch_window_phase_daylight">Plein jour</string>
+    <string name="launch_window_phase_low_sun">Soleil bas</string>
+    <string name="launch_window_phase_civil">Crépuscule civil</string>
+    <string name="launch_window_phase_nautical">Crépuscule nautique</string>
+    <string name="launch_window_phase_astronomical">Crépuscule astronomique</string>
+    <string name="launch_window_phase_night">Nuit</string>
+    <string name="launch_window_caption_up">%1$s à T-0 · soleil à %2$d° au-dessus</string>
+    <string name="launch_window_caption_below">%1$s à T-0 · soleil à %2$d° sous l'horizon</string>
+    <string name="launch_window_caption_night">%1$s · soleil à %2$d° sous l'horizon</string>
+    <string name="launch_window_sunrise">Lever du soleil %1$s</string>
+    <string name="launch_window_sunset">Coucher du soleil %1$s</string>
+    <string name="launch_window_event_inside">%1$s, pendant la fenêtre</string>
+    <string name="launch_window_event_before">%1$s, avant l'ouverture de la fenêtre</string>
+    <string name="launch_window_event_after">%1$s, après la fermeture de la fenêtre</string>
+    <string name="launch_window_a11y">Fenêtre de lancement %1$s, %2$s. %3$s</string>
+    <string name="launch_window_title_pad_time">%1$s · heure du pas de tir (%2$s)</string>
+    <string name="launch_window_a11y_pad_time">%1$s, heure du pas de tir %2$s</string>
+    <string name="launch_window_a11y_range">de %1$s à %2$s</string>
+    <string name="launch_window_a11y_at">à %1$s</string>
+    <string name="launch_window_a11y_hours_minutes">%1$s %2$s</string>
+    <plurals name="launch_window_a11y_hours">
+        <item quantity="one">%1$d heure</item>
+        <item quantity="many">%1$d d'heures</item>
+        <item quantity="other">%1$d heures</item>
+    </plurals>
+    <plurals name="launch_window_a11y_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="many">%1$d de minutes</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+</resources>
