@@ -1,6 +1,9 @@
 package me.calebjones.spacelaunchnow.ui
 
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -31,3 +34,7 @@ actual fun Modifier.platformShadowGlow(
     breathingEffectIntensity = breathingEffectIntensity,
     breathingDurationMillis = breathingDurationMillis
 )
+
+@OptIn(ExperimentalComposeUiApi::class)
+actual fun Modifier.testTagsAsResourceIds(): Modifier =
+    this.semantics { testTagsAsResourceId = true }

@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,6 +39,7 @@ import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.ui.components.InfoTile
 import me.calebjones.spacelaunchnow.ui.compose.LaunchCountdown
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowNotAnnounced
 import me.calebjones.spacelaunchnow.ui.compose.LaunchWindowSkyStrip
 import me.calebjones.spacelaunchnow.ui.weather.LaunchWeatherSection
@@ -84,7 +86,7 @@ fun CombinedLaunchOverviewCard(
     val useUtc = LocalUseUtc.current
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_OVERVIEW_CARD),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {

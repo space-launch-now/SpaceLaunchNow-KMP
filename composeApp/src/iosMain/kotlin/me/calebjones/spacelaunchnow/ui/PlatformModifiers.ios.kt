@@ -19,3 +19,5 @@ actual fun Modifier.platformShadowGlow(
     breathingEffectIntensity: Dp,
     breathingDurationMillis: Int
 ): Modifier = this
+
+actual fun Modifier.testTagsAsResourceIds(): Modifier = this

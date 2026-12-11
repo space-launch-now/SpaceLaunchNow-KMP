@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.settings
 
+import androidx.compose.ui.platform.testTag
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import me.calebjones.spacelaunchnow.ui.ads.AdCoveringAlertDialog
 import me.calebjones.spacelaunchnow.ui.ads.AdCoveringExposedDropdownMenu
@@ -71,6 +72,7 @@ import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.navigation.CalendarSync
 import me.calebjones.spacelaunchnow.navigation.Diagnostics
 import me.calebjones.spacelaunchnow.navigation.ThemeCustomization
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.ui.viewmodel.SettingsViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.ThemeOption
 import me.calebjones.spacelaunchnow.util.BuildConfig
@@ -253,7 +255,8 @@ fun SettingsScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 0.dp),
+                .padding(horizontal = 0.dp)
+                .testTag(TestTags.SETTINGS_SCREEN),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // GENERAL
@@ -341,7 +344,8 @@ fun SettingsScreen(
                                                 }
                                             else -> openPlatformNotificationSettings()
                                         }
-                                    }
+                                    },
+                                    modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_PERMISSION_BUTTON)
                                 ) {
                                     Text(
                                         if (permissionRemedy == NotificationPermissionRemedy.REQUEST_PERMISSION) {
@@ -357,7 +361,8 @@ fun SettingsScreen(
                                 title = stringResource(Res.string.settings_main_notifications_enabled_title),
                                 subtitle = stringResource(Res.string.settings_main_notifications_enabled_subtitle),
                                 checked = uiState.notificationsEnabled,
-                                onCheckedChange = viewModel::updateNotificationsEnabled
+                                onCheckedChange = viewModel::updateNotificationsEnabled,
+                                modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_SWITCH)
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -365,14 +370,16 @@ fun SettingsScreen(
                             title = stringResource(Res.string.common_notification_filters),
                             subtitle = stringResource(Res.string.settings_main_notification_filters_subtitle),
                             onClick = onOpenNotificationSettings,
-                            enabled = hasNotificationPermission && uiState.notificationsEnabled
+                            enabled = hasNotificationPermission && uiState.notificationsEnabled,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_FILTERS_ENTRY)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         SettingsNavigationRow(
                             title = stringResource(Res.string.settings_main_system_settings_title),
                             subtitle = stringResource(Res.string.settings_main_system_settings_subtitle),
                             onClick = onOpenSystemNotificationSettings,
-                            enabled = hasNotificationPermission && uiState.notificationsEnabled
+                            enabled = hasNotificationPermission && uiState.notificationsEnabled,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_SYSTEM_ENTRY)
                         )
                     }
                 }
@@ -388,7 +395,8 @@ fun SettingsScreen(
                             title = stringResource(Res.string.settings_main_go_premium_title),
                             subtitle = stringResource(Res.string.settings_main_go_premium_subtitle),
                             onClick = { navController.navigate(me.calebjones.spacelaunchnow.navigation.SupportUs(PaywallSource.SETTINGS_ROW.value)) },
-                            icon = Icons.Filled.Star
+                            icon = Icons.Filled.Star,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_GO_PREMIUM_ENTRY)
                         )
                     }
                 }
@@ -828,10 +836,11 @@ private fun SettingsToggleRow(
     subtitle: String? = null,
     checked: Boolean,
     enabled: Boolean = true,
+    modifier: Modifier = Modifier,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(enabled = enabled) { onCheckedChange(!checked) },
         verticalAlignment = Alignment.CenterVertically
@@ -868,10 +877,11 @@ private fun SettingsNavigationRow(
     subtitle: String? = null,
     onClick: () -> Unit,
     icon: ImageVector? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick, enabled = enabled),
         horizontalArrangement = Arrangement.SpaceBetween,

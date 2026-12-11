@@ -21,3 +21,10 @@ expect fun Modifier.platformShadowGlow(
     breathingEffectIntensity: Dp = 4.dp,
     breathingDurationMillis: Int = 1500
 ): Modifier
+
+/**
+ * Exposes every testTag below this node as an Android resource id so UI-automation
+ * tools (Maestro, UiAutomator) can find them. No-op on other platforms; iOS maps
+ * testTag to accessibility ids by itself. Apply once at the Compose root.
+ */
+expect fun Modifier.testTagsAsResourceIds(): Modifier
