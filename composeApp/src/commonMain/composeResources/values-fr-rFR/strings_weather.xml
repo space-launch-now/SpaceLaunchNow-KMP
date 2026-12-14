@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Weather line on the launch screen: label above the weather, when the reading is a forecast for the launch time. Small caps label, one line. -->
+    <!-- Weather line label when the reading is the live weather at the pad. -->
+    <!-- Weather line label when the launch has flown and the reading is the record of the weather at liftoff. -->
+    <!-- Sky words in the weather line, one or two words each. They name the sky from the weather code. -->
+    <!-- Sky words in the details sheet when rain, drizzle or snow falls from a fully covered sky. %1$s is the sky words such as "Drizzle". -->
+    <!-- Sky words and temperature on one line. %1$s is the sky words such as "Drizzle", %2$s is the temperature such as "26°C". Keep the dot. -->
+    <!-- Two parts of the weather line joined: %1$s is the wind text, %2$s is one more fact such as "Rain 92%". Keep the dot. -->
+    <!-- Temperature in degrees Celsius, whole number, with the unit. %1$d is the number. -->
+    <!-- Temperature in degrees Fahrenheit, whole number, with the unit. %1$d is the number. -->
+    <!-- Temperature in degrees with no unit letter, for a large reading and the hour cards. %1$d is the number. -->
+    <!-- Wind speed unit, kilometres per hour. -->
+    <!-- Wind speed unit, miles per hour. -->
+    <!-- Wind with gusts. %1$d is the speed, %2$s is the unit (km/h or mph), %3$s is the compass point the wind comes from such as "ENE", %4$d is the gust speed in the same unit. -->
+    <!-- Wind with gusts and no direction. %1$d is the speed, %2$s is the unit, %3$d is the gust speed. -->
+    <!-- Wind with no gusts. %1$d is the speed, %2$s is the unit, %3$s is the compass point such as "ENE". -->
+    <!-- Wind with no gusts and no direction. %1$d is the speed, %2$s is the unit. -->
+    <!-- One more fact in the weather line: chance of rain. %1$s is a percent with its sign, such as "92%". Shown when it is 30 percent or more. -->
+    <!-- One more fact in the weather line: cloud cover. %1$s is a percent with its sign, such as "40%". -->
+    <!-- Spoken label of the whole weather line for a screen reader, with one more fact. %1$s is the label such as "Forecast at liftoff", %2$s is the sky words, %3$s is the temperature with its unit, %4$s is the wind text, %5$s is one more fact such as "Rain 92%". -->
+    <!-- Spoken label of the whole weather line for a screen reader, with no more fact. Same parts as the string above, without the fifth. -->
+    <!-- Spoken label of the weather line when the sky or the temperature is missing. %1$s is the label, %2$s is the facts that exist. -->
+    <!-- 16 compass points, the direction the wind comes from. Short letters, as on a compass. -->
+    <!-- Weather details sheet. Sheet title is the label of the weather line (state strings above). -->
+    <!-- Label of the wind fact tile in the details sheet. %1$s is the compass point the wind comes from, such as "ENE". -->
+    <!-- Label of the wind fact tile when the direction is not known. -->
+    <!-- Label of the gusts fact tile. One or two words. -->
+    <!-- Label of the rain chance fact tile. One or two words. -->
+    <!-- Label of the low cloud fact tile. Low clouds are the clouds near the ground. -->
+    <!-- Label of the mid cloud fact tile. Mid-level clouds. -->
+    <!-- Label of the high cloud fact tile. High-level clouds. -->
+    <!-- Wind or gust speed in a fact tile. %1$d is the speed, %2$s is the unit (km/h or mph). -->
+    <!-- Title of the hour cards row: the weather in the hours around the launch time, on the clock of the device. Used when the pad's time zone is not known. -->
+    <!-- Title of the hour cards row when the hours are on the clock at the launch pad. -->
+    <!-- Sheet subtitle: the launch date and time on the user's clock. %1$s is a date such as "December 10, 2026", %2$s a time with its zone such as "9:00 AM EST". -->
+    <!-- A clock time with the short name of its time zone. %1$s is a time such as "9:00 AM", %2$s a zone such as "EST". -->
+    <!-- Sheet subtitle: the launch time on the clock at the pad, when it differs from the user's clock. %1$s is a time such as "6:00 AM". -->
+    <!-- Title of the hour cards row when the app shows times in UTC. Keep "UTC". -->
+    <!-- Small label on the hour card of the launch time. T-0 is the moment of liftoff. -->
+    <!-- Small header at the end of the hour cards row: the last number on each card is the chance of rain in percent. -->
+    <!-- Footer of the sheet for a forecast, with the time it was last updated. %1$s is a clock time such as "3:59 AM". -->
+    <!-- Footer of the sheet for a record kept after liftoff, with the time it was taken. %1$s is a clock time. -->
+    <!-- Footer of the sheet for a record kept after liftoff, with no age. -->
+    <!-- Switch in the sheet that sets the unit system to Celsius and km/h. Short. -->
+    <!-- Switch in the sheet that sets the unit system to Fahrenheit and mph. Short. -->
+    <!-- Spoken label of the unit switch group in the sheet. -->
+    <!-- Spoken label of the credit link in the sheet. %1$s is the credit text such as "Weather: Open-Meteo". -->
+    <!-- Spoken label of the sheet close action. -->
+    <!-- Unlock card on the locked weather details. Title, short. -->
+    <!-- Unlock card body, one or two sentences. Names what Premium shows. -->
+    <!-- Button on the unlock card that opens the paywall. Short. -->
+    <!-- Bar in the details sheet during a 24 hour unlock. %1$s is the time left such as "17h 42m". -->
+    <!-- Button in that bar: watch one more ad to add 24 hours. Short. -->
+    <!-- Premium feature name, shown where features are listed. -->
+    <!-- Premium feature description, one sentence. -->
+    <!-- Settings, General: title of the Units row and of its dialog. One or two words. -->
+    <!-- Units dialog: one sentence under the title. -->
+    <!-- Units dialog option: follow the device. -->
+    <!-- Units dialog detail line under "Device default" when the device uses metric. -->
+    <!-- Units dialog detail line under "Device default" when the device uses imperial. -->
+    <!-- Units dialog option and row text: metric. -->
+    <!-- Units dialog detail line under "Metric": the units used. -->
+    <!-- Units dialog option and row text: imperial. -->
+    <!-- Units dialog detail line under "Imperial": the units used. -->
+    <!-- Second line of the Units row in Settings when the choice is the device default and the device uses metric. -->
+    <!-- Second line of the Units row in Settings when the choice is the device default and the device uses imperial. -->
+</resources>
