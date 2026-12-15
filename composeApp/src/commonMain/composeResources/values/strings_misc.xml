@@ -109,11 +109,11 @@
     <!-- Empty list message on the Events tab. Centered, one or two lines. -->
     <string name="app_newsevents_empty_events">No events found</string>
     <!-- Empty list message on the Events tab after a search. %1$s is the search text. Centered, one or two lines. -->
-    <string name="app_newsevents_empty_events_search">No events found for \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">No events found for "%1$s"</string>
     <!-- Empty list message on the News tab. Centered, one or two lines. -->
     <string name="app_newsevents_empty_news">No news articles found</string>
     <!-- Empty list message on the News tab after a search. %1$s is the search text. Centered, one or two lines. -->
-    <string name="app_newsevents_empty_news_search">No articles found for \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">No articles found for "%1$s"</string>
     <!-- Title of the error block in the News & Events lists, above the error message. Centered, one or two lines. -->
     <string name="app_newsevents_error_title">Error loading content</string>
     <!-- Accessibility description of a whole event card. %1$s is the event name, %2$s the event type. Read by screen readers. -->

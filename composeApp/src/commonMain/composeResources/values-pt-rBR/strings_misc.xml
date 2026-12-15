@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Aba Configurações</string>
     <string name="app_newsevents_detail_title_fallback">Artigo</string>
     <string name="app_newsevents_empty_events">Nenhum evento encontrado</string>
-    <string name="app_newsevents_empty_events_search">Nenhum evento encontrado para \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">Nenhum evento encontrado para "%1$s"</string>
     <string name="app_newsevents_empty_news">Nenhuma notícia encontrada</string>
-    <string name="app_newsevents_empty_news_search">Nenhum artigo encontrado para \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">Nenhum artigo encontrado para "%1$s"</string>
     <string name="app_newsevents_error_title">Erro ao carregar o conteúdo</string>
     <string name="app_newsevents_event_item_description">Evento: %1$s, Tipo: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Imagem do evento %1$s</string>

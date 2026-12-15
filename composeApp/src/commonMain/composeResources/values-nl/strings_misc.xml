@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Tabblad Instellingen</string>
     <string name="app_newsevents_detail_title_fallback">Artikel</string>
     <string name="app_newsevents_empty_events">Geen evenementen gevonden</string>
-    <string name="app_newsevents_empty_events_search">Geen evenementen gevonden voor \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">Geen evenementen gevonden voor "%1$s"</string>
     <string name="app_newsevents_empty_news">Geen nieuwsartikelen gevonden</string>
-    <string name="app_newsevents_empty_news_search">Geen artikelen gevonden voor \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">Geen artikelen gevonden voor "%1$s"</string>
     <string name="app_newsevents_error_title">Fout bij laden van inhoud</string>
     <string name="app_newsevents_event_item_description">Evenement: %1$s, type: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Evenementafbeelding voor %1$s</string>

@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Вкладка «Налаштування»</string>
     <string name="app_newsevents_detail_title_fallback">Стаття</string>
     <string name="app_newsevents_empty_events">Подій не знайдено</string>
-    <string name="app_newsevents_empty_events_search">Подій за запитом \"%1$s\" не знайдено</string>
+    <string name="app_newsevents_empty_events_search">Подій за запитом "%1$s" не знайдено</string>
     <string name="app_newsevents_empty_news">Новинних статей не знайдено</string>
-    <string name="app_newsevents_empty_news_search">Статей за запитом \"%1$s\" не знайдено</string>
+    <string name="app_newsevents_empty_news_search">Статей за запитом "%1$s" не знайдено</string>
     <string name="app_newsevents_error_title">Помилка завантаження вмісту</string>
     <string name="app_newsevents_event_item_description">Подія: %1$s, тип: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Зображення події %1$s</string>

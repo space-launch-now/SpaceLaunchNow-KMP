@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Karta Nastavení</string>
     <string name="app_newsevents_detail_title_fallback">Článek</string>
     <string name="app_newsevents_empty_events">Žádné události nenalezeny</string>
-    <string name="app_newsevents_empty_events_search">Pro \"%1$s\" nebyly nalezeny žádné události</string>
+    <string name="app_newsevents_empty_events_search">Pro "%1$s" nebyly nalezeny žádné události</string>
     <string name="app_newsevents_empty_news">Žádné zprávy nenalezeny</string>
-    <string name="app_newsevents_empty_news_search">Pro \"%1$s\" nebyly nalezeny žádné články</string>
+    <string name="app_newsevents_empty_news_search">Pro "%1$s" nebyly nalezeny žádné články</string>
     <string name="app_newsevents_error_title">Obsah se nepodařilo načíst</string>
     <string name="app_newsevents_event_item_description">Událost: %1$s, typ: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Obrázek události %1$s</string>
