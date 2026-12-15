@@ -1,25 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Holiday offer sheet title. Short. -->
     <string name="offer_title">Offerta delle feste</string>
+    <!-- Product name shown under the title. Do not translate. -->
     <string name="offer_product_name">Space Launch Now Pro</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_no_ads">Senza pubblicità</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_widgets">Widget avanzati</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_themes">Temi personalizzati</string>
+    <!-- Last benefit row, hints at more features. -->
     <string name="offer_benefit_more">e altro ancora</string>
+    <!-- %1$s is the intro price for the first month, %2$s is the regular monthly price. Both include currency. -->
     <string name="offer_price_line">%1$s per il primo mese, poi %2$s/mese · annulli quando vuoi</string>
+    <!-- Button. %1$s is the intro price with currency. -->
     <string name="offer_cta">Inizia a %1$s</string>
+    <!-- Text link that opens the full paywall. -->
     <string name="offer_see_all_plans">Vedi tutti i piani</string>
+    <!-- Accessibility text for the countdown spinner shown before the close button appears. -->
     <string name="offer_close_loading_description">Il pulsante di chiusura sarà presto disponibile</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_first_month">%1$s per il primo mese, poi %2$s/mese</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_generic">Prezzo introduttivo di %1$s, poi %2$s/mese</string>
+    <!-- Holiday offer sheet line when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price (both with currency), %3$d number of intro months. -->
     <plurals name="offer_price_line_months">
         <item quantity="one">%1$s/mese per il primo %3$d mese, poi %2$s/mese · annulli quando vuoi</item>
-        <item quantity="many">%1$s/mese per i primi %3$d mesi, poi %2$s/mese · annulli quando vuoi</item>
         <item quantity="other">%1$s/mese per i primi %3$d mesi, poi %2$s/mese · annulli quando vuoi</item>
     </plurals>
+    <!-- Paywall line under the monthly price when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price, %3$d number of intro months. -->
     <plurals name="paywall_intro_price_months">
         <item quantity="one">%1$s/mese per il primo %3$d mese, poi %2$s/mese</item>
-        <item quantity="many">%1$s/mese per i primi %3$d mesi, poi %2$s/mese</item>
         <item quantity="other">%1$s/mese per i primi %3$d mesi, poi %2$s/mese</item>
     </plurals>
 </resources>

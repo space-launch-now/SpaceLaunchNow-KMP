@@ -3,6 +3,7 @@
     <string name="next_up_widget_description">Muestra el próximo lanzamiento de cohete con cuenta atrás</string>
     <string name="launch_list_widget_description">Muestra una lista de próximos lanzamientos de cohetes</string>
     <string name="launch_countdown_widget_description">Muestra la cuenta atrás detallada del próximo lanzamiento de cohete</string>
+    <!-- Notification messages -->
     <string name="notification_schedule_changed">CAMBIO DE HORARIO: el próximo intento será como pronto el %s</string>
     <string name="notification_launch_successful">¡El lanzamiento fue un éxito!</string>
     <string name="notification_launch_failure">Se ha producido un fallo en el lanzamiento.</string>
@@ -12,6 +13,7 @@
     <string name="notification_ten_minutes">Intento de lanzamiento en menos de diez minutos, a las %s</string>
     <string name="notification_one_hour">Intento de lanzamiento en menos de una hora, a las %s</string>
     <string name="notification_twenty_four_hours">Intento de lanzamiento en menos de 24 horas, a las %s</string>
+    <!-- Notification channels (names and descriptions shown in system settings) -->
     <string name="channel_launch_imminent_name">Lanzamiento inminente (crítico)</string>
     <string name="channel_launch_imminent_description">Notificaciones de la cuenta atrás final (1-10 minutos antes del lanzamiento)</string>
     <string name="channel_launch_status_updates_name">Estado del lanzamiento</string>
@@ -28,6 +30,7 @@
     <string name="channel_news_updates_description">Noticias y novedades generales sobre misiones espaciales</string>
     <string name="channel_announcements_name">Anuncios</string>
     <string name="channel_announcements_description">Anuncios y mensajes especiales de Space Launch Now</string>
+    <!-- Notification fallbacks -->
     <string name="notification_fallback_body">Nueva notificación de lanzamiento</string>
     <string name="notification_fallback_launch_from">Lanzamiento desde %s</string>
     <string name="launch_alert_channel_name">Notificaciones de lanzamiento</string>
@@ -36,17 +39,26 @@
     <string name="launch_alert_text">%1$s despega %2$s</string>
     <string name="launch_alert_default_name">Próximo lanzamiento</string>
     <string name="launch_alert_default_time">Pronto</string>
+    <!-- Sharing and feedback -->
     <string name="share_subject">Información de lanzamiento espacial</string>
     <string name="share_chooser_title">Compartir información del lanzamiento mediante</string>
     <string name="feedback_chooser_title">Enviar comentarios</string>
+    <!-- Home screen widgets -->
     <string name="widget_no_upcoming_launches">No hay próximos lanzamientos</string>
     <string name="widget_launched">Lanzado</string>
+    <!-- Countdown unit label under the number of days, in the Next Up widget. -->
     <string name="widget_unit_days">Días</string>
+    <!-- Countdown unit label under the number of hours, in the Next Up widget. -->
     <string name="widget_unit_hours">Horas</string>
+    <!-- Countdown unit label under the number of minutes, in the Next Up widget. -->
     <string name="widget_unit_minutes">Minutos</string>
+    <!-- Heading of the Launch List widget. -->
     <string name="widget_upcoming_launches_title">Próximos lanzamientos</string>
+    <!-- Title of the Launch List widget for users without Premium. The lock emoji stays. -->
     <string name="widget_premium_title">🔒 Widget Premium</string>
     <string name="widget_premium_message">Hazte Premium para desbloquear el widget de lista de lanzamientos</string>
+    <!-- Hint on the locked Launch List widget. Tapping it opens the subscription screen. -->
     <string name="widget_premium_tap_to_upgrade">Toca para mejorar</string>
+    <!-- Badge drawn on the picture of a notification when the webcast is live. Keep it short; the red circle emoji stays. -->
     <string name="notification_live_badge">🔴 EN DIRECTO</string>
 </resources>

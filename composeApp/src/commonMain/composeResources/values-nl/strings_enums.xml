@@ -1,91 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_go_abbrev">Go</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbd">Nog te bepalen</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_tbd_abbrev">TBD</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_success">Lancering geslaagd</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_success_abbrev">Geslaagd</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_failure">Lancering mislukt</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_failure_abbrev">Mislukt</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_hold">In de wacht</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_hold_abbrev">Hold</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_in_flight">Lancering onderweg</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_in_flight_abbrev">In vlucht</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_partial_failure">Lancering deels mislukt</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_partial_failure_abbrev">Deels mislukt</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbc">Nog te bevestigen</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_tbc_abbrev">TBC</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_deployed">Lading uitgezet</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_deployed_abbrev">Uitgezet</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_elliptical_orbit">Elliptische baan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_orbit">Geostationaire baan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_transfer_orbit">Geostationaire transferbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_orbit">Geosynchrone baan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_transfer_orbit">Geosynchrone transferbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_l1">Heliocentrisch L1</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_n_a">Heliocentrisch N/A</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_high_earth_orbit">Hoge aardbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_low_earth_orbit">Lage aardbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_flyby">Maan-flyby</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_impactor">Maaninslag</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_orbit">Maanbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_medium_earth_orbit">Middelhoge aardbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_polar_orbit">Poolbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_solar_escape_trajectory">Zonne-ontsnappingsbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_suborbital">Suborbitaal</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_earth_l2">Zon-aarde L2</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_synchronous_orbit">Zonsynchrone baan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_supersynchronous_transfer_orbit">Supersynchrone transferbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_orbit">Marsbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_orbit">Venusbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_asteroid">Asteroïde</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_flyby">Venus-flyby</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_flyby">Mars-flyby</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mercury_flyby">Mercurius-flyby</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_unknown">Onbekend</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_enhanced_geostationary_transfer_orbit">Verbeterde geostationaire transferbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_jupiter_orbit">Jupiterbaan</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_earth_entry_trajectory">Aarde-intreebaan</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_earth_science">Aardwetenschap</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_planetary_science">Planetaire wetenschap</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_astrophysics">Astrofysica</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_heliophysics">Heliofysica</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_human_exploration">Bemande verkenning</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_robotic_exploration">Robotverkenning</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_government_top_secret">Overheid/Topgeheim</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_tourism">Toerisme</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_unknown">Onbekend</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_communications">Communicatie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_resupply">Bevoorrading</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_suborbital">Suborbitaal</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_flight">Testvlucht</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_dedicated_rideshare">Speciale rideshare</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_navigation">Navigatie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_target">Testdoel</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_lunar_exploration">Maanverkenning</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_materials_science">Materiaalkunde</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_biology">Biologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_technology">Technologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_mission_extension">Missieverlenging</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_space_situational_awareness">Ruimtesituatiebewustzijn</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_us">Verenigde Staten</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_cn">China</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ru">Rusland</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_fr">Frankrijk</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_jp">Japan</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_in">India</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_nz">Nieuw-Zeeland</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_gb">Verenigd Koninkrijk</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_il">Israël</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ir">Iran</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kr">Zuid-Korea</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kp">Noord-Korea</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_it">Italië</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_de">Duitsland</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_au">Australië</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_br">Brazilië</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ca">Canada</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kz">Kazachstan</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_es">Spanje</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ua">Oekraïne</string>
 </resources>

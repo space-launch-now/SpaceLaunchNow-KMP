@@ -3,6 +3,7 @@
     <string name="next_up_widget_description">Pokazuje następny nadchodzący start rakiety z odliczaniem</string>
     <string name="launch_list_widget_description">Pokazuje listę nadchodzących startów rakiet</string>
     <string name="launch_countdown_widget_description">Pokazuje szczegółowe odliczanie do następnego startu rakiety</string>
+    <!-- Notification messages -->
     <string name="notification_schedule_changed">ZMIANA HARMONOGRAMU: następna próba nie wcześniej niż %s</string>
     <string name="notification_launch_successful">Start zakończył się sukcesem!</string>
     <string name="notification_launch_failure">Start zakończył się niepowodzeniem.</string>
@@ -12,6 +13,7 @@
     <string name="notification_ten_minutes">Próba startu za mniej niż dziesięć minut, o %s</string>
     <string name="notification_one_hour">Próba startu za mniej niż godzinę, o %s</string>
     <string name="notification_twenty_four_hours">Próba startu za mniej niż 24 godziny, o %s</string>
+    <!-- Notification channels (names and descriptions shown in system settings) -->
     <string name="channel_launch_imminent_name">Start tuż-tuż (krytyczne)</string>
     <string name="channel_launch_imminent_description">Powiadomienia z finałowego odliczania (1-10 minut przed startem)</string>
     <string name="channel_launch_status_updates_name">Aktualizacje statusu startu</string>
@@ -28,6 +30,7 @@
     <string name="channel_news_updates_description">Wiadomości i ogólne aktualności o misjach kosmicznych</string>
     <string name="channel_announcements_name">Ogłoszenia</string>
     <string name="channel_announcements_description">Ogłoszenia i specjalne wiadomości od Space Launch Now</string>
+    <!-- Notification fallbacks -->
     <string name="notification_fallback_body">Powiadomienie o nowym starcie</string>
     <string name="notification_fallback_launch_from">Start z %s</string>
     <string name="launch_alert_channel_name">Powiadomienia o startach</string>
@@ -36,17 +39,26 @@
     <string name="launch_alert_text">%1$s startuje: %2$s</string>
     <string name="launch_alert_default_name">Nadchodzący start</string>
     <string name="launch_alert_default_time">Wkrótce</string>
+    <!-- Sharing and feedback -->
     <string name="share_subject">Informacje o starcie rakiety</string>
     <string name="share_chooser_title">Udostępnij informacje o starcie przez</string>
     <string name="feedback_chooser_title">Wyślij opinię</string>
+    <!-- Home screen widgets -->
     <string name="widget_no_upcoming_launches">Brak nadchodzących startów</string>
     <string name="widget_launched">Wystartował</string>
+    <!-- Countdown unit label under the number of days, in the Next Up widget. -->
     <string name="widget_unit_days">Dni</string>
+    <!-- Countdown unit label under the number of hours, in the Next Up widget. -->
     <string name="widget_unit_hours">Godziny</string>
+    <!-- Countdown unit label under the number of minutes, in the Next Up widget. -->
     <string name="widget_unit_minutes">Minuty</string>
+    <!-- Heading of the Launch List widget. -->
     <string name="widget_upcoming_launches_title">Nadchodzące starty</string>
+    <!-- Title of the Launch List widget for users without Premium. The lock emoji stays. -->
     <string name="widget_premium_title">🔒 Widżet Premium</string>
     <string name="widget_premium_message">Przejdź na Premium, aby odblokować widżet z listą startów</string>
+    <!-- Hint on the locked Launch List widget. Tapping it opens the subscription screen. -->
     <string name="widget_premium_tap_to_upgrade">Dotknij, aby ulepszyć</string>
+    <!-- Badge drawn on the picture of a notification when the webcast is live. Keep it short; the red circle emoji stays. -->
     <string name="notification_live_badge">🔴 NA ŻYWO</string>
 </resources>

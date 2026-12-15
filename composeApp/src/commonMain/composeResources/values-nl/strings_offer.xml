@@ -1,21 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Holiday offer sheet title. Short. -->
     <string name="offer_title">Feestaanbieding</string>
+    <!-- Product name shown under the title. Do not translate. -->
     <string name="offer_product_name">Space Launch Now Pro</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_no_ads">Geen advertenties</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_widgets">Geavanceerde widgets</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_themes">Eigen thema's</string>
+    <!-- Last benefit row, hints at more features. -->
     <string name="offer_benefit_more">en meer</string>
+    <!-- %1$s is the intro price for the first month, %2$s is the regular monthly price. Both include currency. -->
     <string name="offer_price_line">%1$s voor je eerste maand, daarna %2$s/maand · altijd opzegbaar</string>
+    <!-- Button. %1$s is the intro price with currency. -->
     <string name="offer_cta">Start voor %1$s</string>
+    <!-- Text link that opens the full paywall. -->
     <string name="offer_see_all_plans">Alle abonnementen bekijken</string>
+    <!-- Accessibility text for the countdown spinner shown before the close button appears. -->
     <string name="offer_close_loading_description">Sluitknop binnenkort beschikbaar</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_first_month">%1$s voor de eerste maand, daarna %2$s/maand</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_generic">Introductieprijs van %1$s, daarna %2$s/maand</string>
+    <!-- Holiday offer sheet line when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price (both with currency), %3$d number of intro months. -->
     <plurals name="offer_price_line_months">
         <item quantity="one">%1$s/maand voor je eerste %3$d maand, daarna %2$s/maand · altijd opzegbaar</item>
         <item quantity="other">%1$s/maand voor je eerste %3$d maanden, daarna %2$s/maand · altijd opzegbaar</item>
     </plurals>
+    <!-- Paywall line under the monthly price when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price, %3$d number of intro months. -->
     <plurals name="paywall_intro_price_months">
         <item quantity="one">%1$s/maand voor de eerste %3$d maand, daarna %2$s/maand</item>
         <item quantity="other">%1$s/maand voor de eerste %3$d maanden, daarna %2$s/maand</item>
