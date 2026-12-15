@@ -7,21 +7,13 @@ project_id_env: CROWDIN_PROJECT_ID
 api_token_env: CROWDIN_PERSONAL_TOKEN
 base_path: .
 preserve_hierarchy: true
+
+# Language mapping (Tasks#1986):
 # The Crowdin default %android_code% adds the region (de-rDE, es-rES, cs-rCZ).
-# The repo folders are values-de, values-es, values-cs, and so on, so map every target language.
-# Keys are the Crowdin language ids of project 948217 (Tasks#1986).
-languages_mapping:
-  android_code:
-    cs: cs
-    de: de
-    es-ES: es
-    fr: fr
-    it: it
-    nl: nl
-    pl: pl
-    uk: uk
-    pt-BR: pt-rBR
-    zh-CN: zh-rCN
+# The repo folders are values-de, values-es, values-cs, and so on, so each files entry maps every target language.
+# Keys are the Crowdin language ids of project 948217.
+# The CLI reads languages_mapping only inside a files entry. At the top level it has no effect.
+# Keep the three copies the same.
 
 files:
   # Compose Multiplatform resources (shared UI). Android XML format.
@@ -33,15 +25,51 @@ files:
     # Do not overwrite a translation that a person approved with the model's first fill.
     update_option: update_as_unapproved
     # The app_roadmap_* keys are translatable="false" (Tasks#1329), so Crowdin skips them.
+    languages_mapping:
+      android_code:
+        cs: cs
+        de: de
+        es-ES: es
+        fr: fr
+        it: it
+        nl: nl
+        pl: pl
+        uk: uk
+        pt-BR: pt-rBR
+        zh-CN: zh-rCN
 
   # Android widgets and notifications (androidMain res). app_name and app_name_debug are translatable="false".
   - source: /composeApp/src/androidMain/res/values/strings.xml
     translation: /composeApp/src/androidMain/res/values-%android_code%/%original_file_name%
     type: android
     update_option: update_as_unapproved
+    languages_mapping:
+      android_code:
+        cs: cs
+        de: de
+        es-ES: es
+        fr: fr
+        it: it
+        nl: nl
+        pl: pl
+        uk: uk
+        pt-BR: pt-rBR
+        zh-CN: zh-rCN
 
   # Wear OS app. Same folder names as the phone app.
   - source: /wearApp/src/main/res/values/strings.xml
     translation: /wearApp/src/main/res/values-%android_code%/%original_file_name%
     type: android
     update_option: update_as_unapproved
+    languages_mapping:
+      android_code:
+        cs: cs
+        de: de
+        es-ES: es
+        fr: fr
+        it: it
+        nl: nl
+        pl: pl
+        uk: uk
+        pt-BR: pt-rBR
+        zh-CN: zh-rCN
