@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Pestaña Ajustes</string>
     <string name="app_newsevents_detail_title_fallback">Artículo</string>
     <string name="app_newsevents_empty_events">No se encontraron eventos</string>
-    <string name="app_newsevents_empty_events_search">No se encontraron eventos para \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">No se encontraron eventos para "%1$s"</string>
     <string name="app_newsevents_empty_news">No se encontraron artículos de noticias</string>
-    <string name="app_newsevents_empty_news_search">No se encontraron artículos para \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">No se encontraron artículos para "%1$s"</string>
     <string name="app_newsevents_error_title">Error al cargar el contenido</string>
     <string name="app_newsevents_event_item_description">Evento: %1$s, tipo: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Imagen del evento %1$s</string>

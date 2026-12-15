@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">设置标签页</string>
     <string name="app_newsevents_detail_title_fallback">文章</string>
     <string name="app_newsevents_empty_events">未找到活动</string>
-    <string name="app_newsevents_empty_events_search">未找到与 \"%1$s\" 相关的活动</string>
+    <string name="app_newsevents_empty_events_search">未找到与 "%1$s" 相关的活动</string>
     <string name="app_newsevents_empty_news">未找到新闻文章</string>
-    <string name="app_newsevents_empty_news_search">未找到与 \"%1$s\" 相关的文章</string>
+    <string name="app_newsevents_empty_news_search">未找到与 "%1$s" 相关的文章</string>
     <string name="app_newsevents_error_title">内容加载出错</string>
     <string name="app_newsevents_event_item_description">活动：%1$s，类型：%2$s</string>
     <string name="app_newsevents_event_item_image_description">%1$s 的活动图片</string>

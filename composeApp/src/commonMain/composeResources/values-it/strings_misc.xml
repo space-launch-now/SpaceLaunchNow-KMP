@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Scheda Impostazioni</string>
     <string name="app_newsevents_detail_title_fallback">Articolo</string>
     <string name="app_newsevents_empty_events">Nessun evento trovato</string>
-    <string name="app_newsevents_empty_events_search">Nessun evento trovato per \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">Nessun evento trovato per "%1$s"</string>
     <string name="app_newsevents_empty_news">Nessun articolo trovato</string>
-    <string name="app_newsevents_empty_news_search">Nessun articolo trovato per \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">Nessun articolo trovato per "%1$s"</string>
     <string name="app_newsevents_error_title">Errore nel caricamento dei contenuti</string>
     <string name="app_newsevents_event_item_description">Evento: %1$s, tipo: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Immagine dell'evento %1$s</string>

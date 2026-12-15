@@ -34,10 +34,26 @@ Run the tests: `python3 -m unittest discover -s scripts/i18n/tests`.
 33 `app_roadmap_*` keys in `composeResources/values/strings_misc.xml` carry it too: the roadmap
 items come from the server in English and change often, so the Roadmap screen body stays English
 in every locale (Tasks#1329). Do not add them back to a `values-<code>` file.
-A top-level `languages_mapping` pins the folder names `es`, `pt-rBR` and `zh-rCN`, because `%android_code%` may
-give `es-rES`. The iOS catalogs are not in Crowdin. Crowdin Sync uploads sources on a push to main that
+Each `files` entry has the same `languages_mapping`. It maps the 10 Crowdin language ids to the repo
+folders (`es-ES` to `es`, `de` to `de`, `pt-BR` to `pt-rBR`, and so on), because the Crowdin default
+`%android_code%` adds the region (`de-rDE`). The CLI reads `languages_mapping` only inside a `files` entry;
+at the top level it has no effect (Tasks#1986). The iOS catalogs are not in Crowdin. Crowdin Sync uploads sources on a push to main that
 changes `crowdin.yml` or a Compose source file. A change to the Android res or Wear source alone does
 not start it: run the workflow by hand. Never add Russian.
+
+## After a Crowdin download (crowdin_postprocess.py)
+
+Crowdin writes Android escapes: `\'` and `\"`. Android resources need them. Compose resources do not:
+the Compose resource converter turns only `\n`, `\t`, `\uXXXX` and `\\` back into characters, so the app
+would show `l\'agence`. In the Compose files, write a plain `'` and `"`.
+
+- The download job in Crowdin Sync runs `python3 scripts/i18n/crowdin_postprocess.py`. It removes the
+  escapes in `composeResources/values-*/*.xml` and fails when a translation file has no string while its
+  English master has some. Then the job opens the pull request (branch `l10n_crowdin_translations`) with `gh`.
+- PR validation runs it with `--check`. That fails on `\'` or `\"` in any Compose file (English included) and
+  on an empty translation file, and writes nothing.
+- The upload uses `import_eq_suggestions: true`, so a translation that is the same as the English text stays
+  in Crowdin. Without it the download drops the key, or the whole plural.
 
 ## Load translation memory 406219 into Crowdin project 948217 (T29)
 
