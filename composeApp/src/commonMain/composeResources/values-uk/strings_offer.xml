@@ -1,23 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Holiday offer sheet title. Short. -->
     <string name="offer_title">Святкова пропозиція</string>
-    <string name="offer_product_name">Space Launch Now Pro</string>
+    <!-- Product name shown under the title. Do not translate. -->
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_no_ads">Без реклами</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_widgets">Розширені віджети</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_themes">Власні теми</string>
+    <!-- Last benefit row, hints at more features. -->
     <string name="offer_benefit_more">та інше</string>
+    <!-- %1$s is the intro price for the first month, %2$s is the regular monthly price. Both include currency. -->
     <string name="offer_price_line">%1$s за перший місяць, далі %2$s/міс. · скасувати можна будь-коли</string>
+    <!-- Button. %1$s is the intro price with currency. -->
     <string name="offer_cta">Почати за %1$s</string>
+    <!-- Text link that opens the full paywall. -->
     <string name="offer_see_all_plans">Усі плани</string>
+    <!-- Accessibility text for the countdown spinner shown before the close button appears. -->
     <string name="offer_close_loading_description">Кнопка закриття скоро з’явиться</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_first_month">%1$s за перший місяць, далі %2$s/міс.</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_generic">Вступна ціна %1$s, далі %2$s/міс.</string>
+    <!-- Holiday offer sheet line when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price (both with currency), %3$d number of intro months. -->
     <plurals name="offer_price_line_months">
         <item quantity="one">%1$s/міс. протягом перших %3$d місяця, далі %2$s/міс. · скасувати можна будь-коли</item>
         <item quantity="few">%1$s/міс. протягом перших %3$d місяців, далі %2$s/міс. · скасувати можна будь-коли</item>
         <item quantity="many">%1$s/міс. протягом перших %3$d місяців, далі %2$s/міс. · скасувати можна будь-коли</item>
         <item quantity="other">%1$s/міс. протягом перших %3$d місяця, далі %2$s/міс. · скасувати можна будь-коли</item>
     </plurals>
+    <!-- Paywall line under the monthly price when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price, %3$d number of intro months. -->
     <plurals name="paywall_intro_price_months">
         <item quantity="one">%1$s/міс. протягом перших %3$d місяця, далі %2$s/міс.</item>
         <item quantity="few">%1$s/міс. протягом перших %3$d місяців, далі %2$s/міс.</item>

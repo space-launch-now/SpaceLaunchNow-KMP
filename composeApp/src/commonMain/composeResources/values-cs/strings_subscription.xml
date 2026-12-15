@@ -1,105 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_ad_free">Užívej si aplikaci bez reklam</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_custom_themes">Přizpůsob si aplikaci vlastními barevnými motivy</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_advanced_widgets">Přístup k widgetu se seznamem startů</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_widgets_customization">Uprav vzhled a chování svých widgetů</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_cal_sync">Přístup k odkazu pro synchronizaci kalendáře se starty a událostmi</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_notification_customization">Uprav si předvolby oznámení</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_wear_os">Používej Space Launch Now na hodinkách s Wear OS</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_custom_themes">Vlastní motivy</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_advanced_widgets">Pokročilý widget</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_widgets_customization">Úpravy widgetů</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_notification_customization">Úpravy oznámení</string>
+    <!-- Text under the card title when the caller gives none. One or two lines. -->
     <string name="temp_premium_default_description">Podívej se na reklamu a odemkni všechny prémiové funkce na 24 hodin</string>
+    <!-- Status line with a clock icon. %1$s is the time left, such as 23h 45m. -->
     <string name="temp_premium_time_remaining">Zbývá: %1$s</string>
+    <!-- Button label while a rewarded ad loads. One line, max 20 chars. -->
     <string name="temp_premium_loading_ad">Načítání reklamy…</string>
+    <!-- Button. Watching an ad adds 24 hours to the premium access that is active. One line. -->
     <string name="temp_premium_extend_button">Prodloužit plný přístup (+24 h)</string>
+    <!-- Button. Watching an ad gives 24 hours of premium access. One line. -->
     <string name="temp_premium_watch_ad_button">Reklama za 24 h Premium přístupu</string>
+    <!-- Time left. %1$d is hours, %2$d is minutes. Example: 2h 15m. Keep it short. -->
     <string name="temp_premium_time_hours_minutes">%1$d h %2$d min</string>
+    <!-- Time left. %1$d is hours. Example: 2h. Keep it short. -->
     <string name="temp_premium_time_hours">%1$d h</string>
+    <!-- Time left. %1$d is minutes. Example: 45m. Keep it short. -->
     <string name="temp_premium_time_minutes">%1$d min</string>
+    <!-- Time left when under one minute. Short. -->
     <string name="temp_premium_time_under_minute">Méně než 1 min</string>
+    <!-- Time left when there is no expiry date. Short. -->
     <string name="temp_premium_time_none">0 min</string>
+    <!-- Small note under the plan cards while the store prices load. Starts with an emoji. One line. -->
     <string name="support_us_loading_pricing">💰 Načítání cen z obchodu...</string>
+    <!-- Heading above the perk cards for a legacy supporter, and heading of the legacy banner. One line, large. -->
     <string name="support_us_continue_support">Pokračuj v podpoře</string>
+    <!-- Heading above the perk cards for a monthly or yearly member. One line, large. -->
     <string name="support_us_upgrade_to_lifetime">Přejdi na doživotní</string>
+    <!-- Perk card title and active perk title. Widget is the home screen widget. One line. -->
     <string name="support_us_perk_widget_title">Premium widget</string>
+    <!-- Perk card text on iOS. One or two lines. -->
     <string name="support_us_perk_widget_description_ios">Widgety na zamčené i domovské obrazovce pro přehled startů na první pohled</string>
+    <!-- Perk card text on Android. One or two lines. -->
     <string name="support_us_perk_widget_description_android">Odemkni další widget se seznamem startů na domovské obrazovce</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_themes_title">Premium motivy</string>
+    <!-- Perk card text. One or two lines. -->
     <string name="support_us_perk_themes_description">Využij prémiové motivy a přizpůsob si aplikaci</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_no_ads_title">Bez reklam</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_no_ads_description">Užívej si celou aplikaci bez reklam a rušení</string>
+    <!-- Perk card title. One line. -->
     <string name="support_us_perk_support_title">Podpora vývoje</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_support_description">Pomoz nám aplikaci dál vylepšovat a přidávat nové funkce</string>
+    <!-- Heading above the plan cards for a member who can still upgrade. One line. -->
     <string name="support_us_choose_upgrade">Vyber si vyšší plán!</string>
+    <!-- Heading above the plan cards for a new user. One line. -->
     <string name="support_us_choose_plan">Vyber si plán</string>
+    <!-- Plan card title for the yearly plan. One word. -->
     <string name="support_us_plan_yearly">Roční</string>
+    <!-- Plan card title for the monthly plan. One word. -->
     <string name="support_us_plan_monthly">Měsíční</string>
+    <!-- Shown right after the price, for a yearly plan. Short, keeps the slash. -->
     <string name="support_us_period_year">/rok</string>
+    <!-- Shown right after the price, for a monthly plan. Short, keeps the slash. -->
     <string name="support_us_period_month">/měsíc</string>
+    <!-- Divider text between the plan cards and the lifetime card. Two spaces on each side (written as \u0020) keep it away from the lines. Keep the spaces. -->
     <string name="support_us_or_go_lifetime">\u0020\u0020Nebo doživotně\u0020\u0020</string>
+    <!-- Text button under the plans. For a person who is not a member yet. One line. -->
     <string name="support_us_restore_purchases_member">Už jsi člen? Obnovit nákupy</string>
+    <!-- Text button under the plans. For a person who is a member. One line. -->
     <string name="support_us_restore_purchases">Obnovit nákupy</string>
+    <!-- Header of the Support Us screen for a member. One line, large. -->
     <string name="support_us_header_thank_you">Děkujeme! 🎉</string>
+    <!-- Line under the header for a member. %1$s is the plan type in lower case, such as premium or lifetime. -->
     <string name="support_us_header_member_type">Tvé členství: %1$s</string>
+    <!-- Header of the Support Us screen for a person who is not a member. One line, large. -->
     <string name="support_us_header_love_title">Líbí se ti Space Launch Now?</string>
+    <!-- Line under the header for a person who is not a member. One or two lines. -->
     <string name="support_us_header_join_subtitle">Staň se členem a odemkni prémiové funkce</string>
+    <!-- Button on a plan card with no free trial. One line. -->
     <string name="support_us_subscribe_now">Předplatit</string>
+    <!-- Badge on the recommended plan. Capital letters. Short. -->
     <string name="support_us_best_value">NEJLEPŠÍ CENA</string>
+    <!-- Badge on a plan with a free trial. %1$s is the length, such as 3-day. -->
     <string name="support_us_free_trial_badge">%1$s zkušební doba zdarma</string>
+    <!-- Line under the trial badge. %1$s is the price, %2$s is the period such as /year. -->
     <string name="support_us_then_price_after_trial">poté %1$s%2$s</string>
+    <!-- Heading of the thank-you card for a member. One line. -->
     <string name="support_us_making_difference">Děláš rozdíl!</string>
+    <!-- Text on the thank-you card for a legacy supporter. Two or three lines. -->
     <string name="support_us_thanks_legacy">Děkujeme za tvou dřívější podporu Space Launch Now. Máš přístup bez reklam.</string>
+    <!-- Text on the thank-you card for a member. %1$s is the plan type in lower case, such as premium. -->
     <string name="support_us_thanks_member">Děkujeme za podporu Space Launch Now. Tvé členství (%1$s) nám pomáhá vyvíjet nové funkce a udržovat aplikaci v provozu.</string>
+    <!-- Heading above the list of benefits of a legacy supporter. One line, ends with a colon. -->
     <string name="support_us_legacy_benefits_heading">Tvé výhody z dřívějška:</string>
+    <!-- Heading above the list of benefits of a member. One line, ends with a colon. -->
     <string name="support_us_premium_features_heading">Tvé prémiové funkce:</string>
+    <!-- Active perk text on iOS. One line. -->
     <string name="support_us_active_widget_ios">Widgety na zamčené a domovské obrazovce</string>
+    <!-- Active perk text on Android. One line. -->
     <string name="support_us_active_widget_android">Další widget se seznamem startů</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_no_ads">Bez reklam</string>
+    <!-- Active perk text. ICS is the calendar file format. One line. -->
     <string name="support_us_active_calendar_sync">Přístup k synchronizaci ICS</string>
+    <!-- Active perk title. One line. -->
     <string name="support_us_active_supporting_title">Podpora vývoje</string>
+    <!-- Active perk text. One short line. -->
     <string name="support_us_active_supporting_description">Děkujeme!</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_themes">Přizpůsob si aplikaci</string>
+    <!-- Small label above the user id. One line. -->
     <string name="support_us_user_id_label">ID uživatele</string>
+    <!-- Shown in place of the user id when the store gives none. One line. -->
     <string name="support_us_user_id_unavailable">Není k dispozici</string>
+    <!-- Content description of the copy icon next to the user id. Read by screen readers. -->
     <string name="support_us_copy_user_id_description">Kopírovat ID uživatele</string>
+    <!-- Title of the help card. A question. One line. -->
     <string name="support_us_restore_help_title">Nelze obnovit nákup?</string>
+    <!-- Text of the help card. Opens a feedback form. One line. -->
     <string name="support_us_restore_help_body">Dej mi vědět a pomůžu ti</string>
+    <!-- Content description of the open-in-browser icon on the help card. Read by screen readers. -->
     <string name="support_us_open_form_description">Otevřít formulář</string>
+    <!-- Title of the lifetime plan card. Pro is the name of the tier. One line. -->
     <string name="support_us_lifetime_title">Pro doživotně</string>
+    <!-- Line under the lifetime plan title. One line. -->
     <string name="support_us_lifetime_tagline">Kup jednou, měj navždy</string>
+    <!-- Shown right after the lifetime price. Short. -->
     <string name="support_us_lifetime_one_time">jednorázově</string>
+    <!-- Badge on the lifetime card. Emoji on both sides. Capital letters. -->
     <string name="support_us_lifetime_max_support">✨ MAXIMÁLNÍ PODPORA ✨</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_subscriptions">Vše z předplatného</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_access">Doživotní přístup</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_support">Podpoř nezávislého vývojáře</string>
+    <!-- Button on the lifetime card. One line. -->
     <string name="support_us_unlock_pro_forever">Odemknout Pro navždy</string>
+    <!-- Heading of the current plan card. One line. -->
     <string name="support_us_current_plan">Aktuální plán</string>
+    <!-- Plan status during a free trial. Shown when the days left are not known. -->
     <string name="support_us_free_trial">Zkušební doba zdarma</string>
+    <!-- Plan status during a free trial with days left. %1$d is the count of days. -->
     <plurals name="support_us_free_trial_days_remaining">
         <item quantity="one">Zkušební doba zdarma – zbývá %1$d den</item>
         <item quantity="few">Zkušební doba zdarma – zbývají %1$d dny</item>
         <item quantity="many">Zkušební doba zdarma – zbývá %1$d dne</item>
         <item quantity="other">Zkušební doba zdarma – zbývá %1$d dní</item>
     </plurals>
+    <!-- Plan status for a person who is not a member. -->
     <string name="support_us_free_user">Uživatel zdarma</string>
+    <!-- Plan status for a subscriber. %1$s is the plan name, such as Pro or Lifetime. -->
     <string name="support_us_member_plan">Člen: %1$s</string>
+    <!-- Line on the current plan card. %1$s is the store product name. -->
     <string name="support_us_product_line">Produkt: %1$s</string>
+    <!-- Line on the current plan card for a person who is not a member. One or two lines. -->
     <string name="support_us_upgrade_prompt">Přejdi na vyšší plán, odemkni prémiové funkce a podpoř vývoj</string>
+    <!-- Heading of the legacy banner. One line. -->
     <string name="support_us_legacy_banner_title">Děkujeme, první podporovateli!</string>
+    <!-- Text of the legacy banner. First person, from the developer. Three or four lines. -->
     <string name="support_us_legacy_banner_body">Tvůj dřívější nákup pomohl vybudovat Space Launch Now do dnešní podoby. Jsem ti nesmírně vděčný za tvou podporu od začátku!</string>
+    <!-- Text of the legacy banner, under the continue button. One or two lines. -->
     <string name="support_us_legacy_banner_prompt">Vyber si níže plán a podporuj vývoj dál!</string>
+    <!-- Heading of the fine print on subscription screens. One line. -->
     <string name="fine_print_secure_billing_title">Bezpečné platby</string>
+    <!-- Billing note. %1$s is a store name, filled in from one of the next three strings (fine_print_store_*). Translate the sentence around it; the store name arrives as the form that sentence needs. -->
     <string name="fine_print_billing_note">Platby jsou bezpečně zpracovány přes %1$s.</string>
-    <string name="fine_print_store_google_play">Google Play</string>
+    <!-- Store name on Android. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
+    <!-- Store name on iOS. Used only in fine_print_billing_note, as %1$s, where it reads after "through". Write the store name in the form that sentence needs, with its article where the language has one (English: "the App Store"). -->
     <string name="fine_print_store_app_store">App Store</string>
+    <!-- Store name on other platforms, such as desktop. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
     <string name="fine_print_store_other">obchod tvé platformy</string>
+    <!-- Free trial disclosure required by store policy. %1$s is the price after the trial, such as $9.99/year. %2$s is the trial length, such as 3-day. -->
     <string name="fine_print_trial_disclosure">Zkušební doba zdarma se automaticky změní na placené předplatné za %1$s, pokud ji nezrušíš před jejím koncem. Pokud zrušíš během %2$s zkušební doby, nebude ti nic účtováno.</string>
+    <!-- Auto-renew notice under the plans. Three sentences. -->
     <string name="fine_print_auto_renew_notice">Každý nákup odemkne všechny prémiové funkce. Předplatné se automaticky obnovuje, pokud ho nezrušíš. Předplatné můžeš kdykoli spravovat nebo zrušit přes odkaz níže.</string>
+    <!-- Button that opens the Google Play subscriptions page. One line. -->
     <string name="fine_print_manage_google_play">Spravovat předplatné v Google Play</string>
+    <!-- Button that opens the App Store subscriptions page. One line. -->
     <string name="fine_print_manage_app_store">Spravovat předplatné v App Store</string>
+    <!-- Generic button for managing subscriptions. One line. -->
     <string name="fine_print_manage_generic">Spravovat předplatné</string>
+    <!-- Button under a banner ad card. Opens the screen where the user can pay to remove ads. One or two words. -->
     <string name="ads_remove_ads_button">Odstranit reklamy</string>
 </resources>

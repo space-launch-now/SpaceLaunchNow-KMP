@@ -1,105 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_ad_free">Користуйся застосунком без реклами</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_custom_themes">Персоналізуй застосунок власними колірними темами</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_advanced_widgets">Доступ до віджета списку запусків</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_widgets_customization">Налаштуй вигляд і поведінку своїх віджетів</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_cal_sync">Доступ до посилання синхронізації календаря із запусками та подіями</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_notification_customization">Налаштуй свої параметри сповіщень</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_wear_os">Space Launch Now на твоєму годиннику з Wear OS</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_custom_themes">Власні теми</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_advanced_widgets">Розширений віджет</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_widgets_customization">Налаштування віджетів</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_notification_customization">Налаштування сповіщень</string>
+    <!-- Text under the card title when the caller gives none. One or two lines. -->
     <string name="temp_premium_default_description">Подивись рекламу, щоб розблокувати всі преміум-функції на 24 години</string>
+    <!-- Status line with a clock icon. %1$s is the time left, such as 23h 45m. -->
     <string name="temp_premium_time_remaining">Залишилось: %1$s</string>
+    <!-- Button label while a rewarded ad loads. One line, max 20 chars. -->
     <string name="temp_premium_loading_ad">Завантаження…</string>
+    <!-- Button. Watching an ad adds 24 hours to the premium access that is active. One line. -->
     <string name="temp_premium_extend_button">Продовжити доступ (+24 год)</string>
+    <!-- Button. Watching an ad gives 24 hours of premium access. One line. -->
     <string name="temp_premium_watch_ad_button">Реклама за 24 год Premium</string>
+    <!-- Time left. %1$d is hours, %2$d is minutes. Example: 2h 15m. Keep it short. -->
     <string name="temp_premium_time_hours_minutes">%1$dг %2$dхв</string>
+    <!-- Time left. %1$d is hours. Example: 2h. Keep it short. -->
     <string name="temp_premium_time_hours">%1$dг</string>
+    <!-- Time left. %1$d is minutes. Example: 45m. Keep it short. -->
     <string name="temp_premium_time_minutes">%1$dхв</string>
+    <!-- Time left when under one minute. Short. -->
     <string name="temp_premium_time_under_minute">Менше 1 хв</string>
+    <!-- Time left when there is no expiry date. Short. -->
     <string name="temp_premium_time_none">0 хв</string>
+    <!-- Small note under the plan cards while the store prices load. Starts with an emoji. One line. -->
     <string name="support_us_loading_pricing">💰 Завантаження цін із магазину...</string>
+    <!-- Heading above the perk cards for a legacy supporter, and heading of the legacy banner. One line, large. -->
     <string name="support_us_continue_support">Продовж свою підтримку</string>
+    <!-- Heading above the perk cards for a monthly or yearly member. One line, large. -->
     <string name="support_us_upgrade_to_lifetime">Перейди на Lifetime</string>
+    <!-- Perk card title and active perk title. Widget is the home screen widget. One line. -->
     <string name="support_us_perk_widget_title">Premium-віджет</string>
+    <!-- Perk card text on iOS. One or two lines. -->
     <string name="support_us_perk_widget_description_ios">Віджети для екрана блокування та головного екрана, щоб відстежувати запуски одним поглядом</string>
+    <!-- Perk card text on Android. One or two lines. -->
     <string name="support_us_perk_widget_description_android">Розблокуй додатковий віджет списку запусків для головного екрана</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_themes_title">Premium-теми</string>
+    <!-- Perk card text. One or two lines. -->
     <string name="support_us_perk_themes_description">Користуйся преміум-темами, щоб налаштувати застосунок під себе</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_no_ads_title">Без реклами</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_no_ads_description">Користуйся всім застосунком без реклами та без переривань</string>
+    <!-- Perk card title. One line. -->
     <string name="support_us_perk_support_title">Підтримка розробки</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_support_description">Допоможи нам удосконалювати застосунок і додавати нові функції</string>
+    <!-- Heading above the plan cards for a member who can still upgrade. One line. -->
     <string name="support_us_choose_upgrade">Вибери оновлення!</string>
+    <!-- Heading above the plan cards for a new user. One line. -->
     <string name="support_us_choose_plan">Вибери свій план</string>
+    <!-- Plan card title for the yearly plan. One word. -->
     <string name="support_us_plan_yearly">Річний</string>
+    <!-- Plan card title for the monthly plan. One word. -->
     <string name="support_us_plan_monthly">Місячний</string>
+    <!-- Shown right after the price, for a yearly plan. Short, keeps the slash. -->
     <string name="support_us_period_year">/рік</string>
+    <!-- Shown right after the price, for a monthly plan. Short, keeps the slash. -->
     <string name="support_us_period_month">/міс.</string>
+    <!-- Divider text between the plan cards and the lifetime card. Two spaces on each side (written as \u0020) keep it away from the lines. Keep the spaces. -->
     <string name="support_us_or_go_lifetime">\u0020\u0020Або назавжди\u0020\u0020</string>
+    <!-- Text button under the plans. For a person who is not a member yet. One line. -->
     <string name="support_us_restore_purchases_member">Уже з нами? Відновити покупки</string>
+    <!-- Text button under the plans. For a person who is a member. One line. -->
     <string name="support_us_restore_purchases">Відновити покупки</string>
+    <!-- Header of the Support Us screen for a member. One line, large. -->
     <string name="support_us_header_thank_you">Дякуємо! 🎉</string>
+    <!-- Line under the header for a member. %1$s is the plan type in lower case, such as premium or lifetime. -->
     <string name="support_us_header_member_type">Твій статус: %1$s</string>
+    <!-- Header of the Support Us screen for a person who is not a member. One line, large. -->
     <string name="support_us_header_love_title">Любиш Space Launch Now?</string>
+    <!-- Line under the header for a person who is not a member. One or two lines. -->
     <string name="support_us_header_join_subtitle">Приєднуйся, щоб розблокувати преміум-функції</string>
+    <!-- Button on a plan card with no free trial. One line. -->
     <string name="support_us_subscribe_now">Підписатися</string>
+    <!-- Badge on the recommended plan. Capital letters. Short. -->
     <string name="support_us_best_value">НАЙВИГІДНІШЕ</string>
+    <!-- Badge on a plan with a free trial. %1$s is the length, such as 3-day. -->
     <string name="support_us_free_trial_badge">Безкоштовний пробний період: %1$s</string>
+    <!-- Line under the trial badge. %1$s is the price, %2$s is the period such as /year. -->
     <string name="support_us_then_price_after_trial">потім %1$s%2$s після пробного періоду</string>
+    <!-- Heading of the thank-you card for a member. One line. -->
     <string name="support_us_making_difference">Ти змінюєш усе на краще!</string>
+    <!-- Text on the thank-you card for a legacy supporter. Two or three lines. -->
     <string name="support_us_thanks_legacy">Дякуємо за ранню підтримку Space Launch Now. У тебе доступ без реклами.</string>
+    <!-- Text on the thank-you card for a member. %1$s is the plan type in lower case, such as premium. -->
     <string name="support_us_thanks_member">Дякуємо за підтримку Space Launch Now. Твоє членство %1$s допомагає нам розробляти функції та підтримувати роботу застосунку.</string>
+    <!-- Heading above the list of benefits of a legacy supporter. One line, ends with a colon. -->
     <string name="support_us_legacy_benefits_heading">Твої переваги:</string>
+    <!-- Heading above the list of benefits of a member. One line, ends with a colon. -->
     <string name="support_us_premium_features_heading">Твої преміум-функції:</string>
+    <!-- Active perk text on iOS. One line. -->
     <string name="support_us_active_widget_ios">Віджети для екрана блокування та головного екрана</string>
+    <!-- Active perk text on Android. One line. -->
     <string name="support_us_active_widget_android">Додатковий віджет списку запусків</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_no_ads">Без реклами</string>
+    <!-- Active perk text. ICS is the calendar file format. One line. -->
     <string name="support_us_active_calendar_sync">Доступ до синхронізації ICS</string>
+    <!-- Active perk title. One line. -->
     <string name="support_us_active_supporting_title">Підтримка розробки</string>
+    <!-- Active perk text. One short line. -->
     <string name="support_us_active_supporting_description">Дякуємо!</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_themes">Налаштуй застосунок під себе</string>
+    <!-- Small label above the user id. One line. -->
     <string name="support_us_user_id_label">ID користувача</string>
+    <!-- Shown in place of the user id when the store gives none. One line. -->
     <string name="support_us_user_id_unavailable">Недоступно</string>
+    <!-- Content description of the copy icon next to the user id. Read by screen readers. -->
     <string name="support_us_copy_user_id_description">Копіювати ID користувача</string>
+    <!-- Title of the help card. A question. One line. -->
     <string name="support_us_restore_help_title">Не вдається відновити покупку?</string>
+    <!-- Text of the help card. Opens a feedback form. One line. -->
     <string name="support_us_restore_help_body">Напиши мені, і я допоможу</string>
+    <!-- Content description of the open-in-browser icon on the help card. Read by screen readers. -->
     <string name="support_us_open_form_description">Відкрити форму</string>
-    <string name="support_us_lifetime_title">Pro Lifetime</string>
+    <!-- Title of the lifetime plan card. Pro is the name of the tier. One line. -->
+    <!-- Line under the lifetime plan title. One line. -->
     <string name="support_us_lifetime_tagline">Купи раз, володій вічно</string>
+    <!-- Shown right after the lifetime price. Short. -->
     <string name="support_us_lifetime_one_time">одноразово</string>
+    <!-- Badge on the lifetime card. Emoji on both sides. Capital letters. -->
     <string name="support_us_lifetime_max_support">✨ МАКСИМУМ ПІДТРИМКИ ✨</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_subscriptions">Усе з підписок</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_access">Доступ назавжди</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_support">Підтримка незалежного розробника</string>
+    <!-- Button on the lifetime card. One line. -->
     <string name="support_us_unlock_pro_forever">Розблокувати Pro назавжди</string>
+    <!-- Heading of the current plan card. One line. -->
     <string name="support_us_current_plan">Поточний план</string>
+    <!-- Plan status during a free trial. Shown when the days left are not known. -->
     <string name="support_us_free_trial">Пробний період</string>
+    <!-- Plan status during a free trial with days left. %1$d is the count of days. -->
     <plurals name="support_us_free_trial_days_remaining">
         <item quantity="one">Пробний період – залишився %1$d день</item>
         <item quantity="few">Пробний період – залишилося %1$d дні</item>
         <item quantity="many">Пробний період – залишилося %1$d днів</item>
         <item quantity="other">Пробний період – залишилося %1$d дня</item>
     </plurals>
+    <!-- Plan status for a person who is not a member. -->
     <string name="support_us_free_user">Безкоштовний користувач</string>
+    <!-- Plan status for a subscriber. %1$s is the plan name, such as Pro or Lifetime. -->
     <string name="support_us_member_plan">Учасник %1$s</string>
+    <!-- Line on the current plan card. %1$s is the store product name. -->
     <string name="support_us_product_line">Продукт: %1$s</string>
+    <!-- Line on the current plan card for a person who is not a member. One or two lines. -->
     <string name="support_us_upgrade_prompt">Оформи підписку, щоб розблокувати преміум-функції та підтримати розробку</string>
+    <!-- Heading of the legacy banner. One line. -->
     <string name="support_us_legacy_banner_title">Дякуємо, що ти з нами з самого початку!</string>
+    <!-- Text of the legacy banner. First person, from the developer. Three or four lines. -->
     <string name="support_us_legacy_banner_body">Твоя рання покупка допомогла зробити Space Launch Now таким, яким він є сьогодні. Я неймовірно вдячний за твою підтримку на початку!</string>
+    <!-- Text of the legacy banner, under the continue button. One or two lines. -->
     <string name="support_us_legacy_banner_prompt">Вибери план нижче, щоб і далі підтримувати розробку!</string>
+    <!-- Heading of the fine print on subscription screens. One line. -->
     <string name="fine_print_secure_billing_title">Безпечна оплата</string>
+    <!-- Billing note. %1$s is a store name, filled in from one of the next three strings (fine_print_store_*). Translate the sentence around it; the store name arrives as the form that sentence needs. -->
     <string name="fine_print_billing_note">Покупки безпечно обробляються через %1$s.</string>
-    <string name="fine_print_store_google_play">Google Play</string>
+    <!-- Store name on Android. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
+    <!-- Store name on iOS. Used only in fine_print_billing_note, as %1$s, where it reads after "through". Write the store name in the form that sentence needs, with its article where the language has one (English: "the App Store"). -->
     <string name="fine_print_store_app_store">App Store</string>
+    <!-- Store name on other platforms, such as desktop. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
     <string name="fine_print_store_other">магазин твоєї платформи</string>
+    <!-- Free trial disclosure required by store policy. %1$s is the price after the trial, such as $9.99/year. %2$s is the trial length, such as 3-day. -->
     <string name="fine_print_trial_disclosure">Пробний період автоматично перейде в платну підписку за ціною %1$s, якщо ти не скасуєш її до його завершення. Із тебе не стягнуть плату, якщо скасуєш під час пробного періоду (%2$s).</string>
+    <!-- Auto-renew notice under the plans. Three sentences. -->
     <string name="fine_print_auto_renew_notice">Будь-яка покупка розблоковує всі преміум-функції. Підписки поновлюються автоматично, доки їх не скасовано. Ти можеш будь-коли керувати підпискою або скасувати її за посиланням нижче.</string>
+    <!-- Button that opens the Google Play subscriptions page. One line. -->
     <string name="fine_print_manage_google_play">Керувати підписками в Google Play</string>
+    <!-- Button that opens the App Store subscriptions page. One line. -->
     <string name="fine_print_manage_app_store">Керувати підписками в App Store</string>
+    <!-- Generic button for managing subscriptions. One line. -->
     <string name="fine_print_manage_generic">Керувати підписками</string>
+    <!-- Button under a banner ad card. Opens the screen where the user can pay to remove ads. One or two words. -->
     <string name="ads_remove_ads_button">Прибрати рекламу</string>
 </resources>

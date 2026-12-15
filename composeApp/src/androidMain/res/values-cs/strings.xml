@@ -3,6 +3,7 @@
     <string name="next_up_widget_description">Zobrazuje další nadcházející start rakety s odpočtem</string>
     <string name="launch_list_widget_description">Zobrazuje seznam nadcházejících startů raket</string>
     <string name="launch_countdown_widget_description">Zobrazuje podrobný odpočet do dalšího startu rakety</string>
+    <!-- Notification messages -->
     <string name="notification_schedule_changed">AKTUALIZACE HARMONOGRAMU: Další pokus nejdříve %s</string>
     <string name="notification_launch_successful">Start byl úspěšný!</string>
     <string name="notification_launch_failure">Došlo k selhání startu.</string>
@@ -12,6 +13,7 @@
     <string name="notification_ten_minutes">Pokus o start za méně než deset minut v %s</string>
     <string name="notification_one_hour">Pokus o start za méně než hodinu v %s</string>
     <string name="notification_twenty_four_hours">Pokus o start za méně než 24 hodin v %s</string>
+    <!-- Notification channels (names and descriptions shown in system settings) -->
     <string name="channel_launch_imminent_name">Start je bezprostřední (kritické)</string>
     <string name="channel_launch_imminent_description">Oznámení posledního odpočtu (1–10 minut před startem)</string>
     <string name="channel_launch_status_updates_name">Aktuality o stavu startu</string>
@@ -28,6 +30,7 @@
     <string name="channel_news_updates_description">Novinky a obecné aktuality o vesmírných misích</string>
     <string name="channel_announcements_name">Oznámení</string>
     <string name="channel_announcements_description">Oznámení a speciální zprávy od Space Launch Now</string>
+    <!-- Notification fallbacks -->
     <string name="notification_fallback_body">Oznámení o novém startu</string>
     <string name="notification_fallback_launch_from">Start z: %s</string>
     <string name="launch_alert_channel_name">Oznámení o startech</string>
@@ -36,17 +39,26 @@
     <string name="launch_alert_text">%1$s startuje %2$s</string>
     <string name="launch_alert_default_name">Nadcházející start</string>
     <string name="launch_alert_default_time">Brzy</string>
+    <!-- Sharing and feedback -->
     <string name="share_subject">Informace o startu</string>
     <string name="share_chooser_title">Sdílet informace o startu přes</string>
     <string name="feedback_chooser_title">Poslat zpětnou vazbu</string>
+    <!-- Home screen widgets -->
     <string name="widget_no_upcoming_launches">Žádné nadcházející starty</string>
     <string name="widget_launched">Odstartováno</string>
+    <!-- Countdown unit label under the number of days, in the Next Up widget. -->
     <string name="widget_unit_days">Dny</string>
+    <!-- Countdown unit label under the number of hours, in the Next Up widget. -->
     <string name="widget_unit_hours">Hodiny</string>
+    <!-- Countdown unit label under the number of minutes, in the Next Up widget. -->
     <string name="widget_unit_minutes">Minuty</string>
+    <!-- Heading of the Launch List widget. -->
     <string name="widget_upcoming_launches_title">Nadcházející starty</string>
+    <!-- Title of the Launch List widget for users without Premium. The lock emoji stays. -->
     <string name="widget_premium_title">🔒 Premium widget</string>
     <string name="widget_premium_message">Přejdi na Premium a odemkni widget se seznamem startů</string>
+    <!-- Hint on the locked Launch List widget. Tapping it opens the subscription screen. -->
     <string name="widget_premium_tap_to_upgrade">Klepni pro upgrade</string>
+    <!-- Badge drawn on the picture of a notification when the webcast is live. Keep it short; the red circle emoji stays. -->
     <string name="notification_live_badge">🔴 ŽIVĚ</string>
 </resources>

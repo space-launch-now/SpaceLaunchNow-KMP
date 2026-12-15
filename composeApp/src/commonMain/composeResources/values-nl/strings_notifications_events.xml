@@ -1,87 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in the event detail card, above the list of date, location, duration rows. One line, bold. -->
     <string name="event_detail_event_details">Evenementdetails</string>
+    <!-- Row label in the event details list. Value (an event date and time) shows beside it. One word. -->
     <string name="event_detail_label_date">Datum</string>
+    <!-- Row value in the event details list when the event webcast is live. The red circle is an emoji; keep it. Short. -->
     <string name="event_detail_status_live_now">Nu live 🔴</string>
+    <!-- Row label in the event details list. Value is the date and time of the last data update. Short. -->
     <string name="event_detail_label_last_updated">Laatst bijgewerkt</string>
-    <string name="event_detail_link_fallback">Info</string>
+    <!-- Button text for an event link that has no title. One word. -->
+    <!-- Card heading above the list of space stations at the event. One line, bold. -->
     <string name="event_detail_space_stations">Ruimtestations</string>
+    <!-- Card heading above the list of space station expeditions at the event. One line, bold. -->
     <string name="event_detail_expeditions">Expedities</string>
+    <!-- Row title for an expedition that has no name. One word. -->
     <string name="event_detail_expedition_fallback">Expeditie</string>
+    <!-- Card heading above the list of launches linked to the event. One line, bold. -->
     <string name="event_detail_related_launches">Gerelateerde lanceringen</string>
+    <!-- Line under the updates list when more than 10 updates exist. %1$d is the number of updates not shown. Keep the leading plus sign. -->
     <string name="event_detail_updates_more">+ %1$d meer updates</string>
+    <!-- Hint in the empty detail pane of the two-pane Schedule screen on tablets. Tells the user to pick a launch from the list. One or two lines. -->
     <string name="schedule_select_launch_prompt">Kies een lancering om details te bekijken</string>
+    <!-- Content description of the X button in the search field. Closes the search field. Read by screen readers. -->
     <string name="schedule_close_search">Zoeken sluiten</string>
+    <!-- Placeholder text inside the empty launch search field. One line. -->
     <string name="schedule_search_placeholder">Lanceringen zoeken</string>
+    <!-- Screen title at the top of the Schedule screen. One line, large heading. -->
     <string name="schedule_title">Lanceerschema</string>
+    <!-- Heading on the launch list error block, above the error message. One line. -->
     <string name="schedule_error_loading">Fout bij laden van lanceringen</string>
+    <!-- Message in the launch list when no launch matches the filters or search. One line. -->
     <string name="schedule_empty">Geen lanceringen gevonden</string>
+    <!-- Title of the filter sheet. One line, large heading. -->
     <string name="schedule_filter_sheet_title">Lanceringen filteren</string>
-    <string name="schedule_filter_reload_message">Hiermee download je alle filteropties opnieuw van de server. Dit kan even duren en ververst de lijst met agentschappen, programma's, raketten, locaties en statussen.</string>
+    <!-- Body of the reload confirm dialog. Several lines. -->
+    <string name="schedule_filter_reload_message">Hiermee download je alle filteropties opnieuw van de server. Dit kan even duren en ververst de lijst met agentschappen, programma\'s, raketten, locaties en statussen.</string>
+    <!-- Info note at the top of the filter sheet, shown next to an info icon. Two or three lines. Home page and Schedule are screen names. -->
     <string name="schedule_filter_scope_note">Deze filters werken alleen op het scherm Schema. Ze veranderen niets op de Home-pagina of in meldingen.</string>
+    <!-- Banner text on the filter sheet. Starts with a construction emoji; keep it. One line. -->
     <string name="schedule_filter_work_in_progress">🚧 In ontwikkeling</string>
+    <!-- Section heading on the filter sheet, above the crewed-only switch. One line. -->
     <string name="schedule_filter_launch_type_heading">Filters voor lanceertype</string>
+    <!-- Label of a switch on the filter sheet. When on, only crewed launches show. One line. -->
     <string name="schedule_filter_crewed_only">Alleen bemande lanceringen</string>
+    <!-- Warning under the Rockets filter when more than one rocket is selected. API is a technical term. One or two lines. -->
     <string name="schedule_filter_rocket_limit_note">Let op: de API ondersteunt maar 1 raketfilter. Alleen de eerste keuze wordt toegepast.</string>
+    <!-- Filter section heading on the filter sheet. Launch statuses such as Go or Hold. One line. -->
     <string name="schedule_filter_statuses">Statussen</string>
+    <!-- Filter section heading on the filter sheet. Target orbits. One line. -->
     <string name="schedule_filter_orbits">Banen</string>
+    <!-- Filter section heading on the filter sheet. Types of mission such as Communications. One line. -->
     <string name="schedule_filter_mission_types">Missietypen</string>
+    <!-- Filter section heading on the filter sheet. Rocket families such as Falcon. One line. -->
     <string name="schedule_filter_launcher_families">Raketfamilies</string>
+    <!-- Launch name in a list card when the launch has no name. Short. -->
     <string name="schedule_launch_unknown_name">Onbekende lancering</string>
+    <!-- Launch site in a list card when the launch has no location. Short. -->
     <string name="schedule_launch_unknown_location">Onbekende locatie</string>
+    <!-- Content description of the rocket icon shown when a launch image is missing. Read by screen readers. -->
     <string name="schedule_launch_image_placeholder">plaatshouder</string>
+    <!-- Button on the filter sheet when filters are selected. %1$d is the number of selected filters. One line. -->
     <string name="schedule_filter_apply_filters">%1$d filters toepassen</string>
+    <!-- Button on the filter side sheet when filters are selected. %1$d is the number of selected filters, shown in brackets. Max 14 chars. -->
     <string name="schedule_filter_apply_count">Toepassen (%1$d)</string>
+    <!-- Line at the top of the filter sheet. %1$d is the number of selected filters. (s) marks an optional plural. -->
     <string name="schedule_filter_active_count">%1$d actieve filter(s)</string>
+    <!-- Text in the warning card shown when the system notification permission is off. One or two lines. -->
     <string name="notification_settings_disabled_message">Schakel meldingen in om lanceringsalerts te ontvangen.</string>
+    <!-- Intro sentence under the top bar of the notification settings screen. Two lines. -->
     <string name="notification_settings_intro">Stel je meldingsvoorkeuren in om op de hoogte te blijven van je favoriete lanceringen!</string>
+    <!-- Title of a switch. When on, the user gets a notification for every launch. One line. -->
     <string name="notification_settings_follow_all_title">Alle lanceringen volgen</string>
+    <!-- Description under the Follow All Launches switch. One or two lines. -->
     <string name="notification_settings_follow_all_description">Ontvang een melding voor elke lancering van alle agentschappen en locaties</string>
+    <!-- Note shown when Follow All Launches is on. Tells the user the agency and location choices below are ignored. Two lines. -->
     <string name="notification_settings_follow_all_override_note">Je volgt alle lanceringen! Je keuzes hieronder worden genegeerd.</string>
+    <!-- Section heading above the strict matching switch. One line. -->
     <string name="notification_settings_matching_title">Meldingen afstemmen</string>
+    <!-- Description under the Notification Matching heading. One or two lines. -->
     <string name="notification_settings_matching_description">Bepaal hoe je gekozen agentschappen en locaties samenwerken</string>
+    <!-- Title of a switch. When on, a launch must match both an agency and a location. One line. -->
     <string name="notification_settings_strict_matching_title">Strikte overeenkomst</string>
+    <!-- Note under the Strict Matching switch when Follow All Launches is on. One or two lines. -->
     <string name="notification_settings_matching_not_applicable">Niet van toepassing bij het volgen van alle lanceringen</string>
+    <!-- Explains the strict matching mode. STRICT, BOTH and AND are in capitals for emphasis; keep the emphasis. Two lines. -->
     <string name="notification_settings_strict_summary">STRIKT: toon lanceringen die bij BEIDE passen: agentschap EN locatie</string>
+    <!-- Example for strict matching. SpaceX and Kennedy Space Center are proper names. KSC is the short form of Kennedy Space Center. ONLY is in capitals for emphasis. Two or three lines. -->
     <string name="notification_settings_strict_example">Voorbeeld: als je SpaceX + Kennedy Space Center kiest, krijg je ALLEEN SpaceX-lanceringen vanaf KSC.</string>
+    <!-- Three bullet lines under the strict matching example. Each line starts with a bullet, a check or cross emoji. Keep the emoji and the line breaks. KSC is the short form of Kennedy Space Center. -->
     <string name="notification_settings_strict_bullets">• ✅ SpaceX vanaf KSC\n• ❌ SpaceX vanaf andere locaties\n• ❌ Andere agentschappen vanaf KSC</string>
+    <!-- Explains the flexible matching mode. FLEXIBLE, ANY and OR are in capitals for emphasis; keep the emphasis. Two lines. -->
     <string name="notification_settings_flexible_summary">FLEXIBEL: toon lanceringen die bij ELK agentschap OF elke locatie passen</string>
+    <!-- Example for flexible matching. SpaceX and Kennedy Space Center are proper names. KSC is the short form of Kennedy Space Center. ALL and AND are in capitals for emphasis. Two or three lines. -->
     <string name="notification_settings_flexible_example">Voorbeeld: als je SpaceX + Kennedy Space Center kiest, krijg je ALLE SpaceX-lanceringen EN alle KSC-lanceringen.</string>
+    <!-- Three bullet lines under the flexible matching example. Each line starts with a bullet and a check emoji. Keep the emoji and the line breaks. KSC is the short form of Kennedy Space Center. -->
     <string name="notification_settings_flexible_bullets">• ✅ SpaceX van overal\n• ✅ Elk agentschap vanaf KSC\n• ✅ Veel meer meldingen</string>
+    <!-- Section heading above the list of agency checkboxes. One line. -->
     <string name="notification_settings_providers_title">Lanceerproviders</string>
+    <!-- Description under the Launch Service Providers heading. One line. -->
     <string name="notification_settings_providers_description">Kies welke lanceerproviders je wilt volgen</string>
+    <!-- Title of a switch. When on, Starlink launches send no notification. Starlink is a product name. One line. -->
     <string name="notification_settings_mute_starlink_title">Starlink-lanceringen dempen</string>
+    <!-- Description under the Mute Starlink launches switch. Starlink is a product name. One or two lines. -->
     <string name="notification_settings_mute_starlink_description">Je krijgt nog steeds een melding als een Starlink-lancering mislukt.</string>
+    <!-- Section heading above the list of location checkboxes. One line. -->
     <string name="notification_settings_locations_title">Lanceerlocaties</string>
+    <!-- Description under the Launch Locations heading. One line. -->
     <string name="notification_settings_locations_description">Kies welke locaties je wilt volgen</string>
+    <!-- Title of the premium upsell card. One or two lines. -->
     <string name="notification_settings_premium_title">Ontgrendel aanpasbare meldingen</string>
+    <!-- Body of the premium upsell card. Premium is the name of the paid plan. Two lines. -->
     <string name="notification_settings_premium_description">Upgrade naar Premium om je meldingsvoorkeuren aan te passen.</string>
+    <!-- Section heading above the list of topic switches. One line. -->
     <string name="notification_settings_topics_title">Meldingsonderwerpen</string>
+    <!-- Sub-heading above the event, news and announcement switches. One line. -->
     <string name="notification_settings_general_title">Algemene meldingen</string>
+    <!-- Title of a switch for space event notifications. One line. -->
     <string name="notification_settings_event_title">Evenementmeldingen</string>
+    <!-- Description under the Event Notifications switch. One or two lines. -->
     <string name="notification_settings_event_description">Ruimte-evenementen zoals ruimtewandelingen en koppelingen</string>
+    <!-- Title of a switch for featured news notifications. One line. -->
     <string name="notification_settings_news_title">Uitgelicht nieuws</string>
+    <!-- Description under the Featured News switch. One line. -->
     <string name="notification_settings_news_description">Geselecteerde ruimtenieuwsartikelen</string>
+    <!-- Title of a switch for app announcement notifications. One line. -->
     <string name="notification_settings_announcements_title">Aankondigingen</string>
+    <!-- Description under the Announcements switch. Space Launch Now is the app name; do not translate. One or two lines. -->
     <string name="notification_settings_announcements_description">Aankondigingen en speciale berichten van Space Launch Now</string>
+    <!-- Sub-heading above the timed countdown switches. One line. -->
     <string name="notification_settings_countdown_title">Aftelmeldingen</string>
+    <!-- Description under the Countdown Notifications sub-heading. One or two lines. -->
     <string name="notification_settings_countdown_description">Ontvang een melding op bepaalde tijden voor de lancering</string>
+    <!-- Title of a switch for notifications sent when the launch time changes. NET means No Earlier Than. One line. -->
     <string name="notification_settings_net_change_title">Wijzigingen in NET-tijd</string>
+    <!-- Description under the Net Timestamp Changes switch. One line. -->
     <string name="notification_settings_net_change_description">Wanneer lanceertijden worden bijgewerkt</string>
+    <!-- Title of a switch for a notification sent 24 hours before launch. One line. -->
     <string name="notification_settings_notice_24h_title">Melding 24 uur van tevoren</string>
+    <!-- Description under the 24 Hour Notice switch. One line. -->
     <string name="notification_settings_notice_24h_description">24 uur voor de lancering</string>
+    <!-- Title of a switch for a notification sent 1 hour before launch. One line. -->
     <string name="notification_settings_notice_1h_title">Melding 1 uur van tevoren</string>
+    <!-- Description under the 1 Hour Notice switch. One line. -->
     <string name="notification_settings_notice_1h_description">1 uur voor de lancering</string>
+    <!-- Title of a switch for a notification sent 10 minutes before launch. One line. -->
     <string name="notification_settings_notice_10m_title">Melding 10 minuten van tevoren</string>
+    <!-- Description under the 10 Minutes Notice switch. One line. -->
     <string name="notification_settings_notice_10m_description">10 minuten voor de lancering</string>
+    <!-- Title of a switch for a notification sent 1 minute before launch. One line. -->
     <string name="notification_settings_notice_1m_title">Melding 1 minuut van tevoren</string>
+    <!-- Description under the 1 Minute Notice switch. Light, friendly tone. One line. -->
     <string name="notification_settings_notice_1m_description">1 minuut voor de lancering - voor de grootste fans!</string>
+    <!-- Sub-heading above the launch status switches. One line. -->
     <string name="notification_settings_status_title">Statusmeldingen</string>
+    <!-- Description under the Status Notifications sub-heading. One or two lines. -->
     <string name="notification_settings_status_description">Blijf op de hoogte van de voortgang en afloop van lanceringen</string>
+    <!-- Title of a switch. When on, only launches that have a live video stream send notifications. One line. -->
     <string name="notification_settings_webcast_title">Alleen lanceringen met webcast</string>
+    <!-- Description under the Webcast Only Launches switch. One line. -->
     <string name="notification_settings_webcast_description">Lanceringen met live videostream</string>
+    <!-- Title of a switch for notifications sent while a rocket is flying. One line. -->
     <string name="notification_settings_in_flight_title">Updates tijdens de vlucht</string>
+    <!-- Description under the In-Flight Updates switch. One line. -->
     <string name="notification_settings_in_flight_description">Realtime updates tijdens de lancering</string>
+    <!-- Title of a switch for notifications sent when a mission succeeds. One line. -->
     <string name="notification_settings_mission_success_title">Geslaagde missie</string>
+    <!-- Description under the Mission Success switch. Light, friendly tone. One line. -->
     <string name="notification_settings_mission_success_description">Vier geslaagde lanceringen!</string>
 </resources>

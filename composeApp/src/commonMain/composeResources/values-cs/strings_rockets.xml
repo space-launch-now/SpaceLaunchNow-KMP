@@ -1,48 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Rocket list top bar title when filters are active. %1$d is the number of matching rockets. One line. -->
     <string name="rockets_list_title_filtered">Rakety (%1$d)</string>
+    <!-- Content description of the filter icon button in the rocket list top bar. Read by screen readers. -->
     <string name="rockets_list_filter_description">Filtrovat rakety</string>
+    <!-- Text under the spinner while the rocket list loads the first time. One line. -->
     <string name="rockets_list_loading">Načítání raket...</string>
+    <!-- Heading of the rocket list error state, above the error message. One or two lines, bold. -->
     <string name="rockets_list_error_title">Rakety se nepodařilo načíst</string>
+    <!-- Heading of the empty rocket list, above the hint. One or two lines, bold. -->
     <string name="rockets_list_empty_title">Žádné rakety nenalezeny</string>
+    <!-- Content description of a rocket picture in the list. %1$s is the rocket name. Read by screen readers. -->
     <string name="rockets_list_item_image_description">Obrázek: %1$s</string>
+    <!-- Card heading on the rocket detail screen, above the basic facts. One line, bold. -->
     <string name="rockets_detail_info_title">Informace o raketě</string>
+    <!-- Card heading on the rocket detail screen, above size and thrust rows. One line, bold. -->
     <string name="rockets_detail_performance_title">Výkon</string>
+    <!-- Card heading on the rocket detail screen, above the orbit payload rows. One line, bold. -->
     <string name="rockets_detail_capacity_title">Nosnost</string>
-    <string name="rockets_detail_label_format">%1$s:</string>
+    <!-- Row label format on the rocket detail screen. %1$s is the row label, such as Length. Keep the colon style of the language. -->
+    <!-- Row label, left column. The rocket full name is the value. -->
     <string name="rockets_detail_label_full_name">Celý název</string>
+    <!-- Row value, range of stages. %1$d is the fewest stages, %2$d the most stages. Example: 1-2. -->
     <string name="rockets_detail_stages_range">%1$d–%2$d</string>
+    <!-- Row label, left column. The thrust at liftoff is the value. -->
     <string name="rockets_detail_label_liftoff_thrust">Tah při startu</string>
-    <string name="rockets_detail_value_kilonewtons">%1$s kN</string>
-    <string name="rockets_detail_value_cost_millions">$%1$sM</string>
+    <!-- Row value, thrust in kilonewtons. %1$s is a formatted number such as 7607. -->
+    <!-- Row value, cost in millions of US dollars. %1$s is a formatted number such as 67. Keep the dollar sign and the M. -->
+    <!-- Row label, left column. The number of launches is the value. -->
     <string name="rockets_detail_label_total_launches">Starty celkem</string>
+    <!-- Row label, left column. The count of launches not flown yet is the value. -->
     <string name="rockets_detail_label_pending">Čekající</string>
+    <!-- Row label, left column, on the launch and the landing cards. The count of successes in a row is the value. -->
     <string name="rockets_detail_label_consecutive_successes">Úspěchy v řadě</string>
+    <!-- Floating label of the search field in the filter sheet. One line. -->
     <string name="rockets_filter_search_label">Název rakety</string>
+    <!-- Placeholder of the search field in the filter sheet. Example rocket names. One line. -->
     <string name="rockets_filter_search_placeholder">např. Falcon, Atlas, Starship</string>
+    <!-- Label above the active status segmented buttons. One line. -->
     <string name="rockets_filter_active_title">Aktivní stav</string>
+    <!-- Segmented button. No filter on this setting. One word, max 12 chars. -->
     <string name="rockets_filter_option_all">Vše</string>
+    <!-- Segmented button. Shows rockets in service only. Max 12 chars. -->
     <string name="rockets_filter_active_only">Jen aktivní</string>
+    <!-- Segmented button. Shows rockets out of service only. One word, max 12 chars. -->
     <string name="rockets_filter_retired">Vyřazené</string>
+    <!-- Label above the reusable segmented buttons. One line. -->
     <string name="rockets_filter_reusable_title">Opakovaná použitelnost</string>
+    <!-- Small text in the filter sheet while the program and family lists load. One line. -->
     <string name="rockets_filter_loading">Načítání možností filtru...</string>
+    <!-- Small text in the filter sheet when the program and family lists are empty. One line. -->
     <string name="rockets_filter_none_loaded">Žádné možnosti filtru nenačteny</string>
+    <!-- Text button under the empty-options message. Loads the lists again. One line. -->
     <string name="rockets_filter_reload">Načíst možnosti znovu</string>
+    <!-- Text button at the end of the filter section. Loads the lists again. One line. -->
     <string name="rockets_filter_refresh">Obnovit možnosti filtru</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_family_asc">Rodina (A–Z)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_family_desc">Rodina (Z–A)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_leo_capacity_asc">Nosnost na LEO (vzestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_leo_capacity_desc">Nosnost na LEO (sestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_gto_capacity_asc">Nosnost na GTO (vzestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_gto_capacity_desc">Nosnost na GTO (sestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_launch_mass_asc">Startovní hmotnost (vzestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_launch_mass_desc">Startovní hmotnost (sestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_launch_cost_asc">Cena startu (vzestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_launch_cost_desc">Cena startu (sestupně)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_maiden_flight_asc">První let (nejstarší)</string>
+    <!-- Sort option in the rocket filter sheet menu. The text in brackets says the direction. One line. -->
     <string name="rockets_sort_maiden_flight_desc">První let (nejnovější)</string>
+    <!-- Sort option in the rocket sort menu. Short phrase, one line. -->
     <string name="rockets_sort_field_total_launches_desc">Nejvíce startů</string>
+    <!-- Sort option in the rocket sort menu. Short phrase, one line. -->
     <string name="rockets_sort_field_total_launches_asc">Nejméně startů</string>
+    <!-- Sort option in the rocket sort menu. Short phrase, one line. -->
     <string name="rockets_sort_field_first_flight_desc">Nejnovější první</string>
+    <!-- Sort option in the rocket sort menu. Short phrase, one line. -->
     <string name="rockets_sort_field_first_flight_asc">Nejstarší první</string>
 </resources>

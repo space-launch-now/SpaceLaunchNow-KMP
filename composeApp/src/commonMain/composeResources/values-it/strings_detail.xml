@@ -1,99 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Heading above the list of alternate videos for a launch. One line. -->
     <string name="launch_detail_videos_more_heading">Altri video</string>
-    <string name="launch_detail_videos_open_description">Apri il video nell'app</string>
+    <!-- Content description of the play button on a video row. Read by screen readers. -->
+    <string name="launch_detail_videos_open_description">Apri il video nell\'app</string>
+    <!-- Label of an info tile with the launch weather probability. One word. -->
     <string name="launch_detail_tile_weather">Meteo</string>
+    <!-- Label of an info tile with the landing result. One word. -->
     <string name="launch_detail_landing_tile_result">Esito</string>
-    <string name="launch_detail_precision_info_description">Info sulla precisione dell'orario di lancio</string>
+    <!-- Content description of the info button on the launch time. Opens the precision dialog. Read by screen readers. -->
+    <string name="launch_detail_precision_info_description">Info sulla precisione dell\'orario di lancio</string>
+    <!-- Label of an info tile with the launch pad location. Two words. -->
     <string name="launch_detail_tile_launch_site">Sito di lancio</string>
+    <!-- Landing summary in an info tile. %1$d is the number of successful landings, %2$d the number of attempts. One line. -->
     <string name="launch_detail_landing_success_count">%1$d/%2$d riusciti</string>
+    <!-- Landing summary in an info tile. %1$d is the number of landing attempts. One line. -->
     <plurals name="launch_detail_landing_attempts_count">
         <item quantity="one">%1$d tentativo</item>
-        <item quantity="many">%1$d di tentativi</item>
         <item quantity="other">%1$d tentativi</item>
     </plurals>
+    <!-- Label of an info tile with the landing summary. One word. -->
     <string name="launch_detail_tile_landing">Atterraggio</string>
+    <!-- Label above several launch countries. One word. -->
     <string name="launch_detail_country_multiple">Paesi</string>
-    <string name="launch_detail_crew_heading">Informazioni sull'equipaggio</string>
+    <!-- Heading of the crew card on a launch. One line. -->
+    <string name="launch_detail_crew_heading">Informazioni sull\'equipaggio</string>
+    <!-- Sub-heading above the crew that launches. One line. -->
     <string name="launch_detail_crew_launch">Equipaggio al lancio</string>
-    <string name="launch_detail_crew_landing">Equipaggio all'atterraggio</string>
-    <string name="launch_detail_crew_unknown_role">Membro dell'equipaggio</string>
-    <string name="launch_detail_flightclub_logo_description">Flight Club</string>
+    <!-- Sub-heading above the crew that lands. One line. -->
+    <string name="launch_detail_crew_landing">Equipaggio all\'atterraggio</string>
+    <!-- Role shown when a crew member has no role. Two words. -->
+    <string name="launch_detail_crew_unknown_role">Membro dell\'equipaggio</string>
+    <!-- Content description of the Flight Club logo. Read by screen readers. -->
+    <!-- Button text on the Flight Club card. Opens the Flight Club website. One or two lines. -->
     <string name="launch_detail_flightclub_button">Vedi la telemetria su Flight Club</string>
+    <!-- Content description of the external link icon on the Flight Club card. Read by screen readers. -->
     <string name="launch_detail_flightclub_link_description">Apri link esterno</string>
+    <!-- Text button under a long description. Collapses the text. Two words. -->
     <string name="launch_detail_read_less">Leggi meno</string>
+    <!-- Text button under a long description. Expands the text. Two words. -->
     <string name="launch_detail_read_more">Leggi di più</string>
+    <!-- Heading of a rocket stage card. %1$d is the stage number, starting at 1. One line. -->
     <string name="launch_detail_landing_stage_number">Stadio n. %1$d</string>
+    <!-- Tag on a rocket stage card. %1$s is the flight number of the booster. One line. -->
     <string name="launch_detail_landing_flight_number">Volo n. %1$s</string>
+    <!-- Label of an info row with the date of the previous flight of the booster. Two words. -->
     <string name="launch_detail_landing_previous_flight">Volo precedente</string>
+    <!-- Label of an info row with the booster turnaround time. One word. -->
     <string name="launch_detail_landing_turnaround">Intervallo</string>
+    <!-- Label of an info tile with the rocket stage type. Two words. -->
     <string name="launch_detail_landing_tile_stage_type">Tipo di stadio</string>
+    <!-- Label of an info tile with the landing type. Two words. -->
     <string name="launch_detail_landing_tile_landing_type">Tipo di atterraggio</string>
+    <!-- Value of the landing result tile. One word. -->
     <string name="launch_detail_landing_result_success">Riuscito</string>
+    <!-- Value of the landing result tile. One word. -->
     <string name="launch_detail_landing_result_failure">Fallito</string>
-    <string name="launch_detail_landing_downrange">Downrange</string>
+    <!-- Label of an info row with the downrange landing distance. One word. -->
+    <!-- Content description of the location photo. Read by screen readers. -->
     <string name="launch_detail_location_image_description">Immagine del luogo</string>
+    <!-- Content description of the location map image. Read by screen readers. -->
     <string name="launch_detail_location_map_description">Mappa del luogo</string>
+    <!-- Content description of the country flag image. Read by screen readers. -->
     <string name="launch_detail_location_flag_description">Bandiera</string>
+    <!-- Content description of the launch pad photo. Read by screen readers. -->
     <string name="launch_detail_pad_image_description">Immagine della rampa</string>
+    <!-- Content description of the launch pad map image. Read by screen readers. -->
     <string name="launch_detail_pad_map_description">Mappa della rampa</string>
+    <!-- Line of small text on the pad card. %1$s is the latitude, %2$s the longitude, both decimal numbers. -->
     <string name="launch_detail_pad_coordinates">Coordinate: %1$s, %2$s</string>
+    <!-- Content description of the map icon on the Open Map button. Read by screen readers. -->
     <string name="launch_detail_pad_map_icon_description">Mappa</string>
+    <!-- Button label. Opens the pad location in a map app. Two words. -->
     <string name="launch_detail_pad_open_map">Apri mappa</string>
+    <!-- Label under the number of orbital launch attempts from a pad. Two words. -->
     <string name="launch_detail_pad_stat_orbital_attempts">Tentativi orbitali</string>
+    <!-- Line of small text on the pad card. %1$s is a duration such as 3 days. -->
     <string name="launch_detail_pad_fastest_turnaround">Intervallo minimo: %1$s</string>
+    <!-- Text button under the list of launch updates. %1$d is the number of hidden updates. One line. -->
     <string name="launch_detail_updates_show_more">Mostra altro (%1$d in più)</string>
+    <!-- Content description of the rocket image. Read by screen readers. -->
     <string name="launch_detail_vehicle_image_description">Immagine del razzo</string>
+    <!-- Name shown when a rocket has no name. Two words. -->
     <string name="launch_detail_vehicle_unknown_name">Razzo sconosciuto</string>
-    <string name="launch_detail_vehicle_tile_alias">Alias</string>
+    <!-- Label of an info tile with another name of the rocket. One word. -->
+    <!-- Label of an info tile with the rocket family. One word. -->
     <string name="launch_detail_vehicle_tile_family">Famiglia</string>
+    <!-- Label of an info tile with the shortest time between two flights. Two words. -->
     <string name="launch_detail_vehicle_tile_fastest_turnaround">Intervallo minimo</string>
+    <!-- Heading of the expandable list of rocket specifications. One line. -->
     <string name="launch_detail_vehicle_specifications_heading">Specifiche</string>
+    <!-- Label of a rocket specification. One word. -->
     <string name="launch_detail_vehicle_spec_thrust">Spinta</string>
+    <!-- Value of the thrust specification, followed by a second value. %1$s is a number. -->
     <string name="launch_detail_vehicle_spec_thrust_value">da %1$s a</string>
+    <!-- Label of a rocket specification, the highest point of the orbit. One word. -->
     <string name="launch_detail_vehicle_spec_apogee">Apogeo</string>
+    <!-- Heading above the launch statistics of a rocket. One line. -->
     <string name="launch_detail_vehicle_statistics_heading">Statistiche del vettore</string>
+    <!-- Name shown when a mission has no name. Two words. -->
     <string name="launch_detail_mission_unknown_name">Missione sconosciuta</string>
-    <string name="launch_detail_precision_title">Precisione dell'orario di lancio</string>
+    <!-- Title of the dialog that explains how exact the launch time is. One line. -->
+    <string name="launch_detail_precision_title">Precisione dell\'orario di lancio</string>
+    <!-- Body of the dialog that explains how exact the launch time is. Several lines. NET means No Earlier Than. -->
     <string name="launch_detail_precision_body">Il valore NET (No Earlier Than, non prima di) del lancio è fornito dal provider e la precisione può variare. NET può indicare un orario pianificato con precisione, una finestra approssimativa, solo un anno, solo un mese e così via. Alcuni lanci hanno solo valori NET approssimativi o provvisori fino a poco prima del lancio.</string>
+    <!-- Label under a launch count in the Quick Facts grid. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_launch_all_time">Lanci\ntotali</string>
+    <!-- Label under a launch count in the Quick Facts grid. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_location_all_time">Luogo\ntotali</string>
+    <!-- Label under a launch count in the Quick Facts grid. %1$s is a year such as 2026. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_total_year">Totale\n%1$s</string>
+    <!-- Heading above the grid of launch count cards. One line. -->
     <string name="launch_detail_quick_facts_heading">In breve</string>
+    <!-- Message under a spinner while related events load. One line. -->
     <string name="launch_detail_events_loading">Caricamento eventi correlati...</string>
+    <!-- Message when a launch has no related events. One line. -->
     <string name="launch_detail_events_empty">Nessun evento correlato disponibile</string>
+    <!-- Message under a spinner while related news load. One line. -->
     <string name="launch_detail_news_loading">Caricamento notizie correlate...</string>
+    <!-- Message when a launch has no related news. One line. -->
     <string name="launch_detail_news_empty">Nessuna notizia correlata disponibile</string>
-    <string name="launch_detail_spacecraft_image_failed_description">Impossibile caricare l'immagine della navicella</string>
+    <!-- Content description of the placeholder icon shown when the spacecraft image fails to load. Read by screen readers. -->
+    <string name="launch_detail_spacecraft_image_failed_description">Impossibile caricare l\'immagine della navicella</string>
+    <!-- Chip on the spacecraft card. S/N means serial number. %1$s is the serial number. -->
     <string name="launch_detail_spacecraft_serial">N. di serie: %1$s</string>
+    <!-- Chip on the spacecraft card when the craft is in orbit. Two words. -->
     <string name="launch_detail_spacecraft_in_space">Nello spazio</string>
+    <!-- Label of an info tile with the flight destination. One word. -->
     <string name="launch_detail_spacecraft_tile_destination">Destinazione</string>
+    <!-- Label of an info tile with the number of flights of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_total_flights">Voli totali</string>
+    <!-- Label of an info tile with the number of finished missions of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_completed_missions">Missioni completate</string>
+    <!-- Label of an info tile with the end time of a mission. Two words. -->
     <string name="launch_detail_spacecraft_tile_mission_end">Fine missione</string>
+    <!-- Label of an info tile with the length of a mission. Two words. -->
     <string name="launch_detail_spacecraft_tile_mission_duration">Durata missione</string>
+    <!-- Label of an info tile with the total time a spacecraft spent docked. Two words. -->
     <string name="launch_detail_spacecraft_tile_time_docked">Tempo agganciato</string>
+    <!-- Label of an info tile with the time between two flights of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_turnaround_time">Tempo di ricondizionamento</string>
+    <!-- Label of an info tile with the place where a spacecraft lands. Two words. -->
     <string name="launch_detail_spacecraft_tile_landing_location">Luogo di atterraggio</string>
+    <!-- Heading above the list of docking events. %1$d is the number of events. One line. -->
     <string name="launch_detail_spacecraft_docking_events">Eventi di aggancio (%1$d)</string>
+    <!-- Small label above the docking date. One word. -->
     <string name="launch_detail_spacecraft_docked">Agganciata</string>
+    <!-- Small label above the departure date. One word. -->
     <string name="launch_detail_spacecraft_departed">Partita</string>
+    <!-- Title of a timeline entry that has no type. One word. -->
     <string name="launch_detail_timeline_event_fallback">Evento</string>
+    <!-- Heading of the Related Events section on the launch detail screen. One line. -->
     <string name="launch_detail_section_related_events">Eventi correlati</string>
+    <!-- Heading of the Related News section on the launch detail screen. One line. -->
     <string name="launch_detail_section_related_news">Notizie correlate</string>
+    <!-- Heading of the Mission Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_mission_details">Dettagli della missione</string>
+    <!-- Heading of the Spacecraft Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_spacecraft_details">Dettagli della navicella</string>
+    <!-- Heading of the Launch Service Provider section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_service_provider">Fornitore del servizio di lancio</string>
+    <!-- Heading of the Launch Service Provider Statistics section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_service_provider_statistics">Statistiche del fornitore di lancio</string>
+    <!-- Heading of the Launch Vehicle Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_vehicle_details">Dettagli del vettore</string>
+    <!-- Heading above the video player before the launch. Two words. -->
     <string name="launch_detail_watch_live">Guarda in diretta</string>
+    <!-- Heading above the video player after the launch. Two words. -->
     <string name="launch_detail_watch_replay">Guarda la replica</string>
+    <!-- Heading above the video player when the launch time is unknown. Two words. -->
     <string name="launch_detail_watch_launch">Guarda il lancio</string>
+    <!-- Name of a launch in a video title when the mission has no name. Two words. -->
     <string name="launch_detail_launch_fallback_name">Lancio spaziale</string>
+    <!-- Message on the Rocket tab when a launch has no rocket or spacecraft data. One or two lines. -->
     <string name="launch_detail_rocket_tab_empty">Nessun dettaglio su razzo o navicella disponibile per questo lancio.</string>
+    <!-- Title of the system share sheet when a launch is shared. One line. -->
     <string name="launch_detail_share_title">Informazioni sul lancio spaziale</string>
+    <!-- Content description of the button that opens the video in full screen. Read by screen readers. -->
     <string name="launch_detail_fullscreen_description">Apri a schermo intero</string>
+    <!-- Tab title on the phone launch detail screen. One word, max 10 chars. -->
     <string name="launch_detail_tab_rocket">Razzo</string>
+    <!-- Title of the dialog that explains the launch status shown on the countdown. One line. -->
     <string name="launch_countdown_status_dialog_title">Stato del lancio</string>
+    <!-- Description of the info icon in the launch status dialog. Read by screen readers. -->
     <string name="launch_countdown_status_info_description">Informazioni sullo stato</string>
+    <!-- Heading of the card that lists the main moments of a whole mission, from liftoff to landing. One line. -->
+    <!-- Shown on a landing row that has no date yet. Short, sits where the time would be. -->
+    <!-- Screen reader text for a mission timeline row whose event happened as planned. -->
+    <!-- Screen reader text for a mission timeline row whose event failed. -->
+    <!-- Screen reader text for a mission timeline row whose event only partly succeeded. -->
+    <!-- Screen reader text for a mission timeline row whose event did not take place. -->
+    <!-- Row name when one row stands for several merged events. %1$s is the name, %2$d the number of events. -->
+    <!-- Marks the next event on the mission timeline. One short word. -->
+    <!-- Where a docking happens. %1$s is the station or spacecraft name, %2$s the docking port. -->
 </resources>

@@ -1,132 +1,259 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in Settings. One line. -->
     <string name="settings_main_section_general">Algemeen</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_utc_title">UTC-tijd gebruiken</string>
+    <!-- Switch description under "Use UTC time". One or two lines. -->
     <string name="settings_main_utc_subtitle">Toon datums en tijden in UTC in plaats van je lokale tijdzone</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_hide_tbd_title">TBD-lanceringen verbergen</string>
+    <!-- Switch description under "Hide TBD Launches". One or two lines. -->
     <string name="settings_main_hide_tbd_subtitle">Verberg lanceringen zonder bevestigde datum</string>
+    <!-- Row title in Settings and top bar title of the theme screen. One line. -->
     <string name="settings_theme_title">Thema-instellingen</string>
+    <!-- Row description under "Theme Settings". One or two lines. -->
     <string name="settings_main_theme_subtitle">Uiterlijk, kleuren en paletaanpassing</string>
+    <!-- Row description under "Calendar Sync". One or two lines. -->
     <string name="settings_main_calendar_subtitle">Synchroniseer lanceringen en evenementen met je agenda</string>
+    <!-- Description under "Notifications Disabled". One or two lines. -->
     <string name="settings_main_notifications_disabled_subtitle">Toestemming nodig om meldingen te sturen</string>
+    <!-- Switch title for notifications. One line. -->
     <string name="settings_main_notifications_enabled_title">Meldingen ingeschakeld</string>
+    <!-- Switch description under "Notifications Enabled". One or two lines. -->
     <string name="settings_main_notifications_enabled_subtitle">Sta meldingen toe voor nieuws, lanceringen en evenementen</string>
+    <!-- Row description under "Notification Filters". One or two lines. -->
     <string name="settings_main_notification_filters_subtitle">Filter lanceringen in de app en in meldingen</string>
+    <!-- Row title. Opens the system notification settings. One line. -->
     <string name="settings_main_system_settings_title">Systeeminstellingen</string>
+    <!-- Row description under "System Settings". One or two lines. -->
     <string name="settings_main_system_settings_subtitle">Beheer meldingskanalen, geluiden en niet storen</string>
+    <!-- Row title in Settings. Opens the system language screen for this app. One line. -->
     <string name="settings_main_language_title">Taal</string>
+    <!-- Row description under "Language". One or two lines. -->
     <string name="settings_main_language_subtitle">Kies de taal van deze app</string>
+    <!-- Row title with a sparkles symbol at the end. Keep the symbol. One line. -->
     <string name="settings_main_go_premium_title">Ga Premium ✨</string>
-    <string name="settings_main_go_premium_subtitle">Advertentievrij, widgets, thema's en meer</string>
+    <!-- Row description under "Go Premium". One or two lines. -->
+    <string name="settings_main_go_premium_subtitle">Advertentievrij, widgets, thema\'s en meer</string>
+    <!-- Card title when the watch app is not installed. One line. -->
     <string name="settings_main_wear_available_title">Wear OS-app beschikbaar</string>
+    <!-- Card text under "Wear OS App Available". One or two lines. -->
     <string name="settings_main_wear_available_body">Space Launch Now is ook beschikbaar op Wear OS.</string>
+    <!-- Badge title for the watch app. One line. -->
     <string name="settings_main_wear_early_release">Vroege release</string>
+    <!-- Small status line. Starts with a bullet symbol; keep it. One line. -->
     <string name="settings_main_wear_connected">● Horloge verbonden</string>
+    <!-- Card text. Two or three lines. -->
     <string name="settings_main_wear_early_release_body">Wear OS-ondersteuning is in een vroege release. Meer functies, verfijning en verbeteringen komen eraan.</string>
+    <!-- Card heading about how often watch data refreshes. One line. -->
     <string name="settings_main_wear_data_updates_title">Gegevensupdates</string>
+    <!-- Card text. Several lines. Tile and complication are Wear OS terms. -->
     <string name="settings_main_wear_data_updates_body">Lanceergegevens op je horloge worden elke 5 minuten ververst als een lancering binnen 1 uur plaatsvindt, anders elke 30 minuten. De tile en complication volgen dezelfde filtervoorkeuren die je hier in de app instelt.</string>
+    <!-- Section heading in Settings above the logging card. One line. -->
     <string name="settings_main_section_diagnostic">Diagnose</string>
+    <!-- Section heading in Settings above the debug row. One line. -->
     <string name="settings_main_section_developer">Ontwikkelaar</string>
+    <!-- Row title. Opens developer options. One line. -->
     <string name="settings_main_debug_title">Debug-instellingen</string>
+    <!-- Row description under "Debug Settings". One or two lines. -->
     <string name="settings_main_debug_subtitle">API-URL wisselen, onderwerpen testen en ontwikkelaarsopties</string>
+    <!-- Row description under "Roadmap". One or two lines. -->
     <string name="settings_main_roadmap_subtitle">Bekijk geplande functies en de ontwikkeltijdlijn</string>
+    <!-- Row title. Opens a feedback form or email. One line. -->
     <string name="settings_main_feedback_title">Feedback sturen</string>
+    <!-- Row description under "Send Feedback". One or two lines. -->
     <string name="settings_main_feedback_subtitle">Meld problemen of stel verbeteringen voor</string>
+    <!-- Row title. Opens the About screen. One line. -->
     <string name="settings_main_about_details">Over deze app</string>
-    <string name="settings_main_shop_title">Shop</string>
+    <!-- Row title. Opens the merchandise shop. One line. -->
+    <!-- Row description under "Shop". One line. -->
     <string name="settings_main_shop_subtitle">Space Launch Now-merchandise</string>
+    <!-- Row title. Opens the ad consent form. One line. -->
     <string name="settings_main_ad_privacy">Privacy-instellingen voor advertenties</string>
+    <!-- Row title. Opens the privacy policy web page. One line. -->
     <string name="settings_main_privacy_policy">Privacybeleid</string>
+    <!-- Row title. Opens the terms web page. One line. -->
     <string name="settings_main_terms_of_service">Gebruiksvoorwaarden</string>
+    <!-- Footer line. %1$s is the app version name such as 5.31.2. One line. -->
     <string name="settings_main_version">Versie %1$s</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_totp">Voer TOTP-code in</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_password">Voer debugwachtwoord in</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_totp">Voer de 6-cijferige code uit je authenticator-app in:</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_password">Voer het wachtwoord in om de ontwikkelaarsinstellingen te ontgrendelen:</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_totp">TOTP-code</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_password">Wachtwoord</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_hide_password">Wachtwoord verbergen</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_show_password">Wachtwoord tonen</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_totp">Ongeldige TOTP-code</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_password">Onjuist wachtwoord</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_password">Gebruik liever wachtwoord</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_totp">Gebruik liever TOTP</string>
+    <!-- Button in the developer unlock dialog. One word. -->
     <string name="settings_main_debug_dialog_unlock">Ontgrendel</string>
+    <!-- Locked-state card title on the calendar screen. One line. -->
     <string name="settings_calendar_unlock_title">Agendasync ontgrendelen</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_calendar_unlock_body">Upgrade naar Premium om lanceringen en evenementen met je agenda te synchroniseren.</string>
+    <!-- Snackbar after the user copies a feed URL. One line. -->
     <string name="settings_calendar_url_copied">URL gekopieerd naar klembord!</string>
+    <!-- Heading of the info card. One line. -->
     <string name="settings_calendar_how_title">Zo werkt het</string>
-    <string name="settings_calendar_how_body">Gebruik de ICS-agenda-URL's hieronder om je in je agenda-app te abonneren op evenementen en lanceringen van Space Launch Now. Je agenda wordt automatisch bijgewerkt met de nieuwste informatie.</string>
+    <!-- Info card text. Several lines. ICS is a calendar file format. -->
+    <string name="settings_calendar_how_body">Gebruik de ICS-agenda-URL\'s hieronder om je in je agenda-app te abonneren op evenementen en lanceringen van Space Launch Now. Je agenda wordt automatisch bijgewerkt met de nieuwste informatie.</string>
+    <!-- Info card note. One or two lines. -->
     <string name="settings_calendar_how_note">Deze links werken in elke agenda die ICS-URL-feeds ondersteunt.</string>
-    <string name="settings_calendar_feeds_title">Agenda-feed-URL's</string>
+    <!-- Section heading above the two feed URLs. One line. -->
+    <string name="settings_calendar_feeds_title">Agenda-feed-URL\'s</string>
+    <!-- Feed description under "Launches". One line. -->
     <string name="settings_calendar_feed_launches_description">Abonneer je op komende ruimtelanceringen</string>
+    <!-- Feed description under "Events". One line. -->
     <string name="settings_calendar_feed_events_description">Abonneer je op ruimtegerelateerde evenementen</string>
+    <!-- Content description of the copy icon button. Read by screen readers. -->
     <string name="settings_calendar_copy_url">URL kopiëren</string>
+    <!-- Heading of the setup card. One line. -->
     <string name="settings_calendar_setup_title">Google Agenda instellen</string>
+    <!-- Text above the numbered steps. One line. -->
     <string name="settings_calendar_setup_intro">Zo voeg je deze feeds toe aan Google Agenda:</string>
+    <!-- Setup step 1. One or two lines. -->
     <string name="settings_calendar_setup_step_copy">Kopieer hierboven de URL van de agendafeed</string>
+    <!-- Setup step 2. One or two lines. -->
     <string name="settings_calendar_setup_step_open">Open Google Agenda op je computer</string>
-    <string name="settings_calendar_setup_step_add">Klik op de "+" naast "Andere agenda's"</string>
-    <string name="settings_calendar_setup_step_from_url">Kies "Via URL"</string>
-    <string name="settings_calendar_setup_step_paste">Plak de gekopieerde URL en klik op "Agenda toevoegen"</string>
+    <!-- Setup step 3. The quoted words are labels in Google Calendar: translate them as Google shows them. One or two lines. -->
+    <string name="settings_calendar_setup_step_add">Klik op de \"+\" naast \"Andere agenda\'s\"</string>
+    <!-- Setup step 4. The quoted words are a label in Google Calendar. One or two lines. -->
+    <string name="settings_calendar_setup_step_from_url">Kies \"Via URL\"</string>
+    <!-- Setup step 5. The quoted words are a label in Google Calendar. One or two lines. -->
+    <string name="settings_calendar_setup_step_paste">Plak de gekopieerde URL en klik op \"Agenda toevoegen\"</string>
+    <!-- Setup step 6. One or two lines. -->
     <string name="settings_calendar_setup_step_repeat">Herhaal dit voor de feeds Lanceringen en Evenementen</string>
+    <!-- Closing note of the setup card. One or two lines. -->
     <string name="settings_calendar_setup_done">Je agenda wordt automatisch bijgewerkt met nieuwe lanceringen en evenementen!</string>
-    <string name="settings_theme_unlock_title">Ontgrendel eigen thema's</string>
+    <!-- Locked-state card title. One line. -->
+    <string name="settings_theme_unlock_title">Ontgrendel eigen thema\'s</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_theme_unlock_body">Pas het thema van je app aan met eigen kleuren en paletstijlen</string>
-    <string name="settings_theme_trial_body">Bekijk een advertentie om Premium-thema's 24 uur te ontgrendelen</string>
+    <!-- Card text for the rewarded-ad offer. One or two lines. -->
+    <string name="settings_theme_trial_body">Bekijk een advertentie om Premium-thema\'s 24 uur te ontgrendelen</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_appearance">Uiterlijk</string>
+    <!-- Text under "Appearance". One line. -->
     <string name="settings_theme_appearance_subtitle">Kies tussen een licht, donker of systeemthema</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_preview">Live voorbeeld</string>
+    <!-- Text under "Live preview". One or two lines. -->
     <string name="settings_theme_preview_subtitle">Zie hoe je gekozen kleur en paletstijl er samen uitzien.</string>
+    <!-- Section heading for the base colour picker. One line. -->
     <string name="settings_theme_section_seed">Basiskleur</string>
+    <!-- Text under "Seed Color". One line. -->
     <string name="settings_theme_seed_subtitle">Kies de basiskleur voor je thema.</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_palette">Paletstijl</string>
+    <!-- Text under "Palette Style". One or two lines. -->
     <string name="settings_theme_palette_subtitle">Kies hoe kleuren worden gemaakt op basis van je primaire kleur</string>
+    <!-- Section heading for home screen widget options. One line. -->
     <string name="settings_theme_section_widget">Uiterlijk van widgets</string>
+    <!-- Text under "Widget Appearance". One line. -->
     <string name="settings_theme_widget_subtitle">Pas het uiterlijk van je widgets op het startscherm aan</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_transparency_title">Achtergrondtransparantie</string>
+    <!-- Hint under the slider. One line. -->
     <string name="settings_theme_widget_transparency_hint">0% = volledig transparant, 100% = volledig ondoorzichtig</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_radius_title">Hoekradius</string>
+    <!-- Hint under the slider. One or two lines. dp is a unit. -->
     <string name="settings_theme_widget_radius_hint">Afgeronde hoeken voor de widgetachtergrond (0-40dp, in stappen van 4dp)</string>
+    <!-- Card title for premium users. One line. -->
     <string name="settings_theme_widget_changes_title">Wijzigingen in widgetuiterlijk</string>
+    <!-- Card text. One or two lines. -->
     <string name="settings_theme_widget_changes_pending">Je hebt niet-toegepaste wijzigingen. Tik hieronder om je widgets bij te werken.</string>
+    <!-- Card text. One line. -->
     <string name="settings_theme_widget_changes_applied">Je widgets zijn up-to-date.</string>
+    <!-- Card text for non-premium users. One or two lines. -->
     <string name="settings_theme_widget_locked_body">Upgrade naar Premium om het uiterlijk van widgets aan te passen en wijzigingen toe te passen.</string>
+    <!-- Button. One line, max 24 chars. -->
     <string name="settings_theme_widget_apply">Toepassen op widgets</string>
+    <!-- Disabled button. One line, max 24 chars. -->
     <string name="settings_theme_widget_applied">Al toegepast</string>
+    <!-- Button. Resets all theme choices. One line. -->
     <string name="settings_theme_reset">Standaardwaarden herstellen</string>
+    <!-- Disabled button for non-premium users. One line. -->
     <string name="settings_theme_reset_premium">Standaardwaarden herstellen (Premium)</string>
+    <!-- Navigation bar label. One word. -->
     <string name="settings_theme_tab_label">Thema</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_primary">Primair</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_secondary">Secundair</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_tertiary">Tertiair</string>
+    <!-- Label of the hue slider. One word. -->
     <string name="settings_theme_hue">Tint</string>
-    <string name="settings_theme_hex">Hex</string>
+    <!-- Label of the hex colour text field. One word. -->
+    <!-- Content description of a check mark on the chosen option. Read by screen readers. -->
     <string name="settings_theme_selected">Geselecteerd</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_tonal_spot">Evenwichtig en harmonieus, standaardstijl</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_neutral">Subtiele en gedempte tinten</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_vibrant">Felle en verzadigde kleuren</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_expressive">Creatief en dynamisch palet</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_rainbow">Speels en kleurrijk</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fruit_salad">Frisse en gevarieerde tinten</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_monochrome">Variaties van één tint</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fidelity">Trouw aan je gekozen kleur</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_content">Past zich aan de inhoud aan</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_scheme_content">Kleurenschema op basis van inhoud</string>
+    <!-- Description of an unknown palette style. One line. -->
     <string name="settings_theme_palette_custom">Eigen paletstijl</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_app_title">App-thema volgen</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_app_subtitle">Gebruik de kleuren van je eigen app-thema in widgets</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_system_title">Systeemthema volgen</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_system_subtitle">Automatisch licht/donker op basis van systeeminstellingen</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_dynamic_title">Dynamische kleuren</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_dynamic_subtitle">Pas aan op de kleuren van je achtergrond (Android 12+)</string>
+    <!-- Top bar title of the diagnostics screen. One line. -->
     <string name="settings_diagnostics_title">Diagnostiek</string>
+    <!-- Button. One or two lines. -->
     <string name="settings_diagnostics_reset_button">Pushabonnementen resetten (opnieuw beginnen)</string>
+    <!-- Text under the reset button. Two or three lines. -->
     <string name="settings_diagnostics_reset_hint">Meldt je af voor elk pushonderwerp dat deze installatie kent en meldt je daarna opnieuw aan op basis van je instellingen. Meldingen kunnen even pauzeren terwijl dit loopt.</string>
+    <!-- Card title. One line. -->
     <string name="settings_logging_title">Diagnostische logs</string>
+    <!-- Card text under the title. Several lines. Standard and Verbose are the names of two log levels on the chips below; Off is the third. -->
     <string name="settings_logging_description">Help ons problemen op te sporen door diagnostische logs te delen. Standaard verstuurt waarschuwingen en beslissingen over het bezorgen van meldingen; Uitgebreid verstuurt gedetailleerde logs. Uit houdt logs alleen op dit apparaat. Uitgebreid schakelt na 72 uur automatisch terug.</string>
+    <!-- Text button. Opens the diagnostics screen. One line. -->
     <string name="settings_logging_open_diagnostics">Diagnostiek openen</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_system">Systeem</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_light">Licht</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_dark">Donker</string>
 </resources>

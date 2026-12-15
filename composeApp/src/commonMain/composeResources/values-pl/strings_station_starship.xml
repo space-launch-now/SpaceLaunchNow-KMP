@@ -1,71 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Space station detail. Screen reader description of the back arrow on the error screen. -->
     <string name="station_detail_navigate_back">Wróć</string>
+    <!-- Space station detail. Heading on the error screen, above the error message. One or two lines. -->
     <string name="station_detail_error_title">Nie udało się wczytać szczegółów stacji</string>
+    <!-- Space station detail. Screen reader description of the button that opens the map full screen. -->
     <string name="station_fullscreen_map_description">Mapa na pełnym ekranie</string>
+    <!-- Space station detail. Screen reader description of the button that closes the full screen map. -->
     <string name="station_exit_fullscreen_description">Zamknij pełny ekran</string>
-    <string name="station_map_marker_title">ISS</string>
+    <!-- Station map marker, Android only. Title of the marker that shows where the station is. Keep short. -->
+    <!-- Station position card. Heading of the card, one line. -->
     <string name="station_position_title">Aktualna pozycja</string>
+    <!-- Station position card. Small label above the latitude value. One word. -->
     <string name="station_position_latitude">Szerokość</string>
+    <!-- Station position card. Small label above the longitude value. One word. -->
     <string name="station_position_longitude">Długość</string>
-    <string name="station_position_degrees">%1$s°</string>
+    <!-- Station position card. %1$s is a number with 4 decimals, such as 51.6400. Keep the degree sign. -->
+    <!-- Station position card. Small label above the altitude value, and its icon description. One word. -->
     <string name="station_position_altitude">Wysokość</string>
+    <!-- Station position card. Small label above the speed value, and its icon description. One word. -->
     <string name="station_position_velocity">Prędkość</string>
-    <string name="station_position_speed_value">%1$s km/h</string>
+    <!-- Station position card. Speed value. %1$s is a number, such as 27580. Keep the unit short. -->
+    <!-- Station position card. Small label above the day or night state of the station. One word. -->
     <string name="station_position_visibility">Widoczność</string>
+    <!-- Station position card. Small label above the orbit name. One word. -->
     <string name="station_position_orbit">Orbita</string>
+    <!-- Station position card. Text shown while the position loads. One line. -->
     <string name="station_position_loading">Wczytywanie pozycji...</string>
+    <!-- Station crew card. Heading. %1$d is the number of crew members. -->
     <string name="station_crew_title">Obecna załoga (%1$d)</string>
+    <!-- Station crew lists. Shown in place of a crew member name that is missing. One word. -->
     <string name="station_crew_member_unknown">Nieznany</string>
+    <!-- Station docking card and station statistics. Heading of the docking card and label of the docked vehicles count. -->
     <string name="station_docked_vehicles">Zadokowane statki</string>
+    <!-- Station docking card. Screen reader description of the vehicle icon. -->
     <string name="station_docking_vehicle_description">Zadokowany statek</string>
+    <!-- Station docking card. Shown in place of a vehicle name that is missing. -->
     <string name="station_docking_vehicle_unknown">Nieznany statek</string>
+    <!-- Station docking card. Small line under a vehicle. %1$s is a date such as Nov 3, 2026. -->
     <string name="station_docking_since">Od %1$s</string>
+    <!-- Expedition card. Screen reader description of the expedition icon. -->
     <string name="station_expedition_icon_description">Ikona ekspedycji</string>
+    <!-- Expedition card. Small label above the start date. One word. -->
     <string name="station_expedition_start">Początek</string>
+    <!-- Expedition card. Small label above the end date. One word. -->
     <string name="station_expedition_end">Koniec</string>
+    <!-- Expedition card. Shown in place of the end date while the expedition runs. One word. -->
     <string name="station_expedition_ongoing">Trwa</string>
+    <!-- Expedition card. Heading of the crew list. %1$d is the number of crew members. -->
     <string name="station_expedition_crew_title">Załoga (%1$d)</string>
+    <!-- Expedition card. Screen reader description of the picture shown when a crew member has no photo. -->
     <string name="station_expedition_crew_placeholder_description">Zastępczy obraz członka załogi</string>
+    <!-- Station owners card. Heading of the card. -->
     <string name="station_agencies_title">Agencje operujące</string>
+    <!-- Station news card. Heading of the card. -->
     <string name="station_reports_title">Wiadomości i raporty</string>
+    <!-- Station statistics card. Heading of the card. -->
     <string name="station_specs_title">Statystyki stacji</string>
+    <!-- Station statistics card. Label above the station height. One word. -->
     <string name="station_specs_height">Wysokość</string>
+    <!-- Station statistics card. Label above the station width. One word. -->
     <string name="station_specs_width">Szerokość</string>
+    <!-- Station statistics card. Label above the station mass. One word. -->
     <string name="station_specs_mass">Masa</string>
+    <!-- Station statistics card. Label above the station volume. One word. -->
     <string name="station_specs_volume">Objętość</string>
-    <string name="station_specs_cubic_meters_value">%1$s m³</string>
+    <!-- Station statistics card. Volume in cubic metres. %1$s is a number. -->
+    <!-- Starship screen. Tab label. One word. -->
     <string name="starship_tab_vehicles">Pojazdy</string>
+    <!-- Starship events tab. Section heading above the news list. -->
     <string name="starship_events_news_title">Wiadomości i artykuły</string>
+    <!-- Starship events tab. Empty state when no event exists. -->
     <string name="starship_events_empty">Brak wydarzeń Starship</string>
+    <!-- Starship events tab. Shown in place of an event type that is missing. -->
     <string name="starship_event_type_unknown">Nieznany typ</string>
+    <!-- Starship timeline. Heading of the program timeline. -->
     <string name="starship_timeline_title">Oś czasu programu</string>
+    <!-- Starship timeline. Error line. %1$s is the error message from the server. -->
     <string name="starship_timeline_error">Błąd wczytywania historii: %1$s</string>
+    <!-- Starship timeline. Badge on the next launch card. Capital letters, one word, max 10 chars. -->
     <string name="starship_timeline_upcoming">WKRÓTCE</string>
+    <!-- Starship timeline. Screen reader description of a launch picture. -->
     <string name="starship_launch_image_description">Zdjęcie startu</string>
-    <string name="starship_launch_fail_reason">⚠ %1$s</string>
+    <!-- Starship timeline. Line on a failed launch. %1$s is the failure reason. Keep the warning sign. -->
+    <!-- Starship overview tab. Shown in place of an error message that is missing. -->
     <string name="starship_overview_load_failed">Nie udało się wczytać danych</string>
+    <!-- Starship overview tab. Hint under the error message. Tapping retries the load. -->
     <string name="starship_overview_tap_to_retry">Dotknij, aby spróbować ponownie</string>
+    <!-- Starship overview tab. Empty state when the program has no data. -->
     <string name="starship_overview_empty">Brak danych o Starship</string>
+    <!-- Starship overview tab. Banner shown when the data comes from the cache. -->
     <string name="starship_overview_cached">Pokazano dane z pamięci podręcznej • Pociągnij, aby odświeżyć</string>
+    <!-- Starship vehicles tab. Line under the spacecraft heading. -->
     <string name="starship_vehicles_spacecraft_subtitle">Pojazdy Starship</string>
+    <!-- Starship vehicles tab. Section heading and name used when a booster configuration has no name. -->
     <string name="starship_vehicles_boosters">Boostery</string>
+    <!-- Starship vehicles tab. Line under the boosters heading. -->
     <string name="starship_vehicles_boosters_subtitle">Pierwsze stopnie Super Heavy</string>
+    <!-- Starship vehicles tab. Empty state when no configuration exists. -->
     <string name="starship_vehicles_empty">Nie znaleziono konfiguracji pojazdów</string>
+    <!-- Starship vehicles tab. Screen reader description of the arrow that goes back to the configuration list. -->
     <string name="starship_vehicles_back_description">Wróć do konfiguracji</string>
+    <!-- Starship vehicles tab. Section heading above the list of single vehicles. -->
     <string name="starship_vehicles_individual">Pojedyncze pojazdy</string>
+    <!-- Starship vehicles tab. Error line when the spacecraft list fails to load. -->
     <string name="starship_vehicles_spacecraft_error">Nie udało się wczytać statków kosmicznych</string>
+    <!-- Starship vehicles tab. Empty state when no spacecraft exists. -->
     <string name="starship_vehicles_spacecraft_empty">Brak statków kosmicznych Starship</string>
+    <!-- Starship vehicles tab. Error line when the booster list fails to load. -->
     <string name="starship_vehicles_boosters_error">Nie udało się wczytać boosterów</string>
+    <!-- Starship vehicles tab. Empty state when no booster exists. -->
     <string name="starship_vehicles_boosters_empty">Brak boosterów Super Heavy</string>
+    <!-- Starship vehicle configuration card. Launch count. %1$d is the number of launches. -->
     <string name="starship_vehicle_launch_count">Starty: %1$d</string>
+    <!-- Starship vehicle card. Shown in place of a serial number that is missing. One word. -->
     <string name="starship_vehicle_serial_unknown">Nieznany</string>
+    <!-- Starship vehicle card. Shown for a booster that has not flown. One word. -->
     <string name="starship_vehicle_unlaunched">Nie leciał</string>
+    <!-- Starship vehicle card. Flight count of a booster that has flown. %1$d is the number of flights. -->
     <plurals name="starship_vehicle_flights_count">
         <item quantity="one">%1$d lot</item>
         <item quantity="few">%1$d loty</item>
         <item quantity="many">%1$d lotów</item>
         <item quantity="other">%1$d lotu</item>
     </plurals>
+    <!-- Description of the NASA live video stream of Earth from the International Space Station. One sentence. -->
     <string name="station_iss_live_stream_description">Transmisja na żywo w HD z widokiem Ziemi z Międzynarodowej Stacji Kosmicznej</string>
 </resources>

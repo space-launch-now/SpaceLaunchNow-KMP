@@ -1,62 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Onboarding button, one line. Moves to the next page. -->
     <string name="onboarding_next">Volgende</string>
+    <!-- Onboarding text button, one line. Jumps to the last page. -->
     <string name="onboarding_skip">Overslaan</string>
+    <!-- Welcome page. Small line above the app name. One line. -->
     <string name="onboarding_welcome_greeting">Welkom bij</string>
+    <!-- Welcome page. Tagline under the app name. Two lines; the line break after the comma is on purpose. -->
     <string name="onboarding_welcome_tagline">Jouw gids voor elke raketlancering,\nrechtstreeks uit je broekzak.</string>
+    <!-- Welcome page. Small caps label above the next launch card. -->
     <string name="onboarding_welcome_next_launch">VOLGENDE LANCERING</string>
+    <!-- Welcome page. Short label between two divider lines, above a row of feature icons. Two spaces on each side keep it clear of the lines (written as &amp;#32; in the file). -->
     <string name="onboarding_welcome_explore">  Ontdek de app  </string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_countdown">Aftellen</string>
+    <!-- Welcome page. Caption under a feature icon. One or two words. -->
     <string name="onboarding_feature_map">Kaartweergave</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_trajectory">Traject</string>
-    <string name="onboarding_feature_alerts">Alerts</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
+    <!-- Launch card page. Page title. One line. -->
     <string name="onboarding_launch_card_title">Volg elke lancering</string>
+    <!-- Launch card page. Text under the title. One or two lines. -->
     <string name="onboarding_launch_card_subtitle">Ontvang realtime updates over komende raketlanceringen van agentschappen wereldwijd.</string>
+    <!-- Schedule page. Page title. One line. -->
     <string name="onboarding_schedule_title">Jouw lanceerschema</string>
+    <!-- Schedule page. Text under the title. One or two lines. -->
     <string name="onboarding_schedule_subtitle">Bekijk komende en eerdere lanceringen in een overzichtelijke tijdlijn.</string>
+    <!-- News and events page. Text under the title. One or two lines. -->
     <string name="onboarding_news_subtitle">Lees het laatste ruimtenieuws en volg live evenementen, van lanceringen tot ruimtewandelingen.</string>
+    <!-- Explore page. Page title. One line. -->
     <string name="onboarding_explore_title">Ontdek de ruimte</string>
+    <!-- Explore page. Text under the title. One or two lines. -->
     <string name="onboarding_explore_subtitle">Duik in de wereld van de ruimtevaart met uitgebreide profielen en gegevens.</string>
+    <!-- Widgets page. Page title. One line. -->
     <string name="onboarding_widgets_title">Widgets in één oogopslag</string>
+    <!-- Widgets page, iOS. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_ios">Volg lanceringen direct op je vergrendelscherm en beginscherm.</string>
+    <!-- Widgets page, Android. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_android">Voeg een lanceerwidget toe aan je startscherm.</string>
+    <!-- Widget picture on the widgets page. Small caps label at the top of the sample widget. -->
     <string name="onboarding_widget_next_launch">VOLGENDE LANCERING</string>
-    <string name="onboarding_widget_go_for_launch_badge">GO FOR LAUNCH</string>
-    <string name="onboarding_widget_go">Go</string>
+    <!-- Widget picture on the widgets page. Status badge on the sample widget, small caps. -->
+    <!-- Widget picture on the widgets page. Very short status next to a rocket icon. -->
+    <!-- Widget picture on the widgets page. Heading of the sample Android widget. -->
     <string name="onboarding_widget_upcoming_launches">Komende lanceringen</string>
+    <!-- Notification filters page. Page title. One line. -->
     <string name="onboarding_filters_title">Meldingen aanpassen</string>
+    <!-- Notification filters page. Text under the title. One or two lines. -->
     <string name="onboarding_filters_subtitle">Kies van welke agentschappen, locaties en evenementen je op de hoogte wilt blijven.</string>
+    <!-- Notification filters page. Section heading above sample timing switches. One or two words. -->
     <string name="onboarding_filters_timing">Tijdalerts</string>
-    <string name="onboarding_filters_florida">Florida</string>
-    <string name="onboarding_filters_texas">Texas</string>
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
     <string name="onboarding_filters_california">Californië</string>
+    <!-- Notification filters page. Sample switch label. Alert one day before a launch. -->
     <string name="onboarding_filters_24h">24 u voor lancering</string>
+    <!-- Notification filters page. Sample switch label. Alert ten minutes before a launch. -->
     <string name="onboarding_filters_10min">10 min voor lancering</string>
+    <!-- Notification permission page. Title when notifications are already on. One line. -->
     <string name="onboarding_permission_title_granted">Alles is klaar!</string>
+    <!-- Notification permission page. Title when the app asks for permission. One line. -->
     <string name="onboarding_permission_title_ask">Blijf op de hoogte</string>
+    <!-- Notification permission page. Text under the title when notifications are already on. Two or three lines. -->
     <string name="onboarding_permission_subtitle_granted">Meldingen staan aan. Je krijgt een melding voor lanceringen, zodat je nooit een lancering mist.</string>
+    <!-- Notification permission page. Text under the title when the app asks for permission. Two or three lines. -->
     <string name="onboarding_permission_subtitle_ask">Krijg een melding voor lanceringen, zodat je nooit een lancering mist. Je kunt zelf kiezen welke meldingen je ontvangt.</string>
+    <!-- Notification permission page. Button that shows the system permission dialog. -->
     <string name="onboarding_permission_enable">Meldingen inschakelen</string>
+    <!-- Premium offer page. Heading when the user already has Premium. One line. -->
     <string name="onboarding_paywall_title_subscribed">Welkom terug!</string>
+    <!-- Premium offer page. Heading for a user without Premium. One line. -->
     <string name="onboarding_paywall_title_trial">Probeer Premium gratis</string>
+    <!-- Premium offer page. Text under the heading when the user already has Premium. One or two lines. -->
     <string name="onboarding_paywall_subtitle_subscribed">Je bent Premium-lid. Bedankt voor je steun!</string>
+    <!-- Premium offer page. Text under the heading for a user without Premium. The three dots are part of the text. -->
     <string name="onboarding_paywall_subtitle_trial">Haal het meeste uit Space Launch Now met een gratis proefperiode... altijd opzegbaar.</string>
+    <!-- Premium offer page. Small caps heading above the list of Premium perks. -->
     <string name="onboarding_paywall_features_heading">PREMIUM OMVAT ONDER ANDERE</string>
+    <!-- Premium offer page. Small caps line under the list of Premium perks. -->
     <string name="onboarding_paywall_features_more">EN NOG VEEL MEER!</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_adfree_subtitle">Bekijk lanceringen en nieuws zonder onderbrekingen.</string>
+    <!-- Premium offer page. Perk title. One line. -->
     <string name="onboarding_paywall_perk_widgets_title">Premium-widgets</string>
+    <!-- Premium offer page, iOS. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_ios">Widgets voor vergrendelscherm en beginscherm om lanceringen in één oogopslag te volgen.</string>
+    <!-- Premium offer page, Android. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_android">Aanpasbare Premium-widgets voor het startscherm met komende lanceringen.</string>
-    <string name="onboarding_paywall_perk_themes_title">Thema's aanpassen</string>
-    <string name="onboarding_paywall_perk_themes_subtitle">Personaliseer je app met exclusieve thema's.</string>
+    <!-- Premium offer page. Perk title. One line. -->
+    <string name="onboarding_paywall_perk_themes_title">Thema\'s aanpassen</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
+    <string name="onboarding_paywall_perk_themes_subtitle">Personaliseer je app met exclusieve thema\'s.</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_calendar_subtitle">Voeg lanceringen direct toe aan je agenda, zodat je er geen mist.</string>
+    <!-- Premium offer page. Main button when the store gives a free trial length. %1$s is the length, such as 2-week. -->
     <string name="onboarding_paywall_cta_trial">Start je gratis proefperiode van %1$s</string>
+    <!-- Premium offer page. Small line under the main button text. %1$s is the yearly price with currency, such as $29.99. -->
     <string name="onboarding_paywall_disclosure">Daarna %1$s/jaar. Altijd opzegbaar.</string>
+    <!-- Premium offer page. Small badge on the main button. %1$s is a percentage, such as 50%. -->
     <string name="onboarding_paywall_save_badge">Bespaar %1$s</string>
+    <!-- Premium offer page. Monthly plan button, without a price. -->
     <string name="onboarding_paywall_monthly">Of kies maandelijks</string>
+    <!-- Premium offer page. Added after the monthly plan button text when a price is known. %1$s is the monthly price with currency. The text starts with a space, a middle dot and a space. -->
     <string name="onboarding_paywall_monthly_per_month"> · %1$s/mnd</string>
+    <!-- Premium offer page. Button that leaves the page without buying. -->
     <string name="onboarding_paywall_continue_free">Gratis doorgaan</string>
+    <!-- Premium offer page. Message shown when the device cannot make purchases. -->
     <string name="onboarding_paywall_billing_unavailable">Aankopen zijn niet beschikbaar op dit apparaat.</string>
+    <!-- Premium offer page. Button that leaves the page when the user already has Premium. -->
     <string name="onboarding_paywall_continue_app">Door naar de app</string>
+    <!-- Premium offer page. Content description of the next launch image. Read by screen readers. -->
     <string name="onboarding_paywall_next_launch_image">Afbeelding van volgende lancering</string>
 </resources>

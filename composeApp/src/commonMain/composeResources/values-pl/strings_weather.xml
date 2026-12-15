@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Weather line on the launch screen: label above the weather, when the reading is a forecast for the launch time. Small caps label, one line. -->
     <string name="weather_state_forecast">Prognoza na moment startu</string>
+    <!-- Weather line label when the reading is the live weather at the pad. -->
     <string name="weather_state_now">Teraz na wyrzutni</string>
+    <!-- Weather line label when the launch has flown and the reading is the record of the weather at liftoff. -->
     <string name="weather_state_liftoff">Pogoda w chwili startu</string>
+    <!-- Sky words in the weather line, one or two words each. They name the sky from the weather code. -->
     <string name="weather_sky_clear">Bezchmurnie</string>
     <string name="weather_sky_mostly_clear">Prawie bezchmurnie</string>
     <string name="weather_sky_partly_cloudy">Częściowe zachmurzenie</string>
@@ -13,79 +17,111 @@
     <string name="weather_sky_snow">Śnieg</string>
     <string name="weather_sky_showers">Przelotne opady</string>
     <string name="weather_sky_thunderstorm">Burza</string>
+    <!-- Sky words in the details sheet when rain, drizzle or snow falls from a fully covered sky. %1$s is the sky words such as "Drizzle". -->
     <string name="weather_sky_with_overcast">%1$s, pochmurno</string>
-    <string name="weather_sky_and_temperature">%1$s · %2$s</string>
-    <string name="weather_join_facts">%1$s · %2$s</string>
-    <string name="weather_temperature_c">%1$d°C</string>
-    <string name="weather_temperature_f">%1$d°F</string>
-    <string name="weather_temperature_short">%1$d°</string>
-    <string name="weather_unit_kmh">km/h</string>
-    <string name="weather_unit_mph">mph</string>
+    <!-- Sky words and temperature on one line. %1$s is the sky words such as "Drizzle", %2$s is the temperature such as "26°C". Keep the dot. -->
+    <!-- Two parts of the weather line joined: %1$s is the wind text, %2$s is one more fact such as "Rain 92%". Keep the dot. -->
+    <!-- Temperature in degrees Celsius, whole number, with the unit. %1$d is the number. -->
+    <!-- Temperature in degrees Fahrenheit, whole number, with the unit. %1$d is the number. -->
+    <!-- Temperature in degrees with no unit letter, for a large reading and the hour cards. %1$d is the number. -->
+    <!-- Wind speed unit, kilometres per hour. -->
+    <!-- Wind speed unit, miles per hour. -->
+    <!-- Wind with gusts. %1$d is the speed, %2$s is the unit (km/h or mph), %3$s is the compass point the wind comes from such as "ENE", %4$d is the gust speed in the same unit. -->
     <string name="weather_wind_with_gusts">%1$d %2$s %3$s, porywy %4$d</string>
+    <!-- Wind with gusts and no direction. %1$d is the speed, %2$s is the unit, %3$d is the gust speed. -->
     <string name="weather_wind_with_gusts_no_direction">%1$d %2$s, porywy %3$d</string>
-    <string name="weather_wind_no_gusts">%1$d %2$s %3$s</string>
-    <string name="weather_wind_plain">%1$d %2$s</string>
+    <!-- Wind with no gusts. %1$d is the speed, %2$s is the unit, %3$s is the compass point such as "ENE". -->
+    <!-- Wind with no gusts and no direction. %1$d is the speed, %2$s is the unit. -->
+    <!-- One more fact in the weather line: chance of rain. %1$s is a percent with its sign, such as "92%". Shown when it is 30 percent or more. -->
     <string name="weather_fact_rain_chance">Deszcz %1$s</string>
+    <!-- One more fact in the weather line: cloud cover. %1$s is a percent with its sign, such as "40%". -->
     <string name="weather_fact_cloud_cover">Zachmurzenie %1$s</string>
+    <!-- Spoken label of the whole weather line for a screen reader, with one more fact. %1$s is the label such as "Forecast at liftoff", %2$s is the sky words, %3$s is the temperature with its unit, %4$s is the wind text, %5$s is one more fact such as "Rain 92%". -->
     <string name="weather_line_a11y">%1$s. %2$s, %3$s. Wiatr %4$s. %5$s. Otwiera szczegóły pogody.</string>
+    <!-- Spoken label of the whole weather line for a screen reader, with no more fact. Same parts as the string above, without the fifth. -->
     <string name="weather_line_a11y_no_fact">%1$s. %2$s, %3$s. Wiatr %4$s. Otwiera szczegóły pogody.</string>
+    <!-- Spoken label of the weather line when the sky or the temperature is missing. %1$s is the label, %2$s is the facts that exist. -->
     <string name="weather_line_a11y_short">%1$s. %2$s. Otwiera szczegóły pogody.</string>
-    <string name="weather_compass_n">N</string>
-    <string name="weather_compass_nne">NNE</string>
-    <string name="weather_compass_ne">NE</string>
-    <string name="weather_compass_ene">ENE</string>
-    <string name="weather_compass_e">E</string>
-    <string name="weather_compass_ese">ESE</string>
-    <string name="weather_compass_se">SE</string>
-    <string name="weather_compass_sse">SSE</string>
-    <string name="weather_compass_s">S</string>
-    <string name="weather_compass_ssw">SSW</string>
-    <string name="weather_compass_sw">SW</string>
-    <string name="weather_compass_wsw">WSW</string>
+    <!-- 16 compass points, the direction the wind comes from. Short letters, as on a compass. -->
     <string name="weather_compass_w">Z</string>
     <string name="weather_compass_wnw">ZPN</string>
     <string name="weather_compass_nw">PNZ</string>
     <string name="weather_compass_nnw">PNPZ</string>
+    <!-- Weather details sheet. Sheet title is the label of the weather line (state strings above). -->
+    <!-- Label of the wind fact tile in the details sheet. %1$s is the compass point the wind comes from, such as "ENE". -->
     <string name="weather_sheet_wind_from">Wiatr z kierunku %1$s</string>
+    <!-- Label of the wind fact tile when the direction is not known. -->
     <string name="weather_sheet_wind">Wiatr</string>
+    <!-- Label of the gusts fact tile. One or two words. -->
     <string name="weather_sheet_gusts">Porywy</string>
+    <!-- Label of the rain chance fact tile. One or two words. -->
     <string name="weather_sheet_rain_chance">Szansa deszczu</string>
+    <!-- Label of the low cloud fact tile. Low clouds are the clouds near the ground. -->
     <string name="weather_sheet_cloud_low">Chmury niskie</string>
+    <!-- Label of the mid cloud fact tile. Mid-level clouds. -->
     <string name="weather_sheet_cloud_mid">Chmury średnie</string>
+    <!-- Label of the high cloud fact tile. High-level clouds. -->
     <string name="weather_sheet_cloud_high">Chmury wysokie</string>
-    <string name="weather_sheet_speed">%1$d %2$s</string>
+    <!-- Wind or gust speed in a fact tile. %1$d is the speed, %2$s is the unit (km/h or mph). -->
+    <!-- Title of the hour cards row: the weather in the hours around the launch time, on the clock of the device. Used when the pad's time zone is not known. -->
     <string name="weather_sheet_hourly_title">Godzina po godzinie, twój czas</string>
+    <!-- Title of the hour cards row when the hours are on the clock at the launch pad. -->
     <string name="weather_sheet_hourly_title_pad">Godzina po godzinie, czas na stanowisku</string>
-    <string name="weather_sheet_date_time">%1$s, %2$s</string>
-    <string name="weather_sheet_time_zone">%1$s %2$s</string>
+    <!-- Sheet subtitle: the launch date and time on the user's clock. %1$s is a date such as "December 10, 2026", %2$s a time with its zone such as "9:00 AM EST". -->
+    <!-- A clock time with the short name of its time zone. %1$s is a time such as "9:00 AM", %2$s a zone such as "EST". -->
+    <!-- Sheet subtitle: the launch time on the clock at the pad, when it differs from the user's clock. %1$s is a time such as "6:00 AM". -->
     <string name="weather_sheet_time_at_pad">%1$s na stanowisku</string>
+    <!-- Title of the hour cards row when the app shows times in UTC. Keep "UTC". -->
     <string name="weather_sheet_hourly_title_utc">Godzina po godzinie, UTC</string>
-    <string name="weather_sheet_t0">T-0</string>
+    <!-- Small label on the hour card of the launch time. T-0 is the moment of liftoff. -->
+    <!-- Small header at the end of the hour cards row: the last number on each card is the chance of rain in percent. -->
     <string name="weather_sheet_rain_short">Deszcz %</string>
+    <!-- Footer of the sheet for a forecast, with the time it was last updated. %1$s is a clock time such as "3:59 AM". -->
     <string name="weather_sheet_updated">Zaktualizowano %1$s</string>
+    <!-- Footer of the sheet for a record kept after liftoff, with the time it was taken. %1$s is a clock time. -->
     <string name="weather_sheet_source_archive_updated">Zapis pogody w chwili startu · zapisano %1$s</string>
+    <!-- Footer of the sheet for a record kept after liftoff, with no age. -->
     <string name="weather_sheet_source_archive">Zapis pogody w chwili startu</string>
-    <string name="weather_sheet_unit_celsius">°C</string>
-    <string name="weather_sheet_unit_fahrenheit">°F</string>
+    <!-- Switch in the sheet that sets the unit system to Celsius and km/h. Short. -->
+    <!-- Switch in the sheet that sets the unit system to Fahrenheit and mph. Short. -->
+    <!-- Spoken label of the unit switch group in the sheet. -->
     <string name="weather_sheet_units_a11y">Jednostka temperatury</string>
+    <!-- Spoken label of the credit link in the sheet. %1$s is the credit text such as "Weather: Open-Meteo". -->
     <string name="weather_sheet_credit_a11y">%1$s. Otwiera stronę internetową.</string>
+    <!-- Spoken label of the sheet close action. -->
     <string name="weather_sheet_close_a11y">Zamknij szczegóły pogody</string>
+    <!-- Unlock card on the locked weather details. Title, short. -->
     <string name="weather_unlock_title">Pełna pogoda na stanowisku</string>
+    <!-- Unlock card body, one or two sentences. Names what Premium shows. -->
     <string name="weather_unlock_body">Wiatr i porywy, chmury na trzech wysokościach oraz prognoza godzina po godzinie wokół T-0.</string>
+    <!-- Button on the unlock card that opens the paywall. Short. -->
     <string name="weather_unlock_get_premium">Odblokuj Premium</string>
+    <!-- Bar in the details sheet during a 24 hour unlock. %1$s is the time left such as "17h 42m". -->
     <string name="weather_unlock_time_left">Dostęp Premium · zostało %1$s</string>
+    <!-- Button in that bar: watch one more ad to add 24 hours. Short. -->
     <string name="weather_unlock_extend">Przedłuż (+24 h)</string>
+    <!-- Premium feature name, shown where features are listed. -->
     <string name="premium_feature_title_weather_details">Pełne szczegóły pogody</string>
+    <!-- Premium feature description, one sentence. -->
     <string name="premium_feature_description_weather_details">Sprawdź wiatr, porywy, chmury na trzech wysokościach i prognozę godzina po godzinie wokół startu.</string>
+    <!-- Settings, General: title of the Units row and of its dialog. One or two words. -->
     <string name="settings_units_title">Jednostki</string>
+    <!-- Units dialog: one sentence under the title. -->
     <string name="settings_units_body">Używane dla pogody podczas startów.</string>
+    <!-- Units dialog option: follow the device. -->
     <string name="settings_units_device">Domyślne urządzenia</string>
+    <!-- Units dialog detail line under "Device default" when the device uses metric. -->
     <string name="settings_units_device_metric">Metryczne na tym urządzeniu (°C, km/h)</string>
+    <!-- Units dialog detail line under "Device default" when the device uses imperial. -->
     <string name="settings_units_device_imperial">Imperialne na tym urządzeniu (°F, mph)</string>
+    <!-- Units dialog option and row text: metric. -->
     <string name="settings_units_metric">Metryczne</string>
-    <string name="settings_units_metric_detail">°C, km/h</string>
+    <!-- Units dialog detail line under "Metric": the units used. -->
+    <!-- Units dialog option and row text: imperial. -->
     <string name="settings_units_imperial">Imperialne</string>
-    <string name="settings_units_imperial_detail">°F, mph</string>
+    <!-- Units dialog detail line under "Imperial": the units used. -->
+    <!-- Second line of the Units row in Settings when the choice is the device default and the device uses metric. -->
     <string name="settings_units_row_device_metric">Domyślne urządzenia (metryczne)</string>
+    <!-- Second line of the Units row in Settings when the choice is the device default and the device uses imperial. -->
     <string name="settings_units_row_device_imperial">Domyślne urządzenia (imperialne)</string>
 </resources>

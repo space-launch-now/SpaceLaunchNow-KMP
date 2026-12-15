@@ -1,132 +1,260 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in Settings. One line. -->
     <string name="settings_main_section_general">Загальні</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_utc_title">Використовувати UTC</string>
+    <!-- Switch description under "Use UTC time". One or two lines. -->
     <string name="settings_main_utc_subtitle">Показувати дати й час у UTC замість місцевого часового поясу</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_hide_tbd_title">Приховати запуски TBD</string>
+    <!-- Switch description under "Hide TBD Launches". One or two lines. -->
     <string name="settings_main_hide_tbd_subtitle">Приховати запуски без підтверджених дат</string>
+    <!-- Row title in Settings and top bar title of the theme screen. One line. -->
     <string name="settings_theme_title">Налаштування теми</string>
+    <!-- Row description under "Theme Settings". One or two lines. -->
     <string name="settings_main_theme_subtitle">Вигляд, кольори та налаштування палітри</string>
+    <!-- Row description under "Calendar Sync". One or two lines. -->
     <string name="settings_main_calendar_subtitle">Синхронізуй запуски й події зі своїм календарем</string>
+    <!-- Description under "Notifications Disabled". One or two lines. -->
     <string name="settings_main_notifications_disabled_subtitle">Потрібен дозвіл на надсилання сповіщень</string>
+    <!-- Switch title for notifications. One line. -->
     <string name="settings_main_notifications_enabled_title">Сповіщення увімкнено</string>
+    <!-- Switch description under "Notifications Enabled". One or two lines. -->
     <string name="settings_main_notifications_enabled_subtitle">Дозволити сповіщення про новини, запуски й події</string>
+    <!-- Row description under "Notification Filters". One or two lines. -->
     <string name="settings_main_notification_filters_subtitle">Фільтруй запуски в застосунку та сповіщеннях</string>
+    <!-- Row title. Opens the system notification settings. One line. -->
     <string name="settings_main_system_settings_title">Налаштування системи</string>
+    <!-- Row description under "System Settings". One or two lines. -->
     <string name="settings_main_system_settings_subtitle">Керуй каналами сповіщень, звуками та режимом «Не турбувати»</string>
+    <!-- Row title in Settings. Opens the system language screen for this app. One line. -->
     <string name="settings_main_language_title">Мова</string>
+    <!-- Row description under "Language". One or two lines. -->
     <string name="settings_main_language_subtitle">Обери мову цього застосунку</string>
+    <!-- Row title with a sparkles symbol at the end. Keep the symbol. One line. -->
     <string name="settings_main_go_premium_title">Перейти на Premium ✨</string>
+    <!-- Row description under "Go Premium". One or two lines. -->
     <string name="settings_main_go_premium_subtitle">Без реклами, віджети, теми та більше</string>
+    <!-- Card title when the watch app is not installed. One line. -->
     <string name="settings_main_wear_available_title">Доступний застосунок для Wear OS</string>
+    <!-- Card text under "Wear OS App Available". One or two lines. -->
     <string name="settings_main_wear_available_body">Space Launch Now також доступний на Wear OS.</string>
+    <!-- Badge title for the watch app. One line. -->
     <string name="settings_main_wear_early_release">Рання версія</string>
+    <!-- Small status line. Starts with a bullet symbol; keep it. One line. -->
     <string name="settings_main_wear_connected">● Годинник підключено</string>
-    <string name="settings_main_wear_early_release_body">Підтримка Wear OS у ранній версії. Невдовзі з'являться нові функції та покращення.</string>
+    <!-- Card text. Two or three lines. -->
+    <string name="settings_main_wear_early_release_body">Підтримка Wear OS у ранній версії. Невдовзі з\'являться нові функції та покращення.</string>
+    <!-- Card heading about how often watch data refreshes. One line. -->
     <string name="settings_main_wear_data_updates_title">Оновлення даних</string>
+    <!-- Card text. Several lines. Tile and complication are Wear OS terms. -->
     <string name="settings_main_wear_data_updates_body">Дані про запуски на твоєму годиннику оновлюються кожні 5 хвилин, коли до запуску менше години, а в інший час - кожні 30 хвилин. Плитка та комплікація дотримуються тих самих налаштувань фільтрів, які ти задав тут, у застосунку.</string>
+    <!-- Section heading in Settings above the logging card. One line. -->
     <string name="settings_main_section_diagnostic">Діагностика</string>
+    <!-- Section heading in Settings above the debug row. One line. -->
     <string name="settings_main_section_developer">Розробник</string>
+    <!-- Row title. Opens developer options. One line. -->
     <string name="settings_main_debug_title">Налаштування налагодження</string>
+    <!-- Row description under "Debug Settings". One or two lines. -->
     <string name="settings_main_debug_subtitle">Перемикання URL API, тестування тем і параметри розробника</string>
+    <!-- Row description under "Roadmap". One or two lines. -->
     <string name="settings_main_roadmap_subtitle">Переглянь заплановані функції та план розробки</string>
+    <!-- Row title. Opens a feedback form or email. One line. -->
     <string name="settings_main_feedback_title">Надіслати відгук</string>
+    <!-- Row description under "Send Feedback". One or two lines. -->
     <string name="settings_main_feedback_subtitle">Повідом про проблеми або запропонуй покращення</string>
+    <!-- Row title. Opens the About screen. One line. -->
     <string name="settings_main_about_details">Докладніше</string>
+    <!-- Row title. Opens the merchandise shop. One line. -->
     <string name="settings_main_shop_title">Магазин</string>
+    <!-- Row description under "Shop". One line. -->
     <string name="settings_main_shop_subtitle">Мерч Space Launch Now</string>
+    <!-- Row title. Opens the ad consent form. One line. -->
     <string name="settings_main_ad_privacy">Конфіденційність реклами</string>
+    <!-- Row title. Opens the privacy policy web page. One line. -->
     <string name="settings_main_privacy_policy">Політика конфіденційності</string>
+    <!-- Row title. Opens the terms web page. One line. -->
     <string name="settings_main_terms_of_service">Умови користування</string>
+    <!-- Footer line. %1$s is the app version name such as 5.31.2. One line. -->
     <string name="settings_main_version">Версія %1$s</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_totp">Введи код TOTP</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_password">Введи пароль налагодження</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_totp">Введи 6-значний код із застосунку-автентифікатора:</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_password">Введи пароль, щоб розблокувати налаштування розробника:</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_totp">Код TOTP</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_password">Пароль</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_hide_password">Сховати пароль</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_show_password">Показати пароль</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_totp">Недійсний код TOTP</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_password">Неправильний пароль</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_password">Натомість використати пароль</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_totp">Натомість використати TOTP</string>
+    <!-- Button in the developer unlock dialog. One word. -->
     <string name="settings_main_debug_dialog_unlock">Розблокувати</string>
+    <!-- Locked-state card title on the calendar screen. One line. -->
     <string name="settings_calendar_unlock_title">Розблокуй синхронізацію календаря</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_calendar_unlock_body">Перейди на Premium, щоб синхронізувати запуски й події зі своїм календарем.</string>
+    <!-- Snackbar after the user copies a feed URL. One line. -->
     <string name="settings_calendar_url_copied">URL скопійовано в буфер обміну!</string>
+    <!-- Heading of the info card. One line. -->
     <string name="settings_calendar_how_title">Як це працює</string>
+    <!-- Info card text. Several lines. ICS is a calendar file format. -->
     <string name="settings_calendar_how_body">Використовуй URL-адреси календаря ICS нижче, щоб підписатися на події та запуски Space Launch Now у своєму календарному застосунку. Календар автоматично оновлюватиметься найновішою інформацією.</string>
+    <!-- Info card note. One or two lines. -->
     <string name="settings_calendar_how_note">Ці посилання працюватимуть у будь-якому календарі, що підтримує стрічки ICS URL.</string>
+    <!-- Section heading above the two feed URLs. One line. -->
     <string name="settings_calendar_feeds_title">URL-адреси стрічок календаря</string>
+    <!-- Feed description under "Launches". One line. -->
     <string name="settings_calendar_feed_launches_description">Підписуйся на майбутні космічні запуски</string>
+    <!-- Feed description under "Events". One line. -->
     <string name="settings_calendar_feed_events_description">Підписуйся на космічні події</string>
+    <!-- Content description of the copy icon button. Read by screen readers. -->
     <string name="settings_calendar_copy_url">Копіювати URL</string>
+    <!-- Heading of the setup card. One line. -->
     <string name="settings_calendar_setup_title">Налаштування Google Calendar</string>
+    <!-- Text above the numbered steps. One line. -->
     <string name="settings_calendar_setup_intro">Щоб додати ці стрічки до Google Calendar:</string>
+    <!-- Setup step 1. One or two lines. -->
     <string name="settings_calendar_setup_step_copy">Скопіюй URL стрічки календаря вище</string>
-    <string name="settings_calendar_setup_step_open">Відкрий Google Calendar на комп'ютері</string>
-    <string name="settings_calendar_setup_step_add">Натисни "+" поруч із "Інші календарі"</string>
-    <string name="settings_calendar_setup_step_from_url">Вибери "За URL-адресою"</string>
-    <string name="settings_calendar_setup_step_paste">Встав скопійований URL і натисни "Додати календар"</string>
+    <!-- Setup step 2. One or two lines. -->
+    <string name="settings_calendar_setup_step_open">Відкрий Google Calendar на комп\'ютері</string>
+    <!-- Setup step 3. The quoted words are labels in Google Calendar: translate them as Google shows them. One or two lines. -->
+    <string name="settings_calendar_setup_step_add">Натисни \"+\" поруч із \"Інші календарі\"</string>
+    <!-- Setup step 4. The quoted words are a label in Google Calendar. One or two lines. -->
+    <string name="settings_calendar_setup_step_from_url">Вибери \"За URL-адресою\"</string>
+    <!-- Setup step 5. The quoted words are a label in Google Calendar. One or two lines. -->
+    <string name="settings_calendar_setup_step_paste">Встав скопійований URL і натисни \"Додати календар\"</string>
+    <!-- Setup step 6. One or two lines. -->
     <string name="settings_calendar_setup_step_repeat">Повтори для обох стрічок: запусків і подій</string>
+    <!-- Closing note of the setup card. One or two lines. -->
     <string name="settings_calendar_setup_done">Твій календар автоматично оновлюватиметься новими запусками й подіями!</string>
+    <!-- Locked-state card title. One line. -->
     <string name="settings_theme_unlock_title">Розблокуй власні теми</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_theme_unlock_body">Налаштуй тему застосунку: власні кольори та стилі палітри</string>
+    <!-- Card text for the rewarded-ad offer. One or two lines. -->
     <string name="settings_theme_trial_body">Подивись рекламу, щоб розблокувати преміум-теми на 24 години</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_appearance">Вигляд</string>
+    <!-- Text under "Appearance". One line. -->
     <string name="settings_theme_appearance_subtitle">Вибери світлу, темну або системну тему</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_preview">Попередній перегляд</string>
+    <!-- Text under "Live preview". One or two lines. -->
     <string name="settings_theme_preview_subtitle">Подивись, як поєднуються вибраний колір і стиль палітри.</string>
+    <!-- Section heading for the base colour picker. One line. -->
     <string name="settings_theme_section_seed">Базовий колір</string>
+    <!-- Text under "Seed Color". One line. -->
     <string name="settings_theme_seed_subtitle">Вибери базовий колір для своєї теми.</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_palette">Стиль палітри</string>
+    <!-- Text under "Palette Style". One or two lines. -->
     <string name="settings_theme_palette_subtitle">Вибери, як кольори створюються з основного кольору</string>
+    <!-- Section heading for home screen widget options. One line. -->
     <string name="settings_theme_section_widget">Вигляд віджетів</string>
+    <!-- Text under "Widget Appearance". One line. -->
     <string name="settings_theme_widget_subtitle">Налаштуй вигляд віджетів на головному екрані</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_transparency_title">Прозорість фону</string>
+    <!-- Hint under the slider. One line. -->
     <string name="settings_theme_widget_transparency_hint">0% = повністю прозорий, 100% = повністю непрозорий</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_radius_title">Радіус кутів</string>
+    <!-- Hint under the slider. One or two lines. dp is a unit. -->
     <string name="settings_theme_widget_radius_hint">Заокруглені кути фону віджета (0–40dp, крок 4dp)</string>
+    <!-- Card title for premium users. One line. -->
     <string name="settings_theme_widget_changes_title">Зміни вигляду віджетів</string>
+    <!-- Card text. One or two lines. -->
     <string name="settings_theme_widget_changes_pending">Є незастосовані зміни. Натисни нижче, щоб оновити віджети.</string>
+    <!-- Card text. One line. -->
     <string name="settings_theme_widget_changes_applied">Твої віджети актуальні.</string>
+    <!-- Card text for non-premium users. One or two lines. -->
     <string name="settings_theme_widget_locked_body">Перейди на Premium, щоб налаштовувати вигляд віджетів і застосовувати зміни.</string>
+    <!-- Button. One line, max 24 chars. -->
     <string name="settings_theme_widget_apply">Застосувати до віджетів</string>
+    <!-- Disabled button. One line, max 24 chars. -->
     <string name="settings_theme_widget_applied">Уже застосовано</string>
+    <!-- Button. Resets all theme choices. One line. -->
     <string name="settings_theme_reset">Скинути до типових</string>
+    <!-- Disabled button for non-premium users. One line. -->
     <string name="settings_theme_reset_premium">Скинути до типових (Premium)</string>
+    <!-- Navigation bar label. One word. -->
     <string name="settings_theme_tab_label">Тема</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_primary">Основний</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_secondary">Другорядний</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_tertiary">Третинний</string>
+    <!-- Label of the hue slider. One word. -->
     <string name="settings_theme_hue">Відтінок</string>
-    <string name="settings_theme_hex">Hex</string>
+    <!-- Label of the hex colour text field. One word. -->
+    <!-- Content description of a check mark on the chosen option. Read by screen readers. -->
     <string name="settings_theme_selected">Вибрано</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_tonal_spot">Збалансований і гармонійний, типовий стиль</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_neutral">Ледь помітні приглушені тони</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_vibrant">Яскраві насичені кольори</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_expressive">Творча й динамічна палітра</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_rainbow">Грайливий і барвистий</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fruit_salad">Свіжі й різноманітні відтінки</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_monochrome">Варіації одного відтінку</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fidelity">Вірний вибраному кольору</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_content">Підлаштовується під вміст</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_scheme_content">Колірна схема на основі вмісту</string>
+    <!-- Description of an unknown palette style. One line. -->
     <string name="settings_theme_palette_custom">Власний стиль палітри</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_app_title">Як тема застосунку</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_app_subtitle">Використовувати кольори власної теми застосунку у віджетах</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_system_title">Як системна тема</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_system_subtitle">Автоматично світла чи темна за системними налаштуваннями</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_dynamic_title">Динамічні кольори</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_dynamic_subtitle">Підлаштовуватись під кольори шпалер (Android 12+)</string>
+    <!-- Top bar title of the diagnostics screen. One line. -->
     <string name="settings_diagnostics_title">Діагностика</string>
+    <!-- Button. One or two lines. -->
     <string name="settings_diagnostics_reset_button">Скинути push-підписки (підписатися наново)</string>
+    <!-- Text under the reset button. Two or three lines. -->
     <string name="settings_diagnostics_reset_hint">Скасовує всі push-теми, які знає ця інсталяція, а потім підписує наново за твоїми налаштуваннями. Сповіщення можуть ненадовго призупинитися.</string>
+    <!-- Card title. One line. -->
     <string name="settings_logging_title">Діагностичні журнали</string>
+    <!-- Card text under the title. Several lines. Standard and Verbose are the names of two log levels on the chips below; Off is the third. -->
     <string name="settings_logging_description">Допоможи нам виправляти помилки, поділившись діагностичними журналами. Standard надсилає попередження та рішення щодо доставки сповіщень; Verbose надсилає докладні журнали. Off залишає журнали лише на цьому пристрої. Verbose автоматично вимикається через 72 години.</string>
+    <!-- Text button. Opens the diagnostics screen. One line. -->
     <string name="settings_logging_open_diagnostics">Відкрити діагностику</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_system">Системна</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_light">Світла</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_dark">Темна</string>
 </resources>

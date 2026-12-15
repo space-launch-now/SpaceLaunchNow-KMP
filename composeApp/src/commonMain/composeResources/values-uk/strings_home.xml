@@ -1,41 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Error message in the Latest News section when the articles fail to load. One or two lines. -->
     <string name="home_articles_error">Не вдалося завантажити статті</string>
+    <!-- Banner above a home list when the data shown comes from the cache. One line, small text. -->
     <string name="home_cached_data_notice">Показано дані з кешу</string>
+    <!-- Error message in the Upcoming Events section when events fail to load. One or two lines. -->
     <string name="home_events_error">Не вдалося завантажити події</string>
+    <!-- Section heading on the home screen. One line, bold. -->
     <string name="home_events_title">Майбутні події</string>
+    <!-- Button under the featured launches row. Opens the full launch list. One line, max 14 chars. -->
     <string name="home_featured_view_more">Докладніше</string>
+    <!-- Message in the This Day in History section when no launch happened on this date. One line. -->
     <string name="home_history_empty">У цей день пусків не було</string>
+    <!-- Error message in the This Day in History section when launches fail to load. One or two lines. -->
     <string name="home_history_error">Не вдалося завантажити історичні пуски</string>
+    <!-- Heading of the This Day in History section, label of its quick stats tile and icon description. One line. -->
     <string name="home_history_title">Цього дня в історії</string>
+    <!-- Heading of the last launch card, and content description of its check icon. One line. -->
     <string name="home_last_launch_title">Останній пуск</string>
+    <!-- Content description of a launch image on the home screen. Read by screen readers. -->
     <string name="home_launch_image_description">Зображення пуску</string>
+    <!-- Content description of a launch image on a card. %1$s is the launch title. Read by screen readers. -->
     <string name="home_launch_image_for_title_description">Зображення пуску: %1$s</string>
+    <!-- Error message in the home launch list when launches fail to load. One or two lines. -->
     <string name="home_launches_error">Не вдалося завантажити пуски</string>
+    <!-- Content description of the live launch card. %1$s is the launch title, %2$s the status name. Read by screen readers. -->
     <string name="home_live_launch_description">Пуск у польоті: %1$s. Статус: %2$s. Торкнися, щоб побачити деталі.</string>
+    <!-- Heading of the error card shown when the next launch fails to load. One line. -->
     <string name="home_next_up_error_title">Помилка запиту до API</string>
+    <!-- Badge on the featured launch card. Upper case, one word, small label. -->
     <string name="home_pinned_badge">ВИБРАНЕ</string>
+    <!-- Content description of the close icon on the featured launch card. Read by screen readers. -->
     <string name="home_pinned_dismiss_featured">Сховати вибраний пуск</string>
+    <!-- Content description of the close icon on the message of the day banner. Read by screen readers. -->
     <string name="home_pinned_dismiss_message">Сховати повідомлення</string>
+    <!-- Content description of the featured card. %1$s is the title, %2$s the custom message (may be empty). Read by screen readers. -->
     <string name="home_pinned_featured_description">Вибране: %1$s. %2$s. Торкнися, щоб побачити деталі.</string>
+    <!-- Content description of the featured launch card in previews. %1$s is the launch title, %2$s the custom message (may be empty). Read by screen readers. -->
     <string name="home_pinned_featured_launch_description">Вибраний пуск: %1$s. %2$s. Торкнися, щоб побачити деталі.</string>
+    <!-- Content description of the message of the day banner. %1$s is the message. Read by screen readers. -->
     <string name="home_pinned_motd_description">Повідомлення дня: %1$s</string>
+    <!-- Grey placeholder text in an empty content box. One word. -->
     <string name="home_placeholder_content">Вміст</string>
+    <!-- Content description of the info button in a section heading. %1$s is the section title. Read by screen readers. -->
     <string name="home_section_info_description">Інформація: %1$s</string>
+    <!-- Text button at the end of a home section heading. Opens the full list. One line, max 14 chars. -->
     <string name="home_section_see_all">Усі</string>
+    <!-- Label of a quick stats tile. Number of launches in the next 24 hours. One line. -->
     <string name="home_stats_next_24_hours">Наступні 24 години</string>
+    <!-- Label of a quick stats tile. Number of launches in the next 30 days. One line. -->
     <string name="home_stats_next_30_days">Наступні 30 днів</string>
+    <!-- Label of a quick stats tile. Number of launches in the next 7 days. One line. -->
     <string name="home_stats_next_7_days">Наступні 7 днів</string>
+    <!-- Heading above the quick stats tiles. One line, bold. -->
     <string name="home_stats_title">Коротка статистика</string>
+    <!-- Content description of the heart icon button in the home top bar. Opens the support screen. Read by screen readers. -->
     <string name="home_top_bar_support_description">Підтримати мене</string>
+    <!-- Content description of the profile picture of a launch update author. Read by screen readers. -->
     <string name="home_updates_author_profile_description">Профіль автора</string>
+    <!-- Error message in the Latest Updates section when updates fail to load. One or two lines. -->
     <string name="home_updates_error">Не вдалося завантажити оновлення</string>
+    <!-- Body of the Latest Updates info dialog. Two paragraphs with a blank line between them. -->
     <string name="home_updates_info_body">Оновлення надходять від волонтерів-бібліотекарів The Space Devs, які за допомогою методів відкритої розвідки (OSINT) відстежують пуски в усьому світі. Вони стежать за оголошеннями агенцій, регуляторними документами та соцмережами, щоб база даних була точною й актуальною.
 
 Як розробник Space Launch Now, я є одним із засновників правління та гордим прибічником The Space Devs!</string>
+    <!-- Confirm button of the Latest Updates info dialog. One line, max 14 chars. -->
     <string name="home_updates_info_confirm">Зрозуміло</string>
+    <!-- Title of the dialog that explains where launch updates come from. One line. -->
     <string name="home_updates_info_title">Про останні оновлення</string>
+    <!-- Content description of the person icon shown when an update author has no picture. Read by screen readers. -->
     <string name="home_updates_profile_placeholder_description">Заглушка профілю</string>
+    <!-- Content description of the info icon that marks the source of an update. Read by screen readers. -->
     <string name="home_updates_source_description">Джерело</string>
+    <!-- Section heading on the home screen. One line, bold. -->
     <string name="home_updates_title">Останні оновлення</string>
 </resources>

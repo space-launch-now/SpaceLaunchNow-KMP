@@ -1,91 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="enum_status_go_abbrev">Go</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbd">À déterminer</string>
-    <string name="enum_status_tbd_abbrev">TBD</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_success">Lancement réussi</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_success_abbrev">Réussite</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_failure">Échec du lancement</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_failure_abbrev">Échec</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_hold">En pause</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_hold_abbrev">Pause</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_in_flight">Lancement en vol</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_in_flight_abbrev">En vol</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_partial_failure">Lancement en échec partiel</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_partial_failure_abbrev">Échec partiel</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbc">À confirmer</string>
-    <string name="enum_status_tbc_abbrev">TBC</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_deployed">Charge utile déployée</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_deployed_abbrev">Déployée</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_elliptical_orbit">Orbite elliptique</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_orbit">Orbite géostationnaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_transfer_orbit">Orbite de transfert géostationnaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_orbit">Orbite géosynchrone</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_transfer_orbit">Orbite de transfert géosynchrone</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_l1">Héliocentrique L1</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_n_a">Héliocentrique N/D</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_high_earth_orbit">Orbite terrestre haute</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_low_earth_orbit">Orbite terrestre basse</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_flyby">Survol lunaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_impactor">Impacteur lunaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_orbit">Orbite lunaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_medium_earth_orbit">Orbite terrestre moyenne</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_polar_orbit">Orbite polaire</string>
-    <string name="enum_orbit_solar_escape_trajectory">Trajectoire d'évasion solaire</string>
-    <string name="enum_orbit_suborbital">Suborbital</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
+    <string name="enum_orbit_solar_escape_trajectory">Trajectoire d\'évasion solaire</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_earth_l2">Soleil-Terre L2</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_synchronous_orbit">Orbite héliosynchrone</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_supersynchronous_transfer_orbit">Orbite de transfert supersynchrone</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_orbit">Orbite de Mars</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_orbit">Orbite de Vénus</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_asteroid">Astéroïde</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_flyby">Survol de Vénus</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_flyby">Survol de Mars</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mercury_flyby">Survol de Mercure</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_unknown">Inconnue</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_enhanced_geostationary_transfer_orbit">Orbite de transfert géostationnaire renforcée</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_jupiter_orbit">Orbite de Jupiter</string>
-    <string name="enum_orbit_earth_entry_trajectory">Trajectoire d'entrée atmosphérique</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
+    <string name="enum_orbit_earth_entry_trajectory">Trajectoire d\'entrée atmosphérique</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_earth_science">Sciences de la Terre</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_planetary_science">Sciences planétaires</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_astrophysics">Astrophysique</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_heliophysics">Héliophysique</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_human_exploration">Exploration humaine</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_robotic_exploration">Exploration robotique</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_government_top_secret">Gouvernement/Secret défense</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_tourism">Tourisme</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_unknown">Inconnu</string>
-    <string name="enum_mission_type_communications">Communications</string>
+    <!-- Mission type, shown as a tag on a mission. -->
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_resupply">Ravitaillement</string>
-    <string name="enum_mission_type_suborbital">Suborbital</string>
-    <string name="enum_mission_type_test_flight">Vol d'essai</string>
+    <!-- Mission type, shown as a tag on a mission. -->
+    <!-- Mission type, shown as a tag on a mission. -->
+    <string name="enum_mission_type_test_flight">Vol d\'essai</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_dedicated_rideshare">Covoiturage dédié</string>
-    <string name="enum_mission_type_navigation">Navigation</string>
-    <string name="enum_mission_type_test_target">Cible d'essai</string>
+    <!-- Mission type, shown as a tag on a mission. -->
+    <!-- Mission type, shown as a tag on a mission. -->
+    <string name="enum_mission_type_test_target">Cible d\'essai</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_lunar_exploration">Exploration lunaire</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_materials_science">Science des matériaux</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_biology">Biologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_technology">Technologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_mission_extension">Extension de mission</string>
-    <string name="enum_mission_type_space_situational_awareness">Surveillance de l'espace</string>
-    <string name="enum_country_us">États-Unis d'Amérique</string>
+    <!-- Mission type, shown as a tag on a mission. -->
+    <string name="enum_mission_type_space_situational_awareness">Surveillance de l\'espace</string>
+    <!-- Country name, as the launch provider or location country. -->
+    <string name="enum_country_us">États-Unis d\'Amérique</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_cn">Chine</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ru">Russie</string>
-    <string name="enum_country_fr">France</string>
+    <!-- Country name, as the launch provider or location country. -->
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_jp">Japon</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_in">Inde</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_nz">Nouvelle-Zélande</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_gb">Royaume-Uni</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_il">Israël</string>
-    <string name="enum_country_ir">Iran</string>
+    <!-- Country name, as the launch provider or location country. -->
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kr">Corée du Sud</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kp">Corée du Nord</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_it">Italie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_de">Allemagne</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_au">Australie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_br">Brésil</string>
-    <string name="enum_country_ca">Canada</string>
-    <string name="enum_country_kz">Kazakhstan</string>
+    <!-- Country name, as the launch provider or location country. -->
+    <!-- Country name, as the launch provider or location country. -->
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_es">Espagne</string>
-    <string name="enum_country_ua">Ukraine</string>
+    <!-- Country name, as the launch provider or location country. -->
 </resources>

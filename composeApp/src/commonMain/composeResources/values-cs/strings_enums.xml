@@ -1,91 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="enum_status_go_abbrev">Go</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbd">Bude určeno</string>
-    <string name="enum_status_tbd_abbrev">TBD</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_success">Start byl úspěšný</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_success_abbrev">Úspěch</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_failure">Start selhal</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_failure_abbrev">Selhání</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_hold">Pozastaveno</string>
-    <string name="enum_status_hold_abbrev">Hold</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_in_flight">Start probíhá</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_in_flight_abbrev">Za letu</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_partial_failure">Start byl částečně neúspěšný</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_partial_failure_abbrev">Částečné selhání</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbc">Bude potvrzeno</string>
-    <string name="enum_status_tbc_abbrev">TBC</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_deployed">Užitečné zatížení vysazeno</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_deployed_abbrev">Vysazeno</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_elliptical_orbit">Eliptická dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_orbit">Geostacionární dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_transfer_orbit">Geostacionární transferová dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_orbit">Geosynchronní dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_transfer_orbit">Geosynchronní transferová dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_l1">Heliocentrická L1</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_n_a">Heliocentrická N/A</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_high_earth_orbit">Vysoká oběžná dráha Země</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_low_earth_orbit">Nízká oběžná dráha Země</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_flyby">Přelet kolem Měsíce</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_impactor">Měsíční impaktor</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_orbit">Dráha kolem Měsíce</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_medium_earth_orbit">Střední oběžná dráha Země</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_polar_orbit">Polární dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_solar_escape_trajectory">Úniková trajektorie ze Sluneční soustavy</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_suborbital">Suborbitální</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_earth_l2">Slunce-Země L2</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_synchronous_orbit">Heliosynchronní dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_supersynchronous_transfer_orbit">Supersynchronní transferová dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_orbit">Dráha kolem Marsu</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_orbit">Dráha kolem Venuše</string>
-    <string name="enum_orbit_asteroid">Asteroid</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_flyby">Přelet kolem Venuše</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_flyby">Přelet kolem Marsu</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mercury_flyby">Přelet kolem Merkuru</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_unknown">Neznámá</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_enhanced_geostationary_transfer_orbit">Vylepšená geostacionární transferová dráha</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_jupiter_orbit">Dráha kolem Jupiteru</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_earth_entry_trajectory">Trajektorie vstupu do atmosféry Země</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_earth_science">Vědy o Zemi</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_planetary_science">Planetární vědy</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_astrophysics">Astrofyzika</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_heliophysics">Heliofyzika</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_human_exploration">Pilotovaný průzkum</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_robotic_exploration">Robotický průzkum</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_government_top_secret">Vládní/Přísně tajné</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_tourism">Turismus</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_unknown">Neznámý</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_communications">Komunikace</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_resupply">Zásobování</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_suborbital">Suborbitální</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_flight">Zkušební let</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_dedicated_rideshare">Vyhrazený rideshare</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_navigation">Navigace</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_target">Testovací cíl</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_lunar_exploration">Průzkum Měsíce</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_materials_science">Materiálové vědy</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_biology">Biologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_technology">Technologie</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_mission_extension">Prodloužení mise</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_space_situational_awareness">Sledování situace ve vesmíru</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_us">Spojené státy americké</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_cn">Čína</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ru">Rusko</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_fr">Francie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_jp">Japonsko</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_in">Indie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_nz">Nový Zéland</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_gb">Spojené království</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_il">Izrael</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ir">Írán</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kr">Jižní Korea</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kp">Severní Korea</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_it">Itálie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_de">Německo</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_au">Austrálie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_br">Brazílie</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ca">Kanada</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kz">Kazachstán</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_es">Španělsko</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ua">Ukrajina</string>
 </resources>

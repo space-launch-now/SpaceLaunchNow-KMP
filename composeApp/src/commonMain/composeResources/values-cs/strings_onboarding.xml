@@ -1,62 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Onboarding button, one line. Moves to the next page. -->
     <string name="onboarding_next">Další</string>
+    <!-- Onboarding text button, one line. Jumps to the last page. -->
     <string name="onboarding_skip">Přeskočit</string>
+    <!-- Welcome page. Small line above the app name. One line. -->
     <string name="onboarding_welcome_greeting">Vítej v aplikaci</string>
+    <!-- Welcome page. Tagline under the app name. Two lines; the line break after the comma is on purpose. -->
     <string name="onboarding_welcome_tagline">Tvůj průvodce každým startem rakety,\npřímo z kapsy.</string>
+    <!-- Welcome page. Small caps label above the next launch card. -->
     <string name="onboarding_welcome_next_launch">NEJBLIŽŠÍ START</string>
+    <!-- Welcome page. Short label between two divider lines, above a row of feature icons. Two spaces on each side keep it clear of the lines (written as &amp;#32; in the file). -->
     <string name="onboarding_welcome_explore">  Prozkoumej aplikaci  </string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_countdown">Odpočet</string>
+    <!-- Welcome page. Caption under a feature icon. One or two words. -->
     <string name="onboarding_feature_map">Mapa</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_trajectory">Trajektorie</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_alerts">Upozornění</string>
+    <!-- Launch card page. Page title. One line. -->
     <string name="onboarding_launch_card_title">Sleduj každý start</string>
+    <!-- Launch card page. Text under the title. One or two lines. -->
     <string name="onboarding_launch_card_subtitle">Získej aktuality o nadcházejících startech raket z agentur po celém světě.</string>
+    <!-- Schedule page. Page title. One line. -->
     <string name="onboarding_schedule_title">Tvůj rozpis startů</string>
+    <!-- Schedule page. Text under the title. One or two lines. -->
     <string name="onboarding_schedule_subtitle">Prohlížej nadcházející i předchozí starty v přehledné časové ose.</string>
+    <!-- News and events page. Text under the title. One or two lines. -->
     <string name="onboarding_news_subtitle">Čti nejnovější vesmírné zprávy a sleduj živé události od startů po výstupy do vesmíru.</string>
+    <!-- Explore page. Page title. One line. -->
     <string name="onboarding_explore_title">Prozkoumej vesmír</string>
+    <!-- Explore page. Text under the title. One or two lines. -->
     <string name="onboarding_explore_subtitle">Ponoř se do světa kosmonautiky s podrobnými profily a daty.</string>
+    <!-- Widgets page. Page title. One line. -->
     <string name="onboarding_widgets_title">Widgety na první pohled</string>
+    <!-- Widgets page, iOS. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_ios">Sleduj starty přímo ze zamčené i domovské obrazovky.</string>
+    <!-- Widgets page, Android. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_android">Přidej widget startů na domovskou obrazovku.</string>
+    <!-- Widget picture on the widgets page. Small caps label at the top of the sample widget. -->
     <string name="onboarding_widget_next_launch">NEJBLIŽŠÍ START</string>
-    <string name="onboarding_widget_go_for_launch_badge">GO FOR LAUNCH</string>
-    <string name="onboarding_widget_go">Go</string>
+    <!-- Widget picture on the widgets page. Status badge on the sample widget, small caps. -->
+    <!-- Widget picture on the widgets page. Very short status next to a rocket icon. -->
+    <!-- Widget picture on the widgets page. Heading of the sample Android widget. -->
     <string name="onboarding_widget_upcoming_launches">Nadcházející starty</string>
+    <!-- Notification filters page. Page title. One line. -->
     <string name="onboarding_filters_title">Přizpůsob oznámení</string>
+    <!-- Notification filters page. Text under the title. One or two lines. -->
     <string name="onboarding_filters_subtitle">Vyber, o kterých agenturách, lokalitách a událostech chceš dostávat zprávy.</string>
+    <!-- Notification filters page. Section heading above sample timing switches. One or two words. -->
     <string name="onboarding_filters_timing">Časová upozornění</string>
-    <string name="onboarding_filters_florida">Florida</string>
-    <string name="onboarding_filters_texas">Texas</string>
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
     <string name="onboarding_filters_california">Kalifornie</string>
+    <!-- Notification filters page. Sample switch label. Alert one day before a launch. -->
     <string name="onboarding_filters_24h">24 h před startem</string>
+    <!-- Notification filters page. Sample switch label. Alert ten minutes before a launch. -->
     <string name="onboarding_filters_10min">10 min před startem</string>
+    <!-- Notification permission page. Title when notifications are already on. One line. -->
     <string name="onboarding_permission_title_granted">Vše je připraveno!</string>
+    <!-- Notification permission page. Title when the app asks for permission. One line. -->
     <string name="onboarding_permission_title_ask">Buď v obraze</string>
+    <!-- Notification permission page. Text under the title when notifications are already on. Two or three lines. -->
     <string name="onboarding_permission_subtitle_granted">Oznámení jsou zapnutá. Před starty ti dáme vědět, takže ti neunikne žádný liftoff.</string>
+    <!-- Notification permission page. Text under the title when the app asks for permission. Two or three lines. -->
     <string name="onboarding_permission_subtitle_ask">Dostávej oznámení před starty, aby ti neunikl žádný liftoff. Můžeš si upravit, která oznámení chceš dostávat.</string>
+    <!-- Notification permission page. Button that shows the system permission dialog. -->
     <string name="onboarding_permission_enable">Zapnout oznámení</string>
+    <!-- Premium offer page. Heading when the user already has Premium. One line. -->
     <string name="onboarding_paywall_title_subscribed">Vítej zpět!</string>
+    <!-- Premium offer page. Heading for a user without Premium. One line. -->
     <string name="onboarding_paywall_title_trial">Vyzkoušej Premium zdarma</string>
+    <!-- Premium offer page. Text under the heading when the user already has Premium. One or two lines. -->
     <string name="onboarding_paywall_subtitle_subscribed">Jsi členem Premium. Díky za podporu!</string>
+    <!-- Premium offer page. Text under the heading for a user without Premium. The three dots are part of the text. -->
     <string name="onboarding_paywall_subtitle_trial">Využij Space Launch Now naplno s bezplatnou zkušební verzí... zrušit můžeš kdykoli.</string>
+    <!-- Premium offer page. Small caps heading above the list of Premium perks. -->
     <string name="onboarding_paywall_features_heading">PREMIUM ZAHRNUJE</string>
+    <!-- Premium offer page. Small caps line under the list of Premium perks. -->
     <string name="onboarding_paywall_features_more">A MNOHEM VÍCE!</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_adfree_subtitle">Prohlížej starty a zprávy bez rušení.</string>
+    <!-- Premium offer page. Perk title. One line. -->
     <string name="onboarding_paywall_perk_widgets_title">Widgety Premium</string>
+    <!-- Premium offer page, iOS. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_ios">Widgety na zamčené i domovské obrazovce pro přehled o startech na první pohled.</string>
+    <!-- Premium offer page, Android. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_android">Přizpůsobitelné widgety Premium s nadcházejícími starty na domovské obrazovce.</string>
+    <!-- Premium offer page. Perk title. One line. -->
     <string name="onboarding_paywall_perk_themes_title">Přizpůsobení motivů</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_themes_subtitle">Přizpůsob si aplikaci exkluzivními motivy.</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_calendar_subtitle">Přidávej starty přímo do kalendáře, aby ti žádný neunikl.</string>
+    <!-- Premium offer page. Main button when the store gives a free trial length. %1$s is the length, such as 2-week. -->
     <string name="onboarding_paywall_cta_trial">Začít %1$s zkušební verzi zdarma</string>
+    <!-- Premium offer page. Small line under the main button text. %1$s is the yearly price with currency, such as $29.99. -->
     <string name="onboarding_paywall_disclosure">Poté %1$s/rok. Zrušit můžeš kdykoli.</string>
+    <!-- Premium offer page. Small badge on the main button. %1$s is a percentage, such as 50%. -->
     <string name="onboarding_paywall_save_badge">Ušetři %1$s</string>
+    <!-- Premium offer page. Monthly plan button, without a price. -->
     <string name="onboarding_paywall_monthly">Nebo měsíčně</string>
+    <!-- Premium offer page. Added after the monthly plan button text when a price is known. %1$s is the monthly price with currency. The text starts with a space, a middle dot and a space. -->
     <string name="onboarding_paywall_monthly_per_month"> · %1$s/měs.</string>
+    <!-- Premium offer page. Button that leaves the page without buying. -->
     <string name="onboarding_paywall_continue_free">Pokračovat zdarma</string>
+    <!-- Premium offer page. Message shown when the device cannot make purchases. -->
     <string name="onboarding_paywall_billing_unavailable">Nákupy nejsou na tomto zařízení dostupné.</string>
+    <!-- Premium offer page. Button that leaves the page when the user already has Premium. -->
     <string name="onboarding_paywall_continue_app">Pokračovat do aplikace</string>
+    <!-- Premium offer page. Content description of the next launch image. Read by screen readers. -->
     <string name="onboarding_paywall_next_launch_image">Obrázek nejbližšího startu</string>
 </resources>

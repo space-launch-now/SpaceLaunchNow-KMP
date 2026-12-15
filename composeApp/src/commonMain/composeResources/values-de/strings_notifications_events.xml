@@ -1,87 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in the event detail card, above the list of date, location, duration rows. One line, bold. -->
     <string name="event_detail_event_details">Event-Details</string>
+    <!-- Row label in the event details list. Value (an event date and time) shows beside it. One word. -->
     <string name="event_detail_label_date">Datum</string>
+    <!-- Row value in the event details list when the event webcast is live. The red circle is an emoji; keep it. Short. -->
     <string name="event_detail_status_live_now">Jetzt live 🔴</string>
+    <!-- Row label in the event details list. Value is the date and time of the last data update. Short. -->
     <string name="event_detail_label_last_updated">Zuletzt aktualisiert</string>
-    <string name="event_detail_link_fallback">Info</string>
+    <!-- Button text for an event link that has no title. One word. -->
+    <!-- Card heading above the list of space stations at the event. One line, bold. -->
     <string name="event_detail_space_stations">Raumstationen</string>
+    <!-- Card heading above the list of space station expeditions at the event. One line, bold. -->
     <string name="event_detail_expeditions">Expeditionen</string>
-    <string name="event_detail_expedition_fallback">Expedition</string>
+    <!-- Row title for an expedition that has no name. One word. -->
+    <!-- Card heading above the list of launches linked to the event. One line, bold. -->
     <string name="event_detail_related_launches">Zugehörige Starts</string>
+    <!-- Line under the updates list when more than 10 updates exist. %1$d is the number of updates not shown. Keep the leading plus sign. -->
     <string name="event_detail_updates_more">+ %1$d weitere Updates</string>
+    <!-- Hint in the empty detail pane of the two-pane Schedule screen on tablets. Tells the user to pick a launch from the list. One or two lines. -->
     <string name="schedule_select_launch_prompt">Wähle einen Start, um Details zu sehen</string>
+    <!-- Content description of the X button in the search field. Closes the search field. Read by screen readers. -->
     <string name="schedule_close_search">Suche schließen</string>
+    <!-- Placeholder text inside the empty launch search field. One line. -->
     <string name="schedule_search_placeholder">Starts suchen</string>
+    <!-- Screen title at the top of the Schedule screen. One line, large heading. -->
     <string name="schedule_title">Startplan</string>
+    <!-- Heading on the launch list error block, above the error message. One line. -->
     <string name="schedule_error_loading">Fehler beim Laden der Starts</string>
+    <!-- Message in the launch list when no launch matches the filters or search. One line. -->
     <string name="schedule_empty">Keine Starts gefunden</string>
+    <!-- Title of the filter sheet. One line, large heading. -->
     <string name="schedule_filter_sheet_title">Starts filtern</string>
+    <!-- Body of the reload confirm dialog. Several lines. -->
     <string name="schedule_filter_reload_message">Dadurch werden alle Filteroptionen neu vom Server geladen. Das kann einen Moment dauern und aktualisiert die Listen der Agenturen, Programme, Raketen, Standorte und Status.</string>
+    <!-- Info note at the top of the filter sheet, shown next to an info icon. Two or three lines. Home page and Schedule are screen names. -->
     <string name="schedule_filter_scope_note">Diese Filter wirken sich nur auf den Zeitplan aus. Sie ändern nichts auf der Startseite oder bei Benachrichtigungen.</string>
+    <!-- Banner text on the filter sheet. Starts with a construction emoji; keep it. One line. -->
     <string name="schedule_filter_work_in_progress">🚧 In Arbeit</string>
+    <!-- Section heading on the filter sheet, above the crewed-only switch. One line. -->
     <string name="schedule_filter_launch_type_heading">Start-Filter</string>
+    <!-- Label of a switch on the filter sheet. When on, only crewed launches show. One line. -->
     <string name="schedule_filter_crewed_only">Nur bemannte Starts</string>
+    <!-- Warning under the Rockets filter when more than one rocket is selected. API is a technical term. One or two lines. -->
     <string name="schedule_filter_rocket_limit_note">Hinweis: Die API unterstützt nur 1 Raketenfilter. Es wird nur die erste Auswahl angewendet.</string>
+    <!-- Filter section heading on the filter sheet. Launch statuses such as Go or Hold. One line. -->
     <string name="schedule_filter_statuses">Status</string>
+    <!-- Filter section heading on the filter sheet. Target orbits. One line. -->
     <string name="schedule_filter_orbits">Umlaufbahnen</string>
+    <!-- Filter section heading on the filter sheet. Types of mission such as Communications. One line. -->
     <string name="schedule_filter_mission_types">Missionstypen</string>
+    <!-- Filter section heading on the filter sheet. Rocket families such as Falcon. One line. -->
     <string name="schedule_filter_launcher_families">Raketenfamilien</string>
+    <!-- Launch name in a list card when the launch has no name. Short. -->
     <string name="schedule_launch_unknown_name">Unbekannter Start</string>
+    <!-- Launch site in a list card when the launch has no location. Short. -->
     <string name="schedule_launch_unknown_location">Unbekannter Standort</string>
+    <!-- Content description of the rocket icon shown when a launch image is missing. Read by screen readers. -->
     <string name="schedule_launch_image_placeholder">Platzhalter</string>
+    <!-- Button on the filter sheet when filters are selected. %1$d is the number of selected filters. One line. -->
     <string name="schedule_filter_apply_filters">%1$d Filter anwenden</string>
+    <!-- Button on the filter side sheet when filters are selected. %1$d is the number of selected filters, shown in brackets. Max 14 chars. -->
     <string name="schedule_filter_apply_count">Anwenden (%1$d)</string>
+    <!-- Line at the top of the filter sheet. %1$d is the number of selected filters. (s) marks an optional plural. -->
     <string name="schedule_filter_active_count">%1$d aktive(r) Filter</string>
+    <!-- Text in the warning card shown when the system notification permission is off. One or two lines. -->
     <string name="notification_settings_disabled_message">Aktiviere Benachrichtigungen, um Start-Hinweise zu erhalten.</string>
+    <!-- Intro sentence under the top bar of the notification settings screen. Two lines. -->
     <string name="notification_settings_intro">Passe deine Benachrichtigungen an, um über deine liebsten Starts auf dem Laufenden zu bleiben!</string>
+    <!-- Title of a switch. When on, the user gets a notification for every launch. One line. -->
     <string name="notification_settings_follow_all_title">Allen Starts folgen</string>
+    <!-- Description under the Follow All Launches switch. One or two lines. -->
     <string name="notification_settings_follow_all_description">Werde bei jedem Start aller Agenturen und Standorte benachrichtigt</string>
+    <!-- Note shown when Follow All Launches is on. Tells the user the agency and location choices below are ignored. Two lines. -->
     <string name="notification_settings_follow_all_override_note">Du folgst allen Starts! Die einzelnen Auswahlen unten werden überschrieben.</string>
+    <!-- Section heading above the strict matching switch. One line. -->
     <string name="notification_settings_matching_title">Benachrichtigungsabgleich</string>
+    <!-- Description under the Notification Matching heading. One or two lines. -->
     <string name="notification_settings_matching_description">Lege fest, wie deine gewählten Agenturen und Standorte zusammenwirken</string>
+    <!-- Title of a switch. When on, a launch must match both an agency and a location. One line. -->
     <string name="notification_settings_strict_matching_title">Strenger Abgleich</string>
+    <!-- Note under the Strict Matching switch when Follow All Launches is on. One or two lines. -->
     <string name="notification_settings_matching_not_applicable">Nicht anwendbar, wenn du allen Starts folgst</string>
+    <!-- Explains the strict matching mode. STRICT, BOTH and AND are in capitals for emphasis; keep the emphasis. Two lines. -->
     <string name="notification_settings_strict_summary">STRENG: Zeige Starts, die zu Agentur UND Standort passen</string>
+    <!-- Example for strict matching. SpaceX and Kennedy Space Center are proper names. KSC is the short form of Kennedy Space Center. ONLY is in capitals for emphasis. Two or three lines. -->
     <string name="notification_settings_strict_example">Beispiel: Wenn du SpaceX + Kennedy Space Center wählst, erhältst du NUR SpaceX-Starts vom KSC.</string>
+    <!-- Three bullet lines under the strict matching example. Each line starts with a bullet, a check or cross emoji. Keep the emoji and the line breaks. KSC is the short form of Kennedy Space Center. -->
     <string name="notification_settings_strict_bullets">• ✅ SpaceX vom KSC\n• ❌ SpaceX von anderen Standorten\n• ❌ Andere Agenturen vom KSC</string>
+    <!-- Explains the flexible matching mode. FLEXIBLE, ANY and OR are in capitals for emphasis; keep the emphasis. Two lines. -->
     <string name="notification_settings_flexible_summary">FLEXIBEL: Zeige Starts, die zu IRGENDEINER Agentur ODER einem Standort passen</string>
+    <!-- Example for flexible matching. SpaceX and Kennedy Space Center are proper names. KSC is the short form of Kennedy Space Center. ALL and AND are in capitals for emphasis. Two or three lines. -->
     <string name="notification_settings_flexible_example">Beispiel: Wenn du SpaceX + Kennedy Space Center wählst, erhältst du ALLE SpaceX-Starts UND alle KSC-Starts.</string>
+    <!-- Three bullet lines under the flexible matching example. Each line starts with a bullet and a check emoji. Keep the emoji and the line breaks. KSC is the short form of Kennedy Space Center. -->
     <string name="notification_settings_flexible_bullets">• ✅ SpaceX von überall\n• ✅ Jede Agentur vom KSC\n• ✅ Viel mehr Benachrichtigungen</string>
+    <!-- Section heading above the list of agency checkboxes. One line. -->
     <string name="notification_settings_providers_title">Startdienstleister</string>
+    <!-- Description under the Launch Service Providers heading. One line. -->
     <string name="notification_settings_providers_description">Wähle, welchen Startanbietern du folgst</string>
+    <!-- Title of a switch. When on, Starlink launches send no notification. Starlink is a product name. One line. -->
     <string name="notification_settings_mute_starlink_title">Starlink-Starts stummschalten</string>
+    <!-- Description under the Mute Starlink launches switch. Starlink is a product name. One or two lines. -->
     <string name="notification_settings_mute_starlink_description">Du wirst trotzdem benachrichtigt, wenn ein Starlink-Start scheitert.</string>
+    <!-- Section heading above the list of location checkboxes. One line. -->
     <string name="notification_settings_locations_title">Startorte</string>
+    <!-- Description under the Launch Locations heading. One line. -->
     <string name="notification_settings_locations_description">Wähle, welchen Standorten du folgst</string>
+    <!-- Title of the premium upsell card. One or two lines. -->
     <string name="notification_settings_premium_title">Benachrichtigungen anpassen freischalten</string>
+    <!-- Body of the premium upsell card. Premium is the name of the paid plan. Two lines. -->
     <string name="notification_settings_premium_description">Wechsle zu Premium, um deine Benachrichtigungen anzupassen.</string>
+    <!-- Section heading above the list of topic switches. One line. -->
     <string name="notification_settings_topics_title">Benachrichtigungsthemen</string>
+    <!-- Sub-heading above the event, news and announcement switches. One line. -->
     <string name="notification_settings_general_title">Allgemeine Benachrichtigungen</string>
+    <!-- Title of a switch for space event notifications. One line. -->
     <string name="notification_settings_event_title">Event-Benachrichtigungen</string>
+    <!-- Description under the Event Notifications switch. One or two lines. -->
     <string name="notification_settings_event_description">Raumfahrt-Events wie Weltraumspaziergänge und Andockmanöver</string>
+    <!-- Title of a switch for featured news notifications. One line. -->
     <string name="notification_settings_news_title">Ausgewählte Nachrichten</string>
+    <!-- Description under the Featured News switch. One line. -->
     <string name="notification_settings_news_description">Kuratierte Raumfahrt-Nachrichten</string>
+    <!-- Title of a switch for app announcement notifications. One line. -->
     <string name="notification_settings_announcements_title">Ankündigungen</string>
+    <!-- Description under the Announcements switch. Space Launch Now is the app name; do not translate. One or two lines. -->
     <string name="notification_settings_announcements_description">Ankündigungen und besondere Nachrichten von Space Launch Now</string>
+    <!-- Sub-heading above the timed countdown switches. One line. -->
     <string name="notification_settings_countdown_title">Countdown-Benachrichtigungen</string>
+    <!-- Description under the Countdown Notifications sub-heading. One or two lines. -->
     <string name="notification_settings_countdown_description">Werde zu bestimmten Zeiten vor dem Start benachrichtigt</string>
+    <!-- Title of a switch for notifications sent when the launch time changes. NET means No Earlier Than. One line. -->
     <string name="notification_settings_net_change_title">NET-Zeitänderungen</string>
+    <!-- Description under the Net Timestamp Changes switch. One line. -->
     <string name="notification_settings_net_change_description">Wenn sich Startzeiten ändern</string>
+    <!-- Title of a switch for a notification sent 24 hours before launch. One line. -->
     <string name="notification_settings_notice_24h_title">24-Stunden-Hinweis</string>
+    <!-- Description under the 24 Hour Notice switch. One line. -->
     <string name="notification_settings_notice_24h_description">24 Stunden vor dem Start</string>
+    <!-- Title of a switch for a notification sent 1 hour before launch. One line. -->
     <string name="notification_settings_notice_1h_title">1-Stunden-Hinweis</string>
+    <!-- Description under the 1 Hour Notice switch. One line. -->
     <string name="notification_settings_notice_1h_description">1 Stunde vor dem Start</string>
+    <!-- Title of a switch for a notification sent 10 minutes before launch. One line. -->
     <string name="notification_settings_notice_10m_title">10-Minuten-Hinweis</string>
+    <!-- Description under the 10 Minutes Notice switch. One line. -->
     <string name="notification_settings_notice_10m_description">10 Minuten vor dem Start</string>
+    <!-- Title of a switch for a notification sent 1 minute before launch. One line. -->
     <string name="notification_settings_notice_1m_title">1-Minute-Hinweis</string>
+    <!-- Description under the 1 Minute Notice switch. Light, friendly tone. One line. -->
     <string name="notification_settings_notice_1m_description">1 Minute vor dem Start – für die Eifrigsten!</string>
+    <!-- Sub-heading above the launch status switches. One line. -->
     <string name="notification_settings_status_title">Status-Benachrichtigungen</string>
+    <!-- Description under the Status Notifications sub-heading. One or two lines. -->
     <string name="notification_settings_status_description">Bleib über Startverlauf und Ergebnisse informiert</string>
+    <!-- Title of a switch. When on, only launches that have a live video stream send notifications. One line. -->
     <string name="notification_settings_webcast_title">Nur Starts mit Webcast</string>
+    <!-- Description under the Webcast Only Launches switch. One line. -->
     <string name="notification_settings_webcast_description">Starts mit Live-Videostream</string>
+    <!-- Title of a switch for notifications sent while a rocket is flying. One line. -->
     <string name="notification_settings_in_flight_title">Flug-Updates</string>
+    <!-- Description under the In-Flight Updates switch. One line. -->
     <string name="notification_settings_in_flight_description">Echtzeit-Updates während des Starts</string>
+    <!-- Title of a switch for notifications sent when a mission succeeds. One line. -->
     <string name="notification_settings_mission_success_title">Missionserfolg</string>
+    <!-- Description under the Mission Success switch. Light, friendly tone. One line. -->
     <string name="notification_settings_mission_success_description">Feiere erfolgreiche Starts!</string>
 </resources>
