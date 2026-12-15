@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Home screen upgrade row, one line. Invites free users to see the Support Us (subscription) options. Short. -->
     <string name="home_upgrade_row_title">Fique sem anúncios e libere mais recursos</string>
+    <!-- Home screen upgrade row, button label. Opens the subscription screen. One or two words. -->
     <string name="home_upgrade_row_action">Ver planos</string>
+    <!-- Accessibility label for the close button on the Home upgrade row. Hides the row for good. -->
     <string name="home_upgrade_row_close">Fechar oferta de upgrade</string>
 </resources>

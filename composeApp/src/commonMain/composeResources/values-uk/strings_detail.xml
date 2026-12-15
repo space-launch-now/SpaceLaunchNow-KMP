@@ -1,100 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Heading above the list of alternate videos for a launch. One line. -->
     <string name="launch_detail_videos_more_heading">Більше відео</string>
+    <!-- Content description of the play button on a video row. Read by screen readers. -->
     <string name="launch_detail_videos_open_description">Відкрити відео в додатку</string>
+    <!-- Label of an info tile with the launch weather probability. One word. -->
     <string name="launch_detail_tile_weather">Погода</string>
+    <!-- Label of an info tile with the landing result. One word. -->
     <string name="launch_detail_landing_tile_result">Результат</string>
+    <!-- Content description of the info button on the launch time. Opens the precision dialog. Read by screen readers. -->
     <string name="launch_detail_precision_info_description">Про точність часу пуску</string>
+    <!-- Label of an info tile with the launch pad location. Two words. -->
     <string name="launch_detail_tile_launch_site">Космодром</string>
+    <!-- Landing summary in an info tile. %1$d is the number of successful landings, %2$d the number of attempts. One line. -->
     <string name="launch_detail_landing_success_count">Успішно: %1$d/%2$d</string>
+    <!-- Landing summary in an info tile. %1$d is the number of landing attempts. One line. -->
     <plurals name="launch_detail_landing_attempts_count">
         <item quantity="one">%1$d спроба</item>
         <item quantity="few">%1$d спроби</item>
         <item quantity="many">%1$d спроб</item>
         <item quantity="other">%1$d спроби</item>
     </plurals>
+    <!-- Label of an info tile with the landing summary. One word. -->
     <string name="launch_detail_tile_landing">Посадка</string>
+    <!-- Label above several launch countries. One word. -->
     <string name="launch_detail_country_multiple">Країни</string>
+    <!-- Heading of the crew card on a launch. One line. -->
     <string name="launch_detail_crew_heading">Інформація про екіпаж</string>
+    <!-- Sub-heading above the crew that launches. One line. -->
     <string name="launch_detail_crew_launch">Екіпаж пуску</string>
+    <!-- Sub-heading above the crew that lands. One line. -->
     <string name="launch_detail_crew_landing">Екіпаж посадки</string>
+    <!-- Role shown when a crew member has no role. Two words. -->
     <string name="launch_detail_crew_unknown_role">Член екіпажу</string>
+    <!-- Content description of the Flight Club logo. Read by screen readers. -->
     <string name="launch_detail_flightclub_logo_description">Flight Club</string>
+    <!-- Button text on the Flight Club card. Opens the Flight Club website. One or two lines. -->
     <string name="launch_detail_flightclub_button">Телеметрія на Flight Club</string>
+    <!-- Content description of the external link icon on the Flight Club card. Read by screen readers. -->
     <string name="launch_detail_flightclub_link_description">Відкрити зовнішнє посилання</string>
+    <!-- Text button under a long description. Collapses the text. Two words. -->
     <string name="launch_detail_read_less">Згорнути</string>
+    <!-- Text button under a long description. Expands the text. Two words. -->
     <string name="launch_detail_read_more">Читати далі</string>
+    <!-- Heading of a rocket stage card. %1$d is the stage number, starting at 1. One line. -->
     <string name="launch_detail_landing_stage_number">Ступінь №%1$d</string>
+    <!-- Tag on a rocket stage card. %1$s is the flight number of the booster. One line. -->
     <string name="launch_detail_landing_flight_number">Політ №%1$s</string>
+    <!-- Label of an info row with the date of the previous flight of the booster. Two words. -->
     <string name="launch_detail_landing_previous_flight">Попередній політ</string>
+    <!-- Label of an info row with the booster turnaround time. One word. -->
     <string name="launch_detail_landing_turnaround">Підготовка</string>
+    <!-- Label of an info tile with the rocket stage type. Two words. -->
     <string name="launch_detail_landing_tile_stage_type">Тип ступеня</string>
+    <!-- Label of an info tile with the landing type. Two words. -->
     <string name="launch_detail_landing_tile_landing_type">Тип посадки</string>
+    <!-- Value of the landing result tile. One word. -->
     <string name="launch_detail_landing_result_success">Успіх</string>
+    <!-- Value of the landing result tile. One word. -->
     <string name="launch_detail_landing_result_failure">Невдача</string>
+    <!-- Label of an info row with the downrange landing distance. One word. -->
     <string name="launch_detail_landing_downrange">Дальність</string>
+    <!-- Content description of the location photo. Read by screen readers. -->
     <string name="launch_detail_location_image_description">Зображення місця</string>
+    <!-- Content description of the location map image. Read by screen readers. -->
     <string name="launch_detail_location_map_description">Карта місця</string>
+    <!-- Content description of the country flag image. Read by screen readers. -->
     <string name="launch_detail_location_flag_description">Прапор</string>
+    <!-- Content description of the launch pad photo. Read by screen readers. -->
     <string name="launch_detail_pad_image_description">Зображення стартового майданчика</string>
+    <!-- Content description of the launch pad map image. Read by screen readers. -->
     <string name="launch_detail_pad_map_description">Карта стартового майданчика</string>
+    <!-- Line of small text on the pad card. %1$s is the latitude, %2$s the longitude, both decimal numbers. -->
     <string name="launch_detail_pad_coordinates">Координати: %1$s, %2$s</string>
+    <!-- Content description of the map icon on the Open Map button. Read by screen readers. -->
     <string name="launch_detail_pad_map_icon_description">Карта</string>
+    <!-- Button label. Opens the pad location in a map app. Two words. -->
     <string name="launch_detail_pad_open_map">Відкрити карту</string>
+    <!-- Label under the number of orbital launch attempts from a pad. Two words. -->
     <string name="launch_detail_pad_stat_orbital_attempts">Орбітальні спроби</string>
+    <!-- Line of small text on the pad card. %1$s is a duration such as 3 days. -->
     <string name="launch_detail_pad_fastest_turnaround">Найшвидша підготовка: %1$s</string>
+    <!-- Text button under the list of launch updates. %1$d is the number of hidden updates. One line. -->
     <string name="launch_detail_updates_show_more">Показати більше (ще %1$d)</string>
+    <!-- Content description of the rocket image. Read by screen readers. -->
     <string name="launch_detail_vehicle_image_description">Зображення ракети</string>
+    <!-- Name shown when a rocket has no name. Two words. -->
     <string name="launch_detail_vehicle_unknown_name">Невідома ракета</string>
+    <!-- Label of an info tile with another name of the rocket. One word. -->
     <string name="launch_detail_vehicle_tile_alias">Псевдонім</string>
+    <!-- Label of an info tile with the rocket family. One word. -->
     <string name="launch_detail_vehicle_tile_family">Родина</string>
+    <!-- Label of an info tile with the shortest time between two flights. Two words. -->
     <string name="launch_detail_vehicle_tile_fastest_turnaround">Найшвидша підготовка</string>
+    <!-- Heading of the expandable list of rocket specifications. One line. -->
     <string name="launch_detail_vehicle_specifications_heading">Характеристики</string>
+    <!-- Label of a rocket specification. One word. -->
     <string name="launch_detail_vehicle_spec_thrust">Тяга</string>
+    <!-- Value of the thrust specification, followed by a second value. %1$s is a number. -->
     <string name="launch_detail_vehicle_spec_thrust_value">%1$s до</string>
+    <!-- Label of a rocket specification, the highest point of the orbit. One word. -->
     <string name="launch_detail_vehicle_spec_apogee">Апогей</string>
+    <!-- Heading above the launch statistics of a rocket. One line. -->
     <string name="launch_detail_vehicle_statistics_heading">Статистика ракети-носія</string>
+    <!-- Name shown when a mission has no name. Two words. -->
     <string name="launch_detail_mission_unknown_name">Невідома місія</string>
+    <!-- Title of the dialog that explains how exact the launch time is. One line. -->
     <string name="launch_detail_precision_title">Точність часу пуску</string>
+    <!-- Body of the dialog that explains how exact the launch time is. Several lines. NET means No Earlier Than. -->
     <string name="launch_detail_precision_body">Значення NET (не раніше ніж) надає постачальник, тож точність може різнитися. NET може бути точним запланованим часом, приблизним вікном, лише роком, лише місяцем тощо. Для деяких пусків до наближення дати є лише приблизні або умовні значення NET.</string>
+    <!-- Label under a launch count in the Quick Facts grid. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_launch_all_time">Пуски\nза весь час</string>
+    <!-- Label under a launch count in the Quick Facts grid. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_location_all_time">Місце\nза весь час</string>
+    <!-- Label under a launch count in the Quick Facts grid. %1$s is a year such as 2026. Two short lines; the line break is part of the text. -->
     <string name="launch_detail_facts_total_year">Усього\n%1$s</string>
+    <!-- Heading above the grid of launch count cards. One line. -->
     <string name="launch_detail_quick_facts_heading">Коротко</string>
+    <!-- Message under a spinner while related events load. One line. -->
     <string name="launch_detail_events_loading">Завантаження пов'язаних подій...</string>
+    <!-- Message when a launch has no related events. One line. -->
     <string name="launch_detail_events_empty">Пов'язаних подій немає</string>
+    <!-- Message under a spinner while related news load. One line. -->
     <string name="launch_detail_news_loading">Завантаження пов'язаних новин...</string>
+    <!-- Message when a launch has no related news. One line. -->
     <string name="launch_detail_news_empty">Пов'язаних новин немає</string>
+    <!-- Content description of the placeholder icon shown when the spacecraft image fails to load. Read by screen readers. -->
     <string name="launch_detail_spacecraft_image_failed_description">Не вдалося завантажити зображення космічного апарата</string>
+    <!-- Chip on the spacecraft card. S/N means serial number. %1$s is the serial number. -->
     <string name="launch_detail_spacecraft_serial">С/Н: %1$s</string>
+    <!-- Chip on the spacecraft card when the craft is in orbit. Two words. -->
     <string name="launch_detail_spacecraft_in_space">У космосі</string>
+    <!-- Label of an info tile with the flight destination. One word. -->
     <string name="launch_detail_spacecraft_tile_destination">Призначення</string>
+    <!-- Label of an info tile with the number of flights of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_total_flights">Усього польотів</string>
+    <!-- Label of an info tile with the number of finished missions of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_completed_missions">Завершені місії</string>
+    <!-- Label of an info tile with the end time of a mission. Two words. -->
     <string name="launch_detail_spacecraft_tile_mission_end">Кінець місії</string>
+    <!-- Label of an info tile with the length of a mission. Two words. -->
     <string name="launch_detail_spacecraft_tile_mission_duration">Тривалість місії</string>
+    <!-- Label of an info tile with the total time a spacecraft spent docked. Two words. -->
     <string name="launch_detail_spacecraft_tile_time_docked">Час стикування</string>
+    <!-- Label of an info tile with the time between two flights of a spacecraft. Two words. -->
     <string name="launch_detail_spacecraft_tile_turnaround_time">Час підготовки</string>
+    <!-- Label of an info tile with the place where a spacecraft lands. Two words. -->
     <string name="launch_detail_spacecraft_tile_landing_location">Місце посадки</string>
+    <!-- Heading above the list of docking events. %1$d is the number of events. One line. -->
     <string name="launch_detail_spacecraft_docking_events">Стикування (%1$d)</string>
+    <!-- Small label above the docking date. One word. -->
     <string name="launch_detail_spacecraft_docked">Стикування</string>
+    <!-- Small label above the departure date. One word. -->
     <string name="launch_detail_spacecraft_departed">Відстикування</string>
+    <!-- Title of a timeline entry that has no type. One word. -->
     <string name="launch_detail_timeline_event_fallback">Подія</string>
+    <!-- Heading of the Related Events section on the launch detail screen. One line. -->
     <string name="launch_detail_section_related_events">Пов'язані події</string>
+    <!-- Heading of the Related News section on the launch detail screen. One line. -->
     <string name="launch_detail_section_related_news">Пов'язані новини</string>
+    <!-- Heading of the Mission Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_mission_details">Деталі місії</string>
+    <!-- Heading of the Spacecraft Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_spacecraft_details">Деталі космічного апарата</string>
+    <!-- Heading of the Launch Service Provider section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_service_provider">Постачальник пускових послуг</string>
+    <!-- Heading of the Launch Service Provider Statistics section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_service_provider_statistics">Статистика постачальника пускових послуг</string>
+    <!-- Heading of the Launch Vehicle Details section on the launch detail screen. One line. -->
     <string name="launch_detail_section_launch_vehicle_details">Деталі ракети-носія</string>
+    <!-- Heading above the video player before the launch. Two words. -->
     <string name="launch_detail_watch_live">Дивись наживо</string>
+    <!-- Heading above the video player after the launch. Two words. -->
     <string name="launch_detail_watch_replay">Дивись запис</string>
+    <!-- Heading above the video player when the launch time is unknown. Two words. -->
     <string name="launch_detail_watch_launch">Дивись пуск</string>
+    <!-- Name of a launch in a video title when the mission has no name. Two words. -->
     <string name="launch_detail_launch_fallback_name">Космічний пуск</string>
+    <!-- Message on the Rocket tab when a launch has no rocket or spacecraft data. One or two lines. -->
     <string name="launch_detail_rocket_tab_empty">Для цього пуску немає даних про ракету чи космічний апарат.</string>
+    <!-- Title of the system share sheet when a launch is shared. One line. -->
     <string name="launch_detail_share_title">Інформація про космічний пуск</string>
+    <!-- Content description of the button that opens the video in full screen. Read by screen readers. -->
     <string name="launch_detail_fullscreen_description">Відкрити на весь екран</string>
+    <!-- Tab title on the phone launch detail screen. One word, max 10 chars. -->
     <string name="launch_detail_tab_rocket">Ракета</string>
+    <!-- Title of the dialog that explains the launch status shown on the countdown. One line. -->
     <string name="launch_countdown_status_dialog_title">Статус пуску</string>
+    <!-- Description of the info icon in the launch status dialog. Read by screen readers. -->
     <string name="launch_countdown_status_info_description">Інформація про статус</string>
+    <!-- Heading of the card that lists the main moments of a whole mission, from liftoff to landing. One line. -->
+    <!-- Shown on a landing row that has no date yet. Short, sits where the time would be. -->
+    <!-- Screen reader text for a mission timeline row whose event happened as planned. -->
+    <!-- Screen reader text for a mission timeline row whose event failed. -->
+    <!-- Screen reader text for a mission timeline row whose event only partly succeeded. -->
+    <!-- Screen reader text for a mission timeline row whose event did not take place. -->
+    <!-- Row name when one row stands for several merged events. %1$s is the name, %2$d the number of events. -->
+    <!-- Marks the next event on the mission timeline. One short word. -->
+    <!-- Where a docking happens. %1$s is the station or spacecraft name, %2$s the docking port. -->
 </resources>

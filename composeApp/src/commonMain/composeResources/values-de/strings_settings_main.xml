@@ -1,132 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in Settings. One line. -->
     <string name="settings_main_section_general">Allgemein</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_utc_title">UTC-Zeit verwenden</string>
+    <!-- Switch description under "Use UTC time". One or two lines. -->
     <string name="settings_main_utc_subtitle">Datum und Uhrzeit in UTC statt in lokaler Zeitzone anzeigen</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_hide_tbd_title">TBD-Starts ausblenden</string>
+    <!-- Switch description under "Hide TBD Launches". One or two lines. -->
     <string name="settings_main_hide_tbd_subtitle">Starts ohne bestätigtes Datum ausblenden</string>
+    <!-- Row title in Settings and top bar title of the theme screen. One line. -->
     <string name="settings_theme_title">Design-Einstellungen</string>
+    <!-- Row description under "Theme Settings". One or two lines. -->
     <string name="settings_main_theme_subtitle">Darstellung, Farben und Paletten anpassen</string>
+    <!-- Row description under "Calendar Sync". One or two lines. -->
     <string name="settings_main_calendar_subtitle">Starts und Events mit deinem Kalender synchronisieren</string>
+    <!-- Description under "Notifications Disabled". One or two lines. -->
     <string name="settings_main_notifications_disabled_subtitle">Berechtigung zum Senden von Benachrichtigungen erforderlich</string>
+    <!-- Switch title for notifications. One line. -->
     <string name="settings_main_notifications_enabled_title">Benachrichtigungen aktiviert</string>
+    <!-- Switch description under "Notifications Enabled". One or two lines. -->
     <string name="settings_main_notifications_enabled_subtitle">Benachrichtigungen zu News, Starts und Events erlauben</string>
+    <!-- Row description under "Notification Filters". One or two lines. -->
     <string name="settings_main_notification_filters_subtitle">Starts filtern, die in der App und in Benachrichtigungen erscheinen</string>
+    <!-- Row title. Opens the system notification settings. One line. -->
     <string name="settings_main_system_settings_title">Systemeinstellungen</string>
+    <!-- Row description under "System Settings". One or two lines. -->
     <string name="settings_main_system_settings_subtitle">Benachrichtigungskanäle, Töne und Nicht stören verwalten</string>
+    <!-- Row title in Settings. Opens the system language screen for this app. One line. -->
     <string name="settings_main_language_title">Sprache</string>
+    <!-- Row description under "Language". One or two lines. -->
     <string name="settings_main_language_subtitle">Wähle die Sprache für diese App</string>
+    <!-- Row title with a sparkles symbol at the end. Keep the symbol. One line. -->
     <string name="settings_main_go_premium_title">Premium holen ✨</string>
+    <!-- Row description under "Go Premium". One or two lines. -->
     <string name="settings_main_go_premium_subtitle">Werbefrei, Widgets, Designs und mehr</string>
+    <!-- Card title when the watch app is not installed. One line. -->
     <string name="settings_main_wear_available_title">Wear-OS-App verfügbar</string>
+    <!-- Card text under "Wear OS App Available". One or two lines. -->
     <string name="settings_main_wear_available_body">Space Launch Now gibt es auch für Wear OS.</string>
+    <!-- Badge title for the watch app. One line. -->
     <string name="settings_main_wear_early_release">Früher Release</string>
+    <!-- Small status line. Starts with a bullet symbol; keep it. One line. -->
     <string name="settings_main_wear_connected">● Uhr verbunden</string>
+    <!-- Card text. Two or three lines. -->
     <string name="settings_main_wear_early_release_body">Die Wear-OS-Unterstützung ist im frühen Release. Weitere Funktionen, Feinschliff und Verbesserungen folgen.</string>
+    <!-- Card heading about how often watch data refreshes. One line. -->
     <string name="settings_main_wear_data_updates_title">Daten-Updates</string>
+    <!-- Card text. Several lines. Tile and complication are Wear OS terms. -->
     <string name="settings_main_wear_data_updates_body">Die Startdaten auf deiner Uhr werden alle 5 Minuten aktualisiert, wenn ein Start weniger als 1 Stunde entfernt ist, sonst alle 30 Minuten. Kachel und Complication folgen denselben Filtereinstellungen, die du hier in der App festlegst.</string>
+    <!-- Section heading in Settings above the logging card. One line. -->
     <string name="settings_main_section_diagnostic">Diagnose</string>
+    <!-- Section heading in Settings above the debug row. One line. -->
     <string name="settings_main_section_developer">Entwickler</string>
+    <!-- Row title. Opens developer options. One line. -->
     <string name="settings_main_debug_title">Debug-Einstellungen</string>
+    <!-- Row description under "Debug Settings". One or two lines. -->
     <string name="settings_main_debug_subtitle">API-URL wechseln, Themen testen und Entwickleroptionen</string>
+    <!-- Row description under "Roadmap". One or two lines. -->
     <string name="settings_main_roadmap_subtitle">Geplante Funktionen und Entwicklungszeitplan ansehen</string>
+    <!-- Row title. Opens a feedback form or email. One line. -->
     <string name="settings_main_feedback_title">Feedback senden</string>
+    <!-- Row description under "Send Feedback". One or two lines. -->
     <string name="settings_main_feedback_subtitle">Probleme melden oder Verbesserungen vorschlagen</string>
+    <!-- Row title. Opens the About screen. One line. -->
     <string name="settings_main_about_details">Über die App</string>
+    <!-- Row title. Opens the merchandise shop. One line. -->
     <string name="settings_main_shop_title">Shop</string>
+    <!-- Row description under "Shop". One line. -->
     <string name="settings_main_shop_subtitle">Space Launch Now Merch</string>
+    <!-- Row title. Opens the ad consent form. One line. -->
     <string name="settings_main_ad_privacy">Datenschutz für Werbung</string>
+    <!-- Row title. Opens the privacy policy web page. One line. -->
     <string name="settings_main_privacy_policy">Datenschutzerklärung</string>
+    <!-- Row title. Opens the terms web page. One line. -->
     <string name="settings_main_terms_of_service">Nutzungsbedingungen</string>
+    <!-- Footer line. %1$s is the app version name such as 5.31.2. One line. -->
     <string name="settings_main_version">Version %1$s</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_totp">TOTP-Code eingeben</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_password">Debug-Passwort eingeben</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_totp">Gib den 6-stelligen Code aus deiner Authenticator-App ein:</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_password">Gib das Passwort ein, um die Entwicklereinstellungen freizuschalten:</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_totp">TOTP-Code</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_password">Passwort</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_hide_password">Passwort verbergen</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_show_password">Passwort anzeigen</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_totp">Ungültiger TOTP-Code</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_password">Falsches Passwort</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_password">Stattdessen Passwort verwenden</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_totp">Stattdessen TOTP verwenden</string>
+    <!-- Button in the developer unlock dialog. One word. -->
     <string name="settings_main_debug_dialog_unlock">Entsperren</string>
+    <!-- Locked-state card title on the calendar screen. One line. -->
     <string name="settings_calendar_unlock_title">Kalender-Sync freischalten</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_calendar_unlock_body">Wechsle zu Premium, um Starts und Events mit deinem Kalender zu synchronisieren.</string>
+    <!-- Snackbar after the user copies a feed URL. One line. -->
     <string name="settings_calendar_url_copied">URL in die Zwischenablage kopiert!</string>
+    <!-- Heading of the info card. One line. -->
     <string name="settings_calendar_how_title">So funktioniert es</string>
+    <!-- Info card text. Several lines. ICS is a calendar file format. -->
     <string name="settings_calendar_how_body">Nutze die Kalender-ICS-URLs unten, um Space Launch Now Events und Starts in deiner Kalender-App zu abonnieren. Dein Kalender aktualisiert sich automatisch mit den neuesten Informationen.</string>
+    <!-- Info card note. One or two lines. -->
     <string name="settings_calendar_how_note">Diese Links funktionieren mit jedem Kalender, der ICS-URL-Feeds unterstützt.</string>
+    <!-- Section heading above the two feed URLs. One line. -->
     <string name="settings_calendar_feeds_title">Kalender-Feed-URLs</string>
+    <!-- Feed description under "Launches". One line. -->
     <string name="settings_calendar_feed_launches_description">Kommende Raketenstarts abonnieren</string>
+    <!-- Feed description under "Events". One line. -->
     <string name="settings_calendar_feed_events_description">Raumfahrt-Events abonnieren</string>
+    <!-- Content description of the copy icon button. Read by screen readers. -->
     <string name="settings_calendar_copy_url">URL kopieren</string>
+    <!-- Heading of the setup card. One line. -->
     <string name="settings_calendar_setup_title">Google Kalender einrichten</string>
+    <!-- Text above the numbered steps. One line. -->
     <string name="settings_calendar_setup_intro">So fügst du diese Feeds zu Google Kalender hinzu:</string>
+    <!-- Setup step 1. One or two lines. -->
     <string name="settings_calendar_setup_step_copy">Kopiere die Kalender-Feed-URL oben</string>
+    <!-- Setup step 2. One or two lines. -->
     <string name="settings_calendar_setup_step_open">Öffne Google Kalender auf deinem Computer</string>
+    <!-- Setup step 3. The quoted words are labels in Google Calendar: translate them as Google shows them. One or two lines. -->
     <string name="settings_calendar_setup_step_add">Klicke auf das "+" neben "Weitere Kalender"</string>
+    <!-- Setup step 4. The quoted words are a label in Google Calendar. One or two lines. -->
     <string name="settings_calendar_setup_step_from_url">Wähle "Per URL"</string>
+    <!-- Setup step 5. The quoted words are a label in Google Calendar. One or two lines. -->
     <string name="settings_calendar_setup_step_paste">Füge die kopierte URL ein und klicke auf "Kalender hinzufügen"</string>
+    <!-- Setup step 6. One or two lines. -->
     <string name="settings_calendar_setup_step_repeat">Wiederhole dies für beide Feeds, Starts und Ereignisse</string>
+    <!-- Closing note of the setup card. One or two lines. -->
     <string name="settings_calendar_setup_done">Dein Kalender wird automatisch mit neuen Starts und Ereignissen aktualisiert!</string>
+    <!-- Locked-state card title. One line. -->
     <string name="settings_theme_unlock_title">Eigene Designs freischalten</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_theme_unlock_body">Passe das Design deiner App mit eigenen Farben und Palettenstilen an</string>
+    <!-- Card text for the rewarded-ad offer. One or two lines. -->
     <string name="settings_theme_trial_body">Sieh dir eine Anzeige an, um Premium-Designfunktionen 24 Stunden lang freizuschalten</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_appearance">Darstellung</string>
+    <!-- Text under "Appearance". One line. -->
     <string name="settings_theme_appearance_subtitle">Wähle zwischen hellem, dunklem oder System-Design</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_preview">Live-Vorschau</string>
+    <!-- Text under "Live preview". One or two lines. -->
     <string name="settings_theme_preview_subtitle">Sieh, wie deine gewählte Farbe und dein Palettenstil zusammen wirken.</string>
+    <!-- Section heading for the base colour picker. One line. -->
     <string name="settings_theme_section_seed">Grundfarbe</string>
+    <!-- Text under "Seed Color". One line. -->
     <string name="settings_theme_seed_subtitle">Wähle die Grundfarbe für dein Design.</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_palette">Palettenstil</string>
+    <!-- Text under "Palette Style". One or two lines. -->
     <string name="settings_theme_palette_subtitle">Wähle, wie die Farben aus deiner Primärfarbe erzeugt werden</string>
+    <!-- Section heading for home screen widget options. One line. -->
     <string name="settings_theme_section_widget">Widget-Darstellung</string>
+    <!-- Text under "Widget Appearance". One line. -->
     <string name="settings_theme_widget_subtitle">Passe das Aussehen deiner Startbildschirm-Widgets an</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_transparency_title">Hintergrundtransparenz</string>
+    <!-- Hint under the slider. One line. -->
     <string name="settings_theme_widget_transparency_hint">0 % = Vollständig transparent, 100 % = Vollständig deckend</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_radius_title">Eckenradius</string>
+    <!-- Hint under the slider. One or two lines. dp is a unit. -->
     <string name="settings_theme_widget_radius_hint">Abgerundete Ecken für den Widget-Hintergrund (0-40dp, in 4dp-Schritten)</string>
+    <!-- Card title for premium users. One line. -->
     <string name="settings_theme_widget_changes_title">Änderungen der Widget-Darstellung</string>
+    <!-- Card text. One or two lines. -->
     <string name="settings_theme_widget_changes_pending">Du hast nicht angewendete Änderungen. Tippe unten, um deine Widgets zu aktualisieren.</string>
+    <!-- Card text. One line. -->
     <string name="settings_theme_widget_changes_applied">Deine Widgets sind auf dem neuesten Stand.</string>
+    <!-- Card text for non-premium users. One or two lines. -->
     <string name="settings_theme_widget_locked_body">Wechsle zu Premium, um die Widget-Darstellung anzupassen und Änderungen anzuwenden.</string>
+    <!-- Button. One line, max 24 chars. -->
     <string name="settings_theme_widget_apply">Auf Widgets anwenden</string>
+    <!-- Disabled button. One line, max 24 chars. -->
     <string name="settings_theme_widget_applied">Bereits angewendet</string>
+    <!-- Button. Resets all theme choices. One line. -->
     <string name="settings_theme_reset">Auf Standard zurücksetzen</string>
+    <!-- Disabled button for non-premium users. One line. -->
     <string name="settings_theme_reset_premium">Auf Standard zurücksetzen (Premium)</string>
+    <!-- Navigation bar label. One word. -->
     <string name="settings_theme_tab_label">Design</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_primary">Primär</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_secondary">Sekundär</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_tertiary">Tertiär</string>
+    <!-- Label of the hue slider. One word. -->
     <string name="settings_theme_hue">Farbton</string>
+    <!-- Label of the hex colour text field. One word. -->
     <string name="settings_theme_hex">Hex</string>
+    <!-- Content description of a check mark on the chosen option. Read by screen readers. -->
     <string name="settings_theme_selected">Ausgewählt</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_tonal_spot">Ausgewogen und harmonisch, Standardstil</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_neutral">Dezente und gedämpfte Töne</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_vibrant">Kräftige und satte Farben</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_expressive">Kreative und dynamische Palette</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_rainbow">Verspielt und bunt</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fruit_salad">Frische und vielfältige Farbtöne</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_monochrome">Variationen eines Farbtons</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fidelity">Treu zu deiner gewählten Farbe</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_content">Passt sich dem Inhalt an</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_scheme_content">Inhaltsbasiertes Farbschema</string>
+    <!-- Description of an unknown palette style. One line. -->
     <string name="settings_theme_palette_custom">Eigener Palettenstil</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_app_title">App-Design folgen</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_app_subtitle">Nutze die Farben deines App-Designs in Widgets</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_system_title">System-Design folgen</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_system_subtitle">Automatisch hell/dunkel nach den Systemeinstellungen</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_dynamic_title">Dynamische Farben</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_dynamic_subtitle">An die Hintergrundbildfarben anpassen (Android 12+)</string>
+    <!-- Top bar title of the diagnostics screen. One line. -->
     <string name="settings_diagnostics_title">Diagnose</string>
+    <!-- Button. One or two lines. -->
     <string name="settings_diagnostics_reset_button">Push-Abos zurücksetzen (komplett neu abonnieren)</string>
+    <!-- Text under the reset button. Two or three lines. -->
     <string name="settings_diagnostics_reset_hint">Beendet jedes Push-Thema, das diese Installation kennt, und abonniert danach neu nach deinen Einstellungen. Benachrichtigungen können währenddessen kurz pausieren.</string>
+    <!-- Card title. One line. -->
     <string name="settings_logging_title">Diagnoseprotokoll</string>
+    <!-- Card text under the title. Several lines. Standard and Verbose are the names of two log levels on the chips below; Off is the third. -->
     <string name="settings_logging_description">Hilf uns bei der Fehlersuche, indem du Diagnoseprotokolle teilst. Standard sendet Warnungen und Entscheidungen zur Zustellung von Benachrichtigungen; Ausführlich sendet detaillierte Protokolle. Aus behält Protokolle nur auf diesem Gerät. Ausführlich wechselt nach 72 Stunden automatisch zurück.</string>
+    <!-- Text button. Opens the diagnostics screen. One line. -->
     <string name="settings_logging_open_diagnostics">Diagnose öffnen</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_system">System</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_light">Hell</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_dark">Dunkel</string>
 </resources>

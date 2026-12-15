@@ -1,104 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_ad_free">Goditi un'esperienza senza pubblicità in tutta l'app</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_custom_themes">Personalizza l'app con temi di colore su misura</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_advanced_widgets">Accedi al widget con l'elenco dei lanci</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_widgets_customization">Personalizza aspetto e stile dei tuoi widget</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_cal_sync">Accesso al link di sincronizzazione del calendario per lanci ed eventi</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_notification_customization">Personalizza le tue preferenze per le notifiche</string>
+    <!-- Premium feature description. One sentence under the locked-feature heading. -->
     <string name="premium_feature_description_wear_os">Usa Space Launch Now sul tuo orologio Wear OS</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_custom_themes">Temi personalizzati</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_advanced_widgets">Widget avanzato</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_widgets_customization">Personalizzazione dei widget</string>
+    <!-- Premium feature name in a list of benefits. Short, one line. -->
     <string name="premium_feature_title_notification_customization">Personalizzazione delle notifiche</string>
+    <!-- Text under the card title when the caller gives none. One or two lines. -->
     <string name="temp_premium_default_description">Guarda un annuncio per sbloccare tutte le funzioni premium per 24 ore</string>
+    <!-- Status line with a clock icon. %1$s is the time left, such as 23h 45m. -->
     <string name="temp_premium_time_remaining">Tempo rimanente: %1$s</string>
+    <!-- Button label while a rewarded ad loads. One line, max 20 chars. -->
     <string name="temp_premium_loading_ad">Carico annuncio…</string>
+    <!-- Button. Watching an ad adds 24 hours to the premium access that is active. One line. -->
     <string name="temp_premium_extend_button">Estendi accesso totale (+24h)</string>
+    <!-- Button. Watching an ad gives 24 hours of premium access. One line. -->
     <string name="temp_premium_watch_ad_button">Guarda un annuncio per 24h di accesso Premium</string>
+    <!-- Time left. %1$d is hours, %2$d is minutes. Example: 2h 15m. Keep it short. -->
     <string name="temp_premium_time_hours_minutes">%1$dh %2$dm</string>
+    <!-- Time left. %1$d is hours. Example: 2h. Keep it short. -->
     <string name="temp_premium_time_hours">%1$dh</string>
+    <!-- Time left. %1$d is minutes. Example: 45m. Keep it short. -->
     <string name="temp_premium_time_minutes">%1$dm</string>
+    <!-- Time left when under one minute. Short. -->
     <string name="temp_premium_time_under_minute">Meno di 1m</string>
+    <!-- Time left when there is no expiry date. Short. -->
     <string name="temp_premium_time_none">0m</string>
+    <!-- Small note under the plan cards while the store prices load. Starts with an emoji. One line. -->
     <string name="support_us_loading_pricing">💰 Caricamento dei prezzi dallo store...</string>
+    <!-- Heading above the perk cards for a legacy supporter, and heading of the legacy banner. One line, large. -->
     <string name="support_us_continue_support">Continua a sostenerci</string>
+    <!-- Heading above the perk cards for a monthly or yearly member. One line, large. -->
     <string name="support_us_upgrade_to_lifetime">Passa a Lifetime</string>
+    <!-- Perk card title and active perk title. Widget is the home screen widget. One line. -->
     <string name="support_us_perk_widget_title">Widget Premium</string>
+    <!-- Perk card text on iOS. One or two lines. -->
     <string name="support_us_perk_widget_description_ios">Widget per Schermata di blocco e Home per seguire i lanci a colpo d'occhio</string>
+    <!-- Perk card text on Android. One or two lines. -->
     <string name="support_us_perk_widget_description_android">Sblocca il widget aggiuntivo con l'elenco dei lanci per la tua schermata Home</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_themes_title">Temi Premium</string>
+    <!-- Perk card text. One or two lines. -->
     <string name="support_us_perk_themes_description">Usa i temi premium per personalizzare la tua esperienza nell'app</string>
+    <!-- Perk card title and active perk title. One line. -->
     <string name="support_us_perk_no_ads_title">Niente pubblicità</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_no_ads_description">Goditi un'esperienza ininterrotta e senza pubblicità in tutta l'app</string>
+    <!-- Perk card title. One line. -->
     <string name="support_us_perk_support_title">Sostieni lo sviluppo</string>
+    <!-- Perk card text. Two lines. -->
     <string name="support_us_perk_support_description">Aiutaci a migliorare l'app e ad aggiungere nuove funzioni</string>
+    <!-- Heading above the plan cards for a member who can still upgrade. One line. -->
     <string name="support_us_choose_upgrade">Scegli un upgrade!</string>
+    <!-- Heading above the plan cards for a new user. One line. -->
     <string name="support_us_choose_plan">Scegli il tuo piano</string>
+    <!-- Plan card title for the yearly plan. One word. -->
     <string name="support_us_plan_yearly">Annuale</string>
+    <!-- Plan card title for the monthly plan. One word. -->
     <string name="support_us_plan_monthly">Mensile</string>
+    <!-- Shown right after the price, for a yearly plan. Short, keeps the slash. -->
     <string name="support_us_period_year">/anno</string>
+    <!-- Shown right after the price, for a monthly plan. Short, keeps the slash. -->
     <string name="support_us_period_month">/mese</string>
+    <!-- Divider text between the plan cards and the lifetime card. Two spaces on each side (written as \u0020) keep it away from the lines. Keep the spaces. -->
     <string name="support_us_or_go_lifetime">\u0020\u0020Oppure passa a Lifetime\u0020\u0020</string>
+    <!-- Text button under the plans. For a person who is not a member yet. One line. -->
     <string name="support_us_restore_purchases_member">Sei già un membro? Ripristina gli acquisti</string>
+    <!-- Text button under the plans. For a person who is a member. One line. -->
     <string name="support_us_restore_purchases">Ripristina gli acquisti</string>
+    <!-- Header of the Support Us screen for a member. One line, large. -->
     <string name="support_us_header_thank_you">Grazie! 🎉</string>
+    <!-- Line under the header for a member. %1$s is the plan type in lower case, such as premium or lifetime. -->
     <string name="support_us_header_member_type">Sei un membro %1$s!</string>
+    <!-- Header of the Support Us screen for a person who is not a member. One line, large. -->
     <string name="support_us_header_love_title">Ami Space Launch Now?</string>
+    <!-- Line under the header for a person who is not a member. One or two lines. -->
     <string name="support_us_header_join_subtitle">Diventa membro per sbloccare le funzioni premium</string>
+    <!-- Button on a plan card with no free trial. One line. -->
     <string name="support_us_subscribe_now">Abbonati ora</string>
+    <!-- Badge on the recommended plan. Capital letters. Short. -->
     <string name="support_us_best_value">MIGLIOR OFFERTA</string>
+    <!-- Badge on a plan with a free trial. %1$s is the length, such as 3-day. -->
     <string name="support_us_free_trial_badge">Prova gratuita %1$s</string>
+    <!-- Line under the trial badge. %1$s is the price, %2$s is the period such as /year. -->
     <string name="support_us_then_price_after_trial">poi %1$s%2$s dopo la prova</string>
+    <!-- Heading of the thank-you card for a member. One line. -->
     <string name="support_us_making_difference">Stai facendo la differenza!</string>
+    <!-- Text on the thank-you card for a legacy supporter. Two or three lines. -->
     <string name="support_us_thanks_legacy">Grazie per il tuo sostegno storico a Space Launch Now. Hai accesso senza pubblicità.</string>
+    <!-- Text on the thank-you card for a member. %1$s is the plan type in lower case, such as premium. -->
     <string name="support_us_thanks_member">Grazie per sostenere Space Launch Now. Il tuo abbonamento %1$s ci aiuta a sviluppare nuove funzioni e a tenere attiva l'app.</string>
+    <!-- Heading above the list of benefits of a legacy supporter. One line, ends with a colon. -->
     <string name="support_us_legacy_benefits_heading">I tuoi vantaggi storici:</string>
+    <!-- Heading above the list of benefits of a member. One line, ends with a colon. -->
     <string name="support_us_premium_features_heading">Le tue funzioni Premium:</string>
+    <!-- Active perk text on iOS. One line. -->
     <string name="support_us_active_widget_ios">Widget per Schermata di blocco e Home</string>
+    <!-- Active perk text on Android. One line. -->
     <string name="support_us_active_widget_android">Widget aggiuntivo con elenco dei lanci</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_no_ads">Esperienza senza pubblicità</string>
+    <!-- Active perk text. ICS is the calendar file format. One line. -->
     <string name="support_us_active_calendar_sync">Accesso alla sincronizzazione ICS</string>
+    <!-- Active perk title. One line. -->
     <string name="support_us_active_supporting_title">Sostegno allo sviluppo</string>
+    <!-- Active perk text. One short line. -->
     <string name="support_us_active_supporting_description">Grazie!</string>
+    <!-- Active perk text. One line. -->
     <string name="support_us_active_themes">Personalizza la tua app</string>
+    <!-- Small label above the user id. One line. -->
     <string name="support_us_user_id_label">ID utente</string>
+    <!-- Shown in place of the user id when the store gives none. One line. -->
     <string name="support_us_user_id_unavailable">Non disponibile</string>
+    <!-- Content description of the copy icon next to the user id. Read by screen readers. -->
     <string name="support_us_copy_user_id_description">Copia ID utente</string>
+    <!-- Title of the help card. A question. One line. -->
     <string name="support_us_restore_help_title">Non riesci a ripristinare l'acquisto?</string>
+    <!-- Text of the help card. Opens a feedback form. One line. -->
     <string name="support_us_restore_help_body">Fammelo sapere e ti aiuterò</string>
+    <!-- Content description of the open-in-browser icon on the help card. Read by screen readers. -->
     <string name="support_us_open_form_description">Apri il modulo</string>
+    <!-- Title of the lifetime plan card. Pro is the name of the tier. One line. -->
     <string name="support_us_lifetime_title">Pro Lifetime</string>
+    <!-- Line under the lifetime plan title. One line. -->
     <string name="support_us_lifetime_tagline">Compra una volta, tuo per sempre</string>
+    <!-- Shown right after the lifetime price. Short. -->
     <string name="support_us_lifetime_one_time">una tantum</string>
+    <!-- Badge on the lifetime card. Emoji on both sides. Capital letters. -->
     <string name="support_us_lifetime_max_support">✨ SOSTEGNO MASSIMO ✨</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_subscriptions">Tutto ciò che include l'abbonamento</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_access">Accesso a vita</string>
+    <!-- Check-list line on the lifetime card. -->
     <string name="support_us_lifetime_perk_support">Sostieni uno sviluppatore indipendente</string>
+    <!-- Button on the lifetime card. One line. -->
     <string name="support_us_unlock_pro_forever">Sblocca Pro per sempre</string>
+    <!-- Heading of the current plan card. One line. -->
     <string name="support_us_current_plan">Piano attuale</string>
+    <!-- Plan status during a free trial. Shown when the days left are not known. -->
     <string name="support_us_free_trial">Prova gratuita</string>
+    <!-- Plan status during a free trial with days left. %1$d is the count of days. -->
     <plurals name="support_us_free_trial_days_remaining">
         <item quantity="one">Prova gratuita – %1$d giorno rimanente</item>
-        <item quantity="many">Prova gratuita – %1$d giorni rimanenti</item>
         <item quantity="other">Prova gratuita – %1$d giorni rimanenti</item>
     </plurals>
+    <!-- Plan status for a person who is not a member. -->
     <string name="support_us_free_user">Utente gratuito</string>
+    <!-- Plan status for a subscriber. %1$s is the plan name, such as Pro or Lifetime. -->
     <string name="support_us_member_plan">Membro %1$s</string>
+    <!-- Line on the current plan card. %1$s is the store product name. -->
     <string name="support_us_product_line">Prodotto: %1$s</string>
+    <!-- Line on the current plan card for a person who is not a member. One or two lines. -->
     <string name="support_us_upgrade_prompt">Passa a Premium per sbloccare le funzioni premium e sostenere lo sviluppo</string>
+    <!-- Heading of the legacy banner. One line. -->
     <string name="support_us_legacy_banner_title">Grazie, sostenitore della prima ora!</string>
+    <!-- Text of the legacy banner. First person, from the developer. Three or four lines. -->
     <string name="support_us_legacy_banner_body">Il tuo acquisto storico ha aiutato Space Launch Now a diventare ciò che è oggi. Ti sono davvero grato per il tuo sostegno iniziale!</string>
+    <!-- Text of the legacy banner, under the continue button. One or two lines. -->
     <string name="support_us_legacy_banner_prompt">Scegli un piano qui sotto per continuare a sostenere lo sviluppo!</string>
+    <!-- Heading of the fine print on subscription screens. One line. -->
     <string name="fine_print_secure_billing_title">Pagamenti sicuri</string>
+    <!-- Billing note. %1$s is a store name, filled in from one of the next three strings (fine_print_store_*). Translate the sentence around it; the store name arrives as the form that sentence needs. -->
     <string name="fine_print_billing_note">Gli acquisti vengono elaborati in modo sicuro tramite %1$s.</string>
+    <!-- Store name on Android. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
     <string name="fine_print_store_google_play">Google Play</string>
+    <!-- Store name on iOS. Used only in fine_print_billing_note, as %1$s, where it reads after "through". Write the store name in the form that sentence needs, with its article where the language has one (English: "the App Store"). -->
     <string name="fine_print_store_app_store">l'App Store</string>
+    <!-- Store name on other platforms, such as desktop. Used only in fine_print_billing_note, as %1$s. Write the store name in the form that sentence needs, with its article where the language has one. -->
     <string name="fine_print_store_other">lo store della tua piattaforma</string>
+    <!-- Free trial disclosure required by store policy. %1$s is the price after the trial, such as $9.99/year. %2$s is the trial length, such as 3-day. -->
     <string name="fine_print_trial_disclosure">La prova gratuita si trasformerà automaticamente in un abbonamento a pagamento a %1$s, a meno che tu non annulli prima della fine della prova. Non ti verrà addebitato nulla se annulli durante il periodo di prova di %2$s.</string>
+    <!-- Auto-renew notice under the plans. Three sentences. -->
     <string name="fine_print_auto_renew_notice">Qualsiasi acquisto sblocca tutte le funzioni premium. Gli abbonamenti si rinnovano automaticamente se non vengono annullati. Puoi gestire o annullare l'abbonamento in qualsiasi momento tramite il link qui sotto.</string>
+    <!-- Button that opens the Google Play subscriptions page. One line. -->
     <string name="fine_print_manage_google_play">Gestisci gli abbonamenti su Google Play</string>
+    <!-- Button that opens the App Store subscriptions page. One line. -->
     <string name="fine_print_manage_app_store">Gestisci gli abbonamenti nell'App Store</string>
+    <!-- Generic button for managing subscriptions. One line. -->
     <string name="fine_print_manage_generic">Gestisci gli abbonamenti</string>
+    <!-- Button under a banner ad card. Opens the screen where the user can pay to remove ads. One or two words. -->
     <string name="ads_remove_ads_button">Rimuovi pubblicità</string>
 </resources>

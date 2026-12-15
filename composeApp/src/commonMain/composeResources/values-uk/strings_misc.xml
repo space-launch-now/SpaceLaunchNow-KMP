@@ -1,76 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Small badge on a card showing cached data. One word, max 10 chars. -->
     <string name="app_components_cache_indicator_label">Кеш</string>
+    <!-- Content description of the flag image in a country chip. %1$s is the country name. Read by screen readers. -->
     <string name="app_components_country_chip_flag_description">Прапор: %1$s</string>
+    <!-- Outlined button with the Discord icon, full width, one line. -->
     <string name="app_components_feedback_button_discord">Приєднатися до Discord</string>
+    <!-- Filled button in the feedback dialog, opens an email. One line, max 16 chars. Half the dialog width. -->
     <string name="app_components_feedback_button_email">Надіслати лист</string>
+    <!-- Outlined button in the feedback dialog, opens a GitHub issue. One line, max 16 chars. Half the dialog width. -->
     <string name="app_components_feedback_button_github">Issue на GitHub</string>
+    <!-- Body of the feedback dialog above the buttons. Two to four lines. -->
     <string name="app_components_feedback_message">Твій відгук допомагає мені ставати кращим! Як ти хочеш поділитися думками?</string>
+    <!-- Title of the feedback dialog. One or two lines, headline size. -->
     <string name="app_components_feedback_title">Буду радий твоєму відгуку</string>
+    <!-- Content description of the close icon on a filter chip. %1$s is the filter label. Read by screen readers. -->
     <string name="app_components_filter_chip_remove_description">Прибрати фільтр %1$s</string>
+    <!-- Banner text next to the cloud-off icon when data comes from the cache. One line, may truncate. -->
     <string name="app_components_offline_banner_message">Офлайн - показано кешовані дані</string>
+    <!-- Text button in the rating dialog, full width, one line. -->
     <string name="app_components_rating_button_later">Запитати пізніше</string>
+    <!-- Outlined button in the rating dialog, one line, max 16 chars. Half the dialog width. -->
     <string name="app_components_rating_button_no">Не дуже</string>
+    <!-- Filled button in the rating dialog, one line, max 16 chars. Half the dialog width. -->
     <string name="app_components_rating_button_yes">Так, обожнюю!</string>
+    <!-- Dialog body under the rating title. Two or three lines. -->
     <string name="app_components_rating_message">Мені дуже важливий твій відгук! Тобі подобається користуватися застосунком?</string>
+    <!-- Dialog title asking if the user likes the app. One or two lines, headline size. -->
     <string name="app_components_rating_title">Подобається Space Launch Now?</string>
+    <!-- Content description of the clear button in the search field. Read by screen readers. -->
     <string name="app_components_search_bar_clear_description">Очистити пошук</string>
+    <!-- Content description of the magnifier icon in the search field. Read by screen readers. -->
     <string name="app_components_search_bar_icon_description">Іконка пошуку</string>
+    <!-- Title of the sort bottom sheet or dialog. One line, large bold. -->
     <string name="app_components_sort_menu_title">Сортувати за</string>
+    <!-- Centered message while the article opens in the system browser. One or two lines. -->
     <string name="app_components_web_fallback_opening">Відкриваємо статтю в браузері…</string>
+    <!-- Default label of the empty state button, next to a settings icon. One line, max 20 chars. -->
     <string name="app_compose_empty_state_action">Змінити фільтри</string>
+    <!-- Default message under the empty state title. Two or three lines. -->
     <string name="app_compose_empty_state_message">Спробуй змінити фільтри агентств або локацій, щоб побачити більше запусків</string>
+    <!-- Default title of the empty state card when filters hide all launches. One or two lines, bold. -->
     <string name="app_compose_empty_state_title">Немає запусків за твоїми фільтрами</string>
+    <!-- Content description of the agency logo on a launch card header. Read by screen readers. -->
     <string name="app_compose_launch_card_header_agency_logo_description">Логотип агентства</string>
+    <!-- Content description of the agency logo placeholder on a launch card header. Read by screen readers. -->
     <string name="app_compose_launch_card_header_agency_placeholder_description">Заглушка агентства</string>
+    <!-- Right of the launch window header when the window has zero length. One word. -->
     <string name="app_compose_launch_window_instantaneous">Миттєве</string>
+    <!-- Header left of the launch window sky strip. One line. -->
     <string name="app_compose_launch_window_title">Вікно запуску</string>
+    <!-- Content description of the pulsing live badge. Read by screen readers. -->
     <string name="app_compose_live_indicator_description">Індикатор прямої трансляції</string>
+    <!-- Default message in the video error box. One or two lines, bold. -->
     <string name="app_compose_video_player_error_message">Не вдалося завантажити відео</string>
+    <!-- Content description of the fullscreen button on the video player. Read by screen readers. -->
     <string name="app_compose_video_player_fullscreen_description">Повноекранний режим</string>
+    <!-- Button label with an open icon below the video, opens the video in its own app. One line, max 16 chars. -->
     <string name="app_compose_video_player_open_in_app">У застосунку</string>
+    <!-- Content description of the play icon over the video thumbnail. Read by screen readers. -->
     <string name="app_compose_video_player_play_description">Відтворити відео</string>
+    <!-- Content description of the video thumbnail before playing. Read by screen readers. -->
     <string name="app_compose_video_player_thumbnail_description">Мініатюра відео</string>
+    <!-- Accessibility description of the whole Agencies card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_agencies_content_description">Перейти до списку агентств, щоб дізнатися про космічні організації</string>
+    <!-- Description under the Agencies card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_agencies_description">Космічні агентства та місії</string>
+    <!-- Accessibility description of the whole Astronauts card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_astronauts_content_description">Перейти до списку астронавтів, щоб переглянути кар'єру та місії</string>
+    <!-- Description under the Astronauts card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_astronauts_description">Профілі астронавтів</string>
+    <!-- Accessibility description of the whole ISS Tracking card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_iss_content_description">Перейти до відстеження МКС з позицією наживо та інформацією про екіпаж</string>
+    <!-- Description under the ISS Tracking card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_iss_description">Відстеження наживо та екіпаж</string>
+    <!-- Title of the ISS Tracking card on the Explore screen. Bold, centered, one line. -->
     <string name="app_explore_card_iss_title">Відстеження МКС</string>
+    <!-- Accessibility description of the whole News & Events card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_news_events_content_description">Перейти до новин і подій, щоб читати статті та переглядати майбутні космічні події</string>
+    <!-- Description under the News & Events card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_news_events_description">Космічні новини та майбутні події</string>
+    <!-- Accessibility description of the whole Rockets card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_rockets_content_description">Перейти до списку ракет, щоб дізнатися про ракети-носії</string>
+    <!-- Description under the Rockets card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_rockets_description">Конфігурації ракет-носіїв</string>
+    <!-- Accessibility description of the whole Starship card on the Explore screen. Read by screen readers. -->
     <string name="app_explore_card_starship_content_description">Перейти до панелі Starship з оновленнями та запусками</string>
+    <!-- Description under the Starship card title on the Explore screen. Centered, small text, max 2 lines. -->
     <string name="app_explore_card_starship_description">Розробка SpaceX Starship</string>
+    <!-- Content description of the app icon in the desktop navigation drawer header. Read by screen readers. -->
     <string name="app_layout_desktop_app_icon_description">Іконка застосунку</string>
+    <!-- Accessibility description of the Explore tab icon in the bottom bar or side rail. Read by screen readers. -->
     <string name="app_layout_nav_explore_content_description">Вкладка «Огляд»</string>
+    <!-- Accessibility description of the Home tab icon in the bottom bar or side rail. Read by screen readers. -->
     <string name="app_layout_nav_home_content_description">Вкладка «Головна»</string>
+    <!-- Label of the Home tab in the bottom bar or side rail. One word, max 12 chars. -->
     <string name="app_layout_nav_home_label">Головна</string>
+    <!-- Accessibility description of the News tab icon in the bottom bar or side rail. Read by screen readers. -->
     <string name="app_layout_nav_news_content_description">Вкладка «Новини та події»</string>
+    <!-- Accessibility description of the Schedule tab icon in the bottom bar or side rail. Read by screen readers. -->
     <string name="app_layout_nav_schedule_content_description">Вкладка «Розклад»</string>
+    <!-- Label of the Schedule tab in the bottom bar or side rail. One word, max 12 chars. -->
     <string name="app_layout_nav_schedule_label">Розклад</string>
+    <!-- Accessibility description of the Settings tab icon in the bottom bar or side rail. Read by screen readers. -->
     <string name="app_layout_nav_settings_content_description">Вкладка «Налаштування»</string>
+    <!-- Top bar title of the news detail screen when the article has no title. One line. -->
     <string name="app_newsevents_detail_title_fallback">Стаття</string>
+    <!-- Empty list message on the Events tab. Centered, one or two lines. -->
     <string name="app_newsevents_empty_events">Подій не знайдено</string>
+    <!-- Empty list message on the Events tab after a search. %1$s is the search text. Centered, one or two lines. -->
     <string name="app_newsevents_empty_events_search">Подій за запитом "%1$s" не знайдено</string>
+    <!-- Empty list message on the News tab. Centered, one or two lines. -->
     <string name="app_newsevents_empty_news">Новинних статей не знайдено</string>
+    <!-- Empty list message on the News tab after a search. %1$s is the search text. Centered, one or two lines. -->
     <string name="app_newsevents_empty_news_search">Статей за запитом "%1$s" не знайдено</string>
+    <!-- Title of the error block in the News & Events lists, above the error message. Centered, one or two lines. -->
     <string name="app_newsevents_error_title">Помилка завантаження вмісту</string>
+    <!-- Accessibility description of a whole event card. %1$s is the event name, %2$s the event type. Read by screen readers. -->
     <string name="app_newsevents_event_item_description">Подія: %1$s, тип: %2$s</string>
+    <!-- Content description of the event image in an event card. %1$s is the event name. Read by screen readers. -->
     <string name="app_newsevents_event_item_image_description">Зображення події %1$s</string>
+    <!-- Full-width text button that clears every filter. One line. -->
     <string name="app_newsevents_filter_sheet_clear_all">Скинути всі фільтри</string>
+    <!-- Small heading above the event type chips. One line. -->
     <string name="app_newsevents_filter_sheet_event_types_heading">Обери типи подій</string>
+    <!-- Message in the filter sheet while event types load. One line. -->
     <string name="app_newsevents_filter_sheet_event_types_loading">Завантаження типів подій...</string>
+    <!-- Small heading above the news source chips. One line. -->
     <string name="app_newsevents_filter_sheet_sources_heading">Обери джерела</string>
+    <!-- Title of the filter bottom sheet on the Events tab. One line, bold. -->
     <string name="app_newsevents_filter_sheet_title_events">Фільтр за типом події</string>
+    <!-- Title of the filter bottom sheet on the News tab. One line, bold. -->
     <string name="app_newsevents_filter_sheet_title_news">Фільтр за джерелом</string>
+    <!-- Accessibility description of a whole news card. %1$s is the article title, %2$s the news site. Read by screen readers. -->
     <string name="app_newsevents_news_item_description">Стаття: %1$s, джерело: %2$s</string>
+    <!-- Content description of the image in a news card. %1$s is the article title. Read by screen readers. -->
     <string name="app_newsevents_news_item_image_description">Зображення до статті %1$s</string>
+    <!-- Placeholder in the search field on the Events tab. One line. -->
     <string name="app_newsevents_search_placeholder_events">Пошук подій...</string>
+    <!-- Placeholder in the search field on the News tab. One line. -->
     <string name="app_newsevents_search_placeholder_news">Пошук новин...</string>
+    <!-- Bold title of the Roadmap error block, above the error message. One line. -->
+    <!-- Small line above the roadmap items. %1$s is the update date text such as February 2026. One line. -->
+    <!-- Message under the loading spinner on the Roadmap screen. One line. -->
+    <!-- Description of fallback roadmap card 1. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 1, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 2. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 2, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 3. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 3, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 4. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 4, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 5. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 5, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 6. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 6, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Description of fallback roadmap card 7. One to three lines. -->
+    <!-- Bold title of fallback roadmap card 7, shown when the remote roadmap is empty or fails. One or two lines. -->
+    <!-- Update date of the fallback roadmap, used in the Last updated line. Small text, one line. -->
+    <!-- Header message of the fallback roadmap in a highlighted card. Two to four lines. -->
+    <!-- Quarter or date label (Early 2026) in the footer of a fallback roadmap card. Small text, one line. -->
+    <!-- Quarter or date label (Early December 2025) in the footer of a fallback roadmap card. Small text, one line. -->
+    <!-- Quarter or date label (February 2026) in the footer of a fallback roadmap card. Small text, one line. -->
+    <!-- Quarter or date label (Q1 2026) in the footer of a fallback roadmap card. Small text, one line. -->
+    <!-- Content description of the open icon in the fullscreen video header, opens the video in another app. Read by screen readers. -->
     <string name="app_video_fullscreen_external_description">Відкрити в іншому застосунку</string>
+    <!-- Label in the fullscreen video controls. %1$d is the position of the selected video, %2$d the number of videos. One line. -->
     <string name="app_video_fullscreen_position">Відео %1$d з %2$d</string>
+    <!-- Status badge on a roadmap item, and the description of its status icon. One or two words. -->
+    <!-- Status badge on a roadmap item, and the description of its status icon. One or two words. -->
+    <!-- Status badge on a roadmap item, and the description of its status icon. One or two words. -->
+    <!-- Status badge on a roadmap item, and the description of its status icon. One or two words. -->
+    <!-- Status badge on a roadmap item, and the description of its status icon. One or two words. -->
+    <!-- Category label on a roadmap item. One or two words. -->
+    <!-- Category label on a roadmap item. One or two words. -->
+    <!-- Category label on a roadmap item. One or two words. -->
+    <!-- Category label on a roadmap item. One or two words. -->
+    <!-- Category label on a roadmap item. One or two words. -->
+    <!-- Description of the loading text on the start-up screen. Read by screen readers. -->
     <string name="preload_loading_description">Завантаження даних про запуски</string>
 </resources>

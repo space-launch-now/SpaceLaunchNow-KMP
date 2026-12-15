@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Win-back sheet headline, shown once a week after the user skipped the first premium offer. Short. -->
     <string name="winback_title">Nog nieuwsgierig naar Premium?</string>
+    <!-- Win-back sheet body, one sentence. Premium removes ads and unlocks extra features. -->
     <string name="winback_body">Ga advertentievrij en ontgrendel elke Premium-functie in Space Launch Now.</string>
+    <!-- Price and trial terms. %1$s is a trial length such as "2-week", %2$s is a price with currency such as $9.99. -->
     <string name="winback_price_trial">Probeer %1$s gratis, daarna %2$s per jaar. Op elk moment opzegbaar.</string>
+    <!-- Price terms with no trial. %1$s is a price with currency such as $9.99. -->
     <string name="winback_price_no_trial">%1$s per jaar. Op elk moment opzegbaar.</string>
+    <!-- Button that starts the subscription, when the plan has a free trial. -->
     <string name="winback_cta_trial">Start gratis proefperiode</string>
+    <!-- Button that starts the subscription, when the plan has no trial. -->
     <string name="winback_cta">Abonneren</string>
+    <!-- Button that closes the sheet without buying. Short. -->
     <string name="winback_not_now">Niet nu</string>
 </resources>

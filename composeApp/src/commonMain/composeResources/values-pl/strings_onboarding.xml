@@ -1,62 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Onboarding button, one line. Moves to the next page. -->
     <string name="onboarding_next">Dalej</string>
+    <!-- Onboarding text button, one line. Jumps to the last page. -->
     <string name="onboarding_skip">Pomiń</string>
+    <!-- Welcome page. Small line above the app name. One line. -->
     <string name="onboarding_welcome_greeting">Witaj w</string>
+    <!-- Welcome page. Tagline under the app name. Two lines; the line break after the comma is on purpose. -->
     <string name="onboarding_welcome_tagline">Twój przewodnik po każdym starcie rakiety,\nprosto z kieszeni.</string>
+    <!-- Welcome page. Small caps label above the next launch card. -->
     <string name="onboarding_welcome_next_launch">NAJBLIŻSZY START</string>
+    <!-- Welcome page. Short label between two divider lines, above a row of feature icons. Two spaces on each side keep it clear of the lines (written as &amp;#32; in the file). -->
     <string name="onboarding_welcome_explore">  Poznaj aplikację  </string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_countdown">Odliczanie</string>
+    <!-- Welcome page. Caption under a feature icon. One or two words. -->
     <string name="onboarding_feature_map">Mapa</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_trajectory">Trajektoria</string>
+    <!-- Welcome page. Caption under a feature icon. One word. -->
     <string name="onboarding_feature_alerts">Alerty</string>
+    <!-- Launch card page. Page title. One line. -->
     <string name="onboarding_launch_card_title">Śledź każdy start</string>
+    <!-- Launch card page. Text under the title. One or two lines. -->
     <string name="onboarding_launch_card_subtitle">Aktualizacje na żywo o nadchodzących startach rakiet z agencji na całym świecie.</string>
+    <!-- Schedule page. Page title. One line. -->
     <string name="onboarding_schedule_title">Twój harmonogram startów</string>
+    <!-- Schedule page. Text under the title. One or two lines. -->
     <string name="onboarding_schedule_subtitle">Przeglądaj nadchodzące i poprzednie starty na przejrzystej osi czasu.</string>
+    <!-- News and events page. Text under the title. One or two lines. -->
     <string name="onboarding_news_subtitle">Czytaj najnowsze wiadomości kosmiczne i śledź wydarzenia na żywo, od startów po spacery kosmiczne.</string>
+    <!-- Explore page. Page title. One line. -->
     <string name="onboarding_explore_title">Odkrywaj kosmos</string>
+    <!-- Explore page. Text under the title. One or two lines. -->
     <string name="onboarding_explore_subtitle">Zanurz się w świat lotów kosmicznych dzięki szczegółowym profilom i danym.</string>
+    <!-- Widgets page. Page title. One line. -->
     <string name="onboarding_widgets_title">Widżety na wyciągnięcie ręki</string>
+    <!-- Widgets page, iOS. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_ios">Śledź starty prosto z ekranu blokady i ekranu głównego.</string>
+    <!-- Widgets page, Android. Text under the title. One or two lines. -->
     <string name="onboarding_widgets_subtitle_android">Dodaj widżet startów do ekranu głównego.</string>
+    <!-- Widget picture on the widgets page. Small caps label at the top of the sample widget. -->
     <string name="onboarding_widget_next_launch">NASTĘPNY START</string>
+    <!-- Widget picture on the widgets page. Status badge on the sample widget, small caps. -->
     <string name="onboarding_widget_go_for_launch_badge">GO FOR LAUNCH</string>
+    <!-- Widget picture on the widgets page. Very short status next to a rocket icon. -->
     <string name="onboarding_widget_go">Go</string>
+    <!-- Widget picture on the widgets page. Heading of the sample Android widget. -->
     <string name="onboarding_widget_upcoming_launches">Nadchodzące starty</string>
+    <!-- Notification filters page. Page title. One line. -->
     <string name="onboarding_filters_title">Dostosuj powiadomienia</string>
+    <!-- Notification filters page. Text under the title. One or two lines. -->
     <string name="onboarding_filters_subtitle">Wybierz agencje, lokalizacje i wydarzenia, o których chcesz słyszeć.</string>
+    <!-- Notification filters page. Section heading above sample timing switches. One or two words. -->
     <string name="onboarding_filters_timing">Alerty czasowe</string>
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
     <string name="onboarding_filters_florida">Floryda</string>
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
     <string name="onboarding_filters_texas">Teksas</string>
+    <!-- Notification filters page. Sample location checkbox label. US state name. -->
     <string name="onboarding_filters_california">Kalifornia</string>
+    <!-- Notification filters page. Sample switch label. Alert one day before a launch. -->
     <string name="onboarding_filters_24h">24 godz. przed startem</string>
+    <!-- Notification filters page. Sample switch label. Alert ten minutes before a launch. -->
     <string name="onboarding_filters_10min">10 min przed startem</string>
+    <!-- Notification permission page. Title when notifications are already on. One line. -->
     <string name="onboarding_permission_title_granted">Wszystko gotowe!</string>
+    <!-- Notification permission page. Title when the app asks for permission. One line. -->
     <string name="onboarding_permission_title_ask">Bądź na bieżąco</string>
+    <!-- Notification permission page. Text under the title when notifications are already on. Two or three lines. -->
     <string name="onboarding_permission_subtitle_granted">Powiadomienia są włączone. Dostaniesz je przed startami, więc nie przegapisz żadnego odpalenia.</string>
+    <!-- Notification permission page. Text under the title when the app asks for permission. Two or three lines. -->
     <string name="onboarding_permission_subtitle_ask">Dostawaj powiadomienia przed startami i nie przegap żadnego odpalenia. Możesz wybrać, które powiadomienia chcesz dostawać.</string>
+    <!-- Notification permission page. Button that shows the system permission dialog. -->
     <string name="onboarding_permission_enable">Włącz powiadomienia</string>
+    <!-- Premium offer page. Heading when the user already has Premium. One line. -->
     <string name="onboarding_paywall_title_subscribed">Witaj ponownie!</string>
+    <!-- Premium offer page. Heading for a user without Premium. One line. -->
     <string name="onboarding_paywall_title_trial">Wypróbuj Premium za darmo</string>
+    <!-- Premium offer page. Text under the heading when the user already has Premium. One or two lines. -->
     <string name="onboarding_paywall_subtitle_subscribed">Jesteś członkiem Premium. Dzięki za wsparcie!</string>
+    <!-- Premium offer page. Text under the heading for a user without Premium. The three dots are part of the text. -->
     <string name="onboarding_paywall_subtitle_trial">Wykorzystaj Space Launch Now w pełni dzięki darmowemu okresowi próbnemu... zrezygnujesz w dowolnej chwili.</string>
+    <!-- Premium offer page. Small caps heading above the list of Premium perks. -->
     <string name="onboarding_paywall_features_heading">PREMIUM OFERUJE M.IN.</string>
+    <!-- Premium offer page. Small caps line under the list of Premium perks. -->
     <string name="onboarding_paywall_features_more">I WIELE WIĘCEJ!</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_adfree_subtitle">Przeglądaj starty i wiadomości bez przerw.</string>
+    <!-- Premium offer page. Perk title. One line. -->
     <string name="onboarding_paywall_perk_widgets_title">Widżety Premium</string>
+    <!-- Premium offer page, iOS. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_ios">Widżety na ekran blokady i główny do śledzenia startów na pierwszy rzut oka.</string>
+    <!-- Premium offer page, Android. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_widgets_subtitle_android">Konfigurowalne widżety Premium na ekran główny z nadchodzącymi startami.</string>
+    <!-- Premium offer page. Perk title. One line. -->
     <string name="onboarding_paywall_perk_themes_title">Dostosowanie motywów</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_themes_subtitle">Spersonalizuj aplikację wyjątkowymi motywami.</string>
+    <!-- Premium offer page. Perk text under its title. One or two lines. -->
     <string name="onboarding_paywall_perk_calendar_subtitle">Dodawaj starty prosto do kalendarza, aby żadnego nie przegapić.</string>
+    <!-- Premium offer page. Main button when the store gives a free trial length. %1$s is the length, such as 2-week. -->
     <string name="onboarding_paywall_cta_trial">Zacznij darmowy okres próbny (%1$s)</string>
+    <!-- Premium offer page. Small line under the main button text. %1$s is the yearly price with currency, such as $29.99. -->
     <string name="onboarding_paywall_disclosure">Potem %1$s/rok. Anuluj w dowolnej chwili.</string>
+    <!-- Premium offer page. Small badge on the main button. %1$s is a percentage, such as 50%. -->
     <string name="onboarding_paywall_save_badge">Oszczędź %1$s</string>
+    <!-- Premium offer page. Monthly plan button, without a price. -->
     <string name="onboarding_paywall_monthly">Lub płać miesięcznie</string>
+    <!-- Premium offer page. Added after the monthly plan button text when a price is known. %1$s is the monthly price with currency. The text starts with a space, a middle dot and a space. -->
     <string name="onboarding_paywall_monthly_per_month"> · %1$s/mies.</string>
+    <!-- Premium offer page. Button that leaves the page without buying. -->
     <string name="onboarding_paywall_continue_free">Kontynuuj za darmo</string>
+    <!-- Premium offer page. Message shown when the device cannot make purchases. -->
     <string name="onboarding_paywall_billing_unavailable">Zakupy nie są dostępne na tym urządzeniu.</string>
+    <!-- Premium offer page. Button that leaves the page when the user already has Premium. -->
     <string name="onboarding_paywall_continue_app">Przejdź do aplikacji</string>
+    <!-- Premium offer page. Content description of the next launch image. Read by screen readers. -->
     <string name="onboarding_paywall_next_launch_image">Obraz następnego startu</string>
 </resources>
