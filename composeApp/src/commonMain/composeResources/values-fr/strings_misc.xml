@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Onglet Paramètres</string>
     <string name="app_newsevents_detail_title_fallback">Article</string>
     <string name="app_newsevents_empty_events">Aucun événement trouvé</string>
-    <string name="app_newsevents_empty_events_search">Aucun événement trouvé pour \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">Aucun événement trouvé pour "%1$s"</string>
     <string name="app_newsevents_empty_news">Aucun article d'actualité trouvé</string>
-    <string name="app_newsevents_empty_news_search">Aucun article trouvé pour \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">Aucun article trouvé pour "%1$s"</string>
     <string name="app_newsevents_error_title">Erreur de chargement du contenu</string>
     <string name="app_newsevents_event_item_description">Événement : %1$s, type : %2$s</string>
     <string name="app_newsevents_event_item_image_description">Image de l'événement %1$s</string>

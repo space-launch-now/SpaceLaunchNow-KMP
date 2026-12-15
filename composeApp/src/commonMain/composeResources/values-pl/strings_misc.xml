@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Karta Ustawienia</string>
     <string name="app_newsevents_detail_title_fallback">Artykuł</string>
     <string name="app_newsevents_empty_events">Nie znaleziono wydarzeń</string>
-    <string name="app_newsevents_empty_events_search">Nie znaleziono wydarzeń dla \"%1$s\"</string>
+    <string name="app_newsevents_empty_events_search">Nie znaleziono wydarzeń dla "%1$s"</string>
     <string name="app_newsevents_empty_news">Nie znaleziono artykułów</string>
-    <string name="app_newsevents_empty_news_search">Nie znaleziono artykułów dla \"%1$s\"</string>
+    <string name="app_newsevents_empty_news_search">Nie znaleziono artykułów dla "%1$s"</string>
     <string name="app_newsevents_error_title">Błąd wczytywania treści</string>
     <string name="app_newsevents_event_item_description">Wydarzenie: %1$s, typ: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Obraz wydarzenia %1$s</string>

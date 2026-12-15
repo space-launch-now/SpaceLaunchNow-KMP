@@ -58,33 +58,65 @@ jobs:
           upload_sources: ${{ github.event_name == 'push' || inputs.upload_sources }}
           upload_translations: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_translations }}
           auto_approve_imported: false
-          import_eq_suggestions: false
+          # Upload a translation that is the same as the English text too (brand names, units,
+          # plural forms such as German "one"). Without it Crowdin has no translation for the key,
+          # and the download drops the key, or the whole plural (Tasks#1986).
+          import_eq_suggestions: true
 
   download:
     name: Download translations into a pull request
+    # Only from main: the pull request holds the checked-out tree, so another branch would add its own commits.
     if: >-
-      github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && inputs.download_translations)
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.download_translations))
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    env:
+      BRANCH: l10n_crowdin_translations
     steps:
       - uses: actions/checkout@v5
 
-      - name: Download translations and open a pull request
+      - name: Download translations from Crowdin
         uses: crowdin/github-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           config: crowdin.yml
           upload_sources: false
           download_translations: true
           skip_untranslated_strings: true
           export_only_approved: false
-          localization_branch_name: l10n_crowdin_translations
-          create_pull_request: true
-          pull_request_base_branch_name: main
-          pull_request_title: 'i18n: sync translations from Crowdin'
-          pull_request_body: 'Translations downloaded from Crowdin project 948217 by the Crowdin Sync workflow. Task: https://github.com/ItsCalebJones/SpaceLaunchNow-Tasks/issues/1264'
-          commit_message: 'i18n: sync translations from Crowdin'
+          push_translations: false
+          create_pull_request: false
+
+      # The action runs in a container as root, so the files it wrote belong to root.
+      - name: Take ownership of the downloaded files
+        run: sudo chown -R "$(id -u):$(id -g)" .
+
+      # Crowdin escapes ' and " Android-style. Compose resources keep the backslash, so the
+      # script removes it in commonMain. It fails on a file with no strings (KMP#400).
+      - name: Fix Compose quote escapes and check the files
+        run: python3 scripts/i18n/crowdin_postprocess.py
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "Crowdin Bot"
+          git config user.email "support+bot@crowdin.com"
+          git checkout -B "$BRANCH"
+          git add composeApp/src/commonMain/composeResources composeApp/src/androidMain/res wearApp/src/main/res
+          if git diff --cached --quiet; then
+            echo "No translation changes."
+            exit 0
+          fi
+          git commit -m "i18n: sync translations from Crowdin"
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "Updated the open pull request."
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "i18n: sync translations from Crowdin" \
+              --body "Translations downloaded from Crowdin project 948217 by the Crowdin Sync workflow. Quote escapes in Compose resources removed by scripts/i18n/crowdin_postprocess.py. Task: https://github.com/ItsCalebJones/SpaceLaunchNow-Tasks/issues/1986"
+          fi

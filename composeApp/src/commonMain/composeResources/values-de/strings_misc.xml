@@ -54,9 +54,9 @@
     <string name="app_layout_nav_settings_content_description">Tab Einstellungen</string>
     <string name="app_newsevents_detail_title_fallback">Artikel</string>
     <string name="app_newsevents_empty_events">Keine Events gefunden</string>
-    <string name="app_newsevents_empty_events_search">Keine Events für \"%1$s\" gefunden</string>
+    <string name="app_newsevents_empty_events_search">Keine Events für "%1$s" gefunden</string>
     <string name="app_newsevents_empty_news">Keine Nachrichtenartikel gefunden</string>
-    <string name="app_newsevents_empty_news_search">Keine Artikel für \"%1$s\" gefunden</string>
+    <string name="app_newsevents_empty_news_search">Keine Artikel für "%1$s" gefunden</string>
     <string name="app_newsevents_error_title">Fehler beim Laden der Inhalte</string>
     <string name="app_newsevents_event_item_description">Event: %1$s, Typ: %2$s</string>
     <string name="app_newsevents_event_item_image_description">Event-Bild für %1$s</string>
