@@ -25,6 +25,7 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
         private val USE_UTC = booleanPreferencesKey("use_utc")
         private val HIDE_TBD_LAUNCHES = booleanPreferencesKey("hide_tbd_launches")
         private val UNITS = stringPreferencesKey("units")
+        private val INCLUDE_WEATHER_IN_NOTIFICATIONS = booleanPreferencesKey("include_weather_in_notifications")
 
         // Premium theme customization
         private val CUSTOM_PRIMARY_COLOR = longPreferencesKey("custom_primary_color")
@@ -97,6 +98,11 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
         UnitPreference.fromStored(preferences[UNITS])
     }
 
+    /** Settings, Notifications, Countdown Notifications, "Include weather". On until the user turns it off. */
+    val includeWeatherInNotificationsFlow: Flow<Boolean> = dataStore.data.map { preferences ->
+        preferences[INCLUDE_WEATHER_IN_NOTIFICATIONS] ?: true
+    }
+
     val hideTbdLaunchesFlow: Flow<Boolean> = dataStore.data.map { preferences ->
         preferences[HIDE_TBD_LAUNCHES] ?: false
     }
@@ -128,6 +134,12 @@ class AppPreferences(private val dataStore: DataStore<Preferences>) {
     suspend fun updateUnits(units: UnitPreference) {
         dataStore.edit { preferences ->
             preferences[UNITS] = units.name
+        }
+    }
+
+    suspend fun updateIncludeWeatherInNotifications(include: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[INCLUDE_WEATHER_IN_NOTIFICATIONS] = include
         }
     }
 

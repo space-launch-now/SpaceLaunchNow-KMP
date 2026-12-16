@@ -87,8 +87,9 @@ internal object RevenueCatAdEvents {
 /**
  * RevenueCat events for an interstitial or a rewarded ad.
  *
- * basic-ads keeps these ad objects private, so the AdMob response id and the paid event are out
- * of reach. Each load gets an id made here, and no revenue is sent for these formats.
+ * Both formats load through the Google Mobile Ads SDK directly (basic-ads keeps its ad objects
+ * private), so each load gives the AdMob response id and each paid event gives the revenue. The
+ * response id is the impression id; an id made here stands in only when the SDK gives none.
  */
 internal class FullScreenAdEvents(
     private val type: AdType,
@@ -97,8 +98,14 @@ internal class FullScreenAdEvents(
 ) {
     private var ad: TrackedAd? = null
 
-    fun loaded() {
-        val loaded = TrackedAd(type, adUnitId, newImpressionId())
+    /** [responseId] is the AdMob response id and [networkName] the source that filled the request. */
+    fun loaded(responseId: String? = null, networkName: String? = null) {
+        val loaded = TrackedAd(
+            type = type,
+            adUnitId = adUnitId,
+            impressionId = responseId?.takeIf { it.isNotBlank() } ?: newImpressionId(),
+            networkName = networkName,
+        )
         ad = loaded
         RevenueCatAdEvents.send(AdEvent.Loaded(loaded))
     }
@@ -111,10 +118,18 @@ internal class FullScreenAdEvents(
         ad?.let { RevenueCatAdEvents.send(AdEvent.Opened(it)) }
     }
 
-    /** [message] is the load error text; its AdMob error code is sent when it has one. */
-    fun failedToLoad(message: String?) {
-        val code = AdTelemetry.parseErrorCode(message).toIntOrNull()
-        RevenueCatAdEvents.send(AdEvent.FailedToLoad(type, adUnitId, errorCode = code))
+    /** [precision] is the AdMob precision number (see [AdRevenuePrecisionType.fromAdMob]). */
+    fun paid(valueMicros: Long, currency: String, precision: Int) {
+        ad?.let {
+            RevenueCatAdEvents.send(
+                AdEvent.Revenue(it, valueMicros, currency, AdRevenuePrecisionType.fromAdMob(precision)),
+            )
+        }
+    }
+
+    /** [errorCode] is the AdMob load error code, when the SDK gave one. */
+    fun failedToLoad(errorCode: Int?) {
+        RevenueCatAdEvents.send(AdEvent.FailedToLoad(type, adUnitId, errorCode = errorCode))
     }
 }
 

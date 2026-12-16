@@ -82,10 +82,13 @@ object WeatherUnits {
         sky in FALLING && cloudCoverPct != null && cloudCoverPct >= OVERCAST_PCT
 
     /** Rain chance when it is [RAIN_THRESHOLD_PCT] or more, else cloud cover, else nothing. */
-    fun extraFact(weather: LaunchWeather): WeatherExtraFact? {
-        weather.precipProbabilityPct?.let { rain ->
+    fun extraFact(weather: LaunchWeather): WeatherExtraFact? =
+        extraFact(weather.precipProbabilityPct, weather.cloudCoverPct)
+
+    fun extraFact(precipProbabilityPct: Double?, cloudCoverPct: Double?): WeatherExtraFact? {
+        precipProbabilityPct?.let { rain ->
             if (percent(rain) >= RAIN_THRESHOLD_PCT) return WeatherExtraFact.RainChance(percent(rain))
         }
-        return weather.cloudCoverPct?.let { WeatherExtraFact.CloudCover(percent(it)) }
+        return cloudCoverPct?.let { WeatherExtraFact.CloudCover(percent(it)) }
     }
 }

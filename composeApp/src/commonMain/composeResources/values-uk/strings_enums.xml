@@ -1,91 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_go_abbrev">Go</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbd">Буде визначено</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_tbd_abbrev">TBD</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_success">Пуск успішний</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_success_abbrev">Успіх</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_failure">Невдалий пуск</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_failure_abbrev">Невдача</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_hold">Відлік призупинено</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_hold_abbrev">Пауза</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_in_flight">Пуск у польоті</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_in_flight_abbrev">У польоті</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_partial_failure">Пуск частково невдалий</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_partial_failure_abbrev">Часткова невдача</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_tbc">Буде підтверджено</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_tbc_abbrev">TBC</string>
+    <!-- Launch status, full name. Shown on a launch card or detail page. -->
     <string name="enum_status_deployed">Корисне навантаження розгорнуто</string>
+    <!-- Launch status, short form. Shown on a small badge, often in capitals. -->
     <string name="enum_status_deployed_abbrev">Розгорнуто</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_elliptical_orbit">Еліптична орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_orbit">Геостаціонарна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geostationary_transfer_orbit">Геостаціонарна перехідна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_orbit">Геосинхронна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_geosynchronous_transfer_orbit">Геосинхронна перехідна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_l1">Геліоцентрична L1</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_heliocentric_n_a">Геліоцентрична Н/д</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_high_earth_orbit">Висока навколоземна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_low_earth_orbit">Низька навколоземна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_flyby">Прольот повз Місяць</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_impactor">Місячний імпактор</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_lunar_orbit">Місячна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_medium_earth_orbit">Середня навколоземна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_polar_orbit">Полярна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_solar_escape_trajectory">Траєкторія виходу із Сонячної системи</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_suborbital">Суборбітальна</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_earth_l2">Сонце-Земля L2</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_sun_synchronous_orbit">Сонячно-синхронна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_supersynchronous_transfer_orbit">Надсинхронна перехідна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_orbit">Орбіта Марса</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_orbit">Орбіта Венери</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_asteroid">Астероїд</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_venus_flyby">Прольот повз Венеру</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mars_flyby">Прольот повз Марс</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_mercury_flyby">Прольот повз Меркурій</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_unknown">Невідомо</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_enhanced_geostationary_transfer_orbit">Покращена геостаціонарна перехідна орбіта</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_jupiter_orbit">Орбіта Юпітера</string>
+    <!-- Orbit name. Shown as a tag on a mission. -->
     <string name="enum_orbit_earth_entry_trajectory">Траєкторія входу в атмосферу Землі</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_earth_science">Науки про Землю</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_planetary_science">Планетарна наука</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_astrophysics">Астрофізика</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_heliophysics">Геліофізика</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_human_exploration">Пілотоване дослідження</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_robotic_exploration">Роботизоване дослідження</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_government_top_secret">Урядова/цілком таємна</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_tourism">Туризм</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_unknown">Невідомо</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_communications">Зв'язок</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_resupply">Постачання</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_suborbital">Суборбітальна</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_flight">Випробувальний політ</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_dedicated_rideshare">Спільний запуск (окремий)</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_navigation">Навігація</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_test_target">Випробувальна ціль</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_lunar_exploration">Дослідження Місяця</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_materials_science">Матеріалознавство</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_biology">Біологія</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_technology">Технології</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_mission_extension">Продовження місії</string>
+    <!-- Mission type, shown as a tag on a mission. -->
     <string name="enum_mission_type_space_situational_awareness">Контроль космічної обстановки</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_us">Сполучені Штати Америки</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_cn">Китай</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ru">Росія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_fr">Франція</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_jp">Японія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_in">Індія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_nz">Нова Зеландія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_gb">Велика Британія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_il">Ізраїль</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ir">Іран</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kr">Південна Корея</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kp">Північна Корея</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_it">Італія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_de">Німеччина</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_au">Австралія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_br">Бразилія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ca">Канада</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_kz">Казахстан</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_es">Іспанія</string>
+    <!-- Country name, as the launch provider or location country. -->
     <string name="enum_country_ua">Україна</string>
 </resources>

@@ -1,132 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Section heading in Settings. One line. -->
     <string name="settings_main_section_general">Obecné</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_utc_title">Používat čas UTC</string>
+    <!-- Switch description under "Use UTC time". One or two lines. -->
     <string name="settings_main_utc_subtitle">Zobrazit data a časy v UTC místo místního časového pásma</string>
+    <!-- Switch title in Settings. One line. -->
     <string name="settings_main_hide_tbd_title">Skrýt starty s termínem TBD</string>
+    <!-- Switch description under "Hide TBD Launches". One or two lines. -->
     <string name="settings_main_hide_tbd_subtitle">Skrýt starty bez potvrzeného data</string>
+    <!-- Row title in Settings and top bar title of the theme screen. One line. -->
     <string name="settings_theme_title">Nastavení motivu</string>
+    <!-- Row description under "Theme Settings". One or two lines. -->
     <string name="settings_main_theme_subtitle">Vzhled, barvy a přizpůsobení palety</string>
+    <!-- Row description under "Calendar Sync". One or two lines. -->
     <string name="settings_main_calendar_subtitle">Synchronizuj starty a události s kalendářem</string>
+    <!-- Description under "Notifications Disabled". One or two lines. -->
     <string name="settings_main_notifications_disabled_subtitle">K odesílání oznámení je potřeba oprávnění</string>
+    <!-- Switch title for notifications. One line. -->
     <string name="settings_main_notifications_enabled_title">Oznámení zapnutá</string>
+    <!-- Switch description under "Notifications Enabled". One or two lines. -->
     <string name="settings_main_notifications_enabled_subtitle">Povolit oznámení o zprávách, startech a událostech</string>
+    <!-- Row description under "Notification Filters". One or two lines. -->
     <string name="settings_main_notification_filters_subtitle">Filtruj starty zobrazené v aplikaci a v oznámeních</string>
+    <!-- Row title. Opens the system notification settings. One line. -->
     <string name="settings_main_system_settings_title">Nastavení systému</string>
+    <!-- Row description under "System Settings". One or two lines. -->
     <string name="settings_main_system_settings_subtitle">Spravuj kanály oznámení, zvuky a režim Nerušit</string>
+    <!-- Row title in Settings. Opens the system language screen for this app. One line. -->
     <string name="settings_main_language_title">Jazyk</string>
+    <!-- Row description under "Language". One or two lines. -->
     <string name="settings_main_language_subtitle">Vyber jazyk této aplikace</string>
+    <!-- Row title with a sparkles symbol at the end. Keep the symbol. One line. -->
     <string name="settings_main_go_premium_title">Přejít na Premium ✨</string>
+    <!-- Row description under "Go Premium". One or two lines. -->
     <string name="settings_main_go_premium_subtitle">Bez reklam, widgety, motivy a další</string>
+    <!-- Card title when the watch app is not installed. One line. -->
     <string name="settings_main_wear_available_title">K dispozici aplikace pro Wear OS</string>
+    <!-- Card text under "Wear OS App Available". One or two lines. -->
     <string name="settings_main_wear_available_body">Space Launch Now je k dispozici také na Wear OS.</string>
+    <!-- Badge title for the watch app. One line. -->
     <string name="settings_main_wear_early_release">Předběžné vydání</string>
+    <!-- Small status line. Starts with a bullet symbol; keep it. One line. -->
     <string name="settings_main_wear_connected">● Hodinky připojeny</string>
+    <!-- Card text. Two or three lines. -->
     <string name="settings_main_wear_early_release_body">Podpora Wear OS je v předběžném vydání. Další funkce, vylepšení a ladění jsou na cestě.</string>
+    <!-- Card heading about how often watch data refreshes. One line. -->
     <string name="settings_main_wear_data_updates_title">Aktualizace dat</string>
+    <!-- Card text. Several lines. Tile and complication are Wear OS terms. -->
     <string name="settings_main_wear_data_updates_body">Data o startech v hodinkách se obnovují každých 5 minut, pokud je start za méně než hodinu, jinak každých 30 minut. Dlaždice a komplikace se řídí stejnými předvolbami filtrů, které nastavíš tady v aplikaci.</string>
+    <!-- Section heading in Settings above the logging card. One line. -->
     <string name="settings_main_section_diagnostic">Diagnostika</string>
+    <!-- Section heading in Settings above the debug row. One line. -->
     <string name="settings_main_section_developer">Vývojář</string>
+    <!-- Row title. Opens developer options. One line. -->
     <string name="settings_main_debug_title">Ladicí nastavení</string>
+    <!-- Row description under "Debug Settings". One or two lines. -->
     <string name="settings_main_debug_subtitle">Přepínání URL API, testování témat a možnosti pro vývojáře</string>
+    <!-- Row description under "Roadmap". One or two lines. -->
     <string name="settings_main_roadmap_subtitle">Zobraz plánované funkce a časovou osu vývoje</string>
+    <!-- Row title. Opens a feedback form or email. One line. -->
     <string name="settings_main_feedback_title">Odeslat zpětnou vazbu</string>
+    <!-- Row description under "Send Feedback". One or two lines. -->
     <string name="settings_main_feedback_subtitle">Nahlas problémy nebo navrhni vylepšení</string>
+    <!-- Row title. Opens the About screen. One line. -->
     <string name="settings_main_about_details">O aplikaci</string>
+    <!-- Row title. Opens the merchandise shop. One line. -->
     <string name="settings_main_shop_title">Obchod</string>
+    <!-- Row description under "Shop". One line. -->
     <string name="settings_main_shop_subtitle">Merch Space Launch Now</string>
+    <!-- Row title. Opens the ad consent form. One line. -->
     <string name="settings_main_ad_privacy">Soukromí reklam</string>
+    <!-- Row title. Opens the privacy policy web page. One line. -->
     <string name="settings_main_privacy_policy">Zásady ochrany soukromí</string>
+    <!-- Row title. Opens the terms web page. One line. -->
     <string name="settings_main_terms_of_service">Podmínky služby</string>
+    <!-- Footer line. %1$s is the app version name such as 5.31.2. One line. -->
     <string name="settings_main_version">Verze %1$s</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_totp">Zadej kód TOTP</string>
+    <!-- Developer unlock dialog title. Used only by developers. One line. -->
     <string name="settings_main_debug_dialog_title_password">Zadej ladicí heslo</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_totp">Zadej 6místný kód z ověřovací aplikace:</string>
+    <!-- Developer unlock dialog text. Used only by developers. One or two lines. -->
     <string name="settings_main_debug_dialog_message_password">Zadej heslo pro odemknutí vývojářského nastavení:</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_totp">Kód TOTP</string>
+    <!-- Text field label in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_field_password">Heslo</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_hide_password">Skrýt heslo</string>
+    <!-- Content description of the eye icon button. Read by screen readers. -->
     <string name="settings_main_debug_dialog_show_password">Zobrazit heslo</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_totp">Neplatný kód TOTP</string>
+    <!-- Error under the text field in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_error_password">Nesprávné heslo</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_password">Použít raději heslo</string>
+    <!-- Text button in the developer unlock dialog. One line. -->
     <string name="settings_main_debug_dialog_use_totp">Použít raději TOTP</string>
+    <!-- Button in the developer unlock dialog. One word. -->
     <string name="settings_main_debug_dialog_unlock">Odemknout</string>
+    <!-- Locked-state card title on the calendar screen. One line. -->
     <string name="settings_calendar_unlock_title">Odemkni synchronizaci kalendáře</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_calendar_unlock_body">Přejdi na Premium a synchronizuj starty a události s kalendářem.</string>
+    <!-- Snackbar after the user copies a feed URL. One line. -->
     <string name="settings_calendar_url_copied">URL zkopírována do schránky!</string>
+    <!-- Heading of the info card. One line. -->
     <string name="settings_calendar_how_title">Jak to funguje</string>
+    <!-- Info card text. Several lines. ICS is a calendar file format. -->
     <string name="settings_calendar_how_body">Pomocí níže uvedených URL kalendáře ICS si v kalendářové aplikaci přihlas odběr událostí a startů Space Launch Now. Kalendář se bude automaticky aktualizovat nejnovějšími informacemi.</string>
+    <!-- Info card note. One or two lines. -->
     <string name="settings_calendar_how_note">Tyto odkazy fungují v každém kalendáři, který podporuje kanály ICS URL.</string>
+    <!-- Section heading above the two feed URLs. One line. -->
     <string name="settings_calendar_feeds_title">URL kalendářových kanálů</string>
+    <!-- Feed description under "Launches". One line. -->
     <string name="settings_calendar_feed_launches_description">Odebírej nadcházející vesmírné starty</string>
+    <!-- Feed description under "Events". One line. -->
     <string name="settings_calendar_feed_events_description">Odebírej události týkající se vesmíru</string>
+    <!-- Content description of the copy icon button. Read by screen readers. -->
     <string name="settings_calendar_copy_url">Kopírovat URL</string>
+    <!-- Heading of the setup card. One line. -->
     <string name="settings_calendar_setup_title">Nastavení Google Kalendáře</string>
+    <!-- Text above the numbered steps. One line. -->
     <string name="settings_calendar_setup_intro">Přidání těchto kanálů do Google Kalendáře:</string>
+    <!-- Setup step 1. One or two lines. -->
     <string name="settings_calendar_setup_step_copy">Zkopíruj výše uvedenou URL kalendářového kanálu</string>
+    <!-- Setup step 2. One or two lines. -->
     <string name="settings_calendar_setup_step_open">Otevři Google Kalendář na počítači</string>
+    <!-- Setup step 3. The quoted words are labels in Google Calendar: translate them as Google shows them. One or two lines. -->
     <string name="settings_calendar_setup_step_add">Klikni na „+“ vedle „Další kalendáře“</string>
+    <!-- Setup step 4. The quoted words are a label in Google Calendar. One or two lines. -->
     <string name="settings_calendar_setup_step_from_url">Vyber „Z adresy URL“</string>
+    <!-- Setup step 5. The quoted words are a label in Google Calendar. One or two lines. -->
     <string name="settings_calendar_setup_step_paste">Vlož zkopírovanou URL a klikni na „Přidat kalendář“</string>
+    <!-- Setup step 6. One or two lines. -->
     <string name="settings_calendar_setup_step_repeat">Zopakuj to pro kanál startů i kanál událostí</string>
+    <!-- Closing note of the setup card. One or two lines. -->
     <string name="settings_calendar_setup_done">Tvůj kalendář se bude automaticky aktualizovat o nové starty a události!</string>
+    <!-- Locked-state card title. One line. -->
     <string name="settings_theme_unlock_title">Odemkni vlastní motivy</string>
+    <!-- Locked-state card text. One or two lines. -->
     <string name="settings_theme_unlock_body">Přizpůsob motiv aplikace pomocí vlastních barev a stylů palety</string>
+    <!-- Card text for the rewarded-ad offer. One or two lines. -->
     <string name="settings_theme_trial_body">Podívej se na reklamu a odemkni prémiové funkce motivů na 24 hodin</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_appearance">Vzhled</string>
+    <!-- Text under "Appearance". One line. -->
     <string name="settings_theme_appearance_subtitle">Vyber světlý, tmavý nebo systémový motiv</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_preview">Živý náhled</string>
+    <!-- Text under "Live preview". One or two lines. -->
     <string name="settings_theme_preview_subtitle">Podívej se, jak spolu vypadá vybraná barva a styl palety.</string>
+    <!-- Section heading for the base colour picker. One line. -->
     <string name="settings_theme_section_seed">Základní barva</string>
+    <!-- Text under "Seed Color". One line. -->
     <string name="settings_theme_seed_subtitle">Vyber základní barvu svého motivu.</string>
+    <!-- Section heading. One line. -->
     <string name="settings_theme_section_palette">Styl palety</string>
+    <!-- Text under "Palette Style". One or two lines. -->
     <string name="settings_theme_palette_subtitle">Vyber, jak se barvy odvodí z tvé primární barvy</string>
+    <!-- Section heading for home screen widget options. One line. -->
     <string name="settings_theme_section_widget">Vzhled widgetů</string>
+    <!-- Text under "Widget Appearance". One line. -->
     <string name="settings_theme_widget_subtitle">Uprav vzhled widgetů na domovské obrazovce</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_transparency_title">Průhlednost pozadí</string>
+    <!-- Hint under the slider. One line. -->
     <string name="settings_theme_widget_transparency_hint">0 % = úplně průhledné, 100 % = úplně neprůhledné</string>
+    <!-- Slider title. One line. -->
     <string name="settings_theme_widget_radius_title">Poloměr rohů</string>
+    <!-- Hint under the slider. One or two lines. dp is a unit. -->
     <string name="settings_theme_widget_radius_hint">Zaoblené rohy pozadí widgetu (0–40 dp, po 4 dp)</string>
+    <!-- Card title for premium users. One line. -->
     <string name="settings_theme_widget_changes_title">Změny vzhledu widgetů</string>
+    <!-- Card text. One or two lines. -->
     <string name="settings_theme_widget_changes_pending">Máš nepoužité změny. Klepnutím níže aktualizuješ widgety.</string>
+    <!-- Card text. One line. -->
     <string name="settings_theme_widget_changes_applied">Tvé widgety jsou aktuální.</string>
+    <!-- Card text for non-premium users. One or two lines. -->
     <string name="settings_theme_widget_locked_body">Přejdi na Premium, abys mohl upravit vzhled widgetů a použít změny.</string>
+    <!-- Button. One line, max 24 chars. -->
     <string name="settings_theme_widget_apply">Použít na widgety</string>
+    <!-- Disabled button. One line, max 24 chars. -->
     <string name="settings_theme_widget_applied">Již použito</string>
+    <!-- Button. Resets all theme choices. One line. -->
     <string name="settings_theme_reset">Obnovit výchozí</string>
+    <!-- Disabled button for non-premium users. One line. -->
     <string name="settings_theme_reset_premium">Obnovit výchozí (Premium)</string>
+    <!-- Navigation bar label. One word. -->
     <string name="settings_theme_tab_label">Motiv</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_primary">Primární</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_secondary">Sekundární</string>
+    <!-- Label under a colour swatch. One word. -->
     <string name="settings_theme_role_tertiary">Terciární</string>
+    <!-- Label of the hue slider. One word. -->
     <string name="settings_theme_hue">Odstín</string>
+    <!-- Label of the hex colour text field. One word. -->
     <string name="settings_theme_hex">Hex</string>
+    <!-- Content description of a check mark on the chosen option. Read by screen readers. -->
     <string name="settings_theme_selected">Vybráno</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_tonal_spot">Vyvážený a harmonický, výchozí styl</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_neutral">Jemné a tlumené tóny</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_vibrant">Výrazné a sytě zbarvené barvy</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_expressive">Kreativní a dynamická paleta</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_rainbow">Hravý a barevný</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fruit_salad">Svěží a pestré odstíny</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_monochrome">Variace jednoho odstínu</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_fidelity">Věrný vybrané barvě</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_content">Přizpůsobí se obsahu</string>
+    <!-- Description of a palette style. One line. -->
     <string name="settings_theme_palette_scheme_content">Barevné schéma podle obsahu</string>
+    <!-- Description of an unknown palette style. One line. -->
     <string name="settings_theme_palette_custom">Vlastní styl palety</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_app_title">Podle motivu aplikace</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_app_subtitle">Použít v widgetech barvy tvého vlastního motivu aplikace</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_follow_system_title">Podle systémového motivu</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_follow_system_subtitle">Automaticky světlý/tmavý podle nastavení systému</string>
+    <!-- Switch title. One line. -->
     <string name="settings_theme_widget_dynamic_title">Dynamické barvy</string>
+    <!-- Switch description. One or two lines. -->
     <string name="settings_theme_widget_dynamic_subtitle">Podle barev tapety (Android 12+)</string>
+    <!-- Top bar title of the diagnostics screen. One line. -->
     <string name="settings_diagnostics_title">Diagnostika</string>
+    <!-- Button. One or two lines. -->
     <string name="settings_diagnostics_reset_button">Obnovit odběry push (znovu se přihlásit od začátku)</string>
+    <!-- Text under the reset button. Two or three lines. -->
     <string name="settings_diagnostics_reset_hint">Zruší odběr všech push témat, o kterých si tato instalace vede záznam, a poté je znovu přihlásí podle tvého nastavení. Během toho mohou oznámení krátce přestat chodit.</string>
+    <!-- Card title. One line. -->
     <string name="settings_logging_title">Diagnostické protokoly</string>
+    <!-- Card text under the title. Several lines. Standard and Verbose are the names of two log levels on the chips below; Off is the third. -->
     <string name="settings_logging_description">Pomoz nám ladit problémy sdílením diagnostických protokolů. Standardní odesílá varování a rozhodnutí o doručení oznámení; Podrobné odesílá detailní protokoly. Vypnuto nechá protokoly jen v tomto zařízení. Podrobné se po 72 hodinách automaticky přepne zpět.</string>
+    <!-- Text button. Opens the diagnostics screen. One line. -->
     <string name="settings_logging_open_diagnostics">Otevřít diagnostiku</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_system">Systém</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_light">Světlý</string>
+    <!-- Theme choice in the theme dropdown. One word. -->
     <string name="settings_theme_option_dark">Tmavý</string>
 </resources>

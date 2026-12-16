@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Holiday offer sheet title. Short. -->
     <string name="offer_title">Sváteční nabídka</string>
+    <!-- Product name shown under the title. Do not translate. -->
     <string name="offer_product_name">Space Launch Now Pro</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_no_ads">Bez reklam</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_widgets">Pokročilé widgety</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_themes">Vlastní motivy</string>
+    <!-- Last benefit row, hints at more features. -->
     <string name="offer_benefit_more">a další</string>
+    <!-- %1$s is the intro price for the first month, %2$s is the regular monthly price. Both include currency. -->
     <string name="offer_price_line">%1$s za první měsíc, poté %2$s/měsíc · zrušit můžete kdykoli</string>
+    <!-- Button. %1$s is the intro price with currency. -->
     <string name="offer_cta">Začít za %1$s</string>
+    <!-- Text link that opens the full paywall. -->
     <string name="offer_see_all_plans">Zobrazit všechny plány</string>
+    <!-- Accessibility text for the countdown spinner shown before the close button appears. -->
     <string name="offer_close_loading_description">Tlačítko zavřít bude brzy k dispozici</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_first_month">%1$s za první měsíc, poté %2$s/měsíc</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_generic">Úvodní cena %1$s, poté %2$s/měsíc</string>
+    <!-- Holiday offer sheet line when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price (both with currency), %3$d number of intro months. -->
     <plurals name="offer_price_line_months">
         <item quantity="one">%1$s/měsíc první %3$d měsíc, poté %2$s/měsíc · zrušit můžete kdykoli</item>
         <item quantity="few">%1$s/měsíc první %3$d měsíce, poté %2$s/měsíc · zrušit můžete kdykoli</item>
         <item quantity="many">%1$s/měsíc prvních %3$d měsíce, poté %2$s/měsíc · zrušit můžete kdykoli</item>
         <item quantity="other">%1$s/měsíc prvních %3$d měsíců, poté %2$s/měsíc · zrušit můžete kdykoli</item>
     </plurals>
+    <!-- Paywall line under the monthly price when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price, %3$d number of intro months. -->
     <plurals name="paywall_intro_price_months">
         <item quantity="one">%1$s/měsíc první %3$d měsíc, poté %2$s/měsíc</item>
         <item quantity="few">%1$s/měsíc první %3$d měsíce, poté %2$s/měsíc</item>

@@ -16,6 +16,7 @@ import me.calebjones.spacelaunchnow.data.model.V5NotificationPayload
 import me.calebjones.spacelaunchnow.data.notifications.LocalFilterPolicy
 import me.calebjones.spacelaunchnow.data.notifications.FilterDecisionEvent
 import me.calebjones.spacelaunchnow.data.notifications.NotificationDisplayHelper
+import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherLineProvider
 import me.calebjones.spacelaunchnow.data.storage.NotificationHistoryStorage
 import me.calebjones.spacelaunchnow.data.storage.NotificationStateStorage
 import me.calebjones.spacelaunchnow.util.logging.logger
@@ -51,6 +52,7 @@ class NotificationWorker(
     private val notificationStateStorage: NotificationStateStorage by inject()
     private val notificationHistoryStorage: NotificationHistoryStorage? by inject()
     private val analyticsManager: AnalyticsManager by inject()
+    private val weatherLineProvider: NotificationWeatherLineProvider by inject()
 
     /**
      * Fire a notification_received analytics event recording the delivery outcome.
@@ -390,6 +392,9 @@ class NotificationWorker(
         }
         trackReceipt(v5Payload.notificationType, "displayed")
 
+        // Premium forecast line of the pre-launch notices (null for every other case)
+        val weatherLine = weatherLineProvider.lineFor(v5Payload.notificationType, dataMap)
+
         NotificationDisplayHelper.showV5Notification(
             context = applicationContext,
             payload = v5Payload,
@@ -400,6 +405,7 @@ class NotificationWorker(
             } else {
                 LocalFilterPolicy.PASSTHROUGH_REASON
             },
+            weatherLine = weatherLine,
         )
 
         // Save to history
@@ -416,7 +422,7 @@ class NotificationWorker(
             agencyId = v5Payload.lspId?.toString() ?: "",
             locationId = v5Payload.locationId?.toString() ?: "",
             displayedTitle = title,
-            displayedBody = body,
+            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weatherLine),
             rawData = dataMap,
             wasFiltered = false
         )
@@ -479,11 +485,15 @@ class NotificationWorker(
         log.i { "✅ V4 Displaying notification - ${notificationData.launchName}" }
         trackReceipt(notificationData.notificationType, "displayed")
 
+        // Premium forecast line of the pre-launch notices (null for every other case)
+        val weatherLine = weatherLineProvider.lineFor(notificationData.notificationType, dataMap)
+
         NotificationDisplayHelper.showNotification(
             context = applicationContext,
             notificationData = notificationData,
             title = title,
-            serverBody = serverBody
+            serverBody = serverBody,
+            weatherLine = weatherLine
         )
 
         // Save to history
@@ -500,7 +510,7 @@ class NotificationWorker(
             agencyId = notificationData.agencyId,
             locationId = notificationData.locationId,
             displayedTitle = title,
-            displayedBody = body,
+            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weatherLine),
             rawData = dataMap,
             wasFiltered = false
         )

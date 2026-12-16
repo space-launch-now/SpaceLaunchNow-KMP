@@ -86,10 +86,10 @@ class RevenueCatAdEventsTest {
     }
 
     @Test
-    fun loadFailureCarriesTheCodeFromTheMessage() = recordingEvents { events ->
+    fun loadFailureCarriesTheErrorCode() = recordingEvents { events ->
         val ad = fullScreenEvents()
 
-        ad.failedToLoad("Error code: 3, message: No fill")
+        ad.failedToLoad(3)
         ad.failedToLoad(null)
 
         assertEquals(
@@ -99,6 +99,41 @@ class RevenueCatAdEventsTest {
             ),
             events,
         )
+    }
+
+    @Test
+    fun theAdMobResponseIdIsTheImpressionIdForEveryEventOfTheAd() = recordingEvents { events ->
+        val ad = fullScreenEvents(AdType.REWARDED)
+
+        ad.loaded(responseId = "resp-9", networkName = "AdMob Network")
+        ad.displayed()
+        ad.paid(valueMicros = 1_250, currency = "USD", precision = 3)
+
+        val tracked = TrackedAd(AdType.REWARDED, "unit-1", "resp-9", networkName = "AdMob Network")
+        assertEquals(
+            listOf(
+                AdEvent.Loaded(tracked),
+                AdEvent.Displayed(tracked),
+                AdEvent.Revenue(tracked, 1_250, "USD", AdRevenuePrecisionType.EXACT),
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun aBlankResponseIdFallsBackToAMadeId() = recordingEvents { events ->
+        val ad = fullScreenEvents()
+
+        ad.loaded(responseId = " ")
+
+        assertEquals("id-1", (events.single() as AdEvent.Loaded).ad.impressionId)
+    }
+
+    @Test
+    fun noRevenueIsSentForAnAdThatNeverLoaded() = recordingEvents { events ->
+        fullScreenEvents().paid(valueMicros = 5, currency = "USD", precision = 1)
+
+        assertTrue(events.isEmpty())
     }
 
     @Test

@@ -1,20 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Holiday offer sheet title. Short. -->
     <string name="offer_title">节日优惠</string>
+    <!-- Product name shown under the title. Do not translate. -->
     <string name="offer_product_name">Space Launch Now Pro</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_no_ads">无广告</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_widgets">高级小组件</string>
+    <!-- Benefit row. Short. -->
     <string name="offer_benefit_themes">自定义主题</string>
+    <!-- Last benefit row, hints at more features. -->
     <string name="offer_benefit_more">以及更多</string>
+    <!-- %1$s is the intro price for the first month, %2$s is the regular monthly price. Both include currency. -->
     <string name="offer_price_line">首月 %1$s，之后每月 %2$s · 可随时取消</string>
+    <!-- Button. %1$s is the intro price with currency. -->
     <string name="offer_cta">仅需 %1$s 开始</string>
+    <!-- Text link that opens the full paywall. -->
     <string name="offer_see_all_plans">查看所有方案</string>
+    <!-- Accessibility text for the countdown spinner shown before the close button appears. -->
     <string name="offer_close_loading_description">关闭按钮即将出现</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_first_month">首月 %1$s，之后每月 %2$s</string>
+    <!-- Paywall line under the monthly price. %1$s intro price, %2$s regular monthly price. -->
     <string name="paywall_intro_price_generic">%1$s 入门价，之后每月 %2$s</string>
+    <!-- Holiday offer sheet line when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price (both with currency), %3$d number of intro months. -->
     <plurals name="offer_price_line_months">
         <item quantity="other">前 %3$d 个月每月 %1$s，之后每月 %2$s · 可随时取消</item>
     </plurals>
+    <!-- Paywall line under the monthly price when the intro price lasts 2 or more months. %1$s intro price per month, %2$s regular monthly price, %3$d number of intro months. -->
     <plurals name="paywall_intro_price_months">
         <item quantity="other">前 %3$d 个月每月 %1$s，之后每月 %2$s</item>
     </plurals>
