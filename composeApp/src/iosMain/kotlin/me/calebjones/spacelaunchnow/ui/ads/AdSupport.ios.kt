@@ -21,8 +21,6 @@ import app.lexilabs.basic.ads.DependsOnGoogleUserMessagingPlatform
 import app.lexilabs.basic.ads.composable.ConsentPopup
 import app.lexilabs.basic.ads.composable.rememberBannerAd
 import app.lexilabs.basic.ads.composable.rememberConsent
-import app.lexilabs.basic.ads.composable.rememberInterstitialAd
-import app.lexilabs.basic.ads.composable.rememberRewardedAd
 import me.calebjones.spacelaunchnow.LocalPreloadedBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedLargeBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedMediumRectangleAd

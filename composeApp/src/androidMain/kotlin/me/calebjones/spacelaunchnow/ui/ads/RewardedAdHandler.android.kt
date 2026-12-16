@@ -68,8 +68,8 @@ actual fun RewardedAdHandler(
         return
     }
 
-    // Terminal-outcome guards: rememberRewardedAd auto-reloads after DISMISSED/FAILING,
-    // so without these the ad would re-show (or callbacks would re-fire) in a loop.
+    // Terminal-outcome guards: one load, one show. Dismiss, a failure and the reward can each
+    // arrive more than once, so these keep each callback to a single report.
     var rewardGranted by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
 
