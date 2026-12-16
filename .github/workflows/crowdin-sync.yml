@@ -99,6 +99,25 @@ jobs:
       - name: Fix Compose quote escapes and check the files
         run: python3 scripts/i18n/crowdin_postprocess.py
 
+      # The pull request may only change files in values-<lang> folders that already exist (Tasks#1848).
+      # A deleted file, or a new folder such as values-de-rDE, means the language map in crowdin.yml is wrong.
+      - name: Guard against folder renames and deletions
+        run: |
+          git add -A composeApp/src/commonMain/composeResources composeApp/src/androidMain/res wearApp/src/main/res
+          bad=0
+          if git diff --cached --name-only --diff-filter=DR | grep .; then
+            echo "::error::The download deletes or renames files."
+            bad=1
+          fi
+          git diff --cached --name-only --diff-filter=A | while read -r f; do
+            if ! git cat-file -e "HEAD:$(dirname "$f")" 2>/dev/null; then
+              echo "::error::New folder $(dirname "$f"): not in the repo. Check languages_mapping in crowdin.yml."
+              exit 1
+            fi
+          done || bad=1
+          git reset -q
+          exit "$bad"
+
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
