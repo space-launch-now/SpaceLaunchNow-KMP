@@ -504,6 +504,15 @@ object NotificationDisplayHelper {
         getString = { resId, args -> context.getString(resId, *args.toTypedArray()) },
     )
 
+    /** BigPictureStyle shows the summary text, not the content text, when expanded: put the whole body there. */
+    private fun NotificationCompat.BigPictureStyle.withWeatherSummary(
+        body: String,
+        weatherLine: String?
+    ): NotificationCompat.BigPictureStyle {
+        if (weatherLine != null) setSummaryText(body)
+        return this
+    }
+
     /** The body with the weather line as its second line; the body alone when there is no line. */
     internal fun withWeatherLine(body: String, weatherLine: String?): String =
         if (weatherLine.isNullOrBlank()) body else "$body\n$weatherLine"
@@ -614,7 +623,7 @@ object NotificationDisplayHelper {
                     NotificationCompat.BigPictureStyle()
                         .bigPicture(imageBitmap)
                         .bigLargeIcon(null as Bitmap?) // Hide large icon when expanded
-                        .also { if (weatherLine != null) it.setSummaryText(displayBody) }
+                        .withWeatherSummary(displayBody, weatherLine)
                 )
             log.d("📱 [Notification] BigPictureStyle applied")
         } else {
@@ -794,7 +803,7 @@ object NotificationDisplayHelper {
                     NotificationCompat.BigPictureStyle()
                         .bigPicture(imageBitmap)
                         .bigLargeIcon(null as Bitmap?)
-                        .also { if (weatherLine != null) it.setSummaryText(displayBody) }
+                        .withWeatherSummary(displayBody, weatherLine)
                 )
         } else {
             notificationBuilder.setStyle(

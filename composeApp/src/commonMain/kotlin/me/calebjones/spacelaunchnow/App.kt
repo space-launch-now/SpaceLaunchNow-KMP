@@ -1,6 +1,10 @@
 package me.calebjones.spacelaunchnow
 
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
+import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.koin.mp.KoinPlatform
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
@@ -179,8 +183,8 @@ fun SpaceLaunchNowApp(
 
     // Keep the iOS notification extension in step with "Include weather", Units and Premium (Tasks#1811).
     LaunchedEffect(Unit) {
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            org.koin.mp.KoinPlatform.getKoin().get<me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync>().run()
+        withContext(Dispatchers.Default) {
+            KoinPlatform.getKoin().get<NotificationWeatherNseSync>().run()
         }
     }
 

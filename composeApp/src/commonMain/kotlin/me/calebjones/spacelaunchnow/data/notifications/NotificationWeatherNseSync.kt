@@ -29,6 +29,7 @@ class NotificationWeatherNseSync(
     private val log = logger()
 
     suspend fun run() {
+        if (!WEATHER_NSE_SYNC_SUPPORTED) return
         combine(
             appPreferences.includeWeatherInNotificationsFlow,
             appPreferences.unitsFlow,
@@ -50,6 +51,9 @@ class NotificationWeatherNseSync(
         }
     }
 }
+
+/** True where a notification extension reads the settings (iOS); the app skips the sync elsewhere. */
+expect val WEATHER_NSE_SYNC_SUPPORTED: Boolean
 
 /** iOS writes the settings to the app group UserDefaults the extension reads; Android and desktop do nothing. */
 expect fun syncWeatherSettingsToNSE(settings: WeatherNseSettings)

@@ -4,6 +4,8 @@ import platform.Foundation.NSUserDefaults
 
 private const val APP_GROUP = "group.me.spacelaunchnow.spacelaunchnow"
 
+actual val WEATHER_NSE_SYNC_SUPPORTED: Boolean = true
+
 /**
  * Writes the weather line settings to the app group the Notification Service Extension reads
  * (`NSEFilterPreferences.swift`, `NSEWeatherLine.swift`):
