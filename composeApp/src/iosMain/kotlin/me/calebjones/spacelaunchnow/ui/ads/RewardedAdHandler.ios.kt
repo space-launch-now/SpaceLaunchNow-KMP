@@ -7,28 +7,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lexilabs.basic.ads.AdState
-import app.lexilabs.basic.ads.DependsOnGoogleMobileAds
-import app.lexilabs.basic.ads.composable.RewardedAd
-import app.lexilabs.basic.ads.composable.rememberRewardedAd
+import cocoapods.Google_Mobile_Ads_SDK.GADRequest
+import cocoapods.Google_Mobile_Ads_SDK.GADRewardedAd
+import kotlinx.cinterop.ExperimentalForeignApi
 import me.calebjones.spacelaunchnow.LocalContextFactory
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.getPlatform
 import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.koinInject
+import platform.UIKit.UIViewController
 
 private val log by lazy { SpaceLogger.getLogger("RewardedAdHandler") }
 
 /**
- * iOS implementation of RewardedAdHandler using BasicAds library.
+ * iOS implementation of RewardedAdHandler. It loads through the Google Mobile Ads SDK directly:
+ * basic-ads keeps its ad object private, so it cannot give the AdMob response id or the paid event
+ * that RevenueCat needs for revenue.
  *
  * Loads the rewarded ad **on demand** when [shouldShow] becomes true, mirroring the
  * on-demand InterstitialAdHandler pattern. The old preloaded-CompositionLocal path was
  * never provided after preloading was removed, which left this handler permanently
  * early-returning and the "Watch Ad for 24h Premium Access" flow dead (spec 018 US2).
  */
-@OptIn(DependsOnGoogleMobileAds::class)
+@OptIn(ExperimentalForeignApi::class)
 @Composable
 actual fun RewardedAdHandler(
     shouldShow: Boolean,
@@ -71,58 +73,19 @@ actual fun RewardedAdHandler(
     var rewardGranted by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
 
-    // 🚀 ON-DEMAND LOAD: only requested once the user has tapped "Watch Ad".
+    // ON-DEMAND LOAD: only requested once the user has tapped "Watch Ad".
     val revenueCatEvents = remember { FullScreenAdEvents(AdType.REWARDED) }
-    val rewardedAd by rememberRewardedAd(
-        adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.REWARDED),
-        onFailure = { e ->
-            AdTelemetry.failed("rewarded", e)
-            revenueCatEvents.failedToLoad(e.message)
-            log.w { "❌ RewardedAd: Failed to load: ${e.message}" }
-            if (!finished) {
-                finished = true
-                onAdFailed?.invoke(e.message ?: "Failed to load")
-            }
-        }
-    )
-
-    LaunchedEffect(rewardedAd.state) {
-        when (rewardedAd.state) {
-            AdState.READY -> {
-                log.d { "🎯 RewardedAd: Ad loaded and ready to show" }
-                AdTelemetry.loaded("rewarded")
-                revenueCatEvents.loaded()
-            }
-            AdState.LOADING -> log.d { "⏳ RewardedAd: Ad is loading..." }
-            AdState.FAILING -> {
-                log.w { "❌ RewardedAd: Ad failed to load" }
-                if (!finished) {
-                    finished = true
-                    onAdFailed?.invoke("Failed to load")
-                }
-            }
-            else -> log.v { "🔄 RewardedAd: State: ${rewardedAd.state}" }
-        }
-    }
-
-    if (!finished && rewardedAd.state == AdState.READY) {
-        RewardedAd(
-            loadedAd = rewardedAd,
-            onRewardEarned = {
-                if (!rewardGranted) {
-                    log.d { "🎉 RewardedAd: User earned reward" }
-                    rewardGranted = true
-                    onRewardEarned?.invoke(1, "reward")
-                }
-            },
+    var rewardedAd by remember { mutableStateOf<GADRewardedAd?>(null) }
+    // The ad holds its delegate weakly, so this keeps it alive for as long as the handler shows.
+    val delegate = remember {
+        FullScreenAdDelegate(
+            events = revenueCatEvents,
             onShown = {
                 AdTelemetry.impression("rewarded")
-                revenueCatEvents.displayed()
                 onAdShown?.invoke()
             },
-            onClick = { revenueCatEvents.opened() },
             onDismissed = {
-                log.d { "🎯 RewardedAd: Ad dismissed" }
+                log.d { "RewardedAd: Ad dismissed" }
                 if (!finished) {
                     finished = true
                     // Reward callbacks can arrive before dismissal; only report an
@@ -130,14 +93,59 @@ actual fun RewardedAdHandler(
                     if (!rewardGranted) onAdDismissed?.invoke()
                 }
             },
-            onFailure = { e ->
-                AdTelemetry.failed("rewarded", e)
-                log.w { "❌ RewardedAd: Failed to show: ${e.message}" }
+            onFailedToShow = { message, code ->
+                AdTelemetry.failed("rewarded", message, code)
+                log.w { "RewardedAd: Failed to show: $message" }
                 if (!finished) {
                     finished = true
-                    onAdFailed?.invoke(e.message ?: "Failed to show")
+                    onAdFailed?.invoke(message ?: "Failed to show")
                 }
-            }
+            },
         )
+    }
+
+    LaunchedEffect(Unit) {
+        GADRewardedAd.loadWithAdUnitID(
+            GlobalAdManager.getPlatformAdUnitId(AdType.REWARDED),
+            GADRequest(),
+        ) { ad, error ->
+            if (ad == null) {
+                val message = error?.localizedDescription
+                AdTelemetry.failed("rewarded", message, error?.code?.toInt())
+                revenueCatEvents.failedToLoad(error?.code?.toInt())
+                log.w { "RewardedAd: Failed to load: $message" }
+                if (!finished) {
+                    finished = true
+                    onAdFailed?.invoke(message ?: "Failed to load")
+                }
+                return@loadWithAdUnitID
+            }
+            log.d { "RewardedAd: Ad loaded and ready to show" }
+            AdTelemetry.loaded("rewarded")
+            revenueCatEvents.loaded(ad.responseInfo)
+            ad.fullScreenContentDelegate = delegate
+            ad.paidEventHandler = { value -> if (value != null) revenueCatEvents.paid(value) }
+            rewardedAd = ad
+        }
+    }
+
+    // Runs once per loaded ad, so the ad is shown once.
+    LaunchedEffect(rewardedAd) {
+        val ad = rewardedAd ?: return@LaunchedEffect
+        if (finished) return@LaunchedEffect
+        // The root view controller can be missing in the first moments of launch.
+        val root = contextFactory?.getActivity() as? UIViewController
+        if (root == null) {
+            finished = true
+            onAdFailed?.invoke("no_context")
+            return@LaunchedEffect
+        }
+        ad.presentFromRootViewController(root) {
+            if (!rewardGranted) {
+                log.d { "RewardedAd: User earned reward" }
+                rewardGranted = true
+                onRewardEarned?.invoke(1, "reward")
+            }
+        }
     }
 }
