@@ -36,6 +36,9 @@ data class SettingsUiState(
     val hideTbdLaunches: Boolean = false,
     val units: UnitPreference = UnitPreference.DEVICE,
     val hasNotificationCustomization: Boolean = false,
+    /** "Include weather" of the countdown notices: the switch, and whether this user may turn it on (Premium). */
+    val includeWeather: Boolean = true,
+    val hasWeatherDetails: Boolean = false,
     val hasCalendarSync: Boolean = false,
     val snackbarMessage: String? = null
 )
@@ -68,6 +71,12 @@ class AppSettingsViewModel(
         initialValue = UnitPreference.DEVICE
     )
 
+    val includeWeatherFlow = appPreferences.includeWeatherInNotificationsFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = true
+    )
+
     val hideTbdLaunchesFlow = appPreferences.hideTbdLaunchesFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
@@ -80,6 +89,10 @@ class AppSettingsViewModel(
 
     suspend fun updateUnits(units: UnitPreference) {
         appPreferences.updateUnits(units)
+    }
+
+    suspend fun updateIncludeWeather(include: Boolean) {
+        appPreferences.updateIncludeWeatherInNotifications(include)
     }
 
     suspend fun updateTheme(theme: ThemeOption) {
@@ -108,6 +121,8 @@ class SettingsViewModel(
     val hasNotificationCustomization: StateFlow<Boolean> =
         _hasNotificationCustomization.asStateFlow()
     
+    private val _hasWeatherDetails = MutableStateFlow(false)
+
     private val _hasCalendarSync = MutableStateFlow(false)
     val hasCalendarSync: StateFlow<Boolean> = _hasCalendarSync.asStateFlow()
     
@@ -126,7 +141,9 @@ class SettingsViewModel(
         _hasNotificationCustomization,
         _hasCalendarSync,
         _snackbarMessage,
-        appSettingsViewModel.unitsFlow
+        appSettingsViewModel.unitsFlow,
+        appSettingsViewModel.includeWeatherFlow,
+        _hasWeatherDetails
     ) { flows ->
         val notificationState = flows[0] as NotificationState
         val agencies = flows[1] as List<NotificationAgency>
@@ -138,6 +155,8 @@ class SettingsViewModel(
         val hasCalendarSync = flows[7] as Boolean
         val snackbarMessage = flows[8] as String?
         val units = flows[9] as UnitPreference
+        val includeWeather = flows[10] as Boolean
+        val hasWeatherDetails = flows[11] as Boolean
 
         SettingsUiState(
             notificationSettings = notificationState,
@@ -151,6 +170,8 @@ class SettingsViewModel(
             hideTbdLaunches = hideTbdLaunches,
             units = units,
             hasNotificationCustomization = hasNotificationCustomization,
+            includeWeather = includeWeather,
+            hasWeatherDetails = hasWeatherDetails,
             hasCalendarSync = hasCalendarSync,
             snackbarMessage = snackbarMessage
         )
@@ -168,6 +189,8 @@ class SettingsViewModel(
             subscriptionRepository.state.collect { subscriptionState ->
                 _hasNotificationCustomization.value =
                     subscriptionRepository.hasFeature(PremiumFeature.NOTIFICATION_CUSTOMIZATION)
+                _hasWeatherDetails.value =
+                    subscriptionRepository.hasFeature(PremiumFeature.WEATHER_DETAILS)
                 _hasCalendarSync.value =
                     subscriptionRepository.hasFeature(PremiumFeature.CAL_SYNC)
             }
@@ -332,6 +355,16 @@ class SettingsViewModel(
                 appSettingsViewModel.updateUnits(units)
             } catch (e: Exception) {
                 log.e(e) { "Failed to update units setting" }
+            }
+        }
+    }
+
+    fun updateIncludeWeather(include: Boolean) {
+        viewModelScope.launch {
+            try {
+                appSettingsViewModel.updateIncludeWeather(include)
+            } catch (e: Exception) {
+                log.e(e) { "Failed to update include weather setting" }
             }
         }
     }

@@ -28,6 +28,12 @@ struct NSEFilterPreferences {
     /// Missing key ⇒ false ⇒ the device is still on the V5 broadcast and the legacy
     /// filter applies — so the gate can only ever be more permissive than today.
     let v6ChangeoverComplete: Bool
+    /// Weather line of the pre-launch notices (Tasks#1811). Written by the app from "Include weather",
+    /// the Premium state (WEATHER_DETAILS, including the 24 h unlock) and the Units setting.
+    /// Missing key ⇒ false ⇒ no weather line, so the notification stays as it is.
+    let weatherInclude: Bool
+    let weatherPremium: Bool
+    let weatherImperial: Bool
 
     private static let appGroup = "group.me.spacelaunchnow.spacelaunchnow"
 
@@ -41,6 +47,9 @@ struct NSEFilterPreferences {
         static let topicFeaturedNews = "nse_topic_featured_news"
         static let topicAnnouncements = "nse_topic_announcements"
         static let v6ChangeoverComplete = "nse_v6_changeover_complete"
+        static let weatherInclude = "nse_weather_include"
+        static let weatherPremium = "nse_weather_premium"
+        static let weatherImperial = "nse_weather_imperial"
     }
 
     /// Load current preferences from shared App Group UserDefaults.
@@ -87,6 +96,10 @@ struct NSEFilterPreferences {
         // yet (or never ran), so the legacy filter must stay in force.
         let v6ChangeoverComplete: Bool = defaults?.bool(forKey: Keys.v6ChangeoverComplete) ?? false
 
+        let weatherInclude = defaults?.bool(forKey: Keys.weatherInclude) ?? false
+        let weatherPremium = defaults?.bool(forKey: Keys.weatherPremium) ?? false
+        let weatherImperial = defaults?.bool(forKey: Keys.weatherImperial) ?? false
+
         return NSEFilterPreferences(
             enableNotifications: enableNotifications,
             followAllLaunches: followAllLaunches,
@@ -96,7 +109,10 @@ struct NSEFilterPreferences {
             topicEvents: topicEvents,
             topicFeaturedNews: topicFeaturedNews,
             topicAnnouncements: topicAnnouncements,
-            v6ChangeoverComplete: v6ChangeoverComplete
+            v6ChangeoverComplete: v6ChangeoverComplete,
+            weatherInclude: weatherInclude,
+            weatherPremium: weatherPremium,
+            weatherImperial: weatherImperial
         )
     }
 }

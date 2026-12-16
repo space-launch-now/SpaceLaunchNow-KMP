@@ -153,7 +153,7 @@ class NotificationService: UNNotificationServiceExtension {
             NSEBreadcrumb.append(notificationType: notificationType, decision: "shown", reason: "v6_passthrough")
 
             if isV5, let v5Data = V5NotificationData.fromUserInfo(userInfo) {
-                enrichAndDeliver(v5Data, notificationType: notificationType, content: bestAttemptContent, contentHandler: contentHandler)
+                enrichAndDeliver(v5Data, notificationType: notificationType, userInfo: userInfo, preferences: preferences, content: bestAttemptContent, contentHandler: contentHandler)
             } else {
                 contentHandler(bestAttemptContent)
             }
@@ -174,7 +174,7 @@ class NotificationService: UNNotificationServiceExtension {
             NSELog.filter.log("NSE allowed V5 launch: type=\(notificationType, privacy: .public)")
             NSEBreadcrumb.append(notificationType: notificationType, decision: "shown", reason: "v5_launch_allowed")
 
-            enrichAndDeliver(v5Data, notificationType: notificationType, content: bestAttemptContent, contentHandler: contentHandler)
+            enrichAndDeliver(v5Data, notificationType: notificationType, userInfo: userInfo, preferences: preferences, content: bestAttemptContent, contentHandler: contentHandler)
             return
 
         } else {
@@ -215,11 +215,18 @@ class NotificationService: UNNotificationServiceExtension {
     private func enrichAndDeliver(
         _ v5Data: V5NotificationData,
         notificationType: String,
+        userInfo: [AnyHashable: Any],
+        preferences: NSEFilterPreferences,
         content: UNMutableNotificationContent,
         contentHandler: @escaping (UNNotificationContent) -> Void
     ) {
         content.title = v5Data.title
         content.body = v5Data.body
+        // Premium forecast line for the pre-launch notices, as the second line of the body.
+        // Never an upsell: without the gate or the wx_* keys the body stays as the server sent it.
+        if let weatherLine = NSEWeatherLine.line(notificationType: notificationType, userInfo: userInfo, preferences: preferences) {
+            content.body = v5Data.body + "\n" + weatherLine
+        }
         NotificationAlertPolicy.applySound(to: content, notificationType: notificationType)
 
         if let imageUrlString = v5Data.launchImage,

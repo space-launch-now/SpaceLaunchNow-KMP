@@ -83,6 +83,8 @@ import spacelaunchnow_kmp.composeapp.generated.resources.common_open_settings
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_announcements_description
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_announcements_title
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_countdown_description
+import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_include_weather_description
+import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_include_weather_title
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_countdown_title
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_disabled_message
 import spacelaunchnow_kmp.composeapp.generated.resources.notification_settings_event_description
@@ -155,6 +157,13 @@ fun NotificationSettingsScreen(
     }
     val onLockedControlClick: (() -> Unit)? =
         if (shouldOpenPaywallOnLockedTap(lockedTapFlag, uiState.hasNotificationCustomization)) {
+            { navController.navigate(SupportUs(PaywallSource.LOCKED_NOTIFICATION_CONTROL.value)) }
+        } else {
+            null
+        }
+
+    val onLockedWeatherClick: (() -> Unit)? =
+        if (shouldOpenPaywallOnLockedTap(lockedTapFlag, uiState.hasWeatherDetails)) {
             { navController.navigate(SupportUs(PaywallSource.LOCKED_NOTIFICATION_CONTROL.value)) }
         } else {
             null
@@ -770,6 +779,17 @@ fun NotificationSettingsScreen(
                             onCheckedChange = viewModel::updateOneMinute,
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
+                        )
+
+                        // Weather is its own Premium feature (WEATHER_DETAILS), not notification customization.
+                        // A free user sees the lock; a tap opens the paywall like the other locked controls.
+                        NotificationTopicToggle(
+                            title = stringResource(Res.string.notification_settings_include_weather_title),
+                            description = stringResource(Res.string.notification_settings_include_weather_description),
+                            checked = uiState.hasWeatherDetails && uiState.includeWeather,
+                            onCheckedChange = viewModel::updateIncludeWeather,
+                            enabled = uiState.hasWeatherDetails,
+                            onLockedClick = onLockedWeatherClick
                         )
                     }
                 }
