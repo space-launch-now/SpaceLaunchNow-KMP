@@ -177,6 +177,13 @@ fun SpaceLaunchNowApp(
 
     log.v { "SpaceLaunchNowApp recomposing - NavController: ${navController.hashCode()}" }
 
+    // Keep the iOS notification extension in step with "Include weather", Units and Premium (Tasks#1811).
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            org.koin.mp.KoinPlatform.getKoin().get<me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync>().run()
+        }
+    }
+
     LaunchedEffect(Unit) {
         // Run all initialization on background thread to avoid blocking UI on iOS
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
