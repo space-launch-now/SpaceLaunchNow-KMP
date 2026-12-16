@@ -34,10 +34,6 @@ internal object AdTelemetry {
         send(AnalyticsEvent.AdLifecycle(AdResult.LOADED, format, size, handler))
     }
 
-    fun failed(format: String, error: Throwable?, size: String? = null, handler: String? = null) {
-        failed(format, error?.message, null, size, handler)
-    }
-
     /**
      * Failure with the platform's numeric error [code] when it has one. Without a code, the code
      * is parsed from [message].
