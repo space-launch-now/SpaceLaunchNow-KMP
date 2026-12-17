@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,6 +43,7 @@ import me.calebjones.spacelaunchnow.domain.mapper.missionTypeLabel
 import me.calebjones.spacelaunchnow.domain.mapper.orbitLabel
 import me.calebjones.spacelaunchnow.domain.model.Mission
 import me.calebjones.spacelaunchnow.ui.components.InfoChip
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_mission
@@ -53,7 +55,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_read_more
 @Composable
 fun MissionDetailsCard(mission: Mission, missionPatchUrl: String?) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_MISSION_CARD),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {

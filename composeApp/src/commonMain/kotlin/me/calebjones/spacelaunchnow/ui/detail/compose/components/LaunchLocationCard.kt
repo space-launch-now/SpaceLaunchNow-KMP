@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -39,6 +40,7 @@ import compose.icons.fontawesomeicons.solid.Map
 import me.calebjones.spacelaunchnow.domain.model.Location
 import me.calebjones.spacelaunchnow.domain.model.Pad
 import me.calebjones.spacelaunchnow.ui.components.StatCard
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.util.parseIsoDurationToHumanReadable
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -65,6 +67,7 @@ fun LaunchLocationCard(
 ) {
     if (location == null) return
     Column(
+        modifier = Modifier.testTag(TestTags.LAUNCH_DETAIL_LOCATION_CARD),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Card(

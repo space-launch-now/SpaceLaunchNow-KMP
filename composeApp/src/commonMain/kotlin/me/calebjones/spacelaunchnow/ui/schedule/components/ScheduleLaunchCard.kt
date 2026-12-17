@@ -58,10 +58,11 @@ import spacelaunchnow_kmp.composeapp.generated.resources.schedule_launch_unknown
 @Composable
 fun ScheduleLaunchView(
     launch: Launch,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(16.dp)
             .clickable(onClick = onClick),

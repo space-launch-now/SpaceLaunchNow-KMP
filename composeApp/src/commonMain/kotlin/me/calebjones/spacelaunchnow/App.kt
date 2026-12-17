@@ -1,6 +1,7 @@
 package me.calebjones.spacelaunchnow
 
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
+import androidx.compose.foundation.layout.Box
 import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,6 +68,7 @@ import me.calebjones.spacelaunchnow.platform.ContextFactory
 import me.calebjones.spacelaunchnow.ui.ads.LocalAdCover
 import me.calebjones.spacelaunchnow.ui.ads.rememberAdCoverState
 import me.calebjones.spacelaunchnow.ui.about.AboutLibrariesScreen
+import me.calebjones.spacelaunchnow.ui.testTagsAsResourceIds
 import me.calebjones.spacelaunchnow.ui.ads.AdConsentPopup
 import me.calebjones.spacelaunchnow.ui.ads.AdInitializer
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHost
@@ -749,14 +751,17 @@ fun SpaceLaunchNowApp(
                     }
 
                     // Adaptive scaffold — auto-selects NavigationBar/Rail/Drawer by window size
-                    AdaptiveAppScaffold(
-                        navController = navController,
-                        themeOption = themeOption,
-                        onTabSelected = { tab ->
-                            analyticsManager.track(AnalyticsEvent.TabSelected(tab = tab))
-                        },
-                        content = navHostContent
-                    )
+                    // Expose testTags as Android resource ids so UI-automation flows (Maestro) find them (Tasks#1512)
+                    Box(modifier = Modifier.testTagsAsResourceIds()) {
+                        AdaptiveAppScaffold(
+                            navController = navController,
+                            themeOption = themeOption,
+                            onTabSelected = { tab ->
+                                analyticsManager.track(AnalyticsEvent.TabSelected(tab = tab))
+                            },
+                            content = navHostContent
+                        )
+                    }
 
                     // Day-7 win-back offer (Tasks#1175): checks once the user is on Home
                     val currentEntry by navController.currentBackStackEntryAsState()

@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.domain.model.Launch
@@ -15,6 +16,7 @@ import me.calebjones.spacelaunchnow.ui.ads.AdPlacementType
 import me.calebjones.spacelaunchnow.ui.ads.SmartBannerAd
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.AgencyDetailsCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.AgencyLaunchStatistics
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_section_launch_service_provider
@@ -32,7 +34,7 @@ fun AgencyTabContent(
     openUrl: (String) -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_TAB_AGENCY_CONTENT)
     ) {
         // Agency Card
         Text(

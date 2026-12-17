@@ -12,10 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.domain.model.CrewMemberSummary
 import me.calebjones.spacelaunchnow.ui.astronaut.components.AstronautProfileCard
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
@@ -48,7 +50,7 @@ fun CrewInformationCard(
     val crewsAreIdentical = launchIds.isNotEmpty() && launchIds == landingIds
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_CREW_CARD),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(

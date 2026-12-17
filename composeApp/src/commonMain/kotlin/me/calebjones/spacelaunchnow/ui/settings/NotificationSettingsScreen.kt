@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.settings
 
+import androidx.compose.ui.platform.testTag
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,6 +71,7 @@ import me.calebjones.spacelaunchnow.data.repository.RemoteConfigRepository
 import me.calebjones.spacelaunchnow.navigation.SupportUs
 import me.calebjones.spacelaunchnow.ui.subscription.PremiumBadge
 import me.calebjones.spacelaunchnow.ui.subscription.PremiumPromptCard
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.ui.viewmodel.SettingsViewModel
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -204,6 +206,7 @@ fun NotificationSettingsScreen(
     }
 
     Scaffold(
+        modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_SCREEN),
         topBar = {
             TopAppBar(
                 title = {
@@ -215,7 +218,10 @@ fun NotificationSettingsScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(
+                        onClick = onNavigateBack,
+                        modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_BACK)
+                    ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.common_back))
                     }
                 }
@@ -227,7 +233,8 @@ fun NotificationSettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = 16.dp)
+                .testTag(TestTags.SETTINGS_NOTIFICATIONS_LIST),
             contentPadding = PaddingValues(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -235,7 +242,7 @@ fun NotificationSettingsScreen(
             if (!hasPermission) {
                 item {
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.SETTINGS_NOTIFICATIONS_PERMISSION_PROMPT),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.errorContainer
                         )
@@ -279,6 +286,7 @@ fun NotificationSettingsScreen(
                                         else -> openPlatformNotificationSettings()
                                     }
                                 },
+                                modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_ENABLE_BUTTON),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.error,
                                     contentColor = MaterialTheme.colorScheme.onError
@@ -321,7 +329,8 @@ fun NotificationSettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { viewModel.updateFollowAllLaunches(!uiState.notificationSettings.followAllLaunches) },
+                                .clickable { viewModel.updateFollowAllLaunches(!uiState.notificationSettings.followAllLaunches) }
+                                .testTag(TestTags.SETTINGS_NOTIFICATIONS_FOLLOW_ALL),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -396,7 +405,8 @@ fun NotificationSettingsScreen(
                                     } else {
                                         it
                                     }
-                                },
+                                }
+                                .testTag(TestTags.SETTINGS_NOTIFICATIONS_STRICT_MATCHING),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.Top
                         ) {
@@ -530,6 +540,7 @@ fun NotificationSettingsScreen(
                                             viewModel.toggleAgencySubscription(agency)
                                         },
                                         modifier = Modifier.weight(1f)
+                                            .testTag(TestTags.settingsNotificationsAgency(agency.id))
                                     )
                                 }
                                 if (agencyPair.size == 1) {
@@ -557,7 +568,8 @@ fun NotificationSettingsScreen(
                                         } else {
                                             Modifier
                                         }
-                                    ),
+                                    )
+                                    .testTag(TestTags.SETTINGS_NOTIFICATIONS_MUTE_STARLINK),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
@@ -634,6 +646,7 @@ fun NotificationSettingsScreen(
                                             viewModel.toggleLocationSubscription(location)
                                         },
                                         modifier = Modifier.weight(1f)
+                                            .testTag(TestTags.settingsNotificationsLocation(location.id))
                                     )
                                 }
                                 if (locationPair.size == 1) {
@@ -648,7 +661,7 @@ fun NotificationSettingsScreen(
             item {
                 if (!uiState.hasNotificationCustomization) {
                     PremiumPromptCard(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.SETTINGS_NOTIFICATIONS_PREMIUM_PROMPT),
                         title = stringResource(Res.string.notification_settings_premium_title),
                         description = stringResource(Res.string.notification_settings_premium_description),
                         icon = Icons.Default.Notifications,
@@ -688,21 +701,24 @@ fun NotificationSettingsScreen(
                             title = stringResource(Res.string.notification_settings_event_title),
                             description = stringResource(Res.string.notification_settings_event_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.EVENTS),
-                            onCheckedChange = viewModel::updateEventNotifications
+                            onCheckedChange = viewModel::updateEventNotifications,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_EVENTS)
                         )
 
                         NotificationTopicToggle(
                             title = stringResource(Res.string.notification_settings_news_title),
                             description = stringResource(Res.string.notification_settings_news_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.FEATURED_NEWS),
-                            onCheckedChange = viewModel::updateFeaturedNews
+                            onCheckedChange = viewModel::updateFeaturedNews,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_NEWS)
                         )
 
                         NotificationTopicToggle(
                             title = stringResource(Res.string.notification_settings_announcements_title),
                             description = stringResource(Res.string.notification_settings_announcements_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.ANNOUNCEMENTS),
-                            onCheckedChange = viewModel::updateAnnouncements
+                            onCheckedChange = viewModel::updateAnnouncements,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_ANNOUNCEMENTS)
                         )
                     }
                 }
@@ -745,6 +761,7 @@ fun NotificationSettingsScreen(
                             description = stringResource(Res.string.notification_settings_net_change_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.NETSTAMP_CHANGED),
                             onCheckedChange = viewModel::updateNetstampChanged,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_NET_CHANGE),
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
                         )
@@ -753,7 +770,8 @@ fun NotificationSettingsScreen(
                             title = stringResource(Res.string.notification_settings_notice_24h_title),
                             description = stringResource(Res.string.notification_settings_notice_24h_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.TWENTY_FOUR_HOUR),
-                            onCheckedChange = viewModel::updateTwentyFourHour
+                            onCheckedChange = viewModel::updateTwentyFourHour,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_24H)
                         )
 
                         NotificationTopicToggle(
@@ -761,6 +779,7 @@ fun NotificationSettingsScreen(
                             description = stringResource(Res.string.notification_settings_notice_1h_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.ONE_HOUR),
                             onCheckedChange = viewModel::updateOneHour,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_1H),
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
                         )
@@ -769,7 +788,8 @@ fun NotificationSettingsScreen(
                             title = stringResource(Res.string.notification_settings_notice_10m_title),
                             description = stringResource(Res.string.notification_settings_notice_10m_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.TEN_MINUTES),
-                            onCheckedChange = viewModel::updateTenMinutes
+                            onCheckedChange = viewModel::updateTenMinutes,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_10M)
                         )
 
                         NotificationTopicToggle(
@@ -777,6 +797,7 @@ fun NotificationSettingsScreen(
                             description = stringResource(Res.string.notification_settings_notice_1m_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.ONE_MINUTE),
                             onCheckedChange = viewModel::updateOneMinute,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_1M),
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
                         )
@@ -832,6 +853,7 @@ fun NotificationSettingsScreen(
                             description = stringResource(Res.string.notification_settings_webcast_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.WEBCAST_ONLY),
                             onCheckedChange = viewModel::updateWebcastOnly,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_WEBCAST_ONLY),
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
                         )
@@ -841,6 +863,7 @@ fun NotificationSettingsScreen(
                             description = stringResource(Res.string.notification_settings_in_flight_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.IN_FLIGHT),
                             onCheckedChange = viewModel::updateInFlight,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_IN_FLIGHT),
                             enabled = uiState.hasNotificationCustomization,
                             onLockedClick = onLockedControlClick
                         )
@@ -849,7 +872,8 @@ fun NotificationSettingsScreen(
                             title = stringResource(Res.string.notification_settings_mission_success_title),
                             description = stringResource(Res.string.notification_settings_mission_success_description),
                             checked = uiState.notificationSettings.isTopicEnabled(NotificationTopic.SUCCESS),
-                            onCheckedChange = viewModel::updateSuccess
+                            onCheckedChange = viewModel::updateSuccess,
+                            modifier = Modifier.testTag(TestTags.SETTINGS_NOTIFICATIONS_SUCCESS)
                         )
                     }
                 }
