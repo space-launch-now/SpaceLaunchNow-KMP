@@ -4,11 +4,19 @@ name: Master Deploy - Production Release (Parallel)
 # still tests every PR. Run this workflow from the main branch when you want to ship the
 # batch. The changelog covers every commit since the last v* tag, so one run releases
 # everything merged since the previous release.
+#
+# One run ships both stores (Tasks#2105): after the version commit, the Android build and
+# the iOS build (release-ios.yml, called as a job) run side by side with the same version.
 on:
   workflow_dispatch:
     inputs:
       deploy_to_play_store:
         description: 'Deploy to Google Play Store (Internal track).'
+        required: false
+        default: true
+        type: boolean
+      release_ios:
+        description: 'Build iOS and upload it to TestFlight (macOS runner, about $6 a run).'
         required: false
         default: true
         type: boolean
@@ -576,6 +584,19 @@ jobs:
             wearApp/build/outputs/bundle/release/*.aab
             wearApp/build/outputs/mapping/release/mapping.txt
           retention-days: 90
+
+  # Job 4b: Build iOS and upload to TestFlight, beside the Android build.
+  # It needs only the version commit, so an iOS failure does not stop the Play upload, and
+  # an Android failure does not stop TestFlight. Switch it off with release_ios=false.
+  release-ios:
+    name: iOS
+    needs: [ version, commit ]
+    if: ${{ github.event.inputs.release_ios != 'false' }}
+    uses: ./.github/workflows/release-ios.yml
+    with:
+      deploy_to: testflight
+      version_artifact: version-files
+    secrets: inherit
 
   # Job 5: Deploy to Google Play Store (after AAB build completes)
   # Runs on every dispatch. Switch it off

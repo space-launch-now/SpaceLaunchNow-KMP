@@ -1,5 +1,9 @@
-name: Release iOS (Manual)
+name: Release iOS
 
+# Two ways in (Tasks#2105):
+# - Master Deploy (release-main.yml) calls this workflow after its version commit, so each
+#   release ships Android and iOS from the same commit with the same version and build number.
+# - A manual run rebuilds iOS only, from the version.properties on the branch.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +15,18 @@ on:
           - testflight
           - artifacts-only
         default: 'testflight'
+  workflow_call:
+    inputs:
+      deploy_to:
+        description: 'Deploy target: testflight or artifacts-only'
+        required: false
+        type: string
+        default: 'testflight'
+      version_artifact:
+        description: 'Artifact of the calling run that holds the new version.properties. Empty: use the file in the checkout.'
+        required: false
+        type: string
+        default: ''
 
 env:
   CI: true
@@ -28,6 +44,20 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Called from Master Deploy: the checkout is the dispatched commit, which is older than
+      # the version commit. Take the new version.properties from the run's artifact, as the
+      # Android build does. Only that one file, so the rest of the tree stays as checked out.
+      - name: Download version files from the calling run
+        if: ${{ inputs.version_artifact != '' }}
+        uses: actions/download-artifact@v7
+        with:
+          name: ${{ inputs.version_artifact }}
+          path: ${{ runner.temp }}/version-files
+
+      - name: Apply the release version
+        if: ${{ inputs.version_artifact != '' }}
+        run: cp "$RUNNER_TEMP/version-files/version.properties" version.properties
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -164,8 +194,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add iosApp/iosApp/Info.plist
-          git diff --staged --quiet || git commit -m "chore(ios): update Info.plist to ${{ steps.version.outputs.version_name }} (build ${{ steps.version.outputs.build_number }}) [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "Info.plist already holds this version. Nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(ios): update Info.plist to ${{ steps.version.outputs.version_name }} (build ${{ steps.version.outputs.build_number }}) [skip ci]"
+          # The branch can be ahead of this checkout: Master Deploy pushes its version commit
+          # before this job starts. Put the Info.plist commit on top of the branch tip.
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
 
       - name: Validate IPA
         run: |
