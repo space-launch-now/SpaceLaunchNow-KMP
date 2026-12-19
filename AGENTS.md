@@ -131,7 +131,7 @@ Conventional Commits are mandatory — they drive automated versioning:
 - Don't suggest "Update files" / "Fix bug" style messages.
 - Don't bump major without human review.
 
-Workflows: `pr-validation.yml` (PRs → tests + debug APK) and `master-deploy.yml` (merges to `main` → version bump, signed Android release, Firebase Distribution, GitHub Release). iOS builds are triggered manually (cost ~12× Android). Full details: `docs/cicd/CICD_PIPELINE.md`, `docs/cicd/HYBRID_RELEASE_STRATEGY.md`.
+Workflows: `pr-validation.yml` (PRs → tests + debug APK) and `release-main.yml` (Master Deploy, manual dispatch from `main` → version bump, signed Android release to Play internal and Firebase Distribution, and the iOS build to TestFlight through `release-ios.yml`, called as a job). `release_ios=false` skips iOS (a macOS run costs ~12× Android); `release-ios.yml` also runs by hand for an iOS-only rebuild. Full details: `docs/cicd/CICD_PIPELINE.md`, `docs/cicd/HYBRID_RELEASE_STRATEGY.md`.
 
 ## No AI attribution
 

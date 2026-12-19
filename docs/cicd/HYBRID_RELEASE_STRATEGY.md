@@ -1,5 +1,7 @@
 # CI/CD Workflow: Hybrid Android/iOS Release Strategy
 
+> **Current flow (2026-12, Tasks#2105):** one manual run of **Master Deploy** (`release-main.yml`) ships both stores. After the version commit it builds Android and calls `release-ios.yml` as a job, so both builds use the same commit, version and build number. Set `release_ios=false` to skip iOS (saves about $6). Run `release-ios.yml` by hand only to rebuild iOS alone. The sections below describe the older split flow where they differ.
+
 ## Overview
 
 This project uses a **hybrid release strategy** to balance automation with cost control:
@@ -59,9 +61,10 @@ This project uses a **hybrid release strategy** to balance automation with cost 
 
 ---
 
-### 3. `release-ios.yml` - iOS Release (MANUAL)
+### 3. `release-ios.yml` - iOS Release
 **Triggers:**
-- ⏸️ Manual ONLY: Actions → "Release iOS" → Run workflow
+- ✅ Called by Master Deploy (`release-main.yml`, job `release-ios`) on every release unless `release_ios=false`
+- ⏸️ Manual: Actions → "Release iOS" → Run workflow (iOS-only rebuild)
 
 **What it does:**
 1. **Read Version** - Reads from `version.properties` (same as Android)
