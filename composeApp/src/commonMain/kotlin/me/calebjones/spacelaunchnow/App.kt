@@ -61,12 +61,10 @@ import me.calebjones.spacelaunchnow.navigation.Rockets
 import me.calebjones.spacelaunchnow.navigation.Schedule
 import me.calebjones.spacelaunchnow.navigation.Settings
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
-import me.calebjones.spacelaunchnow.navigation.ResolvedWebLink
 import me.calebjones.spacelaunchnow.navigation.Starship
 import me.calebjones.spacelaunchnow.navigation.SupportUs
 import me.calebjones.spacelaunchnow.navigation.ThemeCustomization
-import me.calebjones.spacelaunchnow.navigation.WebLinkParser
-import me.calebjones.spacelaunchnow.navigation.WebLinkResolver
+import me.calebjones.spacelaunchnow.navigation.openWebLink
 import me.calebjones.spacelaunchnow.platform.ContextFactory
 import me.calebjones.spacelaunchnow.ui.ads.LocalAdCover
 import me.calebjones.spacelaunchnow.ui.ads.rememberAdCoverState
@@ -742,20 +740,7 @@ fun SpaceLaunchNowApp(
                         LaunchedEffect(webLinkUrl) {
                             if (webLinkUrl != null) {
                                 try {
-                                    val target = WebLinkParser.parse(webLinkUrl)
-                                    if (target == null) {
-                                        log.w { "Ignoring a link that is not a spacelaunchnow.app web link" }
-                                    } else {
-                                        val koin = KoinPlatform.getKoin()
-                                        when (val resolved = WebLinkResolver(koin.get(), koin.get()).resolve(target)) {
-                                            is ResolvedWebLink.Launch -> navController.navigate(LaunchDetail(resolved.id))
-                                            is ResolvedWebLink.Event -> navController.navigate(EventDetail(resolved.id))
-                                            ResolvedWebLink.Starship -> navController.navigate(Starship)
-                                            ResolvedWebLink.Astronauts -> navController.navigate(Astronauts)
-                                            ResolvedWebLink.Vehicles -> navController.navigate(Rockets)
-                                            ResolvedWebLink.None -> log.d { "Web link has no screen; staying on the current screen" }
-                                        }
-                                    }
+                                    navController.openWebLink(webLinkUrl, KoinPlatform.getKoin().get())
                                 } catch (e: CancellationException) {
                                     throw e
                                 } catch (e: Exception) {

@@ -1,5 +1,7 @@
 package me.calebjones.spacelaunchnow.navigation
 
+import io.ktor.http.decodeURLPart
+
 /**
  * Where a `spacelaunchnow.app` web link points, before any lookup. See [WebLinkParser].
  */
@@ -96,44 +98,16 @@ object WebLinkParser {
         return host.lowercase()
     }
 
+    /**
+     * Decodes `%XX` bytes as UTF-8. `+` stays `+`. A segment with a malformed `%` escape is
+     * returned whole and unchanged.
+     */
+    private fun decodeSegment(value: String): String =
+        runCatching { value.decodeURLPart() }.getOrDefault(value)
+
     /** The decoded slug of a `/<kind>/<slug>` path, or null when the path has another shape. */
     private fun List<String>.slugAt(): String? {
         if (size != 2) return null
-        return percentDecode(this[1]).takeIf { it.isNotEmpty() }
-    }
-
-    /** Decodes `%XX` bytes as UTF-8. A `%` that does not start a valid escape stays as it is. */
-    internal fun percentDecode(value: String): String {
-        if ('%' !in value) return value
-        val out = StringBuilder(value.length)
-        val pending = ArrayList<Byte>()
-        fun flush() {
-            if (pending.isEmpty()) return
-            out.append(pending.toByteArray().decodeToString())
-            pending.clear()
-        }
-        var i = 0
-        while (i < value.length) {
-            val c = value[i]
-            val hi = if (c == '%' && i + 2 < value.length) hexValue(value[i + 1]) else -1
-            val lo = if (hi >= 0) hexValue(value[i + 2]) else -1
-            if (hi >= 0 && lo >= 0) {
-                pending.add((hi * 16 + lo).toByte())
-                i += 3
-            } else {
-                flush()
-                out.append(c)
-                i += 1
-            }
-        }
-        flush()
-        return out.toString()
-    }
-
-    private fun hexValue(c: Char): Int = when (c) {
-        in '0'..'9' -> c - '0'
-        in 'a'..'f' -> c - 'a' + 10
-        in 'A'..'F' -> c - 'A' + 10
-        else -> -1
+        return decodeSegment(this[1]).takeIf { it.isNotEmpty() }
     }
 }

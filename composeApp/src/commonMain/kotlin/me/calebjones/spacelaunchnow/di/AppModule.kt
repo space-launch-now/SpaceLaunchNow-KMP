@@ -61,6 +61,7 @@ import me.calebjones.spacelaunchnow.database.FilterOptionsLocalDataSource
 import me.calebjones.spacelaunchnow.database.LaunchLocalDataSource
 import me.calebjones.spacelaunchnow.database.ProgramLocalDataSource
 import me.calebjones.spacelaunchnow.database.SpaceLaunchDatabase
+import me.calebjones.spacelaunchnow.navigation.WebLinkResolver
 import me.calebjones.spacelaunchnow.database.SpacecraftLocalDataSource
 import me.calebjones.spacelaunchnow.database.SpaceStationLocalDataSource
 import me.calebjones.spacelaunchnow.database.StatsLocalDataSource
@@ -138,6 +139,7 @@ val appModule = module {
     single { StatsLocalDataSource(get(), get()) }
     single { TopicSubscriptionStore(get()) }
 
+    single { WebLinkResolver(get(), get()) }
     single<ArticlesRepository> {
         ArticlesRepositoryImpl(
             articlesApi = get(),
