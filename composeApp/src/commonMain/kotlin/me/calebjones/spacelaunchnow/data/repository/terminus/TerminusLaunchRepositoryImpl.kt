@@ -67,16 +67,11 @@ class TerminusLaunchRepositoryImpl(
      * good, but the list read is cheap and a link opens once.
      */
     override suspend fun getLaunchIdBySlug(slug: String): Result<String?> =
-        try {
+        settle {
             val body = LaunchListQuery.of(limit = 1, slug = slug).fetchMini(launchesApi).bodyOrThrow()
             // The slug filter is exact; the check keeps a server that ignores it from naming another launch.
-            Result.success(body.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            log.e(e) { "getLaunchIdBySlug (terminus) failed" }
-            Result.failure(e)
-        }
+            body.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id
+        }.onFailure { log.e(it) { "getLaunchIdBySlug (terminus) failed" } }
 
     /**
      * The launch, its full rocket and its timeline: three reads made at the same time and cached
