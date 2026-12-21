@@ -152,6 +152,8 @@
     <string name="notification_settings_notice_1m_title">1-Minute-Hinweis</string>
     <!-- Description under the 1 Minute Notice switch. Light, friendly tone. One line. -->
     <string name="notification_settings_notice_1m_description">1 Minute vor dem Start – für die Eifrigsten!</string>
+    <!-- Title of a switch. When on, the 24 hour, 1 hour, 10 minute and 1 minute notices carry a line with the forecast at liftoff. Premium. One line. -->
+    <!-- Description under the Include weather switch. One line. -->
     <!-- Sub-heading above the launch status switches. One line. -->
     <string name="notification_settings_status_title">Status-Benachrichtigungen</string>
     <!-- Description under the Status Notifications sub-heading. One or two lines. -->

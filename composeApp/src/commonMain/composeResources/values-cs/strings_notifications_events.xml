@@ -152,6 +152,8 @@
     <string name="notification_settings_notice_1m_title">Upozornění 1 minutu předem</string>
     <!-- Description under the 1 Minute Notice switch. Light, friendly tone. One line. -->
     <string name="notification_settings_notice_1m_description">1 minutu před startem – pro ty největší nadšence!</string>
+    <!-- Title of a switch. When on, the 24 hour, 1 hour, 10 minute and 1 minute notices carry a line with the forecast at liftoff. Premium. One line. -->
+    <!-- Description under the Include weather switch. One line. -->
     <!-- Sub-heading above the launch status switches. One line. -->
     <string name="notification_settings_status_title">Oznámení o stavu</string>
     <!-- Description under the Status Notifications sub-heading. One or two lines. -->
