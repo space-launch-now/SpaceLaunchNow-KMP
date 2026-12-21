@@ -29,6 +29,13 @@ interface EventsRepository {
 
     suspend fun getEventDetailDomain(eventId: Int): Result<Event>
 
+    /**
+     * The id of the event with this web slug (as in `spacelaunchnow.app/event/<slug>`), from the
+     * list endpoint's `slug` filter with `limit=1`. `success(null)` means no event has that slug;
+     * a failure is a network or server error.
+     */
+    suspend fun getEventIdBySlug(slug: String): Result<Int?>
+
     suspend fun getEventsByTypeDomain(
         typeIds: List<Int>,
         limit: Int = 10

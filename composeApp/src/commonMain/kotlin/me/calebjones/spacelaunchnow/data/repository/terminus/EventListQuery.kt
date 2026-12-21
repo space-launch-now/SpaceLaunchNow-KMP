@@ -17,6 +17,7 @@ internal class EventListQuery private constructor(
     val upcoming: Boolean?,
     val ordering: String?,
     val search: String?,
+    val slug: String?,
     val typeIds: List<Int>?,
     val launchIds: List<String>?,
     val program: List<Int>?
@@ -31,6 +32,7 @@ internal class EventListQuery private constructor(
         "events",
         "limit" to limit, "offset" to offset, "upcoming" to upcoming,
         "ordering" to ordering?.let { LaunchListCacheKey.encode(it) }, "search" to searchPart,
+        "slug" to slug?.let { LaunchListCacheKey.encode(it) },
         "type__ids" to typeIds?.joinToString(","),
         "launch__ids" to launchIds?.joinToString(",") { LaunchListCacheKey.encode(it) },
         "program" to program?.joinToString(",")
@@ -43,6 +45,7 @@ internal class EventListQuery private constructor(
             upcoming = upcoming,
             ordering = ordering,
             search = search,
+            slug = slug,
             typeIds = typeIds,
             launchIds = launchIds,
             program = program
@@ -55,6 +58,7 @@ internal class EventListQuery private constructor(
             upcoming: Boolean? = null,
             ordering: String? = null,
             search: String? = null,
+            slug: String? = null,
             typeIds: List<Int>? = null,
             launchIds: List<String>? = null,
             program: List<Int>? = null
@@ -64,6 +68,7 @@ internal class EventListQuery private constructor(
             upcoming = upcoming,
             ordering = ordering,
             search = search,
+            slug = slug,
             typeIds = typeIds.normalizedIds(),
             launchIds = launchIds?.takeIf { it.isNotEmpty() }?.distinct()?.sorted(),
             program = program.normalizedIds()

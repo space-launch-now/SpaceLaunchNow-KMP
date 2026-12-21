@@ -1317,6 +1317,23 @@ class LLLaunchRepositoryImpl(
         return getLaunchById(id).map { it?.toDomain() }
     }
 
+    override suspend fun getLaunchIdBySlug(slug: String): Result<String?> {
+        return try {
+            log.d { "getLaunchIdBySlug - slug: $slug" }
+            val response = launchesApi.getLaunchMiniList(limit = 1, slug = slug)
+            val body = response.bodyOrThrow("getLaunchIdBySlug")
+            // The slug filter is exact; the check keeps a server that ignores it from naming another launch.
+            Result.success(body.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id)
+        } catch (e: ResponseException) {
+            log.e(e) { "API error in getLaunchIdBySlug" }
+            Result.failure(e)
+        } catch (e: Exception) {
+            e.rethrowIfCancellation()
+            log.e(e) { "Unexpected error in getLaunchIdBySlug" }
+            Result.failure(e)
+        }
+    }
+
     override suspend fun getFilteredLaunchesDomain(
         limit: Int,
         offset: Int,

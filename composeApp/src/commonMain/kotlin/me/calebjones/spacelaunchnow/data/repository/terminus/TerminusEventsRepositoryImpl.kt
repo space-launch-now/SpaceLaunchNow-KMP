@@ -82,6 +82,12 @@ class TerminusEventsRepositoryImpl internal constructor(
             eventsApi.eventsRetrieve(eventId)
         }.mapCatching { it.value.toDomain() }
 
+    override suspend fun getEventIdBySlug(slug: String): Result<Int?> =
+        list(EventListQuery.of(limit = 1, slug = slug)).mapCatching { fetched ->
+            // The slug filter is exact; the check keeps a server that ignores it from naming another event.
+            fetched.value.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id
+        }
+
     override suspend fun getEventsByTypeDomain(
         typeIds: List<Int>,
         limit: Int

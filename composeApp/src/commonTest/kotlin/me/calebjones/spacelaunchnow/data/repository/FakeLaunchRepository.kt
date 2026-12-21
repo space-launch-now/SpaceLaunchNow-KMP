@@ -38,6 +38,9 @@ class FakeLaunchRepository : LaunchRepository {
 
     var launchByIdDomainResult: Result<Launch?> = Result.success(null)
 
+    /** Launch ids by web slug; a slug that is not a key answers `success(null)`. */
+    var launchIdsBySlug: Map<String, String> = emptyMap()
+
     var shouldFail = false
     private val failureException = Exception("FakeLaunchRepository configured to fail")
 
@@ -56,6 +59,7 @@ class FakeLaunchRepository : LaunchRepository {
 
     var lastLaunchDetailId: String? = null
     var lastLaunchByIdId: String? = null
+    var lastLaunchIdSlug: String? = null
     var lastUpcomingAgencyIds: List<Int>? = null
     var lastUpcomingLocationIds: List<Int>? = null
     var lastPreviousAgencyIds: List<Int>? = null
@@ -145,6 +149,12 @@ class FakeLaunchRepository : LaunchRepository {
         lastLaunchByIdId = id
         if (shouldFail) return Result.failure(failureException)
         return launchByIdDomainResult
+    }
+
+    override suspend fun getLaunchIdBySlug(slug: String): Result<String?> {
+        lastLaunchIdSlug = slug
+        if (shouldFail) return Result.failure(failureException)
+        return Result.success(launchIdsBySlug[slug])
     }
 
     override suspend fun getFilteredLaunchesDomain(

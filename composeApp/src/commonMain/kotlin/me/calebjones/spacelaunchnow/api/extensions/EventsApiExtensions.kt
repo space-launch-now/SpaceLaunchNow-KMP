@@ -26,7 +26,8 @@ suspend fun EventsApi.getEventList(
     dateGte: Instant? = null,
     dateLt: Instant? = null,
     dateLte: Instant? = null,
-    search: String? = null
+    search: String? = null,
+    slug: String? = null
 ) = this.eventsList(
     agencyIds = agencyIds,
     dateGt = dateGt?.let { TimeFilterRounding.floor(it) },
@@ -44,7 +45,7 @@ suspend fun EventsApi.getEventList(
     previous = null,
     program = program,
     search = search,
-    slug = null,
+    slug = slug,
     type = null,
     typeIds = typeIds,
     upcoming = upcoming,

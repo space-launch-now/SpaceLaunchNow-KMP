@@ -56,6 +56,7 @@ class FakeEventsRepository : EventsRepository {
     var getEventTypesDomainCalled = false
 
     var lastEventDetailId: Int? = null
+    var lastEventIdSlug: String? = null
     var lastEventsByLaunchIdLaunchId: String? = null
 
     /** Every offset passed to [getEventsPaginatedDomain], in call order. */
@@ -76,6 +77,15 @@ class FakeEventsRepository : EventsRepository {
         lastEventDetailId = eventId
         if (shouldFail) return Result.failure(failureException)
         return eventDetailDomainResult ?: Result.failure(Exception("No eventDetailDomainResult configured"))
+    }
+
+    /** Event ids by web slug; a slug that is not a key answers `success(null)`. */
+    var eventIdsBySlug: Map<String, Int> = emptyMap()
+
+    override suspend fun getEventIdBySlug(slug: String): Result<Int?> {
+        lastEventIdSlug = slug
+        if (shouldFail) return Result.failure(failureException)
+        return Result.success(eventIdsBySlug[slug])
     }
 
     override suspend fun getEventsByTypeDomain(
