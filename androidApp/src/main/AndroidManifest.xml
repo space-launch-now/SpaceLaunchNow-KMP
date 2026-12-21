@@ -39,6 +39,20 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="spacelaunchnow" />
             </intent-filter>
+            <!-- Android App Links: open https://spacelaunchnow.app pages in the app.
+                 Verification needs https://spacelaunchnow.app/.well-known/assetlinks.json -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="spacelaunchnow.app" />
+                <data android:pathPrefix="/launch/" />
+                <data android:pathPrefix="/event/" />
+                <data android:pathPrefix="/astronaut" />
+                <data android:pathPrefix="/vehicle" />
+                <data android:pathPrefix="/starship" />
+            </intent-filter>
         </activity>
 
         <service
