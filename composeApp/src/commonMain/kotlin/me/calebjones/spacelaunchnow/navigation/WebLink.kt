@@ -50,6 +50,9 @@ sealed interface WebLinkTarget {
 object WebLinkParser {
     private val hosts = setOf("spacelaunchnow.app", "www.spacelaunchnow.app")
 
+    /** Site pages under `/launch/` that are lists, not launches: `/launch/upcoming` is no slug. */
+    private val launchSectionPages = setOf("upcoming", "previous", "provider", "schedule")
+
     fun parse(url: String): WebLinkTarget? {
         val trimmed = url.trim()
         val afterScheme = when {
@@ -70,7 +73,10 @@ object WebLinkParser {
         val segments = path.split('/').drop(1).dropLastWhile { it.isEmpty() }
 
         return when (segments.firstOrNull()) {
-            "launch" -> segments.slugAt()?.let { WebLinkTarget.LaunchSlug(it) } ?: WebLinkTarget.Home
+            "launch" -> segments.slugAt()
+                ?.takeIf { it !in launchSectionPages }
+                ?.let { WebLinkTarget.LaunchSlug(it) }
+                ?: WebLinkTarget.Home
             "event" -> segments.slugAt()?.let { WebLinkTarget.EventSlug(it) } ?: WebLinkTarget.Home
             "starship" -> WebLinkTarget.Starship
             "astronaut" -> WebLinkTarget.Astronauts

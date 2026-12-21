@@ -49,6 +49,15 @@ class WebLinkParserTest {
     }
 
     @Test
+    fun launchListPagesOfTheSiteAreHomeNotSlugs() {
+        assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/upcoming")
+        assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/previous/")
+        assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/provider")
+        assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/schedule")
+        assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/upcoming/blue-origin")
+    }
+
+    @Test
     fun launchAndEventWithoutExactlyOneSlugSegmentAreHome() {
         assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch")
         assertParses(WebLinkTarget.Home, "https://spacelaunchnow.app/launch/")
