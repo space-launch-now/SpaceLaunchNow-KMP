@@ -36,6 +36,9 @@ private val notificationEventIdState = mutableStateOf<Int?>(null)
 private val notificationNewsUrlState = mutableStateOf<String?>(null)
 private val notificationNewsTitleState = mutableStateOf<String?>(null)
 
+// Shared state for a spacelaunchnow.app web link (Universal Links); WebLinkParser decides if it is ours
+private val webLinkUrlState = mutableStateOf<String?>(null)
+
 // Callback for theme changes — set from Swift to receive updates
 private var themeChangeListener: ((Int) -> Unit)? = null
 
@@ -98,6 +101,16 @@ fun setNotificationNews(url: String?, title: String?) {
         notificationNewsTitleState.value = title
     } catch (t: Throwable) {
         println("iOS: Setting notification news url: $url (failed: ${t.message})")
+    }
+}
+
+// Public function for iOS to open a spacelaunchnow.app web link (Universal Link).
+fun setWebLink(url: String?) {
+    try {
+        log.i { "iOS: Setting web link: $url" }
+        webLinkUrlState.value = url
+    } catch (t: Throwable) {
+        println("iOS: Setting web link: $url (failed: ${t.message})")
     }
 }
 
@@ -183,6 +196,7 @@ fun MainViewController() = ComposeUIViewController {
     val notificationEventId by notificationEventIdState
     val notificationNewsUrl by notificationNewsUrlState
     val notificationNewsTitle by notificationNewsTitleState
+    val webLinkUrl by webLinkUrlState
 
     // Collect useUtc and theme preferences for reactive updates
     val appPreferences = getKoin().get<AppPreferences>()
@@ -220,6 +234,10 @@ fun MainViewController() = ComposeUIViewController {
         onNotificationNewsConsumed = {
             notificationNewsUrlState.value = null
             notificationNewsTitleState.value = null
+        },
+        webLinkUrl = webLinkUrl,
+        onWebLinkConsumed = {
+            webLinkUrlState.value = null
         }
     )
 }
