@@ -11,7 +11,7 @@ import me.calebjones.spacelaunchnow.api.snapi.models.Info
  * Get SNAPI service info including the list of available news sites
  */
 suspend fun InfoApi.getInfo(): Info {
-    return infoRetrieve().body()
+    return infoRetrieve().bodyOrThrow("getInfo")
 }
 
 /**

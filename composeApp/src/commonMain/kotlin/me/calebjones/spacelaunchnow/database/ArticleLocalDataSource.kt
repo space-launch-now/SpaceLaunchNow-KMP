@@ -63,20 +63,26 @@ class ArticleLocalDataSource(
     
     suspend fun getRecentArticles(limit: Int): List<Article> {
         val now = System.now().toEpochMilliseconds()
-        val results = queries.getRecentArticles(now, limit.toLong())
-            .executeAsList()
-            .mapNotNull { cached ->
-                try {
-                    val ageMinutes = (now - cached.cached_at) / 60000
-                    log.v { "Cache entry age: ${ageMinutes} minutes (cached at ${cached.cached_at}, expires at ${cached.expires_at})" }
-                    json.decodeFromString<Article>(cached.json_data)
-                } catch (e: Exception) {
-                    log.e { "Error decoding Article from cache: ${e.message}" }
-                    null
-                }
-            }
-        return results
+        return decodeAll(queries.getRecentArticles(now, limit.toLong()).executeAsList(), now)
     }
+
+    /** Newest articles whether or not they have expired, for when the network fails. */
+    suspend fun getRecentArticlesStale(limit: Int): List<Article> {
+        val now = System.now().toEpochMilliseconds()
+        return decodeAll(queries.getRecentArticlesStale(limit.toLong()).executeAsList(), now)
+    }
+
+    private fun decodeAll(rows: List<ArticleCache>, now: Long): List<Article> =
+        rows.mapNotNull { cached ->
+            try {
+                val ageMinutes = (now - cached.cached_at) / 60000
+                log.v { "Cache entry age: ${ageMinutes} minutes (cached at ${cached.cached_at}, expires at ${cached.expires_at})" }
+                json.decodeFromString<Article>(cached.json_data)
+            } catch (e: Exception) {
+                log.e { "Error decoding Article from cache: ${e.message}" }
+                null
+            }
+        }
     
     suspend fun deleteExpiredArticles() {
         val now = System.now().toEpochMilliseconds()
@@ -89,7 +95,7 @@ class ArticleLocalDataSource(
      */
     suspend fun getCacheTimestamp(key: String): Long? {
         return when (key) {
-            "articles" -> queries.getRecentArticles(Long.MAX_VALUE, 1).executeAsOneOrNull()?.cached_at
+            "articles" -> queries.getNewestCachedAt().executeAsOneOrNull()
             else -> null
         }
     }
