@@ -51,3 +51,41 @@ suspend fun awaitCanRequestAds(
         if (!holdTimeoutWhile()) waited += intervalMs
     }
 }
+
+/** How long [runConsentForm] waits for a view controller to present from. */
+const val CONSENT_PRESENTER_TIMEOUT_MS = 10_000L
+
+/** Result of [runConsentForm]. */
+internal sealed interface ConsentFormOutcome {
+    /** The user closed the form, or UMP did not need one. */
+    data object Completed : ConsentFormOutcome
+    data class UpdateFailed(val error: Throwable) : ConsentFormOutcome
+    data object NoPresenter : ConsentFormOutcome
+    data class FormFailed(val error: Throwable) : ConsentFormOutcome
+}
+
+/**
+ * One UMP pass: one info update, then at most one form.
+ *
+ * [showForm] runs after every good update, also when ads are already allowed: UMP shows a form
+ * only if one is required, and a changed consent message can require one while canRequestAds is
+ * still true. [canPresent] is polled every [intervalMs] for at most [timeoutMs], and [showForm]
+ * is called right after it returns true. [updateInfo] and [showForm] return their error, or null.
+ */
+internal suspend fun runConsentForm(
+    updateInfo: suspend () -> Throwable?,
+    canPresent: () -> Boolean,
+    showForm: suspend () -> Throwable?,
+    intervalMs: Long = CONSENT_POLL_INTERVAL_MS,
+    timeoutMs: Long = CONSENT_PRESENTER_TIMEOUT_MS,
+): ConsentFormOutcome {
+    updateInfo()?.let { return ConsentFormOutcome.UpdateFailed(it) }
+    var waited = 0L
+    while (!canPresent()) {
+        if (waited >= timeoutMs) return ConsentFormOutcome.NoPresenter
+        delay(intervalMs)
+        waited += intervalMs
+    }
+    showForm()?.let { return ConsentFormOutcome.FormFailed(it) }
+    return ConsentFormOutcome.Completed
+}

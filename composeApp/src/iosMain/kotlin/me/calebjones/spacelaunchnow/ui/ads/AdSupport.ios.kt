@@ -4,23 +4,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.setValue
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 import app.lexilabs.basic.ads.AdSize
+import app.lexilabs.basic.ads.AdState
 import app.lexilabs.basic.ads.BannerAdHandler
 import app.lexilabs.basic.ads.Consent
-import kotlinx.coroutines.delay
 import app.lexilabs.basic.ads.DependsOnGoogleMobileAds
 import app.lexilabs.basic.ads.DependsOnGoogleUserMessagingPlatform
-import app.lexilabs.basic.ads.composable.ConsentPopup
-import app.lexilabs.basic.ads.composable.rememberBannerAd
-import app.lexilabs.basic.ads.composable.rememberConsent
 import me.calebjones.spacelaunchnow.LocalPreloadedBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedLargeBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedMediumRectangleAd
@@ -43,9 +39,7 @@ actual fun AdConsentPopup(
     onFailure: ((Throwable) -> Unit)?,
     onConsentResolved: (() -> Unit)?
 ) {
-    val contextFactory = LocalContextFactory.current
-    var viewController by remember { mutableStateOf<Any?>(null) }
-    // Resolve at most once, however many paths (poll, failure, no-VC) try to.
+    // Resolve at most once, however many paths (poll, failure) try to.
     val latestOnResolved by rememberUpdatedState(onConsentResolved)
     // Google's order: UMP form first, then ATT, then ads. ATT is bounded and never throws,
     // so it cannot block the gate.
@@ -59,58 +53,77 @@ actual fun AdConsentPopup(
         }
     }
 
-    // Retry up to 5 times with 500ms gaps to handle the startup race where the
-    // UIWindowScene is not yet foreground-active when this first composes.
-    LaunchedEffect(Unit) {
-        repeat(5) { attempt ->
-            val vc = contextFactory?.getActivity()
-            if (vc != null && vc != "") {
-                viewController = vc
-                return@LaunchedEffect
-            }
-            if (attempt < 4) delay(500)
-        }
-        if (viewController == null) {
-            log.w { "⚠️ AdConsentPopup: ViewController is null after retries, consent popup will not be shown" }
-            // Resolve to avoid blocking ad loading indefinitely
-            resolver.resolve()
-        }
-    }
+    // The library's rememberConsent and ConsentPopup start an info update (and another form) on
+    // every recomposition, so this drives UMP itself. On iOS, Consent ignores its activity.
+    val consent = remember { Consent(null) }
 
-    val vc = viewController ?: return
-
-    val consent by rememberConsent(activity = vc)
-
-    // canRequestAds is a plain getter, not Compose state: reading it at composition time never
-    // sees UMP finish (the update is async and nothing recomposes), which left the ad gate
-    // closed until relaunch on fresh installs. ConsentPopup owns the UMP calls, so poll the
-    // getter once per Consent instance. A timeout resolves anyway (regions with no consent
-    // form must never wait) unless a form is required, in which case we wait for the answer.
     LaunchedEffect(consent) {
+        // canRequestAds is a plain getter, not Compose state: reading it at composition time never
+        // sees UMP finish, which left the ad gate closed until relaunch on fresh installs. So poll
+        // it. A timeout resolves anyway (regions with no consent form must never wait) unless a
+        // form is required, in which case we wait for the answer.
+        launch {
+            when (
+                awaitCanRequestAds(
+                    canRequestAds = { resolver.isResolved || consent.canRequestAds },
+                    // A required form means the user may still be reading it: never time out.
+                    holdTimeoutWhile = { consent.isPrivacyOptionsRequired() },
+                )
+            ) {
+                ConsentPollOutcome.CAN_REQUEST_ADS -> {
+                    if (resolver.resolve()) log.d { "Consent resolved via canRequestAds poll" }
+                }
+                ConsentPollOutcome.TIMED_OUT -> {
+                    if (resolver.resolve()) log.w { "Consent not resolved after ${CONSENT_TIMEOUT_MS}ms, allowing ad loading anyway" }
+                }
+            }
+        }
+
+        // Only a failed form resolves here. After a failed update or with no view controller the user
+        // was never asked, so the poll above decides: it times out, unless a form is still required.
         when (
-            awaitCanRequestAds(
-                canRequestAds = { resolver.isResolved || consent.canRequestAds },
-                // A required form means the user may still be reading it: never time out.
-                holdTimeoutWhile = { consent.isPrivacyOptionsRequired() },
+            val outcome = runConsentForm(
+                updateInfo = { consent.updateInfo() },
+                canPresent = { currentAdRootStatus() == AdRootStatus.READY },
+                showForm = { consent.showForm() },
             )
         ) {
-            ConsentPollOutcome.CAN_REQUEST_ADS -> {
-                if (resolver.resolve()) log.d { "Consent resolved via canRequestAds poll" }
+            // Resolved by the poll: UMP also completes without an error when it showed no form.
+            ConsentFormOutcome.Completed -> log.d { "Consent flow complete" }
+            is ConsentFormOutcome.UpdateFailed -> {
+                log.w(outcome.error) { "Consent info update failed: ${outcome.error.message}" }
             }
-            ConsentPollOutcome.TIMED_OUT -> {
-                if (resolver.resolve()) log.w { "Consent not resolved after ${CONSENT_TIMEOUT_MS}ms, allowing ad loading anyway" }
+            ConsentFormOutcome.NoPresenter -> {
+                log.w { "⚠️ AdConsentPopup: no view controller after ${CONSENT_PRESENTER_TIMEOUT_MS}ms, consent form not shown" }
+            }
+            is ConsentFormOutcome.FormFailed -> {
+                log.e(outcome.error) { "❌ Consent popup failure" }
+                onFailure?.invoke(outcome.error)
+                resolver.resolve()
             }
         }
     }
+}
 
-    ConsentPopup(
-        consent = consent,
-        onFailure = { throwable ->
-            log.e(throwable) { "❌ Consent popup failure" }
-            onFailure?.invoke(throwable)
-            // Also resolve on failure to avoid blocking ad loading indefinitely
-            resolver.resolve()
-        }
+/** Runs one UMP info update. Returns its error, or null. */
+@OptIn(DependsOnGoogleUserMessagingPlatform::class)
+private suspend fun Consent.updateInfo(): Throwable? = suspendCancellableCoroutine { cont ->
+    requestConsentInfoUpdate(
+        onCompletion = { if (cont.isActive) cont.resume(null) },
+        onError = { if (cont.isActive) cont.resume(it) },
+    )
+}
+
+/**
+ * Shows the UMP form if one is required and returns when it closes: its error, or null. Call only
+ * when [currentAdRootStatus] is READY.
+ */
+@OptIn(DependsOnGoogleUserMessagingPlatform::class)
+private suspend fun Consent.showForm(): Throwable? = suspendCancellableCoroutine { cont ->
+    loadAndShowConsentForm(
+        onLoaded = {},
+        onShown = { if (cont.isActive) cont.resume(null) },
+        onError = { if (cont.isActive) cont.resume(it) },
     )
 }
 
@@ -140,76 +153,18 @@ actual fun WithPreloadedAds(
         return
     }
 
-    // ContextFactory.getActivity() returns an empty-string sentinel (not null) while the
-    // UIWindowScene has no rootViewController yet — the first moments of launch. BasicAds'
-    // BannerAdHandler.load throws "Root ViewController is null" if that value reaches it,
-    // which is fatal inside composition (issue #168). Skip preloading and let a later
-    // recomposition retry once the root view controller exists, same as AdConsentPopup.
-    if (context == null || context == "") {
-        log.w { "⚠️ WithPreloadedAds: no root view controller yet, skipping ad preload this composition" }
-        content()
-        return
-    }
-
     // Primary banner ad (most common - used in content areas)
-    val preloadedBannerAd by rememberBannerAd(
-        activity = context,
-        adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.BANNER),
-        adSize = AdSize.BANNER,
-        onLoad = { AdTelemetry.loaded("banner", AdSize.BANNER.label(), "BANNER") },
-        onFailure = { /* reported with its code by CodeReportingBannerDelegate */ },
-        onDismissed = {},
-        onShown = {},
-        onImpression = { AdTelemetry.impression("banner", AdSize.BANNER.label(), "BANNER") },
-        onClick = { AdTelemetry.clicked("banner", AdSize.BANNER.label(), "BANNER") }
-    )
+    val preloadedBannerAd = rememberPreloadedBanner(AdSize.BANNER, "BANNER")
 
     // Large banner for detail pages and featured content
-    val preloadedLargeBannerAd by rememberBannerAd(
-        activity = context,
-        adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.BANNER),
-        adSize = AdSize.LARGE_BANNER,
-        onLoad = { AdTelemetry.loaded("banner", AdSize.LARGE_BANNER.label(), "LARGE_BANNER") },
-        onFailure = { /* reported with its code by CodeReportingBannerDelegate */ },
-        onDismissed = {},
-        onShown = {},
-        onImpression = { AdTelemetry.impression("banner", AdSize.LARGE_BANNER.label(), "LARGE_BANNER") },
-        onClick = { AdTelemetry.clicked("banner", AdSize.LARGE_BANNER.label(), "LARGE_BANNER") }
-    )
+    val preloadedLargeBannerAd = rememberPreloadedBanner(AdSize.LARGE_BANNER, "LARGE_BANNER")
 
     // Medium rectangle for inline list ads (also phone INTERSTITIAL placement)
-    val preloadedMediumRectangleAd by rememberBannerAd(
-        activity = context,
-        adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.BANNER),
-        adSize = AdSize.MEDIUM_RECTANGLE,
-        onLoad = { AdTelemetry.loaded("banner", AdSize.MEDIUM_RECTANGLE.label(), "MEDIUM_RECTANGLE") },
-        onFailure = { /* reported with its code by CodeReportingBannerDelegate */ },
-        onDismissed = {},
-        onShown = {},
-        onImpression = { AdTelemetry.impression("banner", AdSize.MEDIUM_RECTANGLE.label(), "MEDIUM_RECTANGLE") },
-        onClick = { AdTelemetry.clicked("banner", AdSize.MEDIUM_RECTANGLE.label(), "MEDIUM_RECTANGLE") }
-    )
+    val preloadedMediumRectangleAd = rememberPreloadedBanner(AdSize.MEDIUM_RECTANGLE, "MEDIUM_RECTANGLE")
 
     // Dedicated navigation banner — separate request to avoid recomposition fights
     // with the content banner when transitioning between screens.
-    val preloadedNavigationBannerAd by rememberBannerAd(
-        activity = context,
-        adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.BANNER),
-        adSize = AdSize.BANNER,
-        onLoad = { AdTelemetry.loaded("banner", AdSize.BANNER.label(), "NAVIGATION") },
-        onFailure = { /* reported with its code by CodeReportingBannerDelegate */ },
-        onDismissed = {},
-        onShown = {},
-        onImpression = { AdTelemetry.impression("banner", AdSize.BANNER.label(), "NAVIGATION") },
-        onClick = { AdTelemetry.clicked("banner", AdSize.BANNER.label(), "NAVIGATION") }
-    )
-
-    // The library's rememberBannerAd loads inside composition and makes a new GADBannerView per
-    // load. Wrap each one's delegate so a failed load reports its AdMob error code.
-    PreloadedBannerSetup(preloadedBannerAd, AdSize.BANNER, "BANNER")
-    PreloadedBannerSetup(preloadedLargeBannerAd, AdSize.LARGE_BANNER, "LARGE_BANNER")
-    PreloadedBannerSetup(preloadedMediumRectangleAd, AdSize.MEDIUM_RECTANGLE, "MEDIUM_RECTANGLE")
-    PreloadedBannerSetup(preloadedNavigationBannerAd, AdSize.BANNER, "NAVIGATION")
+    val preloadedNavigationBannerAd = rememberPreloadedBanner(AdSize.BANNER, "NAVIGATION")
 
     // Aliased fallbacks for sizes/placements that produced ~$0 in production.
     val preloadedNavigationLargeBannerAd = preloadedLargeBannerAd
@@ -235,7 +190,8 @@ actual fun WithPreloadedAds(
 }
 
 /**
- * iOS implementation — shows the UMP privacy options form via BasicAds.
+ * iOS implementation — shows the UMP privacy options form via BasicAds. With no view controller
+ * to present from (see [currentAdRootStatus]) it calls [onFailure]; the user can tap again.
  */
 @OptIn(DependsOnGoogleUserMessagingPlatform::class)
 actual fun showPrivacyOptionsForm(
@@ -243,6 +199,12 @@ actual fun showPrivacyOptionsForm(
     onDismiss: () -> Unit,
     onFailure: (Throwable) -> Unit
 ) {
+    val root = currentAdRootStatus()
+    if (root != AdRootStatus.READY) {
+        log.w { "Privacy options form not shown: ${root.reason}" }
+        onFailure(IllegalStateException(root.reason))
+        return
+    }
     val consent = Consent(activity)
     consent.showPrivacyOptionsForm(
         onDismissed = { onDismiss() },
@@ -266,10 +228,26 @@ actual fun rememberPrivacyOptionsRequired(): Boolean {
     return consent.isPrivacyOptionsRequired()
 }
 
+/**
+ * Remembers one preloaded banner and loads it whenever it is empty or dismissed.
+ *
+ * Replaces the library's rememberBannerAd, which calls load() inside composition with no check
+ * for a view controller. [reloadBanner] skips the load when there is none, and the skipped load
+ * is retried on the [BannerRetryPolicy] backoff. SmartBannerAd retries the failed ones.
+ */
 @OptIn(DependsOnGoogleMobileAds::class)
 @Composable
-private fun PreloadedBannerSetup(handler: BannerAdHandler, size: AdSize, placement: String) {
-    SideEffect { handler.installCodeReporting(size.label(), placement) }
+private fun rememberPreloadedBanner(size: AdSize, placement: String): BannerAdHandler {
+    // No key: the iOS handler ignores its activity and finds a view controller at each load.
+    val handler = remember { BannerAdHandler(null) }
+    val state = handler.state
+    LaunchedEffect(handler, state) {
+        if (state != AdState.NONE && state != AdState.DISMISSED) return@LaunchedEffect
+        BannerRetryPolicy.shared.loadUntilStarted(
+            handler = handler,
+            stillNeeded = { handler.state == state },
+            load = { handler.reloadBanner(placement, size) },
+        )
+    }
+    return handler
 }
-
-private fun AdSize.label(): String = AdTelemetry.sizeLabel(width, height)
