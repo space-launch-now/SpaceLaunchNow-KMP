@@ -2,6 +2,7 @@ package me.calebjones.spacelaunchnow
 
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.mp.KoinPlatform
@@ -63,6 +64,7 @@ import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.navigation.Starship
 import me.calebjones.spacelaunchnow.navigation.SupportUs
 import me.calebjones.spacelaunchnow.navigation.ThemeCustomization
+import me.calebjones.spacelaunchnow.navigation.openWebLink
 import me.calebjones.spacelaunchnow.platform.ContextFactory
 import me.calebjones.spacelaunchnow.ui.ads.LocalAdCover
 import me.calebjones.spacelaunchnow.ui.ads.rememberAdCoverState
@@ -172,7 +174,10 @@ fun SpaceLaunchNowApp(
     notificationNewsTitle: String? = null,
     onNotificationNewsConsumed: () -> Unit = {},
     navigationDestination: String? = null,
-    onNavigationDestinationConsumed: () -> Unit = {}
+    onNavigationDestinationConsumed: () -> Unit = {},
+    /** A `spacelaunchnow.app` web link to open (see [WebLinkParser]); null when there is none. */
+    webLinkUrl: String? = null,
+    onWebLinkConsumed: () -> Unit = {}
 ) {
     // useUtc is now passed as parameter from platform-specific code
     // Theme is now passed as parameter from platform-specific code
@@ -325,7 +330,7 @@ fun SpaceLaunchNowApp(
             val startRoute: Any? = remember(liveOnboardingCompleted, onboardingPaywallShown) {
                 when {
                     liveOnboardingCompleted == null || onboardingPaywallShown == null -> null
-                    notificationLaunchId != null || notificationEventId != null || notificationNewsUrl != null || navigationDestination != null -> Home
+                    notificationLaunchId != null || notificationEventId != null || notificationNewsUrl != null || navigationDestination != null || webLinkUrl != null -> Home
                     else -> Preload
                 }
             }
@@ -730,6 +735,18 @@ fun SpaceLaunchNowApp(
                                     )
                                 )
                                 onNotificationNewsConsumed()
+                            }
+                        }
+                        LaunchedEffect(webLinkUrl) {
+                            if (webLinkUrl != null) {
+                                try {
+                                    navController.openWebLink(webLinkUrl, KoinPlatform.getKoin().get())
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (e: Exception) {
+                                    log.w(e) { "Could not open the web link" }
+                                }
+                                onWebLinkConsumed()
                             }
                         }
                         LaunchedEffect(navigationDestination) {

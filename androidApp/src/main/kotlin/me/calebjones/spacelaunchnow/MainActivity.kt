@@ -53,6 +53,9 @@ class MainActivity : ComponentActivity() {
     // Use mutable state for navigation destination (e.g., from widget)
     private var navigationDestinationState by mutableStateOf<String?>(null)
 
+    // Use mutable state for a spacelaunchnow.app web link (App Links); WebLinkParser decides if it is ours
+    private var webLinkUrlState by mutableStateOf<String?>(null)
+
     // Rate limiting for purchase state refresh on resume
     private var lastPurchaseRefreshTime = 0L
     private val purchaseRefreshCooldownMs = 30_000L // 30 seconds cooldown
@@ -159,7 +162,9 @@ class MainActivity : ComponentActivity() {
                     notificationNewsTitleState = null
                 },
                 navigationDestination = navigationDestinationState,
-                onNavigationDestinationConsumed = { navigationDestinationState = null }
+                onNavigationDestinationConsumed = { navigationDestinationState = null },
+                webLinkUrl = webLinkUrlState,
+                onWebLinkConsumed = { webLinkUrlState = null }
             )
         }
     }
@@ -291,6 +296,11 @@ class MainActivity : ComponentActivity() {
 
     private fun handleDeepLinkIntent(intent: Intent?) {
         val uri = intent?.data ?: return
+        if (uri.scheme == "https" || uri.scheme == "http") {
+            log.i { "Web link received: $uri" }
+            webLinkUrlState = uri.toString()
+            return
+        }
         if (uri.scheme != "spacelaunchnow") return
         when (uri.host) {
             "launch" -> {

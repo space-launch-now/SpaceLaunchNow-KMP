@@ -109,6 +109,13 @@ interface LaunchRepository {
 
     suspend fun getLaunchByIdDomain(id: String): Result<Launch?>
 
+    /**
+     * The id of the launch with this web slug (as in `spacelaunchnow.app/launch/<slug>`), from the
+     * list endpoint's `slug` filter with `limit=1`. `success(null)` means no launch has that slug;
+     * a failure is a network or server error.
+     */
+    suspend fun getLaunchIdBySlug(slug: String): Result<String?>
+
     suspend fun getFilteredLaunchesDomain(
         limit: Int,
         offset: Int = 0,

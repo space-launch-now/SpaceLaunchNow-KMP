@@ -345,6 +345,23 @@ class LLEventsRepositoryImpl(
         return getEventDetails(eventId).map { it.toDomain() }
     }
 
+    override suspend fun getEventIdBySlug(slug: String): Result<Int?> {
+        return try {
+            log.d { "getEventIdBySlug - slug: $slug" }
+            val response = eventsApi.getEventList(limit = 1, slug = slug)
+            val body = response.body()
+            // The slug filter is exact; the check keeps a server that ignores it from naming another event.
+            Result.success(body.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id)
+        } catch (e: ResponseException) {
+            log.e(e) { "API error in getEventIdBySlug" }
+            Result.failure(e)
+        } catch (e: Exception) {
+            e.rethrowIfCancellation()
+            log.e(e) { "Unexpected error in getEventIdBySlug" }
+            Result.failure(e)
+        }
+    }
+
     override suspend fun getEventsByTypeDomain(
         typeIds: List<Int>,
         limit: Int

@@ -49,7 +49,8 @@ suspend fun LaunchesApi.getLaunchMiniList(
     program: List<Int>? = null, // Program IDs (supports multiple)
     orbitIds: List<Int>? = null, // Orbit IDs (supports multiple)
     missionTypeIds: List<Int>? = null, // Mission Type IDs (supports multiple)
-    launcherConfigFamilyIds: List<Int>? = null // Launcher Config Family IDs (supports multiple)
+    launcherConfigFamilyIds: List<Int>? = null, // Launcher Config Family IDs (supports multiple)
+    slug: String? = null // Exact web slug, as in spacelaunchnow.app/launch/<slug>
 ): HttpResponse<PaginatedLaunchBasicList> = launchesMiniList(
     agencyLaunchAttemptCount = null,
     agencyLaunchAttemptCountGt = null,
@@ -137,7 +138,7 @@ suspend fun LaunchesApi.getLaunchMiniList(
     rocketSpacecraftflightSpacecraftNameIcontains = null,
     search = search,
     serialNumber = null,
-    slug = null,
+    slug = slug,
     spacecraftConfigIds = null,
     status = status,
     statusIds = statusIds.normalizedIds(),

@@ -62,6 +62,18 @@ class TerminusLaunchRepositoryImpl(
     }
 
     /**
+     * One uncached read of the mini list with the `slug` filter and `limit=1`. It is not cached: a
+     * cached empty answer would hide a launch added a minute later. A slug names one launch for
+     * good, but the list read is cheap and a link opens once.
+     */
+    override suspend fun getLaunchIdBySlug(slug: String): Result<String?> =
+        settle {
+            val body = LaunchListQuery.of(limit = 1, slug = slug).fetchMini(launchesApi).bodyOrThrow()
+            // The slug filter is exact; the check keeps a server that ignores it from naming another launch.
+            body.results.firstOrNull { it.slug.equals(slug, ignoreCase = true) }?.id
+        }.onFailure { log.e(it) { "getLaunchIdBySlug (terminus) failed" } }
+
+    /**
      * The launch, its full rocket and its timeline: three reads made at the same time and cached
      * as one entry (Tasks#1078). A read that fails fails the detail, which then falls back to the
      * stale entry. The rocket read result is ignored when the launch has no rocket.
