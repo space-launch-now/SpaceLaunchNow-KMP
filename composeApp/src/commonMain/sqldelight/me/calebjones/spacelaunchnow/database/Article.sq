@@ -35,6 +35,16 @@ WHERE expires_at > ?
 ORDER BY published_at DESC
 LIMIT ?;
 
+getRecentArticlesStale:
+SELECT * FROM ArticleCache
+ORDER BY published_at DESC
+LIMIT ?;
+
+getNewestCachedAt:
+SELECT cached_at FROM ArticleCache
+ORDER BY cached_at DESC
+LIMIT 1;
+
 deleteExpiredArticles:
 DELETE FROM ArticleCache WHERE expires_at < ?;
 

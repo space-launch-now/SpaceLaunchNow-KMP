@@ -87,7 +87,7 @@ class ArticlesRepositoryImpl(
             ))
         } catch (e: ResponseException) {
             // On error, try to return stale cache if available
-            val staleCached = localDataSource?.getRecentArticles(limit)
+            val staleCached = localDataSource?.getRecentArticlesStale(limit)
             val staleTimestamp = localDataSource?.getCacheTimestamp("articles")
             if (staleCached != null && staleCached.isNotEmpty()) {
                 log.w(e) { "Returning ${staleCached.size} stale cached articles after HTTP ${e.response.status}" }
@@ -107,7 +107,7 @@ class ArticlesRepositoryImpl(
         } catch (e: IOException) {
             log.e(e) { "Network error while fetching articles" }
             // On network error, try to return stale cache if available
-            val staleCached = localDataSource?.getRecentArticles(limit)
+            val staleCached = localDataSource?.getRecentArticlesStale(limit)
             val staleTimestamp = localDataSource?.getCacheTimestamp("articles")
             if (staleCached != null && staleCached.isNotEmpty()) {
                 log.w { "Returning ${staleCached.size} stale cached articles due to network error" }
@@ -136,7 +136,7 @@ class ArticlesRepositoryImpl(
         } catch (e: ResponseException) {
             log.e(e) { "API error while fetching featured articles" }
             // Try to return stale cache if available
-            val staleCached = localDataSource?.getRecentArticles(limit)
+            val staleCached = localDataSource?.getRecentArticlesStale(limit)
             if (staleCached != null && staleCached.isNotEmpty()) {
                 log.w { "Returning ${staleCached.size} stale cached articles for featured" }
                 return Result.success(PaginatedArticleList(
@@ -150,7 +150,7 @@ class ArticlesRepositoryImpl(
         } catch (e: IOException) {
             log.e(e) { "Network error while fetching featured articles" }
             // Try to return stale cache if available
-            val staleCached = localDataSource?.getRecentArticles(limit)
+            val staleCached = localDataSource?.getRecentArticlesStale(limit)
             if (staleCached != null && staleCached.isNotEmpty()) {
                 log.w { "Returning ${staleCached.size} stale cached articles for featured (network error)" }
                 return Result.success(PaginatedArticleList(
