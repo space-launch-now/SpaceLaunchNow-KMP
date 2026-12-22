@@ -14,11 +14,14 @@ actual object AdInitializer {
 
     private var isInitialized = false
 
-    actual fun initialize(context: Any?): Boolean {
+    actual fun initialize(context: Any?, isDebug: Boolean, testDeviceIds: List<String>): Boolean {
         if (isInitialized) {
             log.w("Already initialized")
             return true
         }
+
+        // Before the SDK starts, never after: see the expect declaration.
+        configure(isDebug, testDeviceIds)
 
         return try {
             log.d("Initializing BasicAds with context: $context")
@@ -34,7 +37,7 @@ actual object AdInitializer {
     }
 
     @OptIn(DependsOnGoogleMobileAds::class)
-    actual fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
+    private fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
         try {
             BasicAds.configuration = RequestConfiguration(
                 maxAdContentRating = RequestConfiguration.MAX_AD_CONTENT_RATING_PG,

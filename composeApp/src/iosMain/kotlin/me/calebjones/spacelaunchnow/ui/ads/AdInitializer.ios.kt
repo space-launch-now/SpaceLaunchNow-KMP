@@ -32,11 +32,14 @@ actual object AdInitializer {
     /** Swift-side hook; see [AdvertiserTrackingFlagSetter]. */
     var advertiserTrackingFlagSetter: AdvertiserTrackingFlagSetter? = null
 
-    actual fun initialize(context: Any?): Boolean {
+    actual fun initialize(context: Any?, isDebug: Boolean, testDeviceIds: List<String>): Boolean {
         if (isInitialized) {
             log.w { "⚠️ AdInitializer (iOS): Already initialized" }
             return true
         }
+
+        // Before the SDK starts, never after: see the expect declaration.
+        configure(isDebug, testDeviceIds)
 
         return try {
             // Meta reads this flag at SDK start, so it has to be set before BasicAds.initialize.
@@ -73,7 +76,7 @@ actual object AdInitializer {
         }
     }
 
-    actual fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
+    private fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
         try {
             BasicAds.configuration = RequestConfiguration(
                 maxAdContentRating = RequestConfiguration.MAX_AD_CONTENT_RATING_PG,

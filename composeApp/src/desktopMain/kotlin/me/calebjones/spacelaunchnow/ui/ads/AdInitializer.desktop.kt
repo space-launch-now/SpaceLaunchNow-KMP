@@ -10,12 +10,8 @@ actual object AdInitializer {
     private val log = logger()
     actual val isSupported: Boolean = false
     
-    actual fun initialize(context: Any?): Boolean {
+    actual fun initialize(context: Any?, isDebug: Boolean, testDeviceIds: List<String>): Boolean {
         log.d { "🎯 AdInitializer (Desktop): Ads not supported on desktop, skipping initialization" }
         return false
-    }
-    
-    actual fun configure(isDebug: Boolean, testDeviceIds: List<String>) {
-        log.d { "🎯 AdInitializer (Desktop): Ads not supported on desktop, skipping configuration" }
     }
 }

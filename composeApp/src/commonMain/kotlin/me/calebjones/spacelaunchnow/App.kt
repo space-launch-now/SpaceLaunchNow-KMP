@@ -220,14 +220,14 @@ fun SpaceLaunchNowApp(
                 // CR-3: Ad SDK must initialize on Main thread per Google AdMob threading contract
                 val adInitSuccess =
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        AdInitializer.initialize(context = contextFactory.getActivity())
+                        AdInitializer.initialize(
+                            context = contextFactory.getActivity(),
+                            isDebug = BuildConfig.IS_DEBUG,
+                            testDeviceIds = testDeviceIds,
+                        )
                     }
 
                 if (adInitSuccess) {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        AdInitializer.configure(BuildConfig.IS_DEBUG, testDeviceIds)
-                    }
-                    
                     // Idempotent; Koin already ran it at construction
                     val koinForAds = org.koin.mp.KoinPlatform.getKoin()
                     val globalAdManager = koinForAds.get<me.calebjones.spacelaunchnow.ui.ads.GlobalAdManager>()
