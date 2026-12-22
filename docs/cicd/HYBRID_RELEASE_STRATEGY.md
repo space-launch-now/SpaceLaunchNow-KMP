@@ -86,6 +86,23 @@ This project uses a **hybrid release strategy** to balance automation with cost 
 - TestFlight (if `testflight` selected)
 - GitHub Release (updates existing release with IPA)
 
+---
+
+### 4. `ios-match-refresh.yml` - iOS Match Refresh
+**Triggers:**
+- ⏸️ Manual only: Actions → "iOS Match Refresh" → Run workflow
+
+**When to run it:** after a capability changes on an App ID in the Apple portal (for example Associated Domains). `release-ios.yml` runs match read-only, so it cannot rebuild a profile that the change made invalid. Run this first, then run `release-ios.yml` with `deploy_to: artifacts-only` to check signing.
+
+**What it does:** runs the `refresh_profiles` lane (`iosApp/fastlane/Fastfile`) for one App ID: match in write mode with `force: true`, then pushes the new App Store profile to the match certs repo. It never makes or revokes a certificate: a read-only match call first stops the run when the repo has no certificate. It prints the profile name, UUID, expiry and whether it holds `com.apple.developer.associated-domains`, in the log and the run summary.
+
+**Options:**
+- `app_identifier` - one of the three App IDs in `iosApp/fastlane/Matchfile` (default `me.spacelaunchnow.spacelaunchnow`)
+
+**Needs:** the `MATCH_GIT_PRIVATE_KEY` deploy key must have write access to the certs repo.
+
+**Cost:** one short macOS run.
+
 ## Complete Release Flow
 
 ### Normal Release (Android + iOS)

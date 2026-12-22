@@ -10,6 +10,15 @@ def api_key
   )
 end
 
+# The three App IDs in the Matchfile. refresh_profiles accepts one of them.
+def match_app_identifiers
+  [
+    "me.spacelaunchnow.spacelaunchnow",
+    "me.spacelaunchnow.spacelaunchnow.NotificationServiceExtension",
+    "me.spacelaunchnow.spacelaunchnow.LaunchWidget"
+  ]
+end
+
 platform :ios do
   desc "Sync code signing certificates and provisioning profiles via Match"
   lane :sync_certificates do
@@ -41,6 +50,81 @@ platform :ios do
       readonly: false,
       api_key: api_key
     )
+  end
+
+  # Tasks#2189: rebuild one App Store profile after an App ID capability changes (for example
+  # Associated Domains), and push it to the match certs repo. CI runs match read-only, so only
+  # this lane writes. Run it through the manual workflow ios-match-refresh.yml.
+  #
+  # match has no option that refuses to make a certificate in write mode: `readonly: true` is the
+  # only switch, and it also blocks the profile write. So the lane first runs match read-only with
+  # profile syncing off. That call stops with an error when the repo holds no certificate, and
+  # it never calls the portal. Only then does the write run. `renew_expired_certs: false` keeps
+  # an expired certificate in place (match stops with an error instead of replacing it).
+  desc "Rebuild one App Store provisioning profile with match and push it to the certs repo. Never makes or revokes a certificate"
+  lane :refresh_profiles do |options|
+    app_identifier = options[:app_identifier].to_s
+    unless match_app_identifiers.include?(app_identifier)
+      UI.user_error!("app_identifier must be one of #{match_app_identifiers.join(', ')} (got '#{app_identifier}')")
+    end
+
+    setup_ci if ENV["CI"]
+
+    begin
+      match(
+        type: "appstore",
+        app_identifier: app_identifier,
+        readonly: true,
+        skip_provisioning_profiles: true,
+        api_key: api_key
+      )
+    rescue StandardError => e
+      UI.user_error!("The match repo has no usable App Store distribution certificate. Nothing was changed, and no certificate was made. #{e.message}")
+    end
+
+    match(
+      type: "appstore",
+      app_identifier: app_identifier,
+      readonly: false,
+      force: true,
+      renew_expired_certs: false,
+      api_key: api_key
+    )
+
+    # match fills this variable with the path of the profile it just wrote.
+    profile_path = ENV[Match::Utils.environment_variable_name_profile_path(app_identifier: app_identifier, type: :appstore)]
+    if profile_path.to_s.empty? || !File.exist?(profile_path)
+      UI.user_error!("match did not report a profile file for #{app_identifier}")
+    end
+
+    # Reads the profile the way `security cms -D -i` does. The values are not secret.
+    profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
+    domains_key = "com.apple.developer.associated-domains"
+    entitlements = profile["Entitlements"] || {}
+    has_domains = entitlements.key?(domains_key)
+
+    report = [
+      "App ID: #{app_identifier}",
+      "Profile name: #{profile['Name']}",
+      "UUID: #{profile['UUID']}",
+      "Expires: #{profile['ExpirationDate']}",
+      "#{domains_key}: #{has_domains ? "yes (#{entitlements[domains_key].inspect})" : 'NO'}"
+    ]
+    UI.header("New App Store profile")
+    report.each { |line| UI.message(line) }
+
+    summary_file = ENV["GITHUB_STEP_SUMMARY"].to_s
+    unless summary_file.empty?
+      File.open(summary_file, "a") do |file|
+        file.puts("### New App Store profile")
+        report.each { |line| file.puts("- #{line}") }
+      end
+    end
+
+    # The main app needs Associated Domains for universal links (Tasks#2166).
+    if app_identifier == match_app_identifiers.first && !has_domains
+      UI.user_error!("The new profile for #{app_identifier} has no #{domains_key}. Turn on Associated Domains for the App ID in the Apple portal, then run this workflow again.")
+    end
   end
 
   desc "Build a signed Release archive and export IPA for App Store"
