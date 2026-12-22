@@ -5,11 +5,11 @@ import kotlin.time.Clock
 import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 import me.calebjones.spacelaunchnow.api.snapi.apis.ArticlesApi
+import me.calebjones.spacelaunchnow.api.snapi.extensions.bodyOrThrow
 import me.calebjones.spacelaunchnow.api.snapi.extensions.getArticles
 import me.calebjones.spacelaunchnow.api.snapi.extensions.getArticlesByLaunch
 import me.calebjones.spacelaunchnow.api.snapi.extensions.getFeaturedArticles
 import me.calebjones.spacelaunchnow.api.snapi.extensions.searchArticles
-import me.calebjones.spacelaunchnow.api.snapi.infrastructure.HttpResponse
 import me.calebjones.spacelaunchnow.api.snapi.models.Article
 import me.calebjones.spacelaunchnow.api.snapi.models.PaginatedArticleList
 import me.calebjones.spacelaunchnow.data.model.ApiError
@@ -26,20 +26,6 @@ class ArticlesRepositoryImpl(
 
     private val log = logger()
     private val json = Json { ignoreUnknownKeys = true }
-
-    /**
-     * Ktor is configured with the default `expectSuccess = false`, so a non-2xx SNAPI response
-     * never throws on its own — deserializing its error body fails with
-     * `NoTransformationFoundException`, which lands in the catch-all arm and skips the
-     * stale-cache fallback. Raise `ResponseException` up front so server errors take the same
-     * recovery path as any other API error.
-     */
-    private suspend fun <T : Any> HttpResponse<T>.bodyOrThrow(operation: String): T {
-        if (!success) {
-            throw ResponseException(response, "SNAPI $operation failed: HTTP $status")
-        }
-        return body()
-    }
 
     private suspend fun parseApiError(rawResponse: String): String {
         return try {
