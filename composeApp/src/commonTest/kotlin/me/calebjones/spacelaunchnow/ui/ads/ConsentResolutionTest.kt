@@ -85,4 +85,67 @@ class ConsentResolutionTest {
         assertEquals(ConsentPollOutcome.TIMED_OUT, outcome)
         assertEquals(1_000L, currentTime)
     }
+
+    @Test
+    fun consentFormShowsOnceAfterOneUpdate() = runTest {
+        val calls = mutableListOf<String>()
+        val outcome = runConsentForm(
+            updateInfo = { calls += "update"; null },
+            canPresent = { true },
+            showForm = { calls += "form"; null },
+        )
+        assertEquals(ConsentFormOutcome.Completed, outcome)
+        assertEquals(listOf("update", "form"), calls)
+        assertEquals(0, currentTime)
+    }
+
+    @Test
+    fun failedConsentUpdateShowsNoForm() = runTest {
+        val error = IllegalStateException("offline")
+        var forms = 0
+        val outcome = runConsentForm(
+            updateInfo = { error },
+            canPresent = { true },
+            showForm = { forms++; null },
+        )
+        assertEquals(ConsentFormOutcome.UpdateFailed(error), outcome)
+        assertEquals(0, forms)
+    }
+
+    @Test
+    fun consentFormWaitsForAPresenter() = runTest {
+        var checks = 0
+        var shownAt = -1L
+        val outcome = runConsentForm(
+            updateInfo = { null },
+            canPresent = { ++checks > 4 },
+            showForm = { shownAt = currentTime; null },
+        )
+        assertEquals(ConsentFormOutcome.Completed, outcome)
+        assertEquals(4 * 250L, shownAt)
+    }
+
+    @Test
+    fun consentFormGivesUpWithoutAPresenter() = runTest {
+        var forms = 0
+        val outcome = runConsentForm(
+            updateInfo = { null },
+            canPresent = { false },
+            showForm = { forms++; null },
+        )
+        assertEquals(ConsentFormOutcome.NoPresenter, outcome)
+        assertEquals(0, forms)
+        assertEquals(CONSENT_PRESENTER_TIMEOUT_MS, currentTime)
+    }
+
+    @Test
+    fun failedConsentFormCarriesItsError() = runTest {
+        val error = IllegalStateException("form")
+        val outcome = runConsentForm(
+            updateInfo = { null },
+            canPresent = { true },
+            showForm = { error },
+        )
+        assertEquals(ConsentFormOutcome.FormFailed(error), outcome)
+    }
 }
