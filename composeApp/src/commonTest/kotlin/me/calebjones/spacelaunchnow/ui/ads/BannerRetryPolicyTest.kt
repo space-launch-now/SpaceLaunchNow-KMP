@@ -4,7 +4,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.currentTime
+import kotlinx.coroutines.test.runTest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class BannerRetryPolicyTest {
 
     private var clock = 0L
@@ -71,5 +75,54 @@ class BannerRetryPolicyTest {
         policy.reset(handler)
         assertTrue(policy.hasShown(handler))
         assertFalse(policy.hasShown(Any()))
+    }
+
+    @Test
+    fun skipIsReportedOncePerStreak() {
+        val handler = Any()
+        assertTrue(policy.recordSkip(handler))
+        assertFalse(policy.recordSkip(handler))
+        policy.recordAttempt(handler)
+        assertFalse(policy.recordSkip(handler))
+        policy.recordLoadStarted(handler)
+        assertTrue(policy.recordSkip(handler))
+        assertTrue(policy.recordSkip(Any()))
+    }
+
+    @Test
+    fun hasAttemptedFollowsAttemptsAndReset() {
+        val handler = Any()
+        assertFalse(policy.hasAttempted(handler))
+        policy.recordAttempt(handler)
+        assertTrue(policy.hasAttempted(handler))
+        policy.reset(handler)
+        assertFalse(policy.hasAttempted(handler))
+    }
+
+    @Test
+    fun loadUntilStartedDoesNotWaitWhenTheFirstLoadStarts() = runTest {
+        var loads = 0
+        policy.loadUntilStarted(Any(), stillNeeded = { true }) { loads++; true }
+        assertEquals(1, loads)
+        assertEquals(0, currentTime)
+    }
+
+    @Test
+    fun loadUntilStartedRetriesSkippedLoadsOnTheBackoff() = runTest {
+        val policy = BannerRetryPolicy(now = { currentTime })
+        val loadTimes = mutableListOf<Long>()
+        policy.loadUntilStarted(Any(), stillNeeded = { true }) {
+            loadTimes += currentTime
+            loadTimes.size == 4
+        }
+        assertEquals(listOf(0L, 1_000L, 4_000L, 14_000L), loadTimes)
+    }
+
+    @Test
+    fun loadUntilStartedStopsWhenAnotherCallerLoadedTheHandler() = runTest {
+        val policy = BannerRetryPolicy(now = { currentTime })
+        var loads = 0
+        policy.loadUntilStarted(Any(), stillNeeded = { currentTime < 1_000 }) { loads++; false }
+        assertEquals(1, loads)
     }
 }

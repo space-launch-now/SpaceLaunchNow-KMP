@@ -70,4 +70,14 @@ class BannerRefreshTrackerTest {
         BannerRefreshTracker.shouldReload(large, "a", T0 + 40_000, FLOOR)
         assertTrue(BannerRefreshTracker.shouldReload(medium, "b", T0 + FLOOR, FLOOR))
     }
+
+    @Test
+    fun skippedReloadLetsTheNextVisitReloadInsideFloor() {
+        val banner = Any()
+        BannerRefreshTracker.shouldReload(banner, "a", T0, FLOOR)
+        assertTrue(BannerRefreshTracker.shouldReload(banner, "b", T0 + FLOOR, FLOOR))
+        BannerRefreshTracker.reloadSkipped(banner)
+        assertFalse(BannerRefreshTracker.shouldReload(banner, "b", T0 + FLOOR + 1, FLOOR))
+        assertTrue(BannerRefreshTracker.shouldReload(banner, "c", T0 + FLOOR + 2, FLOOR))
+    }
 }

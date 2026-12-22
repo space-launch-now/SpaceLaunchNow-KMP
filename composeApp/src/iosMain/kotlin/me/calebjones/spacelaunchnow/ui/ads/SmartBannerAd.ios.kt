@@ -183,7 +183,9 @@ actual fun SmartBannerAd(
         mutableStateOf(refreshKey == null)
     }
     LaunchedEffect(availableAd, refreshKey, lifecycleOwner) {
+        // NONE: no ad to replace yet, and the handler still holds the library's default size
         if (refreshKey != null &&
+            availableAd.state != AdState.NONE &&
             BannerRefreshTracker.shouldReload(
                 availableAd,
                 refreshKey to lifecycleOwner,
@@ -191,7 +193,10 @@ actual fun SmartBannerAd(
             )
         ) {
             log.d { "SmartBannerAd: New screen for placement $placementType - loading a fresh banner" }
-            availableAd.reloadBanner(placementType.name)
+            if (!availableAd.reloadBanner(placementType.name)) {
+                // The banner keeps the ad it has; the next visit asks again
+                BannerRefreshTracker.reloadSkipped(availableAd)
+            }
         }
         refreshChecked = true
     }
@@ -199,7 +204,8 @@ actual fun SmartBannerAd(
 
     // RETRY LOGIC: backoff state lives per handler in BannerRetryPolicy (1s, 3s, 10s, 30s, 60s,
     // then every 120s, never giving up), so one failed preload no longer hides the handler for
-    // the process. NONE means the library has not started loading: kick one load after the delay.
+    // the process. NONE means no load has started: only a slot handler is loaded from here, the
+    // preloaded ones are loaded (and retried) by WithPreloadedAds.
     val retryPolicy = BannerRetryPolicy.shared
     var retryRound by remember(availableAd) { mutableIntStateOf(0) }
     val adState = availableAd.state
@@ -211,21 +217,23 @@ actual fun SmartBannerAd(
             }
 
             AdState.FAILING, AdState.NONE -> {
+                if (adState == AdState.NONE && slotHandler == null) return@LaunchedEffect
                 // A slot handler starts empty and nothing else loads it: its first load is
-                // immediate and is not a retry
-                val firstSlotLoad = adState == AdState.NONE && slotHandler != null
+                // immediate and is not a retry. A skipped load leaves the state at NONE, so the
+                // attempt count, not the state, says whether the first load was used.
+                val firstSlotLoad = adState == AdState.NONE && !retryPolicy.hasAttempted(availableAd)
                 val delayMs = if (firstSlotLoad) 0L else retryPolicy.nextDelayMs(availableAd)
                 log.d { "SmartBannerAd: Ad state $adState, retrying in ${delayMs}ms for placement $placementType" }
                 delay(delayMs)
                 // The preloader or another instance may have moved on while we waited
                 if (availableAd.state == adState) {
-                    if (!firstSlotLoad) retryPolicy.recordAttempt(availableAd)
                     // A new slot handler still holds the library's FULL_BANNER default size
-                    if (slotHandler != null) {
+                    val started = if (slotHandler != null) {
                         availableAd.reloadBanner(placementType.name, actualAdSize)
                     } else {
                         availableAd.reloadBanner(placementType.name)
                     }
+                    if (!firstSlotLoad || !started) retryPolicy.recordAttempt(availableAd)
                 }
                 retryRound++
             }
@@ -370,10 +378,24 @@ internal actual fun destroyBannerHandler(handler: Any) = Unit
  * The new GADBannerView's delegate is wrapped so a failure reports the AdMob error code (the
  * library drops it). That wrapper is the single sender of ad_failed: the library's onFailure
  * here does nothing.
+ *
+ * Every iOS banner load goes through here, because load() is fatal when the library finds no view
+ * controller (see [currentAdRootStatus]). In that case nothing is loaded, the handler keeps its
+ * state, the first skip in a row is reported as ad_failed, and the caller retries later.
+ *
+ * @return true when a load started, false when it was skipped.
  */
 @OptIn(DependsOnGoogleMobileAds::class)
-private fun BannerAdHandler.reloadBanner(placement: String, loadSize: AdSize = adSize) {
+internal fun BannerAdHandler.reloadBanner(placement: String, loadSize: AdSize = adSize): Boolean {
     val size = AdTelemetry.sizeLabel(loadSize.width, loadSize.height)
+    val root = currentAdRootStatus()
+    if (root != AdRootStatus.READY) {
+        if (BannerRetryPolicy.shared.recordSkip(this)) {
+            AdTelemetry.failed("banner", root.reason, null, size, placement)
+        }
+        return false
+    }
+    BannerRetryPolicy.shared.recordLoadStarted(this)
     load(
         adUnitId = GlobalAdManager.getPlatformAdUnitId(AdType.BANNER),
         adSize = loadSize,
@@ -385,6 +407,7 @@ private fun BannerAdHandler.reloadBanner(placement: String, loadSize: AdSize = a
         onClick = { AdTelemetry.clicked("banner", size, placement) }
     )
     installCodeReporting(size, placement)
+    return true
 }
 
 /** Shimmer placeholder shown while ads are loading or waiting for a retry. */

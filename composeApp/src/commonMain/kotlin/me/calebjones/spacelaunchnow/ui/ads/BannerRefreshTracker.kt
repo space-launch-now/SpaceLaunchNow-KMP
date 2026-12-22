@@ -41,6 +41,14 @@ internal object BannerRefreshTracker {
         return true
     }
 
+    /**
+     * Call when the load that [shouldReload] asked for was skipped. [banner] keeps its old ad, so
+     * the next new token may reload at once.
+     */
+    fun reloadSkipped(banner: Any) {
+        lastLoadMs[banner] = 0L
+    }
+
     /** Drops the state kept for [banner]; call when its handler is destroyed. */
     fun forget(banner: Any) {
         lastTokens.remove(banner)

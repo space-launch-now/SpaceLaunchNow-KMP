@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.ads
 
+import kotlinx.coroutines.delay
 import kotlin.time.Clock
 
 /**
@@ -18,7 +19,12 @@ import kotlin.time.Clock
 internal class BannerRetryPolicy(
     private val now: () -> Long = { Clock.System.now().toEpochMilliseconds() }
 ) {
-    private class Entry(var attempts: Int = 0, var lastAttemptAt: Long = 0L, var shown: Boolean = false)
+    private class Entry(
+        var attempts: Int = 0,
+        var lastAttemptAt: Long = 0L,
+        var shown: Boolean = false,
+        var skipReported: Boolean = false,
+    )
 
     private val entries = mutableMapOf<Any, Entry>()
 
@@ -41,6 +47,37 @@ internal class BannerRetryPolicy(
         val e = entry(handler)
         e.attempts++
         e.lastAttemptAt = now()
+    }
+
+    /** True when an attempt was recorded since the last [reset]. */
+    fun hasAttempted(handler: Any): Boolean = (entries[handler]?.attempts ?: 0) > 0
+
+    /**
+     * Call when a load was skipped before it started.
+     *
+     * @return true for the first skip since a load last started: report only that one.
+     */
+    fun recordSkip(handler: Any): Boolean {
+        val e = entry(handler)
+        val first = !e.skipReported
+        e.skipReported = true
+        return first
+    }
+
+    /** Call when a load starts, so that a later skip is reported again. */
+    fun recordLoadStarted(handler: Any) {
+        entry(handler).skipReported = false
+    }
+
+    /**
+     * Calls [load] now and then on the backoff until it returns true (a load started) or
+     * [stillNeeded] is false (something else loaded the handler).
+     */
+    suspend fun loadUntilStarted(handler: Any, stillNeeded: () -> Boolean, load: () -> Boolean) {
+        while (stillNeeded() && !load()) {
+            delay(nextDelayMs(handler))
+            recordAttempt(handler)
+        }
     }
 
     /** Clears the backoff after a successful load. Keeps [hasShown]. */
