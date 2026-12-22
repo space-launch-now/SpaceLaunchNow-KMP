@@ -68,7 +68,12 @@ fun NextLaunchView(
         when {
             // STATE 1: Show data if it exists (ALWAYS, even while loading or with error)
             state.data != null -> {
-                NextLaunchItemView(state.data!!, navController, onShare = { onShare(state.data!!) })
+                NextLaunchItemView(
+                    launch = state.data!!,
+                    // Navigate to detailed view - data should already be pre-fetched and cached!
+                    onExplore = { launchId -> navController.navigate(LaunchDetail(launchId)) },
+                    onShare = { onShare(state.data!!) }
+                )
             }
 
             // STATE 2: Error with no data
@@ -98,7 +103,7 @@ fun NextLaunchView(
 @Composable
 fun NextLaunchItemView(
     launch: Launch,
-    navController: NavController,
+    onExplore: (launchId: String) -> Unit,
     onShare: () -> Unit = {},
 ) {
 
@@ -254,8 +259,7 @@ fun NextLaunchItemView(
                     // Explore button
                     Button(
                         onClick = {
-                            // Navigate to detailed view - data should already be pre-fetched and cached!
-                            navController.navigate(LaunchDetail(launch.id))
+                            onExplore(launch.id)
                         },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(
