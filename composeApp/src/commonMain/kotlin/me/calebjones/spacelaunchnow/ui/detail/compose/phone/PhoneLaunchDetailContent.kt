@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,7 @@ import me.calebjones.spacelaunchnow.api.snapi.models.Article
 import me.calebjones.spacelaunchnow.ui.ads.AdPlacementType
 import me.calebjones.spacelaunchnow.ui.ads.SmartBannerAd
 import me.calebjones.spacelaunchnow.ui.detail.compose.LaunchDetailTab
+import me.calebjones.spacelaunchnow.ui.detail.compose.testTagName
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.AlternateVideosCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.CombinedLaunchOverviewCard
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.CrewInformationCard
@@ -35,6 +37,7 @@ import me.calebjones.spacelaunchnow.ui.detail.compose.tabs.MissionTabContent
 import me.calebjones.spacelaunchnow.ui.detail.compose.tabs.OverviewTabContent
 import me.calebjones.spacelaunchnow.ui.detail.compose.tabs.RocketTabContent
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
+import me.calebjones.spacelaunchnow.ui.testing.TestTags
 import me.calebjones.spacelaunchnow.util.VideoUtil
 import me.calebjones.spacelaunchnow.util.openUriSafely
 import kotlin.time.Clock
@@ -152,12 +155,14 @@ fun PhoneLaunchDetailContent(
 
         // Tab Row for tab selection
         PrimaryTabRow(
-            selectedTabIndex = selectedTabIndex
+            selectedTabIndex = selectedTabIndex,
+            modifier = Modifier.testTag(TestTags.LAUNCH_DETAIL_TABS)
         ) {
             tabs.forEachIndexed { index, tab ->
                 Tab(
                     selected = selectedTabIndex == index,
                     onClick = { selectedTabIndex = index },
+                    modifier = Modifier.testTag(tab.testTagName),
                     text = { Text(stringResource(tab.titleRes), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
             }

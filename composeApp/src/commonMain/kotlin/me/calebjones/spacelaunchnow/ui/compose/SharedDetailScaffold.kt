@@ -65,6 +65,7 @@ import me.calebjones.spacelaunchnow.ui.layout.rememberAdaptiveLayoutState
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import me.calebjones.spacelaunchnow.ui.testing.testTagOrNone
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_back
 import spacelaunchnow_kmp.composeapp.generated.resources.common_image_placeholder
@@ -147,6 +148,8 @@ fun SharedDetailScaffold(
     scrollEnabled: Boolean = true,
     forcePhoneLayout: Boolean = false,
     actions: (@Composable RowScope.() -> Unit)? = null,
+    scrollTag: String? = null,
+    backTag: String? = null,
     content: @Composable () -> Unit,
 ) {
 
@@ -170,7 +173,7 @@ fun SharedDetailScaffold(
         val scroll = rememberScrollState(0)
 
         // For tablets: force collapsed layout, for phones: original collapsing layout
-        SharedDetailBody(scroll, scrollEnabled, forceNoCollapse, content)
+        SharedDetailBody(scroll, scrollEnabled, forceNoCollapse, content, scrollTag)
         SharedDetailTitle(
             titleText,
             taglineText,
@@ -188,7 +191,7 @@ fun SharedDetailScaffold(
             forcePhoneLayout = forcePhoneLayout
         )
         if (onNavigateBack != null) {
-            SharedDetailUp(onNavigateBack, forcePhoneLayout = forcePhoneLayout)
+            SharedDetailUp(onNavigateBack, forcePhoneLayout = forcePhoneLayout, backTag = backTag)
         }
         if (actions != null) {
             SharedDetailActions(actions, forcePhoneLayout = forcePhoneLayout)
@@ -243,7 +246,8 @@ private fun SharedDetailBody(
     scroll: ScrollState,
     scrollEnabled: Boolean,
     forceNoCollapse: Boolean,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
+    scrollTag: String? = null
 ) {
     val sharedTransitionScope = LocalSharedTransitionScope.current
         ?: throw IllegalStateException("No scope found")
@@ -266,6 +270,7 @@ private fun SharedDetailBody(
             Column(
                 modifier = Modifier
                     .let { if (scrollEnabled) it.verticalScroll(scroll) else it }
+                    .testTagOrNone(scrollTag)
             ) {
                 // For collapsed layout, skip the gradient and image overlap space
                 if (!forceNoCollapse) {
@@ -460,7 +465,7 @@ private fun SharedDetailImage(
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-private fun SharedDetailUp(upPress: () -> Unit, forcePhoneLayout: Boolean = false) {
+private fun SharedDetailUp(upPress: () -> Unit, forcePhoneLayout: Boolean = false, backTag: String? = null) {
     val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current
         ?: throw IllegalArgumentException("No Scope found")
     val isLargeScreen = rememberAdaptiveLayoutState().isMediumOrLarger && !forcePhoneLayout
@@ -491,6 +496,7 @@ private fun SharedDetailUp(upPress: () -> Unit, forcePhoneLayout: Boolean = fals
                         Color(0xff121212).copy(alpha = 0.32f),
                     shape = CircleShape
                 )
+                .testTagOrNone(backTag)
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
