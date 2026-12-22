@@ -61,6 +61,7 @@ platform :ios do
   # profile syncing off. That call stops with an error when the repo holds no certificate, and
   # it never calls the portal. Only then does the write run. `renew_expired_certs: false` keeps
   # an expired certificate in place (match stops with an error instead of replacing it).
+  # Explicit options beat the MATCH_READONLY variable that `setup_ci` sets, so `readonly: false` holds.
   desc "Rebuild one App Store provisioning profile with match and push it to the certs repo. Never makes or revokes a certificate"
   lane :refresh_profiles do |options|
     app_identifier = options[:app_identifier].to_s
@@ -79,7 +80,7 @@ platform :ios do
         api_key: api_key
       )
     rescue StandardError => e
-      UI.user_error!("The match repo has no usable App Store distribution certificate. Nothing was changed, and no certificate was made. #{e.message}")
+      UI.user_error!("The read-only check of the match repo failed, so nothing was changed and no certificate was made: #{e.message}")
     end
 
     match(
@@ -92,7 +93,7 @@ platform :ios do
     )
 
     # match fills this variable with the path of the profile it just wrote.
-    profile_path = ENV[Match::Utils.environment_variable_name_profile_path(app_identifier: app_identifier, type: :appstore)]
+    profile_path = ENV[::Match::Utils.environment_variable_name_profile_path(app_identifier: app_identifier, type: :appstore)]
     if profile_path.to_s.empty? || !File.exist?(profile_path)
       UI.user_error!("match did not report a profile file for #{app_identifier}")
     end
