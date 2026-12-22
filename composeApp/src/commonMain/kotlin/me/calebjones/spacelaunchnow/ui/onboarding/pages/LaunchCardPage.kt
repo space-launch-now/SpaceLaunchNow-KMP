@@ -6,7 +6,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.rememberNavController
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.ui.compose.NextUpShimmerBox
 import me.calebjones.spacelaunchnow.ui.home.components.NextLaunchItemView
@@ -28,8 +27,6 @@ fun LaunchCardPage(
     modifier: Modifier = Modifier,
     nextLaunch: Launch? = null
 ) {
-    val navController = rememberNavController()
-
     OnboardingPage(
         title = stringResource(Res.string.onboarding_launch_card_title),
         subtitle = stringResource(Res.string.onboarding_launch_card_subtitle),
@@ -39,7 +36,7 @@ fun LaunchCardPage(
         if (nextLaunch != null) {
             NextLaunchItemView(
                 launch = nextLaunch,
-                navController = navController,
+                onExplore = {}, // a preview: there is no nav graph here, and the user stays in onboarding
                 onShare = {}
             )
         } else {
