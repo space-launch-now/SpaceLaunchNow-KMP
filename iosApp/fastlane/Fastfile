@@ -19,6 +19,39 @@ def match_app_identifiers
   ]
 end
 
+# Prints the new profile (name, UUID, expiry, Associated Domains) to the log and the GitHub run
+# summary. Reads the profile the way `security cms -D -i` does. The values are not secret.
+# Returns true when the profile holds the Associated Domains entitlement.
+def report_profile(profile_path, app_identifier)
+  profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
+  entitlements = profile["Entitlements"] || {}
+  has_domains = entitlements.key?(associated_domains_key)
+
+  report = [
+    "App ID: #{app_identifier}",
+    "Profile name: #{profile['Name']}",
+    "UUID: #{profile['UUID']}",
+    "Expires: #{profile['ExpirationDate']}",
+    "#{associated_domains_key}: #{has_domains ? "yes (#{entitlements[associated_domains_key].inspect})" : 'NO'}"
+  ]
+  UI.header("New App Store profile")
+  report.each { |line| UI.message(line) }
+
+  summary_file = ENV["GITHUB_STEP_SUMMARY"].to_s
+  unless summary_file.empty?
+    File.open(summary_file, "a") do |file|
+      file.puts("### New App Store profile")
+      report.each { |line| file.puts("- #{line}") }
+    end
+  end
+
+  has_domains
+end
+
+def associated_domains_key
+  "com.apple.developer.associated-domains"
+end
+
 platform :ios do
   desc "Sync code signing certificates and provisioning profiles via Match"
   lane :sync_certificates do
@@ -98,33 +131,11 @@ platform :ios do
       UI.user_error!("match did not report a profile file for #{app_identifier}")
     end
 
-    # Reads the profile the way `security cms -D -i` does. The values are not secret.
-    profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
-    domains_key = "com.apple.developer.associated-domains"
-    entitlements = profile["Entitlements"] || {}
-    has_domains = entitlements.key?(domains_key)
-
-    report = [
-      "App ID: #{app_identifier}",
-      "Profile name: #{profile['Name']}",
-      "UUID: #{profile['UUID']}",
-      "Expires: #{profile['ExpirationDate']}",
-      "#{domains_key}: #{has_domains ? "yes (#{entitlements[domains_key].inspect})" : 'NO'}"
-    ]
-    UI.header("New App Store profile")
-    report.each { |line| UI.message(line) }
-
-    summary_file = ENV["GITHUB_STEP_SUMMARY"].to_s
-    unless summary_file.empty?
-      File.open(summary_file, "a") do |file|
-        file.puts("### New App Store profile")
-        report.each { |line| file.puts("- #{line}") }
-      end
-    end
+    has_domains = report_profile(profile_path, app_identifier)
 
     # The main app needs Associated Domains for universal links (Tasks#2166).
     if app_identifier == match_app_identifiers.first && !has_domains
-      UI.user_error!("The new profile for #{app_identifier} has no #{domains_key}. Turn on Associated Domains for the App ID in the Apple portal, then run this workflow again.")
+      UI.user_error!("The new profile for #{app_identifier} has no #{associated_domains_key}. Turn on Associated Domains for the App ID in the Apple portal, then run this workflow again.")
     end
   end
 
