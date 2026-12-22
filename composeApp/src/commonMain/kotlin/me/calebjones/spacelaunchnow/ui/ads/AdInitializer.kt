@@ -8,20 +8,19 @@ package me.calebjones.spacelaunchnow.ui.ads
  */
 expect object AdInitializer {
     /**
-     * Initialize the advertising SDK for the current platform.
-     * 
+     * Apply the ad request settings (test devices, content rating, etc.), then start the
+     * advertising SDK for the current platform.
+     *
+     * One call on purpose: on Android the SDK holds a lock while it starts, and with WebView 149+
+     * it waits for the main thread under that lock. Setting the request configuration on the main
+     * thread after the start needs the same lock and hangs the app.
+     *
      * @param context Platform-specific context (Activity on Android, null on iOS, ignored on Desktop)
-     * @return true if initialization succeeded, false otherwise
-     */
-    fun initialize(context: Any?): Boolean
-    
-    /**
-     * Configure ad request settings (test devices, content ratings, etc.)
-     * 
      * @param isDebug Whether to enable debug/test mode
      * @param testDeviceIds List of test device IDs for ad testing
+     * @return true if initialization succeeded, false otherwise
      */
-    fun configure(isDebug: Boolean, testDeviceIds: List<String>)
+    fun initialize(context: Any?, isDebug: Boolean, testDeviceIds: List<String>): Boolean
     
     /**
      * Check if ads are supported on this platform
