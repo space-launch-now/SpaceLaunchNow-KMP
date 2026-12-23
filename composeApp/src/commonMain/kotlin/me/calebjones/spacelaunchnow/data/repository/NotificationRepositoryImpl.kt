@@ -201,13 +201,13 @@ class NotificationRepositoryImpl(
         log.d { "NotificationRepository initializing..." }
 
         try {
-            // Load persisted state
-            val persistedState = storage.getState()
-
-            // Protect state assignment with mutex to prevent race with concurrent updateState calls
-            stateMutex.withLock {
-                _state.value = persistedState
-                stateLoaded = true
+            // Read and assign under the mutex: a setter that saved between a read outside the
+            // lock and the assignment would have its write overwritten by the stale read.
+            val persistedState = stateMutex.withLock {
+                storage.getState().also {
+                    _state.value = it
+                    stateLoaded = true
+                }
             }
 
             summaryFallbackJob?.cancel()
