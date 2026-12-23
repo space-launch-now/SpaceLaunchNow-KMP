@@ -97,6 +97,7 @@ class AdaptiveAppScaffoldNavHostTest {
         runOnUiThread { nav.popBackStack() }
         waitForIdle()
         onNodeWithText("home-1").assertExists()
+        assertEquals(0, probe.left, "NavHost wrapper must not leave composition during the round trip")
     }
 
     @Test

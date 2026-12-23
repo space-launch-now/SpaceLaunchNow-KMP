@@ -161,7 +161,10 @@ fun AdaptiveAppScaffold(
                                         Modifier.statusBarsPadding()
                                     } else {
                                         Modifier
-                                    }
+                                    },
+                                    // Detail screens fill the Surface, as they did when content()
+                                    // sat directly inside it. Tab routes keep loose constraints.
+                                    propagateMinConstraints = !showNavigation
                                 ) {
                                     content()
                                 }
