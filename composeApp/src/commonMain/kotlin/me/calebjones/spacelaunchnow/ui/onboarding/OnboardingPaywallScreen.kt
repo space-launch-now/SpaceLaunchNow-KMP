@@ -49,7 +49,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,13 +61,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
-import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import kotlin.time.TimeSource
 import me.calebjones.spacelaunchnow.analytics.DatadogLogger
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.data.model.ProductInfo
-import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.getPlatform
 import me.calebjones.spacelaunchnow.ui.components.AppIconBox
 import me.calebjones.spacelaunchnow.ui.components.FinePrint
@@ -79,6 +76,7 @@ import me.calebjones.spacelaunchnow.ui.icons.RocketLaunch
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import me.calebjones.spacelaunchnow.ui.subscription.introPriceText
 import me.calebjones.spacelaunchnow.ui.viewmodel.NextUpViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.OnboardingPaywallViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.ProductType
 import me.calebjones.spacelaunchnow.ui.viewmodel.SubscriptionViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -134,10 +132,9 @@ private val SpaceDeepPurple = Color(0xFF2A1060)
 fun OnboardingPaywallScreen(
     viewModel: SubscriptionViewModel = koinInject(),
     nextUpViewModel: NextUpViewModel = koinViewModel(),
-    appPreferences: AppPreferences = koinInject(),
+    onboardingPaywallViewModel: OnboardingPaywallViewModel = koinViewModel(),
     onComplete: () -> Unit
 ) {
-    val coroutineScope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsState()
     val subscriptionState by viewModel.subscriptionState.collectAsState()
     val nextLaunch by nextUpViewModel.nextLaunch.collectAsState()
@@ -173,14 +170,10 @@ fun OnboardingPaywallScreen(
         } else null
     }
 
-    // Navigate away on successful purchase
+    // Navigate away on successful purchase, once the completed flags are saved
     LaunchedEffect(uiState.successMessage) {
         if (uiState.successMessage != null) {
-            coroutineScope.launch {
-                appPreferences.setOnboardingCompleted(true)
-                appPreferences.setOnboardingPaywallV1Shown(true)
-            }
-            onComplete()
+            onboardingPaywallViewModel.completeOnboarding(onSaved = onComplete)
         }
     }
 
@@ -204,14 +197,14 @@ fun OnboardingPaywallScreen(
             if (dismissedWithoutSubscribing) {
                 viewModel.trackPaywallDismissed(source, shownAt.elapsedNow().inWholeSeconds)
             }
-            coroutineScope.launch {
-                if (dismissedWithoutSubscribing) {
-                    appPreferences.markOnboardingPaywallDismissed(Clock.System.now().toEpochMilliseconds())
-                }
-                appPreferences.setOnboardingCompleted(true)
-                appPreferences.setOnboardingPaywallV1Shown(true)
-                onComplete()
-            }
+            onboardingPaywallViewModel.completeOnboarding(
+                dismissedAtMs = if (dismissedWithoutSubscribing) {
+                    Clock.System.now().toEpochMilliseconds()
+                } else {
+                    null
+                },
+                onSaved = onComplete
+            )
         }
     )
 }
