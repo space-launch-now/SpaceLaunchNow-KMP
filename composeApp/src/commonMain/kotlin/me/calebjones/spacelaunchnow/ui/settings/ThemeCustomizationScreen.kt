@@ -822,9 +822,10 @@ private fun SeedColorPicker(
 ) {
     // hue/saturation/value are read only inside draw lambdas, the hex readout and
     // effects, never in this body, so a drag frame does not recompose the picker.
-    var hue by remember { mutableStateOf(initialColor.toHsv().h) }
-    var saturation by remember { mutableStateOf(initialColor.toHsv().s) }
-    var value by remember { mutableStateOf(initialColor.toHsv().v) }
+    val initial = remember { initialColor.toHsv() }
+    var hue by remember { mutableStateOf(initial.h) }
+    var saturation by remember { mutableStateOf(initial.s) }
+    var value by remember { mutableStateOf(initial.v) }
     var isDragging by remember { mutableStateOf(false) }
     var userTouched by remember { mutableStateOf(false) }
 
