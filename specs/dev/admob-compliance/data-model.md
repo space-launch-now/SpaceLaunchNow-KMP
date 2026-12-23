@@ -65,7 +65,7 @@ data class AdContentRatingConfig(
 // Canonical configuration (single source of truth)
 object AdContentRating {
     val DEFAULT = AdContentRatingConfig(
-        maxAdContentRating = "PG",           // Parental Guidance — suitable for general audience
+        maxAdContentRating = "G",            // General audiences — the app is rated 4+ / Everyone
         tagForChildDirectedTreatment = "FALSE", // App is NOT directed at children
         tagForUnderAgeOfConsent = "FALSE"       // App is NOT for under-age users
     )
