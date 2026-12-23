@@ -172,12 +172,12 @@ fun HomeScreen(navController: NavController) {
         feedViewModel.loadUpdates()
         feedViewModel.loadArticles()
         eventsViewModel.loadEvents()
-        // Stats, history, and previous launches are deferred — they load when their sections scroll into view
+        // Stats and previous launches load once from ResponsiveHomeContent; history loads below
     }
 
     // Load history launches based on current date
     // NOTE: kept here as a fallback for tablet layout (history section visible above fold on wide screens).
-    // On phone, history is also lazily triggered from within ResponsiveHomeContent.
+    // History loads here on every layout.
     LaunchedEffect(currentDay, currentMonth) {
         if (historyState.data.count == 0 && !historyState.isLoading && historyState.error == null) {
             historyViewModel.loadHistoryLaunches(day = currentDay, month = currentMonth)

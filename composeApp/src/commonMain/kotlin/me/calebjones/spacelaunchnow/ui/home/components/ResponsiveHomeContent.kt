@@ -285,7 +285,7 @@ fun ResponsiveHomeContent(
             )
         }
 
-        // Quick Stats — loads when this section scrolls into view
+        // Quick Stats — loaded once by the effect at the top of this composable
         item(key = "quick_stats") {
             QuickStatsSection(
                 next24HoursCount = next24HoursCount,
