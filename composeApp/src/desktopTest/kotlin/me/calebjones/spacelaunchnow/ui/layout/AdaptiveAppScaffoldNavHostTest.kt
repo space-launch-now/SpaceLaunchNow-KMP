@@ -11,11 +11,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -52,9 +54,10 @@ class AdaptiveAppScaffoldNavHostTest {
     private class Probe {
         var entered = 0
         var left = 0
+        var navHostSize = IntSize.Zero
     }
 
-    private fun SkikoComposeUiTest.runRoundTrip(probe: Probe) {
+    private fun SkikoComposeUiTest.runRoundTrip(probe: Probe, width: Int, height: Int) {
         lateinit var nav: NavHostController
         val dir = Files.createTempDirectory("scaffold-navhost")
         val themePreferences = ThemePreferences(
@@ -70,7 +73,11 @@ class AdaptiveAppScaffoldNavHostTest {
                     probe.entered++
                     onDispose { probe.left++ }
                 }
-                NavHost(navController = nav, startDestination = Home) {
+                NavHost(
+                    navController = nav,
+                    startDestination = Home,
+                    modifier = Modifier.onSizeChanged { probe.navHostSize = it },
+                ) {
                     composable<Home> {
                         var count by rememberSaveable { mutableStateOf(0) }
                         Text("home-$count", modifier = Modifier.clickable { count++ })
@@ -92,6 +99,8 @@ class AdaptiveAppScaffoldNavHostTest {
         runOnUiThread { nav.navigate(LaunchDetail("launch-1")) }
         waitForIdle()
         onNodeWithText("detail").assertExists()
+        // Detail screens fill the window: the NavHost gets tight constraints, as it did before.
+        assertEquals(IntSize(width, height), probe.navHostSize, "NavHost must fill the window on a detail route")
 
         // Press Back.
         runOnUiThread { nav.popBackStack() }
@@ -104,7 +113,7 @@ class AdaptiveAppScaffoldNavHostTest {
     fun `phone width keeps the NavHost and Home state across a detail round trip`() {
         val probe = Probe()
         runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-            runRoundTrip(probe)
+            runRoundTrip(probe, width = 400, height = 800)
         }
         assertEquals(1, probe.entered, "NavHost wrapper must enter composition once")
     }
@@ -113,7 +122,7 @@ class AdaptiveAppScaffoldNavHostTest {
     fun `wide width keeps the NavHost and Home state across a detail round trip`() {
         val probe = Probe()
         runSkikoComposeUiTest(size = Size(1200f, 800f), density = Density(1f)) {
-            runRoundTrip(probe)
+            runRoundTrip(probe, width = 1200, height = 800)
         }
         assertEquals(1, probe.entered, "NavHost wrapper must enter composition once")
     }
