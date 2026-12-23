@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -397,7 +396,7 @@ private fun ScheduleContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (tabState.error != null && tabState.items.isEmpty()) {
-                        item {
+                        item(key = SCHEDULE_ERROR_KEY, contentType = SCHEDULE_CONTENT_TYPE_STATUS) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -422,7 +421,7 @@ private fun ScheduleContent(
                     }
 
                     if (tabState.items.isEmpty() && tabState.isLoading && tabState.error == null && !tabState.isRefreshing) {
-                        item {
+                        item(key = SCHEDULE_LOADING_KEY, contentType = SCHEDULE_CONTENT_TYPE_STATUS) {
                             Box(
                                 Modifier.fillMaxWidth().padding(24.dp),
                                 contentAlignment = Alignment.Center
@@ -444,10 +443,11 @@ private fun ScheduleContent(
                         emptyList()
                     }
 
+                    val rowKeys = scheduleRowKeys(tabState.items)
                     var from = 0
                     adRows.forEach { row ->
-                        launchRows(tabState.items, from, row, onLaunchClick)
-                        item(key = "ad_banner_${tab.name}_$row", contentType = "ad_banner") {
+                        launchRows(tabState.items, rowKeys, from, row, onLaunchClick)
+                        item(key = "ad_banner_${tab.name}_$row", contentType = SCHEDULE_CONTENT_TYPE_AD) {
                             SmartBannerAd(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                                 placementType = AdPlacementType.CONTENT,
@@ -459,10 +459,10 @@ private fun ScheduleContent(
                         }
                         from = row
                     }
-                    launchRows(tabState.items, from, tabState.items.size, onLaunchClick)
+                    launchRows(tabState.items, rowKeys, from, tabState.items.size, onLaunchClick)
 
                     if (tabState.isLoading && tabState.items.isNotEmpty()) {
-                        item {
+                        item(key = SCHEDULE_LOADING_MORE_KEY, contentType = SCHEDULE_CONTENT_TYPE_STATUS) {
                             Box(
                                 Modifier.fillMaxWidth().padding(16.dp),
                                 contentAlignment = Alignment.Center
@@ -473,7 +473,7 @@ private fun ScheduleContent(
                     }
 
                     if (tabState.items.isEmpty() && !tabState.isLoading && tabState.error == null && !uiState.isRefreshing) {
-                        item {
+                        item(key = SCHEDULE_EMPTY_KEY, contentType = SCHEDULE_CONTENT_TYPE_STATUS) {
                             Box(
                                 Modifier.fillMaxWidth().padding(24.dp),
                                 contentAlignment = Alignment.Center
@@ -530,15 +530,21 @@ private fun ScheduleContent(
     }
 }
 
-/** Launch rows `[from, to)` of the list. */
-private fun LazyListScope.launchRows(
+/** Launch rows `[from, to)` of the list. [keys] holds one key per launch, from [scheduleRowKeys]. */
+internal fun LazyListScope.launchRows(
     launches: List<Launch>,
+    keys: List<String>,
     from: Int,
     to: Int,
     onLaunchClick: (String) -> Unit
 ) {
     if (to <= from) return
-    itemsIndexed(launches.subList(from, to)) { _, launch ->
+    items(
+        count = to - from,
+        key = { offset -> keys[from + offset] },
+        contentType = { SCHEDULE_CONTENT_TYPE_LAUNCH }
+    ) { offset ->
+        val launch = launches[from + offset]
         ScheduleLaunchView(
             launch = launch,
             onClick = { onLaunchClick(launch.id) },
