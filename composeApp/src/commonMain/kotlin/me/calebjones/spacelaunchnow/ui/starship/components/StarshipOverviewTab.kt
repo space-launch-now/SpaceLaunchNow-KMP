@@ -394,6 +394,7 @@ private fun PhoneOverviewLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(top = 16.dp)
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {

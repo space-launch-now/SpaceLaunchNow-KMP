@@ -101,11 +101,11 @@ fun StarshipHistoryTimeline(
                 NextLaunchRow(nextLaunch = nextLaunch, onLaunchClick = onLaunchClick)
             }
 
-            if (historyLaunchesState.isLoading && history.isEmpty()) {
+            if (historyLaunchesState.showsLoading) {
                 TimelineLoading()
             }
 
-            if (historyLaunchesState.error != null && history.isEmpty()) {
+            if (historyLaunchesState.showsError) {
                 TimelineError(message = historyLaunchesState.error.orEmpty())
             }
 
@@ -156,13 +156,13 @@ internal fun LazyListScope.starshipHistoryTimelineItems(
         }
     }
 
-    if (historyLaunchesState.isLoading && history.isEmpty()) {
+    if (historyLaunchesState.showsLoading) {
         item(key = "starship-timeline-loading", contentType = "timeline-loading") {
             TimelineLoading(modifier = modifier)
         }
     }
 
-    if (historyLaunchesState.error != null && history.isEmpty()) {
+    if (historyLaunchesState.showsError) {
         item(key = "starship-timeline-error", contentType = "timeline-error") {
             TimelineError(message = historyLaunchesState.error.orEmpty(), modifier = modifier)
         }
@@ -176,6 +176,12 @@ internal fun LazyListScope.starshipHistoryTimelineItems(
         TimelineEntryContent(entry = entry, onLaunchClick = onLaunchClick, modifier = modifier)
     }
 }
+
+private val ViewState<List<Launch>>.showsLoading: Boolean
+    get() = isLoading && data.isEmpty()
+
+private val ViewState<List<Launch>>.showsError: Boolean
+    get() = error != null && data.isEmpty()
 
 @Composable
 private fun TimelineTitle(modifier: Modifier = Modifier) {
