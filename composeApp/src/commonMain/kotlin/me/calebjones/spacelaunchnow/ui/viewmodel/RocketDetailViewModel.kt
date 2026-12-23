@@ -39,24 +39,19 @@ class RocketDetailViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
 
-            try {
-                repository.getRocketDetailsDomain(rocketId).fold(
-                    onSuccess = { rocket ->
-                        log.i { "Loaded rocket detail: ${rocket.name} (ID: $rocketId)" }
-                        _uiState.update { it.copy(rocket = rocket, isLoading = false) }
-                        analyticsManager.track(AnalyticsEvent.RocketViewed(rocket.id))
-                    },
-                    onFailure = { exception ->
-                        log.e(exception) { "Failed to load rocket detail (ID: $rocketId)" }
-                        _uiState.update {
-                            it.copy(isLoading = false, error = exception.toUserMessage())
-                        }
+            repository.getRocketDetailsDomain(rocketId).fold(
+                onSuccess = { rocket ->
+                    log.i { "Loaded rocket detail: ${rocket.name} (ID: $rocketId)" }
+                    _uiState.update { it.copy(rocket = rocket, isLoading = false) }
+                    analyticsManager.track(AnalyticsEvent.RocketViewed(rocket.id))
+                },
+                onFailure = { exception ->
+                    log.e(exception) { "Failed to load rocket detail (ID: $rocketId)" }
+                    _uiState.update {
+                        it.copy(isLoading = false, error = exception.toUserMessage())
                     }
-                )
-            } catch (e: Exception) {
-                log.e(e) { "Unexpected error loading rocket detail (ID: $rocketId)" }
-                _uiState.update { it.copy(isLoading = false, error = e.toUserMessage()) }
-            }
+                }
+            )
         }
     }
 
