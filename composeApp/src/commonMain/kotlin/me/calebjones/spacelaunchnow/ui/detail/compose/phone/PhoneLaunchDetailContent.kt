@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -81,8 +82,17 @@ fun PhoneLaunchDetailContent(
     onExternalVideoOpened: ((String, String) -> Unit)? = null
 ) {
     val tabs = LaunchDetailTab.values()
-    var selectedTabIndex by remember { mutableIntStateOf(0) }
+    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
     val uriHandler = LocalUriHandler.current
+
+    // Read the clock once per net change, not on every recomposition.
+    val isUpcoming = remember(launch.net) { launch.net?.let { it > Clock.System.now() } }
+
+    // Build the crew lists once per spacecraft flight change.
+    val spacecraftFlights = launch.rocketDetail?.spacecraftFlights
+    val launchCrew = remember(spacecraftFlights) { spacecraftFlights?.flatMap { it.launchCrew } ?: emptyList() }
+    val onboardCrew = remember(spacecraftFlights) { spacecraftFlights?.flatMap { it.onboardCrew } ?: emptyList() }
+    val landingCrew = remember(spacecraftFlights) { spacecraftFlights?.flatMap { it.landingCrew } ?: emptyList() }
 
     Column {
         // Combined Launch Overview Card at the top (always visible above tabs)
@@ -104,10 +114,11 @@ fun PhoneLaunchDetailContent(
 
         // Video Player Card (above tabs, only shown if videos are available)
         if (videoPlayerState.availableVideos.isNotEmpty()) {
-            val videoTitle = launch.net?.let { net ->
-                val now = Clock.System.now()
-                if (net > now) stringResource(Res.string.launch_detail_watch_live) else stringResource(Res.string.launch_detail_watch_replay)
-            } ?: stringResource(Res.string.launch_detail_watch_launch)
+            val videoTitle = when (isUpcoming) {
+                true -> stringResource(Res.string.launch_detail_watch_live)
+                false -> stringResource(Res.string.launch_detail_watch_replay)
+                null -> stringResource(Res.string.launch_detail_watch_launch)
+            }
 
             Text(
                 text = videoTitle,
@@ -146,9 +157,9 @@ fun PhoneLaunchDetailContent(
 
         // Crew Information Card (if crewed launch)
         CrewInformationCard(
-            launchCrew = launch.rocketDetail?.spacecraftFlights?.flatMap { it.launchCrew } ?: emptyList(),
-            onboardCrew = launch.rocketDetail?.spacecraftFlights?.flatMap { it.onboardCrew } ?: emptyList(),
-            landingCrew = launch.rocketDetail?.spacecraftFlights?.flatMap { it.landingCrew } ?: emptyList(),
+            launchCrew = launchCrew,
+            onboardCrew = onboardCrew,
+            landingCrew = landingCrew,
             onAstronautClick = onAstronautClick
         )
         Spacer(Modifier.height(16.dp))
