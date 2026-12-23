@@ -19,7 +19,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -37,11 +36,6 @@ import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_serial
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_unlaunched
 import org.jetbrains.compose.resources.pluralStringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_flights_count
-
-/** Bottom scrim behind the card title; built once, not on every recomposition. */
-private val CardBottomScrim = Brush.verticalGradient(
-    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-)
 
 /**
  * Square grid card for spacecraft (individual vehicles)
@@ -105,9 +99,7 @@ internal fun SpacecraftGridCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        CardBottomScrim
-                    )
+                    .background(VehicleGridCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -197,9 +189,7 @@ internal fun LauncherGridCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        CardBottomScrim
-                    )
+                    .background(VehicleGridCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

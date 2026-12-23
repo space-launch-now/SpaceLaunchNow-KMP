@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -35,11 +34,6 @@ import me.calebjones.spacelaunchnow.ui.icons.RocketLaunch
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_launch_count
-
-/** Bottom scrim behind the card title; built once, not on every recomposition. */
-private val ConfigCardBottomScrim = Brush.verticalGradient(
-    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
-)
 
 /**
  * Card for spacecraft configuration (category level)
@@ -93,9 +87,7 @@ internal fun SpacecraftConfigCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        ConfigCardBottomScrim
-                    )
+                    .background(VehicleConfigCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -174,9 +166,7 @@ internal fun LauncherConfigCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        ConfigCardBottomScrim
-                    )
+                    .background(VehicleConfigCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
