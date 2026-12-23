@@ -26,7 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import me.calebjones.spacelaunchnow.domain.model.SpacecraftConfig
 import me.calebjones.spacelaunchnow.domain.model.VehicleConfig
@@ -39,6 +39,11 @@ import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_launch
 /**
  * Card for spacecraft configuration (category level)
  */
+/** Bottom scrim behind the card title; built once, not on every recomposition. */
+private val ConfigCardBottomScrim = Brush.verticalGradient(
+    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
+)
+
 @Composable
 internal fun SpacecraftConfigCard(
     config: SpacecraftConfig,
@@ -59,7 +64,7 @@ internal fun SpacecraftConfigCard(
         Box(modifier = Modifier.fillMaxSize()) {
             // Background image
             config.imageUrl?.let { imageUrl ->
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = config.name,
                     modifier = Modifier.fillMaxSize(),
@@ -89,9 +94,7 @@ internal fun SpacecraftConfigCard(
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
                     .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
-                        )
+                        ConfigCardBottomScrim
                     )
                     .padding(12.dp)
             ) {
@@ -142,7 +145,7 @@ internal fun LauncherConfigCard(
         Box(modifier = Modifier.fillMaxSize()) {
             // Background image
             config.imageUrl?.let { imageUrl ->
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = config.name,
                     modifier = Modifier.fillMaxSize(),
@@ -172,9 +175,7 @@ internal fun LauncherConfigCard(
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
                     .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
-                        )
+                        ConfigCardBottomScrim
                     )
                     .padding(12.dp)
             ) {

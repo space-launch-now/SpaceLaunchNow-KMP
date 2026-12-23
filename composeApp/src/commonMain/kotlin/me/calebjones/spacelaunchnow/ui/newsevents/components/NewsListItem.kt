@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Solid
@@ -65,6 +66,9 @@ fun NewsListItem(
     modifier: Modifier = Modifier
 ) {
     val useUtc = LocalUseUtc.current
+    val publishedText = remember(article.publishedAt, useUtc) {
+        DateTimeUtil.formatLaunchDate(article.publishedAt, useUtc)
+    }
 
     Card(
         onClick = onClick,
@@ -84,7 +88,7 @@ fun NewsListItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Article image
-            SubcomposeAsyncImage(
+            PlaceholderAsyncImage(
                 model = article.imageUrl,
                 contentDescription = stringResource(Res.string.app_newsevents_news_item_image_description, article.title.toString()),
                 modifier = Modifier
@@ -176,7 +180,7 @@ fun NewsListItem(
 
                     // Publication date
                     Text(
-                        text = DateTimeUtil.formatLaunchDate(article.publishedAt, useUtc),
+                        text = publishedText,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelSmall,
                         fontSize = 10.sp
