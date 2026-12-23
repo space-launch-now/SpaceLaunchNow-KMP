@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -136,7 +137,7 @@ fun NewsEventsScreen(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun NewsEventsContent(
+internal fun NewsEventsContent(
     uiState: NewsEventsUiState,
     onTabSelected: (NewsEventsTab) -> Unit,
     onRefreshNews: () -> Unit,
@@ -167,14 +168,17 @@ private fun NewsEventsContent(
         }
     }
 
-    // Sync tab selection with pager swipes
+    // Sync tab selection with pager swipes. The effect is keyed on the pager and runs once,
+    // so it must read the latest selected tab and callback, not the first composition's.
+    val currentSelectedTab by rememberUpdatedState(uiState.selectedTab)
+    val currentOnTabSelected by rememberUpdatedState(onTabSelected)
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.currentPage }
             .distinctUntilChanged()
             .collectLatest { page ->
                 val tab = NewsEventsTab.entries[page]
-                if (tab != uiState.selectedTab) {
-                    onTabSelected(tab)
+                if (tab != currentSelectedTab) {
+                    currentOnTabSelected(tab)
                 }
             }
     }
