@@ -44,8 +44,9 @@ as its own unit so it can be reviewed and, if needed, disclosed on its own timel
 
 ## Platform reality — the single most common planning error
 
-This container is **Linux**. `composeApp/build.gradle.kts:69-71` declares `iosArm64()` and
-`iosSimulatorArm64()`, which are Kotlin/Native targets requiring Xcode.
+No host you plan for builds iOS: not a **Linux** cloud container, and not the **Windows**
+host of the board loop. `composeApp/build.gradle.kts` declares `iosArm64()` and
+`iosSimulatorArm64()`, which are Kotlin/Native targets requiring macOS with Xcode.
 
 - **Verifiable here:** `commonMain`, `androidMain`, `desktopMain`, `wearApp`
 - **NOT verifiable here:** anything in `iosMain` or `iosApp/` — no compile, no test, no run
@@ -81,7 +82,10 @@ If a unit comes back partially done, say so explicitly and re-scope it. Do not a
 - Architecture changes that would contradict `docs/architecture/ARCHITECTURE_OVERVIEW.md`
   or ADRs `0001`–`0006`. Read the ADRs before planning any non-trivial repository or
   domain change.
-- Opening a pull request. Propose it; let the human ask for it.
+- Opening a pull request, outside the board loop. Propose it; let the human ask for it. A worker
+  of the board loop on a claimed task pushes its task branch and opens its PR without asking. It
+  never merges in this repo: the merge is Caleb's (`ops/loop/OWNER.md` §6 and the self-merge
+  list in `ops/loop/agents/task-worker.md`, in the Contracts repo). Never push to a default branch.
 
 ## Working with a crash backlog
 
@@ -94,3 +98,20 @@ users-fixed per unit of risk:
 4. Low-confidence / empty-stack reports — these are **diagnostics units**, not fix units.
    The deliverable is better capture (symbol upload, breadcrumbs, hook coverage), not a
    speculative patch. Say so rather than inventing a root cause.
+
+## Safety block
+
+These rules hold for every session that works in this repo, the board loop included. Put them in every
+brief you write for another agent.
+
+- Every command that can block (`./gradlew`, builds, tests, emulator and `adb` commands, network calls) runs under a
+  time limit, for example `timeout 1800 ./gradlew :composeApp:desktopTest`. No dev servers, watch modes or
+  interactive commands.
+- Never run a GUI app: no `./gradlew desktopRun`. It opens a window and never returns.
+- Never run `git stash`: every worktree of the repo shares one stash list. Commit the work on the branch, or copy
+  the diff to a scratch folder.
+- Never kill a process by name (`pkill`, `killall`, `taskkill /IM`). Kill only a PID you started.
+- Never run `./gradlew --stop` (or `gradlew.bat --stop`) and never kill a Gradle or Kotlin daemon: several sessions
+  share one daemon, and a stop ends their builds. If the Kotlin daemon runs out of memory, add
+  `-Pkotlin.daemon.jvmargs=-Xmx8g` to the Gradle command and run it again.
+- Never print a secret, write one to a file or export one for the session.

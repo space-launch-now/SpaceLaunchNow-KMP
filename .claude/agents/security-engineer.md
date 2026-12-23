@@ -122,3 +122,19 @@ manufacture findings to justify the review. Separate **findings in this diff** f
 a two-line crash fix; route pre-existing items to `manager-engineer` as their own units.
 
 Never include a real secret value in your report. Reference it by name and location.
+
+## Safety block
+
+These rules hold for every session that works in this repo, the board loop included.
+
+- Every command that can block (`./gradlew`, builds, tests, emulator and `adb` commands, network calls) runs under a
+  time limit, for example `timeout 1800 ./gradlew :composeApp:desktopTest`. No dev servers, watch modes or
+  interactive commands.
+- Never run a GUI app: no `./gradlew desktopRun`. It opens a window and never returns.
+- Never run `git stash`: every worktree of the repo shares one stash list. Commit the work on the branch, or copy
+  the diff to a scratch folder.
+- Never kill a process by name (`pkill`, `killall`, `taskkill /IM`). Kill only a PID you started.
+- Never run `./gradlew --stop` (or `gradlew.bat --stop`) and never kill a Gradle or Kotlin daemon: several sessions
+  share one daemon, and a stop ends their builds. If the Kotlin daemon runs out of memory, add
+  `-Pkotlin.daemon.jvmargs=-Xmx8g` to the Gradle command and run it again.
+- Never print a secret, write one to a file or export one for the session.
