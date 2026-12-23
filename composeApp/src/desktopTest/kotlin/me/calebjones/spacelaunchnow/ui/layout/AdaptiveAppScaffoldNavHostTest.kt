@@ -1,7 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.layout
 
 import androidx.compose.foundation.clickable
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.compose.material3.Text
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -25,12 +24,10 @@ import androidx.navigation.compose.rememberNavController
 import me.calebjones.spacelaunchnow.data.storage.ThemePreferences
 import me.calebjones.spacelaunchnow.navigation.Home
 import me.calebjones.spacelaunchnow.navigation.LaunchDetail
-import me.calebjones.spacelaunchnow.navigation.Schedule
+import me.calebjones.spacelaunchnow.ui.screens.ScreenKoin
 import me.calebjones.spacelaunchnow.util.TestSpaceLoggerInit
-import okio.Path.Companion.toPath
 import org.koin.compose.KoinApplication
 import org.koin.dsl.module
-import java.nio.file.Files
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -59,33 +56,27 @@ class AdaptiveAppScaffoldNavHostTest {
 
     private fun SkikoComposeUiTest.runRoundTrip(probe: Probe, width: Int, height: Int) {
         lateinit var nav: NavHostController
-        val dir = Files.createTempDirectory("scaffold-navhost")
-        val themePreferences = ThemePreferences(
-            PreferenceDataStoreFactory.createWithPath(
-                produceFile = { dir.resolve("theme.preferences_pb").toString().toPath() }
-            )
-        )
+        val themePreferences = ThemePreferences(ScreenKoin.newDataStore())
         setContent {
             nav = rememberNavController()
             KoinApplication(application = { modules(module { single { themePreferences } }) }) {
-            AdaptiveAppScaffold(navController = nav) {
-                DisposableEffect(Unit) {
-                    probe.entered++
-                    onDispose { probe.left++ }
-                }
-                NavHost(
-                    navController = nav,
-                    startDestination = Home,
-                    modifier = Modifier.onSizeChanged { probe.navHostSize = it },
-                ) {
-                    composable<Home> {
-                        var count by rememberSaveable { mutableStateOf(0) }
-                        Text("home-$count", modifier = Modifier.clickable { count++ })
+                AdaptiveAppScaffold(navController = nav) {
+                    DisposableEffect(Unit) {
+                        probe.entered++
+                        onDispose { probe.left++ }
                     }
-                    composable<Schedule> { Text("schedule") }
-                    composable<LaunchDetail> { Text("detail") }
+                    NavHost(
+                        navController = nav,
+                        startDestination = Home,
+                        modifier = Modifier.onSizeChanged { probe.navHostSize = it },
+                    ) {
+                        composable<Home> {
+                            var count by rememberSaveable { mutableStateOf(0) }
+                            Text("home-$count", modifier = Modifier.clickable { count++ })
+                        }
+                        composable<LaunchDetail> { Text("detail") }
+                    }
                 }
-            }
             }
         }
         waitForIdle()
