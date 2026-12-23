@@ -136,6 +136,9 @@ Why do Android and iOS have different content rating and child-directed treatmen
 - There is no documented reason for the difference
 
 ### Decision
+
+> **Superseded 2026-12-23 (Tasks#2266):** the max ad content rating is now `MAX_AD_CONTENT_RATING_G` on both platforms. The PG value below records the 2026-03 decision.
+
 **SHOULD FIX**: Unify to consistent settings. Recommended:
 - `maxAdContentRating`: `MAX_AD_CONTENT_RATING_PG` (more restrictive, better for a general-audience space app)
 - `tagForChildDirectedTreatment`: `FALSE` (app is not directed at children)
