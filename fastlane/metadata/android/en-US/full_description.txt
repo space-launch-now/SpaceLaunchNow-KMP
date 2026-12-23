@@ -1,15 +1,15 @@
 NEVER MISS ANOTHER ROCKET LAUNCH.
 
-Space Launch Now gives you real-time schedules, live countdowns, mission data, and alerts for every major rocket launch and spaceflight event happening around the world.
+Space Launch Now is a rocket launch tracker and space launch schedule. It gives you real-time schedules, live countdowns, mission data, and alerts for every major rocket launch and spaceflight event happening around the world.
 
-Follow launches from SpaceX, NASA, ULA, ISRO, JAXA, Roscosmos, ESA and more all in one fast, reliable, and beautifully designed app.
+Follow every SpaceX launch, Starship flight and NASA mission, plus ULA, Rocket Lab, Blue Origin, ISRO, JAXA, Roscosmos, ESA and more, all in one fast, reliable, and beautifully designed app.
 
 ────────────────────────
 🚀 FEATURES
 ────────────────────────
 
 • Live Rocket Launch Tracking
-  - Global launch schedule updated continuously
+  - Global launch schedule updated continuously, with launch times in your time zone
   - Second-accurate live countdowns
   - Push notifications for launch updates
 
@@ -32,7 +32,7 @@ Follow launches from SpaceX, NASA, ULA, ISRO, JAXA, Roscosmos, ESA and more all 
 
 Space Launch Now is built by and for space enthusiasts. It is fast, accurate, and designed to keep you informed without clutter or distractions.
 
-Whether you follow every SpaceX launch or just want to know when the next big mission is scheduled, the app gives you the tools to stay up to date anywhere, anytime.
+Whether you follow every SpaceX launch, track Starship, or just want to know when the next big mission is scheduled, the app gives you the tools to stay up to date anywhere, anytime.
 
 ────────────────────────
 🛰️ TRACK EVERY KIND OF MISSION
@@ -47,6 +47,8 @@ From crewed flights to satellite deployments, Space Launch Now covers every cate
 • Roscosmos Soyuz and Progress flights
 • Chinese Long March, Japanese H3, European Ariane 6 and Vega
 • Rocket Lab Electron, Blue Origin New Shepard and New Glenn, and emerging launch vehicles
+
+Launch sites covered include Cape Canaveral and Kennedy Space Center in Florida, Vandenberg in California, Starbase in Texas, Kourou, Sriharikota, Baikonur and Wenchang. The launch schedule for each site is a tap away.
 
 Whether it is a Starship test flight, a Falcon 9 Starlink mission, an Artemis lunar launch, or a new Indian satellite, you will see it on the schedule with full mission details.
 
