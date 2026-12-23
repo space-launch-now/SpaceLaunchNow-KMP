@@ -27,7 +27,6 @@ import androidx.compose.material3.rememberWideNavigationRailState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -92,88 +91,80 @@ fun AdaptiveAppScaffold(
                 val showCompactNavBar = showNavigation && layoutState.isCompact
 
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // Main content area with optional navigation
+                    // Main content area with optional navigation.
+                    // `content()` (the NavHost) is called from exactly one place, at the same
+                    // composition position for every route and layout. Showing or hiding the
+                    // rail, or the status-bar padding, must never move it: a move disposes the
+                    // NavHost and drops its saved state (scroll position, rememberSaveable) and
+                    // any running transition (Tasks#2200).
                     Box(modifier = Modifier.weight(1f)) {
-                        if (showNavigation) {
-                            if (layoutState.isCompact) {
-                                // Phone: content fills the weighted space; banner + nav bar are below
-                                Surface(
-                                    color = MaterialTheme.colorScheme.background,
-                                    modifier = Modifier.fillMaxSize()
-                                ) {
-                                    Box(modifier = Modifier.statusBarsPadding()) {
-                                        content()
-                                    }
-                                }
-                            } else {
+                        Row(modifier = Modifier.fillMaxSize()) {
+                            if (showNavigation && !layoutState.isCompact) {
                                 // Tablet/Desktop: ModalWideNavigationRail with expand/collapse toggle
                                 val railState = rememberWideNavigationRailState(
                                     initialValue = WideNavigationRailValue.Collapsed
                                 )
-                                val scope = rememberCoroutineScope()
                                 val headerDescription =
                                     if (railState.targetValue == WideNavigationRailValue.Expanded) {
                                         "Collapse rail"
                                     } else {
                                         "Expand rail"
                                     }
-                                Row(modifier = Modifier.fillMaxSize()) {
-                                    ModalWideNavigationRail(
-                                        state = railState,
-                                        expandedHeaderTopPadding = 64.dp,
-                                        header = {
-                                            Column(
-                                                modifier = Modifier.padding(start = 24.dp),
-                                                horizontalAlignment = Alignment.CenterHorizontally
-                                            ) {
-                                                Image(
-                                                    painter = painterResource(Res.drawable.launcher),
-                                                    contentDescription = stringResource(Res.string.common_app_name),
-                                                    contentScale = ContentScale.Fit,
-                                                    modifier = Modifier
-                                                        .size(48.dp)
-                                                )
-                                            }
-                                        },
-                                    ) {
-                                        mainNavigationItems.forEach { tab ->
-                                            WideNavigationRailItem(
-                                                selected = currentBaseRoute == tab.route::class.qualifiedName,
-                                                onClick = {
-                                                    onTabSelected?.invoke(tab.analyticsName)
-                                                    navController.navigate(tab.route) {
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        tab.icon,
-                                                        contentDescription = stringResource(tab.contentDescription)
-                                                    )
-                                                },
-                                                label = { Text(stringResource(tab.label)) },
-                                                railExpanded = railState.targetValue == WideNavigationRailValue.Expanded
+                                ModalWideNavigationRail(
+                                    state = railState,
+                                    expandedHeaderTopPadding = 64.dp,
+                                    header = {
+                                        Column(
+                                            modifier = Modifier.padding(start = 24.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Image(
+                                                painter = painterResource(Res.drawable.launcher),
+                                                contentDescription = stringResource(Res.string.common_app_name),
+                                                contentScale = ContentScale.Fit,
+                                                modifier = Modifier
+                                                    .size(48.dp)
                                             )
                                         }
-                                    }
-                                    Surface(
-                                        color = MaterialTheme.colorScheme.background,
-                                        modifier = Modifier.weight(1f).fillMaxSize()
-                                    ) {
-                                        Box(modifier = Modifier.statusBarsPadding()) {
-                                            content()
-                                        }
+                                    },
+                                ) {
+                                    mainNavigationItems.forEach { tab ->
+                                        WideNavigationRailItem(
+                                            selected = currentBaseRoute == tab.route::class.qualifiedName,
+                                            onClick = {
+                                                onTabSelected?.invoke(tab.analyticsName)
+                                                navController.navigate(tab.route) {
+                                                    launchSingleTop = true
+                                                    restoreState = true
+                                                }
+                                            },
+                                            icon = {
+                                                Icon(
+                                                    tab.icon,
+                                                    contentDescription = stringResource(tab.contentDescription)
+                                                )
+                                            },
+                                            label = { Text(stringResource(tab.label)) },
+                                            railExpanded = railState.targetValue == WideNavigationRailValue.Expanded
+                                        )
                                     }
                                 }
                             }
-                        } else {
-                            // No navigation for detail/system screens
+                            // Phone: banner + nav bar sit below this weighted space.
+                            // Detail/system screens (no navigation) draw edge to edge.
                             Surface(
                                 color = MaterialTheme.colorScheme.background,
-                                modifier = Modifier.fillMaxSize()
+                                modifier = Modifier.weight(1f).fillMaxSize()
                             ) {
-                                content()
+                                Box(
+                                    modifier = if (showNavigation) {
+                                        Modifier.statusBarsPadding()
+                                    } else {
+                                        Modifier
+                                    }
+                                ) {
+                                    content()
+                                }
                             }
                         }
                     }
