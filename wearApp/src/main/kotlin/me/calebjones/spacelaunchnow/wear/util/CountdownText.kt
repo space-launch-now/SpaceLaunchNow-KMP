@@ -6,8 +6,12 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 
 /** T-minus text for the launch list and detail screens, e.g. "T-1d 13h". */
-internal fun formatWearCountdown(resources: Resources, net: Instant): String {
-    val duration = net - Clock.System.now()
+internal fun formatWearCountdown(
+    resources: Resources,
+    net: Instant,
+    now: Instant = Clock.System.now(),
+): String {
+    val duration = net - now
     if (duration.isNegative()) return resources.getString(R.string.wear_countdown_launched)
 
     val totalMinutes = duration.inWholeMinutes
