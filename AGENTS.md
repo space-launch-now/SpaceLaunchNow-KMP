@@ -163,7 +163,7 @@ Never add AI attribution: no `Co-Authored-By` trailer, no "Generated with Claude
 ## Worktrees for agent work
 
 A worker of the board loop gets its worktree from the coordinator, at `<code root>/SpaceLaunchNow-KMP-Main.worktrees/tasks-<n>`
-(the Code root row of `skills/board-steward/SKILL.md` in the Contracts repo), on a branch `task-<n>-<kind>-<slug>`. It never
+(the Code root row of `ops/loop/skills/board-steward/SKILL.md` in the Contracts repo), on a branch `task-<n>-<kind>-<slug>`. It never
 makes another worktree and never touches one that is not its own. Agents never use `isolation: "worktree"` in the Agent tool
 call: the coordinator or the person makes the worktree by hand with `git worktree add --no-track`, then runs
 `bash .claude/scripts/bootstrap-worktree.sh` inside it. A new worktree has no gitignored secret file, and the build fails

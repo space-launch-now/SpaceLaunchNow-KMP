@@ -134,7 +134,7 @@ Never commit: `.env`, `keystore.properties`, `*.keystore`/`*.jks`,
 Do not push and do not open a pull request unless you were explicitly asked to. One
 exception: a worker of the board loop on a claimed task pushes its task branch and opens its
 PR. It never merges in this repo: the merge is Caleb's (`ops/loop/OWNER.md` §6 and the
-self-merge list in `ops/loop/agents/task-worker.md`, in the Contracts repo).
+self-merge list in `ops/loop/agents/task-worker/self-merge.md`, in the Contracts repo).
 
 ## Safety block
 

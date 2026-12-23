@@ -91,8 +91,8 @@ This is broader than the Linux/iOS split below: when the toolchain is missing, e
 - Debug builds use `applicationIdSuffix = ".kmpdebug"`, a separate install slot from release.
 - In a linked worktree, `.claude/scripts/bootstrap-worktree.sh` copies `.env`, the Firebase
   configs and `DesktopSecret.kt` from the main checkout, but only if they exist there. The
-  SessionStart hook runs it for a session started in the worktree, not for a subagent: a
-  worktree made by the loop coordinator or by hand may need the script run, or the files copied. In a
+  SessionStart hook runs it for a session started in the worktree. For a worktree made by the loop
+  coordinator or by hand, run the script, or copy the files, before the first build. In a
   cloud container they usually do not exist, and the script prints which it skipped.
 
 ## Reviewing the diff

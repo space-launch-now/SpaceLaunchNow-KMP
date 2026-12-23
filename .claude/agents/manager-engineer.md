@@ -85,7 +85,7 @@ If a unit comes back partially done, say so explicitly and re-scope it. Do not a
 - Opening a pull request, outside the board loop. Propose it; let the human ask for it. A worker
   of the board loop on a claimed task pushes its task branch and opens its PR without asking. It
   never merges in this repo: the merge is Caleb's (`ops/loop/OWNER.md` §6 and the self-merge
-  list in `ops/loop/agents/task-worker.md`, in the Contracts repo). Never push to a default branch.
+  list in `ops/loop/agents/task-worker/self-merge.md`, in the Contracts repo). Never push to a default branch.
 
 ## Working with a crash backlog
 
