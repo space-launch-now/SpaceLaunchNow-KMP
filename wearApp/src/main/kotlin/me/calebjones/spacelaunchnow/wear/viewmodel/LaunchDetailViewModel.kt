@@ -7,25 +7,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import co.touchlab.kermit.Logger
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.guava.await
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import me.calebjones.spacelaunchnow.wear.R
 import me.calebjones.spacelaunchnow.wear.data.WatchLaunchRepository
 import me.calebjones.spacelaunchnow.wear.data.model.CachedLaunch
-import me.calebjones.spacelaunchnow.wear.util.formatWearCountdown
-import kotlin.time.Duration.Companion.seconds
 
 data class LaunchDetailUiState(
     val launch: CachedLaunch? = null,
     val isLoading: Boolean = false,
     val error: String? = null,
     val formattedTitle: String = "",
-    val countdown: String = "",
 )
 
 class LaunchDetailViewModel(
@@ -47,9 +42,7 @@ class LaunchDetailViewModel(
                     launch = launch,
                     isLoading = false,
                     formattedTitle = formatTitle(launch),
-                    countdown = formatCountdown(launch),
                 )
-                startCountdownTicker(launch)
             } else {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -74,17 +67,6 @@ class LaunchDetailViewModel(
         }
     }
 
-    private fun startCountdownTicker(launch: CachedLaunch) {
-        viewModelScope.launch {
-            while (isActive) {
-                _uiState.value = _uiState.value.copy(
-                    countdown = formatCountdown(launch),
-                )
-                delay(30.seconds)
-            }
-        }
-    }
-
     private fun formatTitle(launch: CachedLaunch): String {
         val lspDisplay = launch.lspName?.let { name ->
             if (name.length > 15 && !launch.lspAbbrev.isNullOrEmpty()) {
@@ -101,7 +83,4 @@ class LaunchDetailViewModel(
             else -> launch.name
         }
     }
-
-    private fun formatCountdown(launch: CachedLaunch): String =
-        formatWearCountdown(context.resources, launch.net)
 }
