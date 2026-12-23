@@ -1,0 +1,13 @@
+# Compose lint for composeApp and wearApp (Tasks#2228). Rules: https://mrmans0n.github.io/compose-rules/
+# Only the Compose rule set runs. Existing findings are in baseline.xml.
+Compose:
+  ViewModelForwarding:
+    active: true
+  ViewModelInjection:
+    active: true
+  ModifierMissing:
+    active: true
+  RememberMissing:
+    active: true
+  UnstableCollections:
+    active: true
