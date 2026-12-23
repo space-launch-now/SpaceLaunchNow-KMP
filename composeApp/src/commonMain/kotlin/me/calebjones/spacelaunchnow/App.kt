@@ -12,7 +12,7 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import me.calebjones.spacelaunchnow.rating.AppRatingManager
@@ -107,7 +107,6 @@ import me.calebjones.spacelaunchnow.ui.subscription.SupportUsScreen
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowTheme
 import me.calebjones.spacelaunchnow.ui.video.FullscreenVideoScreen
 import me.calebjones.spacelaunchnow.ui.viewmodel.AppRatingViewModel
-import me.calebjones.spacelaunchnow.ui.viewmodel.SubscriptionViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.ThemeOption
 import me.calebjones.spacelaunchnow.util.BuildConfig
 import me.calebjones.spacelaunchnow.util.logging.LoggingPreferences
@@ -185,8 +184,6 @@ fun SpaceLaunchNowApp(
     // Theme is now passed as parameter from platform-specific code
 
     val navController = rememberNavController()
-
-    log.v { "SpaceLaunchNowApp recomposing - NavController: ${navController.hashCode()}" }
 
     // Keep the iOS notification extension in step with "Include weather", Units and Premium (Tasks#1811).
     LaunchedEffect(Unit) {
@@ -322,10 +319,8 @@ fun SpaceLaunchNowApp(
             // Onboarding / preload gate — PreloadScreen determines the next destination
             // internally based on liveOnboardingCompleted and onboardingPaywallShown.
             // null = DataStore still initializing; defer NavHost until resolved.
-            val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsState(initial = null)
-            val onboardingPaywallShown by appPreferences.onboardingPaywallV1ShownFlow.collectAsState(initial = null)
-            val subscriptionViewModel: SubscriptionViewModel = koinInject()
-            val subscriptionState by subscriptionViewModel.subscriptionState.collectAsState()
+            val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsStateWithLifecycle(initialValue = null)
+            val onboardingPaywallShown by appPreferences.onboardingPaywallV1ShownFlow.collectAsStateWithLifecycle(initialValue = null)
             // Lock startRoute once DataStore values resolve — prevents NavHost from
             // getting a different startDestination on recomposition after the deep link
             // is consumed (which would reset the navigation back-stack).
@@ -359,9 +354,9 @@ fun SpaceLaunchNowApp(
             LaunchedEffect(Unit) {
                 appRatingViewModel.recordAppLaunch()
             }
-            val shouldShowEnjoymentDialog by appRatingViewModel.shouldShowEnjoymentDialog.collectAsState()
-            val shouldShowFeedbackDialog by appRatingViewModel.shouldShowFeedbackDialog.collectAsState()
-            val shouldShowNativeReview by appRatingViewModel.shouldShowNativeReview.collectAsState()
+            val shouldShowEnjoymentDialog by appRatingViewModel.shouldShowEnjoymentDialog.collectAsStateWithLifecycle()
+            val shouldShowFeedbackDialog by appRatingViewModel.shouldShowFeedbackDialog.collectAsStateWithLifecycle()
+            val shouldShowNativeReview by appRatingViewModel.shouldShowNativeReview.collectAsStateWithLifecycle()
 
             // Delay showing the dialog until user has been in the app for a bit
             var showDelayedDialog by remember { mutableStateOf(false) }
@@ -379,9 +374,7 @@ fun SpaceLaunchNowApp(
             }
 
             // Show enjoyment dialog after delay
-            log.i { "Checking if should render dialog: showDelayedDialog=$showDelayedDialog" }
             if (showDelayedDialog) {
-                log.i { "🎨 Rendering AppRatingDialog now" }
                 me.calebjones.spacelaunchnow.ui.components.AppRatingDialog(
                     onYesEnjoyingApp = { appRatingViewModel.onUserEnjoyingApp() },
                     onNoNotEnjoying = { appRatingViewModel.onUserNotEnjoyingApp() },
@@ -428,7 +421,7 @@ fun SpaceLaunchNowApp(
             // System review prompt after the user opens a launch from a notification (Tasks#1152)
             val notificationRatingPrompter: NotificationRatingPrompter = koinInject()
             val appRatingManager: AppRatingManager = koinInject()
-            val notificationPromptRequested by notificationRatingPrompter.promptRequest.collectAsState()
+            val notificationPromptRequested by notificationRatingPrompter.promptRequest.collectAsStateWithLifecycle()
             LaunchedEffect(notificationPromptRequested) {
                 if (notificationPromptRequested) {
                     try {
@@ -626,24 +619,6 @@ fun SpaceLaunchNowApp(
                                     onNavigateBack = { navController.popBackStack() }
                                 )
                             }
-                            composableWithCompositionLocal<AgencyDetail> { backStackEntry ->
-                                val agencyDetail = backStackEntry.toRoute<AgencyDetail>()
-                                val scope = rememberCoroutineScope()
-                                AgencyDetailScreen(
-                                    agencyId = agencyDetail.agencyId,
-                                    onNavigateBack = { navController.popBackStack() },
-                                    onNavigateToSchedule = { agencyId ->
-                                        scope.launch {
-                                            // Apply agency filter and wait for it to complete
-                                            val scheduleViewModel =
-                                                org.koin.mp.KoinPlatform.getKoin()
-                                                    .get<me.calebjones.spacelaunchnow.ui.viewmodel.ScheduleViewModel>()
-                                            scheduleViewModel.filterByAgencyAndWait(agencyId)
-                                            navController.navigate(Schedule)
-                                        }
-                                    }
-                                )
-                            }
                             composableWithCompositionLocal<Astronauts> {
                                 AstronautListScreen(
                                     onNavigateToAstronautDetail = { id ->
@@ -660,16 +635,6 @@ fun SpaceLaunchNowApp(
                                         navController.navigate(LaunchDetail(launchId))
                                     },
                                     onNavigateBack = { navController.popBackStack() }
-                                )
-                            }
-                            composableWithCompositionLocal<SpaceStationDetail> { backStackEntry ->
-                                val stationDetail = backStackEntry.toRoute<SpaceStationDetail>()
-                                me.calebjones.spacelaunchnow.ui.spacestation.SpaceStationDetailScreen(
-                                    stationId = stationDetail.stationId,
-                                    onNavigateBack = { navController.popBackStack() },
-                                    onArticleClick = { url, title ->
-                                        navController.navigate(NewsDetail(url, title))
-                                    }
                                 )
                             }
                             composableWithCompositionLocal<Starship> {
@@ -772,7 +737,6 @@ fun SpaceLaunchNowApp(
                     Box(modifier = Modifier.testTagsAsResourceIds()) {
                         AdaptiveAppScaffold(
                             navController = navController,
-                            themeOption = themeOption,
                             onTabSelected = { tab ->
                                 analyticsManager.track(AnalyticsEvent.TabSelected(tab = tab))
                             },
