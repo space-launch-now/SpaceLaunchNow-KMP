@@ -32,12 +32,23 @@ def release_notes_text(repo_root)
   text.empty? ? nil : text
 end
 
+# States in which the listing text may change. Spaceship's "edit" lookup also returns a version
+# that waits for review; the lane leaves that one alone.
+def listing_edit_states
+  %w[PREPARE_FOR_SUBMISSION DEVELOPER_REJECTED REJECTED METADATA_REJECTED]
+end
+
 # The iOS version that App Store Connect holds open for edit, or nil. One request, no retry
-# (deliver retries for 20 minutes when it finds none).
+# (deliver retries for 20 minutes when it finds none). A version that waits for review is no match.
 def editable_ios_version
   app = Spaceship::ConnectAPI::App.find(ios_bundle_id)
   UI.user_error!("App #{ios_bundle_id} not found in App Store Connect") if app.nil?
-  app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+  version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+  return nil if version.nil?
+  state = (version.app_version_state || version.app_store_state).to_s
+  return version if listing_edit_states.include?(state)
+  UI.important("iOS version #{version.version_string} is in state #{state.empty? ? 'unknown' : state}, not open for listing edits.")
+  nil
 end
 
 # Why the listing must go to this version, or nil when it is already there: a locale is missing,

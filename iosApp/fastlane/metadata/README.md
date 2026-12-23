@@ -29,8 +29,8 @@ temporary copy of this folder, so every locale gets it. A file `<locale>/release
 
 ## When the upload runs
 
-The upload needs an iOS version that is open for edit in App Store Connect (state "Prepare for Submission", rejected,
-or waiting for review). Create that version in App Store Connect first.
+The upload needs an iOS version that is open for edit in App Store Connect (state "Prepare for Submission" or one of
+the rejected states). A version that waits for review is left alone. Create that version in App Store Connect first.
 
 - No editable version: the lane prints `No iOS App Store version is open for edit. Nothing was uploaded.` and the run
   succeeds. It does not retry.
