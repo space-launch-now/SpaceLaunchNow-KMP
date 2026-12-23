@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -60,8 +61,10 @@ import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.ads_remove_ads_button
 
+private val log by lazy { SpaceLogger.getLogger("SmartBannerAd") }
+
 /**
- * Android implementation of SmartBannerAd using BasicAds library.
+ * iOS implementation of SmartBannerAd using BasicAds library.
  * 
  * Smart banner ad component that automatically handles:
  * - Premium subscription checking (no ads if user has AD_FREE)
@@ -82,7 +85,6 @@ actual fun SmartBannerAd(
     refreshKey: Any?,
     slot: InlineAdSlot?
 ) {
-    val log = SpaceLogger.getLogger("SmartBannerAd")
     val contextFactory = LocalContextFactory.current
     val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
 
@@ -209,7 +211,7 @@ actual fun SmartBannerAd(
     val retryPolicy = BannerRetryPolicy.shared
     var retryRound by remember(availableAd) { mutableIntStateOf(0) }
     val adState = availableAd.state
-    LaunchedEffect(adState, retryRound) {
+    LaunchedEffect(availableAd, adState, retryRound) {
         when (adState) {
             AdState.READY, AdState.SHOWING, AdState.SHOWN -> {
                 retryPolicy.reset(availableAd)
@@ -268,7 +270,19 @@ actual fun SmartBannerAd(
             // narrow for the card drops chrome (BannerFrame.chromeFor); a slot narrower than the
             // ad shows no ad. The caller's modifier goes on this outer box, once.
             val loadedSize = availableAd.adSize
-            BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+            // Something covers the screen (sheet, dialog, menu, keyboard): show blank space of
+            // the reserved height instead of the AdView, so no ad sits under an overlay (AdMob
+            // overlap policy). The nav banner is also gated by its scaffold; the check is safe
+            // when both apply.
+            if (AdCoverMath.hidesInlineBanner(
+                    covered = isAdCovered(),
+                    isNavigationPlacement = placementType == AdPlacementType.NAVIGATION,
+                    usesSlotHandler = slotHandler != null,
+                    isLoading = adState == AdState.LOADING
+                )
+            ) {
+                Spacer(modifier = modifier.fillMaxWidth().height(bannerHeight + 8.dp))
+            } else BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
                 val chrome = BannerFrame.chromeFor(
                     adWidthDp = loadedSize.width,
                     adHeightDp = loadedSize.height,
