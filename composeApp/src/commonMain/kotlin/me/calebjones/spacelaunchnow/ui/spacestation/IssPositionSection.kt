@@ -73,131 +73,125 @@ internal fun IssPositionSection(
     val orbitPath = orbitPathFlow.collectAsStateWithLifecycle().value
 
     // Show shimmer if position data is still loading
-        // Show shimmer if position data is still loading
-        if (issPosition == null || issPositionData == null) {
-            PlainShimmerCard(height = if (isLargeScreen) 320 else 400)
-            Spacer(Modifier.height(16.dp))
-        } else {
-            var isMapFullscreen by remember { mutableStateOf(false) }
-            
-            // Tablet: Side-by-side layout; Phone: Stacked layout
-            if (isLargeScreen) {
-                // Tablet landscape: Map (60%) + Position info (40%) side by side
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(320.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    // Map card - 60% width
-                    Card(
-                        modifier = Modifier.weight(0.6f).fillMaxHeight(),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
-                        Box(modifier = Modifier.fillMaxSize()) {
-                            IssMapView(
-                                currentPosition = issPosition,
-                                orbitPath = orbitPath,
-                                modifier = Modifier.fillMaxSize(),
-                                isInteractive = false
-                            )
-                            FloatingActionButton(
-                                onClick = { isMapFullscreen = true },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(16.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Fullscreen,
-                                    contentDescription = stringResource(Res.string.station_fullscreen_map_description)
-                                )
-                            }
-                        }
-                    }
-                    
-                    // Position info card - 40% width
-                    Card(
-                        modifier = Modifier.weight(0.4f).fillMaxHeight(),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
-                        IssPositionInfoSection(
-                            issPositionData = issPositionData,
-                            orbit = orbit,
-                            modifier = Modifier.fillMaxSize().padding(16.dp)
-                        )
-                    }
-                }
-            } else {
-                // Phone: Vertical stacked layout (original)
+    if (issPosition == null || issPositionData == null) {
+        PlainShimmerCard(height = if (isLargeScreen) 320 else 400)
+        Spacer(Modifier.height(16.dp))
+    } else {
+        var isMapFullscreen by remember { mutableStateOf(false) }
+
+        if (isLargeScreen) {
+            // Tablet: Map (60%) + Position info (40%) side by side
+            Row(
+                modifier = Modifier.fillMaxWidth().height(320.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.weight(0.6f).fillMaxHeight(),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
-                    Column {
-                        // Map section
-                        Box(modifier = Modifier.fillMaxWidth().height(250.dp)) {
-                            IssMapView(
-                                currentPosition = issPosition,
-                                orbitPath = orbitPath,
-                                modifier = Modifier.fillMaxSize(),
-                                isInteractive = false
-                            )
-                            FloatingActionButton(
-                                onClick = { isMapFullscreen = true },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(16.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Fullscreen,
-                                    contentDescription = stringResource(Res.string.station_fullscreen_map_description)
-                                )
-                            }
-                        }
-                        
-                        // Position info section (inside same card)
-                        IssPositionInfoSection(
-                            issPositionData = issPositionData,
-                            orbit = orbit,
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
+                    IssMapWithFullscreenButton(
+                        issPosition = issPosition,
+                        orbitPath = orbitPath,
+                        onFullscreenClick = { isMapFullscreen = true },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+
+                Card(
+                    modifier = Modifier.weight(0.4f).fillMaxHeight(),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                ) {
+                    IssPositionInfoSection(
+                        issPositionData = issPositionData,
+                        orbit = orbit,
+                        modifier = Modifier.fillMaxSize().padding(16.dp)
+                    )
                 }
             }
-
-            // Fullscreen dialog
-            if (isMapFullscreen) {
-                AdCoveringDialog(
-                    onDismissRequest = { isMapFullscreen = false },
-                    properties = DialogProperties(
-                        usePlatformDefaultWidth = false
+        } else {
+            // Phone: map and position info stacked in one card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            ) {
+                Column {
+                    IssMapWithFullscreenButton(
+                        issPosition = issPosition,
+                        orbitPath = orbitPath,
+                        onFullscreenClick = { isMapFullscreen = true },
+                        modifier = Modifier.fillMaxWidth().height(250.dp)
                     )
-                ) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        IssMapView(
-                            currentPosition = issPosition,
-                            orbitPath = orbitPath,
-                            modifier = Modifier.fillMaxSize(),
-                            isInteractive = true
-                        )
-
-                        // Close button
-                        FloatingActionButton(
-                            onClick = { isMapFullscreen = false },
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .statusBarsPadding()
-                                .padding(16.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(Res.string.station_exit_fullscreen_description)
-                            )
-                        }
-                    }
+                    IssPositionInfoSection(
+                        issPositionData = issPositionData,
+                        orbit = orbit,
+                        modifier = Modifier.padding(16.dp)
+                    )
                 }
             }
         }
 
+        if (isMapFullscreen) {
+            AdCoveringDialog(
+                onDismissRequest = { isMapFullscreen = false },
+                properties = DialogProperties(
+                    usePlatformDefaultWidth = false
+                )
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    IssMapView(
+                        currentPosition = issPosition,
+                        orbitPath = orbitPath,
+                        modifier = Modifier.fillMaxSize(),
+                        isInteractive = true
+                    )
+
+                    FloatingActionButton(
+                        onClick = { isMapFullscreen = false },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .statusBarsPadding()
+                            .padding(16.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(Res.string.station_exit_fullscreen_description)
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     Spacer(Modifier.height(16.dp))
+}
+
+/** Non-interactive ISS map with a fullscreen button in the bottom-end corner. */
+@Composable
+private fun IssMapWithFullscreenButton(
+    issPosition: LatLng,
+    orbitPath: List<LatLng>,
+    onFullscreenClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(modifier = modifier) {
+        IssMapView(
+            currentPosition = issPosition,
+            orbitPath = orbitPath,
+            modifier = Modifier.fillMaxSize(),
+            isInteractive = false
+        )
+        FloatingActionButton(
+            onClick = onFullscreenClick,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Fullscreen,
+                contentDescription = stringResource(Res.string.station_fullscreen_map_description)
+            )
+        }
+    }
 }
 
 /**

@@ -240,7 +240,6 @@ private fun SpaceStationDetailContent(
             )
         }
 
-
         // Station statistics
         StationSpecsCard(station = station)
         Spacer(Modifier.height(16.dp))
