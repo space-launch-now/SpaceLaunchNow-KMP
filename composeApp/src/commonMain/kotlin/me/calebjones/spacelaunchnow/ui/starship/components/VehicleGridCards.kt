@@ -38,14 +38,14 @@ import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_unlaun
 import org.jetbrains.compose.resources.pluralStringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_flights_count
 
-/**
- * Square grid card for spacecraft (individual vehicles)
- */
 /** Bottom scrim behind the card title; built once, not on every recomposition. */
 private val CardBottomScrim = Brush.verticalGradient(
     colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
 )
 
+/**
+ * Square grid card for spacecraft (individual vehicles)
+ */
 @Composable
 internal fun SpacecraftGridCard(
     spacecraft: Spacecraft,

@@ -40,7 +40,9 @@ fun PlaceholderAsyncImage(
         mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty)
     }
 
-    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+    // propagateMinConstraints matches SubcomposeAsyncImage: a slot's direct child gets the box
+    // size as its minimum size, so `Modifier.size(n)` fills the box as it did in the old slots.
+    Box(modifier = modifier, contentAlignment = Alignment.Center, propagateMinConstraints = true) {
         AsyncImage(
             model = model,
             contentDescription = contentDescription,

@@ -36,14 +36,14 @@ import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_vehicle_launch_count
 
-/**
- * Card for spacecraft configuration (category level)
- */
 /** Bottom scrim behind the card title; built once, not on every recomposition. */
 private val ConfigCardBottomScrim = Brush.verticalGradient(
     colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
 )
 
+/**
+ * Card for spacecraft configuration (category level)
+ */
 @Composable
 internal fun SpacecraftConfigCard(
     config: SpacecraftConfig,
