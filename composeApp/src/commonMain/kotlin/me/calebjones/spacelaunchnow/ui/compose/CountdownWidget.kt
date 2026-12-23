@@ -294,6 +294,9 @@ internal fun isCountdownShown(days: Int, precisionId: Int?, statusId: Int?): Boo
 /** Longest single sleep while waiting for a far-out launch to come within 30 days. */
 private val MAX_FAR_OUT_SLEEP = 6.hours
 
+/** Whole days between now and the launch, by whole seconds, ignoring sign (T- and T+ alike). */
+private fun wholeDays(remaining: Duration): Int = (abs(remaining.inWholeSeconds) / 86400).toInt()
+
 /**
  * How long to wait before the countdown state needs recomputing, or null when nothing
  * can change without new inputs (the effect is keyed on them, so it restarts then).
@@ -309,8 +312,7 @@ private val MAX_FAR_OUT_SLEEP = 6.hours
 internal fun nextCountdownDelay(remaining: Duration, precisionId: Int?, statusId: Int?): Duration? {
     if (precisionId !in 0..4 || statusId in FINAL_LAUNCH_STATUS_IDS) return null
     val totalSeconds = remaining.inWholeSeconds
-    val days = (abs(totalSeconds) / 86400).toInt()
-    if (isCountdownShown(days, precisionId, statusId)) return 1.seconds
+    if (isCountdownShown(wholeDays(remaining), precisionId, statusId)) return 1.seconds
     if (totalSeconds < 0) return null
     return (remaining - 30.days).coerceIn(1.seconds, MAX_FAR_OUT_SLEEP)
 }
@@ -345,7 +347,7 @@ private fun rememberCountdownState(
     val isPast = totalSeconds < 0 // Check if the target date is in the past
     val absoluteSeconds = abs(totalSeconds) // Get the absolute value of seconds
 
-    val days = (absoluteSeconds / 86400).toInt()
+    val days = wholeDays(remainingTime.value)
     val hours = ((absoluteSeconds % 86400) / 3600).toInt()
     val minutes = ((absoluteSeconds % 3600) / 60).toInt()
     val seconds = (absoluteSeconds % 60).toInt()
