@@ -87,6 +87,7 @@ private class IssMapState {
     private var issCircle: MKCircle? = null
     private val polylines = mutableListOf<MKPolyline>()
     private var shownOrbitPath: List<LatLng>? = null
+    private var shownPosition: LatLng? = null
     private var regionInitialized = false
 
     fun sync(
@@ -102,12 +103,17 @@ private class IssMapState {
             polylines.clear()
             addOrbitPolylines(mapView, orbitPath, polylines, log)
             shownOrbitPath = orbitPath
+            // The circle must be added again, above the new polylines
+            shownPosition = null
         }
 
         if (position == null) {
             log.w { "No ISS position available" }
             return
         }
+        // A recomposition without a new position changes nothing
+        if (position == shownPosition) return
+        shownPosition = position
         val coordinate = CLLocationCoordinate2DMake(position.latitude, position.longitude)
 
         issAnnotation.setCoordinate(coordinate)
