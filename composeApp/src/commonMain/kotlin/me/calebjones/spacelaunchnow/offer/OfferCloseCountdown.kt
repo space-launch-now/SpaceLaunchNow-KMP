@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.offer
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.setValue
@@ -16,9 +17,15 @@ class OfferCloseCountdown(delaySeconds: Int) {
     var elapsedMs: Long by mutableLongStateOf(0L)
         private set
 
-    val canClose: Boolean get() = elapsedMs >= totalMs
+    /**
+     * A derived state: readers recompose once, when the delay ends, not on each tick.
+     */
+    val canClose: Boolean by derivedStateOf { elapsedMs >= totalMs }
 
-    /** 0f at the start, 1f when done. */
+    /**
+     * 0f at the start, 1f when done. Changes on each tick: read it in the draw or layout phase
+     * (a lambda), never in composition.
+     */
     val progress: Float
         get() = if (totalMs == 0L) 1f else (elapsedMs.toFloat() / totalMs).coerceIn(0f, 1f)
 

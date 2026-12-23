@@ -74,6 +74,10 @@ firebase-crashlytics-plugin = "3.0.7"
 gitlive-firebase = "2.4.0"
 google-services-plugin = "4.4.4"
 
+# Compose lint. compose-rules 0.7.x is built against detekt 2.0.0-alpha.8 (Kotlin 2.4); move both together.
+detekt = "2.0.0-alpha.8"
+compose-rules = "0.7.0"
+
 about-libraries = "13.1.0"
 app-rating = "1.0.1"
 
@@ -240,6 +244,9 @@ wear-remote-interactions = { module = "androidx.wear:wear-remote-interactions", 
 # Play Services Wearable (DataLayer)
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "play-services-wearable" }
 
+# Compose lint rules for detekt
+detekt-compose-rules = { module = "io.nlopez.compose.rules:detekt", version.ref = "compose-rules" }
+
 # Core module (required for accessing library data)
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "about-libraries" }
 # Compose UI modules (choose one or both)
@@ -305,4 +312,5 @@ googleServices = { id = "com.google.gms.google-services", version.ref = "google-
 aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "about-libraries" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
 firebaseCrashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -53,11 +54,14 @@ fun LiveIndicator(modifier: Modifier = Modifier) {
             modifier.semantics { contentDescription = liveDescription }
         },
         shape = RoundedCornerShape(4.dp),
-        color = liveRed.copy(alpha = alpha)
+        color = Color.Transparent
     ) {
         Text(
             text = stringResource(Res.string.common_live),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            // The pulse is read in the draw phase, so it does not recompose each frame.
+            modifier = Modifier
+                .drawBehind { drawRect(color = liveRed, alpha = alpha) }
+                .padding(horizontal = 8.dp, vertical = 4.dp),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = Color.White
