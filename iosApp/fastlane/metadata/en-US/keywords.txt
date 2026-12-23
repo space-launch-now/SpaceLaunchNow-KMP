@@ -1,1 +1,1 @@
-spacex,nasa,starship,artemis,iss,blue origin,rocket lab,ula,falcon,schedule,countdown,astronaut
+spacex,nasa,starship,falcon,blue origin,lab,vandenberg,canaveral,countdown,spaceflight,florida
