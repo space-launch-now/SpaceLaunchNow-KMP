@@ -59,13 +59,12 @@ for (const locale of locales) {
 
 for (const locale of locales) {
   for (const [field, rule] of Object.entries(fields)) {
-    const file = join(root, locale, `${field}.txt`);
     const tag = `${locale}/${field}.txt`;
-    if (!existsSync(file)) {
+    const text = readField(locale, field);
+    if (text === null) {
       if (!rule.onlyIfPresent) (rule.required || strict ? errors : warnings).push(`${tag}: missing`);
       continue;
     }
-    const text = readFileSync(file, 'utf8').replace(/\r?\n$/, '');
     const size = rule.bytes ? Buffer.byteLength(text, 'utf8') : [...text].length;
     if (text.trim() === '') errors.push(`${tag}: empty`);
     else if (size > rule.max) errors.push(`${tag}: ${size} > ${rule.max}${rule.bytes ? ' bytes' : ' chars'}`);
