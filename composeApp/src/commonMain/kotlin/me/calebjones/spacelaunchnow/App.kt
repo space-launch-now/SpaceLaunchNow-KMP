@@ -116,6 +116,7 @@ import me.calebjones.spacelaunchnow.util.logging.PushDiagnostics
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import me.calebjones.spacelaunchnow.util.logging.checkPlayServicesAvailability
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 
 private val log by lazy { SpaceLogger.getLogger("App") }
@@ -324,7 +325,7 @@ fun SpaceLaunchNowApp(
             // null = DataStore still initializing; defer NavHost until resolved.
             val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsState(initial = null)
             val onboardingPaywallShown by appPreferences.onboardingPaywallV1ShownFlow.collectAsState(initial = null)
-            val subscriptionViewModel: SubscriptionViewModel = koinInject()
+            val subscriptionViewModel: SubscriptionViewModel = koinViewModel()
             val subscriptionState by subscriptionViewModel.subscriptionState.collectAsState()
             // Lock startRoute once DataStore values resolve — prevents NavHost from
             // getting a different startDestination on recomposition after the deep link
@@ -354,7 +355,7 @@ fun SpaceLaunchNowApp(
             InterstitialAdHost()
 
             // App rating integration - shows enjoyment dialog first, then native review or feedback
-            val appRatingViewModel: AppRatingViewModel = koinInject()
+            val appRatingViewModel: AppRatingViewModel = koinViewModel()
             // recordAppLaunch must be called on the same instance whose StateFlow the UI observes
             LaunchedEffect(Unit) {
                 appRatingViewModel.recordAppLaunch()

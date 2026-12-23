@@ -52,6 +52,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_close
 import spacelaunchnow_kmp.composeapp.generated.resources.offer_benefit_more
@@ -81,7 +82,7 @@ fun HolidayOfferSheetHost(
     isOnHome: Boolean,
     onSeeAllPlans: () -> Unit,
     controller: HolidayOfferController = koinInject(),
-    viewModel: SubscriptionViewModel = koinInject(),
+    viewModel: SubscriptionViewModel = koinViewModel(),
 ) {
     val subscriptionState by viewModel.subscriptionState.collectAsState()
     val uiState by viewModel.uiState.collectAsState()

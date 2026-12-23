@@ -45,6 +45,7 @@ import me.calebjones.spacelaunchnow.winback.WinbackSheetController
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_close
 import spacelaunchnow_kmp.composeapp.generated.resources.winback_body
@@ -68,7 +69,7 @@ private const val HOLIDAY_OFFER_WAIT_MS = 10_000L
 fun WinbackSheetHost(
     isOnHome: Boolean,
     controller: WinbackSheetController = koinInject(),
-    viewModel: SubscriptionViewModel = koinInject(),
+    viewModel: SubscriptionViewModel = koinViewModel(),
 ) {
     val subscriptionState by viewModel.subscriptionState.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
