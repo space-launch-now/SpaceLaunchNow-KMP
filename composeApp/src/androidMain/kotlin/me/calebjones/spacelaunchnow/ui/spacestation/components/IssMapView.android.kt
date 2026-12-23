@@ -143,9 +143,10 @@ actual fun IssMapView(
         )
     }
 
-    // Update camera position whenever ISS position changes to keep it centered.
-    // Gated on `mapLoaded` so CameraUpdateFactory is only invoked after the SDK
-    // has initialized it.
+    // Move the camera to the first ISS position once. Later ticks move the camera
+    // only for a fixed map (the user cannot pan or zoom it); an interactive map
+    // keeps the user's pan and zoom. Gated on `mapLoaded` so CameraUpdateFactory is
+    // only invoked after the SDK has initialized it.
     LaunchedEffect(googleCurrentPosition, mapLoaded) {
         if (mapLoaded && googleCurrentPosition != null) {
             if (!cameraInitialized) {
@@ -158,8 +159,8 @@ actual fun IssMapView(
                     durationMs = 1000
                 )
                 cameraInitialized = true
-            } else {
-                // Subsequent updates: smoothly move camera to new position
+            } else if (shouldRecenterOnTick(isInteractive)) {
+                // Fixed map: follow the ISS and keep the current zoom
                 cameraPositionState.animate(
                     update = com.google.android.gms.maps.CameraUpdateFactory.newLatLng(googleCurrentPosition),
                     durationMs = 500
@@ -167,8 +168,6 @@ actual fun IssMapView(
             }
         }
     }
-
-
 
     GoogleMap(
         modifier = modifier.fillMaxSize(),

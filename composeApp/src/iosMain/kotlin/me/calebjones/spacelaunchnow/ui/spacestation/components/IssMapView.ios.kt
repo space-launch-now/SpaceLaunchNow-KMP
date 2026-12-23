@@ -45,130 +45,97 @@ actual fun IssMapView(
     isInteractive: Boolean
 ) {
     val log = remember { Logger.withTag("IssMapView") }
-    
-    // Debug: Log what we received
-    log.i { "IssMapView called with currentPosition=$currentPosition, orbitPath.size=${orbitPath.size}, isInteractive=$isInteractive" }
-    log.i { "DEBUG: currentPosition is ${if (currentPosition == null) "NULL" else "lat=${currentPosition.latitude}, lon=${currentPosition.longitude}"}" }
-    
+
     // Create the map delegate for polyline and circle rendering
     val mapDelegate = remember { IssMapViewDelegate() }
-    
-    // Track the current annotation and overlays for updates
-    val issAnnotation = remember { MKPointAnnotation() }
-    
-    // Track the ISS position circle marker (using a simple var in remember)
-    val issCircleHolder = remember { mutableListOf<MKCircle?>(null) }
-    
-    // Track added polylines for removal on update
-    val currentPolylines = remember { mutableListOf<MKPolyline>() }
-    
+
+    // Overlay and camera state that lives as long as the map view
+    val mapState = remember { IssMapState() }
+
     UIKitView(
         factory = {
             log.d { "Creating MKMapView" }
             MKMapView().apply {
-                // Configure map type
                 mapType = MKMapTypeSatellite
-                
-                // Set delegate for overlay rendering
                 delegate = mapDelegate
-                
-                // Configure interaction based on parameter
-                scrollEnabled = isInteractive
-                zoomEnabled = isInteractive
-                rotateEnabled = isInteractive
                 pitchEnabled = false // Disable 3D tilt
-                
-                // Show compass only in interactive mode
-                showsCompass = isInteractive
-                
-                // Set initial region if we have a position
-                currentPosition?.let { pos ->
-                    log.i { "currentPosition: ISS position lat=${pos.latitude}, lon=${pos.longitude}" }
-                    val coordinate = CLLocationCoordinate2DMake(pos.latitude, pos.longitude)
-                    
-                    // Add ISS annotation with proper coordinate
-                    issAnnotation.setTitle("ISS")
-                    issAnnotation.setCoordinate(coordinate)
-                    addAnnotation(issAnnotation)
-                    
-                    // Center map on ISS with zoom level to see ISS clearly
-                    val region = MKCoordinateRegionMakeWithDistance(
-                        coordinate,
-                        5_000_000.0, // 5,000 km span - closer zoom to see ISS
-                        5_000_000.0
-                    )
-                    setRegion(region, animated = false)
-                    log.i { "Set map region centered on ISS at lat=${pos.latitude}, lon=${pos.longitude}" }
-                } ?: run {
-                    log.w { "Factory: No ISS position available - will show default location" }
-                }
-                
-                // Add initial orbit path
-                addOrbitPolylines(this, orbitPath, currentPolylines, log)
-                
-                // Add ISS circle AFTER polylines so it renders on top
-                currentPosition?.let { pos ->
-                    val coordinate = CLLocationCoordinate2DMake(pos.latitude, pos.longitude)
-                    val circle = MKCircle.circleWithCenterCoordinate(
-                        coord = coordinate,
-                        radius = 100_000.0 // 100 km radius
-                    )
-                    issCircleHolder[0] = circle
-                    addOverlayCompat(circle as MKOverlayProtocol)
-                    log.i { "currentPosition: Added ISS circle overlay at lat=${pos.latitude}, lon=${pos.longitude}" }
-                }
             }
         },
         modifier = modifier,
         update = { mapView ->
-            // Update ISS position and circle marker
-            currentPosition?.let { pos ->
-                log.i { "Update: ISS position lat=${pos.latitude}, lon=${pos.longitude}" }
-                val coordinate = CLLocationCoordinate2DMake(pos.latitude, pos.longitude)
-                issAnnotation.setCoordinate(coordinate)
-                
-                // Remove old circle and add new one at updated position
-                issCircleHolder[0]?.let { oldCircle ->
-                    mapView.removeOverlayCompat(oldCircle as MKOverlayProtocol)
-                    log.d { "Removed old ISS circle" }
-                }
-                
-                val newCircle = MKCircle.circleWithCenterCoordinate(
-                    coord = coordinate,
-                    radius = 100_000.0 // 100 km radius
-                )
-                issCircleHolder[0] = newCircle
-                mapView.addOverlayCompat(newCircle as MKOverlayProtocol)
-                log.i { "Updated ISS circle to lat=${pos.latitude}, lon=${pos.longitude}" }
-                
-                // Always re-center map on ISS position (even in interactive mode for now to debug)
-                val region = MKCoordinateRegionMakeWithDistance(
-                    coordinate,
-                    5_000_000.0,
-                    5_000_000.0
-                )
-                mapView.setRegion(region, animated = !isInteractive)
-                log.i { "Re-centered map on ISS at lat=${pos.latitude}, lon=${pos.longitude}" }
-            } ?: run {
-                log.w { "Update: No ISS position available!" }
-            }
-            
-            // Update interaction settings
+            // Interaction settings follow the parameter
             mapView.scrollEnabled = isInteractive
             mapView.zoomEnabled = isInteractive
             mapView.rotateEnabled = isInteractive
             mapView.showsCompass = isInteractive
-            
-            // Update orbit path - remove old polylines and add new ones
-            if (currentPolylines.isNotEmpty()) {
-                currentPolylines.forEach { polyline ->
-                    mapView.removeOverlayCompat(polyline as MKOverlayProtocol)
-                }
-            }
-            currentPolylines.clear()
-            addOrbitPolylines(mapView, orbitPath, currentPolylines, log)
+
+            // A tick moves the marker and the track. It never resets the region.
+            mapState.sync(mapView, currentPosition, orbitPath, isInteractive, log)
         }
     )
+}
+
+/**
+ * What the map currently shows, so a tick updates only what changed.
+ * The ISS pin moves in place, the circle is swapped (an MKCircle cannot move),
+ * and the orbit polylines are rebuilt only when the orbit path itself changes.
+ */
+@OptIn(ExperimentalForeignApi::class)
+private class IssMapState {
+    private val issAnnotation = MKPointAnnotation().apply { setTitle("ISS") }
+    private var annotationAdded = false
+    private var issCircle: MKCircle? = null
+    private val polylines = mutableListOf<MKPolyline>()
+    private var shownOrbitPath: List<LatLng>? = null
+    private var regionInitialized = false
+
+    fun sync(
+        mapView: MKMapView,
+        position: LatLng?,
+        orbitPath: List<LatLng>,
+        isInteractive: Boolean,
+        log: Logger
+    ) {
+        // Orbit first, so the ISS circle added after it renders on top
+        if (orbitPath != shownOrbitPath) {
+            polylines.forEach { mapView.removeOverlayCompat(it as MKOverlayProtocol) }
+            polylines.clear()
+            addOrbitPolylines(mapView, orbitPath, polylines, log)
+            shownOrbitPath = orbitPath
+        }
+
+        if (position == null) {
+            log.w { "No ISS position available" }
+            return
+        }
+        val coordinate = CLLocationCoordinate2DMake(position.latitude, position.longitude)
+
+        issAnnotation.setCoordinate(coordinate)
+        if (!annotationAdded) {
+            mapView.addAnnotation(issAnnotation)
+            annotationAdded = true
+        }
+
+        issCircle?.let { mapView.removeOverlayCompat(it as MKOverlayProtocol) }
+        val circle = MKCircle.circleWithCenterCoordinate(
+            coord = coordinate,
+            radius = 100_000.0 // 100 km radius
+        )
+        issCircle = circle
+        mapView.addOverlayCompat(circle as MKOverlayProtocol)
+
+        if (!regionInitialized) {
+            // First position: set the zoom once
+            mapView.setRegion(
+                MKCoordinateRegionMakeWithDistance(coordinate, 5_000_000.0, 5_000_000.0),
+                animated = false
+            )
+            regionInitialized = true
+        } else if (shouldRecenterOnTick(isInteractive)) {
+            // Fixed map: follow the ISS and keep the current zoom
+            mapView.setCenterCoordinate(coordinate, animated = true)
+        }
+    }
 }
 
 /**
