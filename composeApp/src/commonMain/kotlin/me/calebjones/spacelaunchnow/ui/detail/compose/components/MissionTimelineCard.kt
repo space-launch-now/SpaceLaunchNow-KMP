@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,7 +39,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlin.time.Clock
 import kotlin.time.Instant
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.model.MissionRowKind
@@ -88,8 +88,10 @@ fun MissionTimelineSection(rows: List<MissionTimelineRow>, modifier: Modifier = 
 }
 
 @Composable
-fun MissionTimelineCard(rows: List<MissionTimelineRow>, now: Instant = Clock.System.now()) {
-    val progress = remember(rows, now) { rows.progressAt(now) }
+fun MissionTimelineCard(rows: List<MissionTimelineRow>, now: Instant? = null) {
+    val liveNow by rememberMinuteNow()
+    val effectiveNow = now ?: liveNow
+    val progress = remember(rows, effectiveNow) { rows.progressAt(effectiveNow) }
     Card(
         modifier = Modifier.fillMaxWidth().testTag(MissionTimelineTags.CARD),
         shape = RoundedCornerShape(16.dp),

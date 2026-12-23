@@ -56,4 +56,17 @@ class DateTimeUtilTimelineTest {
         assertFalse(DateTimeUtil.isTimelineEventPassed("", net))
         assertFalse(DateTimeUtil.isTimelineEventPassed("invalid", net))
     }
+
+    @Test
+    fun testIsTimelineEventPassedUsesGivenNow() {
+        val net = Instant.fromEpochMilliseconds(10_000_000L)
+        // Event at T-10m = net - 600s
+        val eventTime = Instant.fromEpochMilliseconds(10_000_000L - 600_000L)
+
+        val before = Instant.fromEpochMilliseconds(eventTime.toEpochMilliseconds() - 1_000L)
+        val after = Instant.fromEpochMilliseconds(eventTime.toEpochMilliseconds() + 1_000L)
+
+        assertFalse(DateTimeUtil.isTimelineEventPassed("-PT10M", net, before))
+        assertTrue(DateTimeUtil.isTimelineEventPassed("-PT10M", net, after))
+    }
 }
