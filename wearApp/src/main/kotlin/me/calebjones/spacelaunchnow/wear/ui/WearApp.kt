@@ -2,8 +2,11 @@ package me.calebjones.spacelaunchnow.wear.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.wear.compose.material3.AppScaffold
@@ -25,12 +28,14 @@ import org.koin.compose.koinInject
 
 private val log = Logger.withTag("WearApp")
 
+private fun destinationFor(hasWearOs: Boolean): String =
+    if (hasWearOs) WearScreen.LaunchList.route else WearScreen.PremiumGate.route
+
 @Composable
 fun WearApp(deepLinkLaunchId: String? = null) {
     val entitlementSyncManager = koinInject<EntitlementSyncManager>()
-    val entitlement by entitlementSyncManager.entitlementState.collectAsState(
-        initial = null
-    )
+    val entitlement by entitlementSyncManager.entitlementState
+        .collectAsStateWithLifecycle(initialValue = null)
 
     // Request entitlement sync from phone on startup
     LaunchedEffect(Unit) {
@@ -40,35 +45,37 @@ fun WearApp(deepLinkLaunchId: String? = null) {
     // Wait for the first real emission from DataStore before deciding the start destination.
     // This prevents flashing PremiumGateScreen while the cached entitlement is still loading.
     val resolvedEntitlement = entitlement ?: return
-
-    log.d { "Entitlement state: hasWearOs=${resolvedEntitlement.hasWearOs}" }
+    val hasWearOs = resolvedEntitlement.hasWearOs
 
     val navController = rememberSwipeDismissableNavController()
 
+    // The start destination is fixed by the first resolved entitlement, so the NavHost
+    // starts on the right screen and needs no navigate call at launch.
+    val startDestination = remember { destinationFor(hasWearOs) }
+
+    // The entitlement the NavHost currently shows. Only a change from it navigates.
+    var shownHasWearOs by remember { mutableStateOf(hasWearOs) }
+
     // Navigate reactively when entitlement changes (e.g. phone syncs while app is open)
-    LaunchedEffect(resolvedEntitlement.hasWearOs) {
-        val target = if (resolvedEntitlement.hasWearOs) {
-            WearScreen.LaunchList.route
-        } else {
-            WearScreen.PremiumGate.route
-        }
-        log.i { "Navigating to $target (hasWearOs=${resolvedEntitlement.hasWearOs})" }
+    LaunchedEffect(hasWearOs) {
+        log.d { "Entitlement state: hasWearOs=$hasWearOs" }
+        if (hasWearOs == shownHasWearOs) return@LaunchedEffect
+        shownHasWearOs = hasWearOs
+        val target = destinationFor(hasWearOs)
+        log.i { "Navigating to $target (hasWearOs=$hasWearOs)" }
         navController.navigate(target) {
             popUpTo(navController.graph.startDestinationId) { inclusive = true }
             launchSingleTop = true
         }
+    }
 
-        // If launched from a complication tap, deep-link straight to the launch detail
-        if (resolvedEntitlement.hasWearOs && deepLinkLaunchId != null) {
+    // If launched from a complication tap, deep-link straight to the launch detail.
+    // Keyed on the link, so a new link navigates and an unchanged one does not repeat.
+    LaunchedEffect(deepLinkLaunchId, hasWearOs) {
+        if (hasWearOs && deepLinkLaunchId != null) {
             log.i { "Deep-linking to launch detail: $deepLinkLaunchId" }
             navController.navigate("launch_detail/$deepLinkLaunchId")
         }
-    }
-
-    val startDestination = if (resolvedEntitlement.hasWearOs) {
-        WearScreen.LaunchList.route
-    } else {
-        WearScreen.PremiumGate.route
     }
 
     AppScaffold {

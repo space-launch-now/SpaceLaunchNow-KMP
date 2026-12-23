@@ -51,11 +51,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.util.lerp
 import coil3.compose.SubcomposeAsyncImage
 import com.valentinilk.shimmer.shimmer
@@ -310,31 +313,37 @@ private fun SharedDetailTitle(
 
     val maxOffset = with(LocalDensity.current) { MaxTitleOffset.toPx() }
     val minOffset = with(LocalDensity.current) { MinTitleOffset.toPx() }
-    // Calculate collapse fraction to determine image size and position
     val collapseRange = with(LocalDensity.current) { (MaxTitleOffset - MinTitleOffset).toPx() }
-    val collapseFraction =
-        if (forceNoCollapse) 1f else (scroll.value / collapseRange).coerceIn(0f, 1f)
-
-    // Calculate current image size and position
     val imageMaxSize = with(LocalDensity.current) { ExpandedImageSize.toPx() }
     // Use smaller collapsed size for large screen devices
     val baseCollapsedSize = if (isLargeScreen) LargeScreenImageSize else CollapsedImageSize
     val imageMinSize = with(LocalDensity.current) { baseCollapsedSize.toPx() }
-    val currentImageSize = lerp(imageMaxSize, imageMinSize, collapseFraction)
-
-    // Calculate horizontal padding needed to avoid overlap with collapsed image and back button
     val horizontalPaddingPx = with(LocalDensity.current) { HzPadding.toPx() }
-    val leftPaddingPx = if (forceNoCollapse && isLargeScreen && showBackButton) {
-        horizontalPaddingPx + with(LocalDensity.current) { 48.dp.toPx() } // Space for back button
-    } else {
-        horizontalPaddingPx
-    }
-    val rightPaddingPx = if (forceNoCollapse || collapseFraction > 0.5f) {
-        // Reserve room for the image and, when present, the action buttons beside it
-        val actionsWidth = if (hasActions && isLargeScreen) ActionsReservedWidth else 0.dp
-        horizontalPaddingPx + currentImageSize + with(LocalDensity.current) { (16.dp + actionsWidth).toPx() }
-    } else {
-        horizontalPaddingPx
+    val backButtonSpacePx = with(LocalDensity.current) { 48.dp.toPx() }
+    val actionsWidth = if (hasActions && isLargeScreen) ActionsReservedWidth else 0.dp
+    val imageGapPx = with(LocalDensity.current) { (16.dp + actionsWidth).toPx() }
+
+    // Padding that avoids the collapsed image and back button. It reads the scroll offset
+    // in the layout phase, so scrolling does not recompose this composable.
+    val scrollAwarePadding = Modifier.layout { measurable, constraints ->
+        val collapseFraction =
+            if (forceNoCollapse) 1f else (scroll.value / collapseRange).coerceIn(0f, 1f)
+        val currentImageSize = lerp(imageMaxSize, imageMinSize, collapseFraction)
+        val leftPx = if (forceNoCollapse && isLargeScreen && showBackButton) {
+            horizontalPaddingPx + backButtonSpacePx
+        } else {
+            horizontalPaddingPx
+        }.roundToInt()
+        val rightPx = if (forceNoCollapse || collapseFraction > 0.5f) {
+            horizontalPaddingPx + currentImageSize + imageGapPx
+        } else {
+            horizontalPaddingPx
+        }.roundToInt()
+        val horizontal = leftPx + rightPx
+        val placeable = measurable.measure(constraints.offset(horizontal = -horizontal))
+        layout(constraints.constrainWidth(placeable.width + horizontal), placeable.height) {
+            placeable.placeRelative(leftPx, 0)
+        }
     }
 
     Column(
@@ -358,10 +367,7 @@ private fun SharedDetailTitle(
         Spacer(Modifier.height(16.dp))
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(
-                start = with(LocalDensity.current) { leftPaddingPx.toDp() },
-                end = with(LocalDensity.current) { rightPaddingPx.toDp() },
-            ),
+            modifier = scrollAwarePadding,
         ) {
             if (!logoUrl.isNullOrBlank()) {
                 AgencyLogoBadge(

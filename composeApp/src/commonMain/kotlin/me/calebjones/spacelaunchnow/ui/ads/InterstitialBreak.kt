@@ -10,10 +10,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import me.calebjones.spacelaunchnow.LocalContextFactory
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.getPlatform
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasAdFree
 import org.koin.compose.koinInject
 
 /** Where an interstitial is in its life, from the pacing gate to the break in use. */
@@ -91,7 +90,7 @@ fun hostAction(phase: InterstitialPhase, ad: HostAdStatus, eligible: Boolean): H
  */
 @Composable
 internal fun TrackInterstitialVisit() {
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
     val subscriptionState by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
     if (subscriptionState.isLoading ||
         hasAdFree ||
@@ -119,7 +118,7 @@ internal fun TrackInterstitialVisit() {
 @Composable
 internal fun rememberHostAction(phase: InterstitialPhase, status: HostAdStatus): HostAction {
     val breaks: InterstitialBreakController = koinInject()
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
     val subscriptionState by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
     val eligible = !hasAdFree && !subscriptionState.isLoading && !subscriptionState.isSubscribed
     val action = hostAction(phase, status, eligible)

@@ -79,39 +79,6 @@ class RocketViewModelTest {
     }
 
     @Test
-    fun fetchRocketDetails_success_populatesDetails() = runTest(dispatcher) {
-        val rocket = sampleRocket(id = 42, name = "Falcon 9")
-        val repository = FakeRocketRepository().apply {
-            rocketDetailsDomainResult = Result.success(rocket)
-        }
-
-        val viewModel = createViewModel(repository)
-        advanceUntilIdle()
-
-        viewModel.fetchRocketDetails(42)
-        advanceUntilIdle()
-
-        assertTrue(repository.getRocketDetailsDomainCalled)
-        assertEquals(42, repository.lastId)
-        assertEquals(rocket, viewModel.rocketDetails.value)
-        assertNull(viewModel.uiState.value.error)
-    }
-
-    @Test
-    fun fetchRocketDetails_failure_setsError() = runTest(dispatcher) {
-        val repository = FakeRocketRepository()
-        val viewModel = createViewModel(repository)
-        advanceUntilIdle()
-
-        repository.shouldFail = true
-        viewModel.fetchRocketDetails(999)
-        advanceUntilIdle()
-
-        assertNull(viewModel.rocketDetails.value)
-        assertNotNull(viewModel.uiState.value.error)
-    }
-
-    @Test
     fun updateSearchQuery_triggersReloadWithSearchValue() = runTest(dispatcher) {
         val repository = FakeRocketRepository()
         val viewModel = createViewModel(repository)

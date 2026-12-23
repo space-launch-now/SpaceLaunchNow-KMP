@@ -20,6 +20,8 @@ import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.rating.AppRatingManager
 import me.calebjones.spacelaunchnow.ui.viewmodel.AppRatingViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.AppSettingsViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.HomeUpgradeRowViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchWeatherViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.SettingsViewModel
 import me.calebjones.spacelaunchnow.util.logging.LoggingPreferences
 import me.calebjones.spacelaunchnow.data.billing.BillingManager
@@ -54,6 +56,7 @@ object ScreenKoin {
         single<SubscriptionRepository> { MockSubscriptionRepository() }
         single { HomeUpgradeRowPreferences(newDataStore()) }
         single { TemporaryPremiumAccess(newDataStore()) }
+        viewModelOf(::HomeUpgradeRowViewModel)
     }
 
     /** What the weather line of the launch overview card injects; the launch has no reading. */
@@ -61,6 +64,7 @@ object ScreenKoin {
         single<LaunchWeatherRepository> { FakeLaunchWeatherRepository(weather = null) }
         single { AppPreferences(newDataStore()) }
         single { AppEnvironmentInfo() }
+        viewModel { (launchId: String) -> LaunchWeatherViewModel(launchId, get(), get(), get(), get()) }
     }
 
     /** What `SettingsScreen` and `NotificationSettingsScreen` inject. */

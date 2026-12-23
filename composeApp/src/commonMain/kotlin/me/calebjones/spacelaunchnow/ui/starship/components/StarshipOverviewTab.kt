@@ -307,16 +307,17 @@ private fun PhoneOverviewLayout(
     onVideoSelected: (Int) -> Unit,
     onNavigateToFullscreen: (String, String) -> Unit
 ) {
+    // No spacedBy here: a gap between lazy items would break the timeline connector lines.
+    // Each item below adds its own 16.dp bottom padding instead.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
         contentPadding = PaddingValues(bottom = 16.dp)
     ) {
         // Staleness indicator (if showing stale data)
         if (programState.isStale || nextLaunchState.isStale) {
             item {
                 StalenessIndicator(
-                    modifier = Modifier.padding(horizontal = 16.dp)
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                 )
             }
         }
@@ -324,7 +325,7 @@ private fun PhoneOverviewLayout(
         // Livestream Video Player (if available) - Edge to Edge
         if (videoPlayerState.availableVideos.isNotEmpty()) {
             item {
-                Column {
+                Column(modifier = Modifier.padding(bottom = 16.dp)) {
                     VideoPlayer(
                         videoPlayerState = videoPlayerState,
                         launchName = programState.data?.name ?: stringResource(Res.string.common_starship),
@@ -341,7 +342,9 @@ private fun PhoneOverviewLayout(
             item {
                 ProgramInfoCard(
                     program = program,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .padding(bottom = 16.dp)
                 )
             }
         }
@@ -349,7 +352,7 @@ private fun PhoneOverviewLayout(
         // Status Updates Section (horizontal scrolling)
         if (allUpdates.isNotEmpty()) {
             item {
-                Column {
+                Column(modifier = Modifier.padding(bottom = 16.dp)) {
                     Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                         SectionTitle(
                             title = stringResource(Res.string.common_updates),
@@ -374,16 +377,14 @@ private fun PhoneOverviewLayout(
         }
 
         // Program Timeline Section
-        item {
-            StarshipHistoryTimeline(
-                nextLaunch = nextLaunchState.data,
-                historyLaunchesState = historyLaunchesState,
-                onLaunchClick = { launchId ->
-                    navController.navigate(LaunchDetail(launchId))
-                },
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-        }
+        starshipHistoryTimelineItems(
+            nextLaunch = nextLaunchState.data,
+            historyLaunchesState = historyLaunchesState,
+            onLaunchClick = { launchId ->
+                navController.navigate(LaunchDetail(launchId))
+            },
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
 
         // Empty state (no data at all)
         if (programState.data == null && nextLaunchState.data == null &&
@@ -393,6 +394,7 @@ private fun PhoneOverviewLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(top = 16.dp)
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {

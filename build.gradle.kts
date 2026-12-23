@@ -16,5 +16,19 @@ plugins {
     alias(libs.plugins.sqldelight) apply false
     id("com.google.gms.google-services") version "4.4.4" apply false
     id("com.google.firebase.crashlytics") version "3.0.3" apply false
+    alias(libs.plugins.detekt)
+}
 
+// Compose lint (Tasks#2228). Only the Compose rule set is on; the detekt default rule sets are off.
+// Existing findings sit in config/detekt/baseline.xml, so only new findings fail the build.
+detekt {
+    buildUponDefaultConfig = false
+    config.setFrom(file("config/detekt/detekt.yml"))
+    baseline = file("config/detekt/baseline.xml")
+    source.setFrom("composeApp/src", "wearApp/src")
+    parallel = false
+}
+
+dependencies {
+    detektPlugins(libs.detekt.compose.rules)
 }

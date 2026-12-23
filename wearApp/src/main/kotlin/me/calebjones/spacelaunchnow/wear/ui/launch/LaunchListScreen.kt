@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -41,6 +42,8 @@ import me.calebjones.spacelaunchnow.wear.ui.theme.wearHorizontalPadding
 import me.calebjones.spacelaunchnow.wear.viewmodel.LaunchListUiState
 import me.calebjones.spacelaunchnow.wear.viewmodel.LaunchListViewModel
 import me.calebjones.spacelaunchnow.wear.util.formatWearCountdown
+import me.calebjones.spacelaunchnow.wear.util.rememberMinuteTick
+import kotlin.time.Instant
 
 @Composable
 fun LaunchListScreen(
@@ -63,6 +66,7 @@ private fun LaunchListContent(
     val columnState = rememberTransformingLazyColumnState()
     val transformationSpec = rememberTransformationSpec()
     val hPadding = wearHorizontalPadding()
+    val now = rememberMinuteTick()
     ScreenScaffold(scrollState = columnState) { contentPadding ->
         if (uiState.isLoading && uiState.launches.isEmpty()) {
             Column(
@@ -115,6 +119,7 @@ private fun LaunchListContent(
                 items(uiState.launches, key = { it.id }) { launch ->
                     LaunchCard(
                         launch = launch,
+                        now = now,
                         onClick = { onLaunchClick(launch.id) },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -131,13 +136,14 @@ private fun LaunchListContent(
 @Composable
 private fun LaunchCard(
     launch: CachedLaunch,
+    now: State<Instant>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation,
 ) {
     val title = remember(launch) { formatWearTitle(launch) }
     val resources = LocalContext.current.resources
-    val countdown = remember(launch) { formatWearCountdown(resources, launch.net) }
+    val countdown = remember(launch.net, now.value) { formatWearCountdown(resources, launch.net, now.value) }
 
     Card(
         onClick = onClick,
