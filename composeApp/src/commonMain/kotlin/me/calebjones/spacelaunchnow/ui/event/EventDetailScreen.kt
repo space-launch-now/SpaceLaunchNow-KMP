@@ -13,6 +13,7 @@ import me.calebjones.spacelaunchnow.navigation.LaunchDetail
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHandler
 import me.calebjones.spacelaunchnow.ui.viewmodel.EventViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -24,6 +25,9 @@ fun EventDetailScreen(
 ) {
     val log = SpaceLogger.getLogger("EventDetailScreen")
     val viewModel = koinViewModel<EventViewModel>()
+    // The agency details are read once here and passed down, not looked up per agency row.
+    val launchViewModel = koinViewModel<LaunchViewModel>()
+    val agencyDetails by launchViewModel.agencyDataMap.collectAsState()
     val uriHandler = LocalUriHandler.current
     val eventDetails by viewModel.eventDetails.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -82,7 +86,9 @@ fun EventDetailScreen(
                 },
                 onExternalVideoOpened = { videoUrl, videoSource ->
                     viewModel.trackVideoOpened(videoUrl, videoSource)
-                }
+                },
+                agencyDetails = agencyDetails,
+                onFetchAgency = launchViewModel::fetchAgencyData
             )
         }
 

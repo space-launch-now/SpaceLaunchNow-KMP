@@ -104,6 +104,8 @@ import me.calebjones.spacelaunchnow.ui.settings.SettingsScreen
 import me.calebjones.spacelaunchnow.ui.settings.ThemeCustomizationScreen
 import me.calebjones.spacelaunchnow.ui.starship.StarshipScreen
 import me.calebjones.spacelaunchnow.ui.subscription.SupportUsScreen
+import me.calebjones.spacelaunchnow.ui.subscription.LocalHasAdFree
+import me.calebjones.spacelaunchnow.ui.subscription.rememberAdFreeState
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowTheme
 import me.calebjones.spacelaunchnow.ui.video.FullscreenVideoScreen
 import me.calebjones.spacelaunchnow.ui.viewmodel.AppRatingViewModel
@@ -306,7 +308,8 @@ fun SpaceLaunchNowApp(
         CompositionLocalProvider(
             LocalUseUtc provides useUtc,
             LocalContextFactory provides contextFactory,
-            LocalAdCover provides rememberAdCoverState()
+            LocalAdCover provides rememberAdCoverState(),
+            LocalHasAdFree provides rememberAdFreeState()
         ) {
             // Migrate existing users: if they've seen BetaWarningDialog, mark onboarding complete
             val appPreferences: AppPreferences = koinInject()

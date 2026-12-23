@@ -50,12 +50,11 @@ import me.calebjones.spacelaunchnow.LocalPreloadedMediumRectangleAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationLargeBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationLeaderboardAd
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.getOrientation
 import me.calebjones.spacelaunchnow.getPlatform
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import kotlin.time.Clock
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasAdFree
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.ads_remove_ads_button
@@ -84,7 +83,7 @@ actual fun SmartBannerAd(
 ) {
     val log = SpaceLogger.getLogger("SmartBannerAd")
     val contextFactory = LocalContextFactory.current
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
 
     // 🚀 USE PRELOADED ADS: Get preloaded ads from CompositionLocal for instant rendering
     val preloadedBannerAd = LocalPreloadedBannerAd.current

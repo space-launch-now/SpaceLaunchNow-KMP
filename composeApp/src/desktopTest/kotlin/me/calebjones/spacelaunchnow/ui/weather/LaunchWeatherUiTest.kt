@@ -43,9 +43,11 @@ import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
 import me.calebjones.spacelaunchnow.ui.screens.ScreenFixtures
 import me.calebjones.spacelaunchnow.ui.screens.ScreenKoin
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchWeatherViewModel
 import me.calebjones.spacelaunchnow.util.TestSpaceLoggerInit
 import org.koin.compose.KoinIsolatedContext
 import org.koin.core.annotation.KoinExperimentalAPI
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import kotlin.test.BeforeTest
@@ -107,6 +109,7 @@ class LaunchWeatherUiTest {
                     single { env.temporaryAccess }
                     single { env.preferences }
                     single { AppEnvironmentInfo() }
+                    viewModel { (launchId: String) -> LaunchWeatherViewModel(launchId, get(), get(), get(), get()) }
                     single<AnalyticsManager> {
                         AnalyticsManagerImpl(listOf(env.analyticsProvider), scope = CoroutineScope(SupervisorJob() + UnconfinedTestDispatcher()))
                     }

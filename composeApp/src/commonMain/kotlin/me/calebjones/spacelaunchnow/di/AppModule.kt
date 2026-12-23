@@ -83,6 +83,8 @@ import me.calebjones.spacelaunchnow.ui.viewmodel.EventsViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.FeaturedLaunchViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.FeedViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.HistoryViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.HomeUpgradeRowViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchWeatherViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchCarouselViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchesViewModel
@@ -459,6 +461,10 @@ val appModule = module {
 
     // SubscriptionViewModel - now uses BillingManager (Phase 7 complete!)
     viewModelOf(::SubscriptionViewModel)
+
+    // Lookups moved out of reusable UI (Tasks#2225)
+    viewModelOf(::HomeUpgradeRowViewModel)
+    viewModel { (launchId: String) -> LaunchWeatherViewModel(launchId, get(), get(), get(), get()) }
 
     single { AppSettingsViewModel(appPreferences = get()) }
     viewModelOf(::SettingsViewModel)
