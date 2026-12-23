@@ -131,6 +131,8 @@ If `basic-ads` library's `rememberConsent()` returns state that indicates resolu
 
 ### Steps
 
+> **Superseded 2026-12-23 (Tasks#2266):** the max ad content rating is now `MAX_AD_CONTENT_RATING_G` on both platforms. The PG value below records the 2026-03 decision.
+
 1. **Update `AdInitializer.ios.kt`** (~line 43):
    ```kotlin
    BasicAds.configuration = RequestConfiguration(
