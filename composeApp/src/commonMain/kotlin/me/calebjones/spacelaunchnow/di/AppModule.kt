@@ -106,6 +106,7 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import me.calebjones.spacelaunchnow.ui.viewmodel.RocketDetailViewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.includes
@@ -189,6 +190,7 @@ val appModule = module {
     }
     viewModelOf(::SpaceStationViewModel)
     viewModelOf(::RocketViewModel)
+    viewModel { (rocketId: Int) -> RocketDetailViewModel(get(), get(), rocketId) }
     singleOf(::LaunchCache)
 
     // Launch weather (Tasks#1691): the public Terminus weather route, whichever backend serves the launch.
