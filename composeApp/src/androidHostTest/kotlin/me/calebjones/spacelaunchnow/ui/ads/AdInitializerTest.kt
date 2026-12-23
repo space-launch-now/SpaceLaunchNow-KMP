@@ -24,7 +24,7 @@ class AdInitializerTest {
         assertFalse(started)
         val applied = MobileAds.getRequestConfiguration()
         assertEquals(listOf("TEST_DEVICE"), applied.testDeviceIds)
-        assertEquals(RequestConfiguration.MAX_AD_CONTENT_RATING_PG, applied.maxAdContentRating)
+        assertEquals(RequestConfiguration.MAX_AD_CONTENT_RATING_G, applied.maxAdContentRating)
         assertEquals(
             RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE,
             applied.tagForChildDirectedTreatment
