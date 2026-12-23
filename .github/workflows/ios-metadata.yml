@@ -1,7 +1,10 @@
 name: iOS App Store listing
 
-# Task 1216. Checks the listing files, and uploads them to App Store Connect from main.
+# Task 1216, 2277. Checks the listing files, and uploads them to App Store Connect from main.
 # The upload sends text only (see the upload_metadata lane in iosApp/fastlane/Fastfile).
+# It needs an iOS version that is open for edit. With none, the lane prints one line and succeeds.
+# The scheduled run (every 6 hours, on main only) uploads once per version: it skips a version that
+# already has every locale and a "What's New" text. A push to main or a manual run always uploads.
 on:
   push:
     branches: [main]
@@ -12,6 +15,8 @@ on:
     paths:
       - 'iosApp/fastlane/metadata/**'
       - 'scripts/check-ios-metadata.mjs'
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
     inputs:
       upload:
@@ -37,7 +42,7 @@ jobs:
   upload:
     name: Upload listing to App Store Connect
     needs: check
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload)
+    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.upload)
     runs-on: ubuntu-latest
     concurrency: ios-metadata-upload
     steps:
@@ -53,7 +58,7 @@ jobs:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_CONTENT: ${{ secrets.APPLE_API_KEY_CONTENT }}
-        run: bundle exec fastlane upload_metadata
+        run: bundle exec fastlane upload_metadata only_if_needed:${{ github.event_name == 'schedule' }}
 
   download:
     name: Download live listing from App Store Connect
