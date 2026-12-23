@@ -50,6 +50,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import kotlin.math.abs
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -818,14 +820,24 @@ private fun SeedColorPicker(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
-    val initial = remember(initialColor) { initialColor.toHsv() }
-    var hue by remember { mutableStateOf(initial.h) }
-    var saturation by remember { mutableStateOf(initial.s) }
-    var value by remember { mutableStateOf(initial.v) }
+    // hue/saturation/value are read only inside draw lambdas, the hex readout and
+    // effects, never in this body, so a drag frame does not recompose the picker.
+    var hue by remember { mutableStateOf(initialColor.toHsv().h) }
+    var saturation by remember { mutableStateOf(initialColor.toHsv().s) }
+    var value by remember { mutableStateOf(initialColor.toHsv().v) }
     var isDragging by remember { mutableStateOf(false) }
     var userTouched by remember { mutableStateOf(false) }
 
-    val currentColor = Color.hsv(hue, saturation, value)
+    // Follow colour changes from outside (saved colour after open, palette tap,
+    // Reset). Skipped when the colour is what the picker itself committed.
+    LaunchedEffect(initialColor) {
+        if (shouldResyncSeedColor(initialColor, hue, saturation, value, isDragging)) {
+            val hsv = initialColor.toHsv()
+            hue = hsv.h
+            saturation = hsv.s
+            value = hsv.v
+        }
+    }
 
     // Commit only on pointer release. During a drag the gesture handlers update
     // local hue/saturation/value (cheap), but we never push the color up to the
@@ -839,9 +851,9 @@ private fun SeedColorPicker(
     val contentAlpha = if (enabled) 1f else 0.4f
     Column(modifier = modifier.alpha(contentAlpha)) {
         SatValPlane(
-            hue = hue,
-            saturation = saturation,
-            value = value,
+            hue = { hue },
+            saturation = { saturation },
+            value = { value },
             enabled = enabled,
             onDragStart = {
                 isDragging = true
@@ -865,7 +877,7 @@ private fun SeedColorPicker(
         )
         Spacer(Modifier.height(6.dp))
         HueSlider(
-            hue = hue,
+            hue = { hue },
             enabled = enabled,
             onDragStart = {
                 isDragging = true
@@ -885,33 +897,63 @@ private fun SeedColorPicker(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(4.dp))
-        Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = currentColor.toHexString(),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
-            )
-        }
+        HexReadout(color = { Color.hsv(hue, saturation, value) })
     }
+}
+
+/** Reads the colour itself, so only this small composable recomposes while dragging. */
+@Composable
+private fun HexReadout(color: () -> Color) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = color().toHexString(),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+        )
+    }
+}
+
+/**
+ * Decides whether the picker should reset its hue/saturation/value from [initialColor].
+ * True when the user is not dragging and [initialColor] differs from the colour the
+ * picker already shows by more than one 8-bit step per channel (saved values are
+ * quantised). A colour the picker committed itself matches, so hue is not reset
+ * when saturation or value is 0.
+ */
+internal fun shouldResyncSeedColor(
+    initialColor: Color,
+    hue: Float,
+    saturation: Float,
+    value: Float,
+    isDragging: Boolean
+): Boolean {
+    if (isDragging) return false
+    val shown = Color.hsv(hue.coerceIn(0f, 360f), saturation.coerceIn(0f, 1f), value.coerceIn(0f, 1f))
+    val tolerance = 1f / 255f + 1e-4f
+    return abs(initialColor.red - shown.red) > tolerance ||
+        abs(initialColor.green - shown.green) > tolerance ||
+        abs(initialColor.blue - shown.blue) > tolerance
 }
 
 @Composable
 private fun SatValPlane(
-    hue: Float,
-    saturation: Float,
-    value: Float,
+    hue: () -> Float,
+    saturation: () -> Float,
+    value: () -> Float,
     onChange: (sat: Float, value: Float) -> Unit,
     onDragStart: () -> Unit,
     onDragEnd: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
-    val pureHue = Color.hsv(hue, 1f, 1f)
+    val currentOnChange by rememberUpdatedState(onChange)
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
     Canvas(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
@@ -920,12 +962,12 @@ private fun SatValPlane(
                     Modifier.pointerInput(Unit) {
                         awaitEachGesture {
                             val down = awaitFirstDown()
-                            onDragStart()
+                            currentOnDragStart()
                             try {
                                 fun update(pos: Offset) {
                                     val s = (pos.x / size.width).coerceIn(0f, 1f)
                                     val v = (1f - pos.y / size.height).coerceIn(0f, 1f)
-                                    onChange(s, v)
+                                    currentOnChange(s, v)
                                 }
                                 update(down.position)
                                 drag(down.id) { change ->
@@ -933,13 +975,16 @@ private fun SatValPlane(
                                     change.consume()
                                 }
                             } finally {
-                                onDragEnd()
+                                currentOnDragEnd()
                             }
                         }
                     }
                 } else Modifier
             )
     ) {
+        val pureHue = Color.hsv(hue(), 1f, 1f)
+        val saturation = saturation()
+        val value = value()
         // White-to-pure-hue horizontal gradient (saturation 0 → 1 at value=1)
         drawRect(
             brush = Brush.horizontalGradient(listOf(Color.White, pureHue)),
@@ -971,7 +1016,7 @@ private fun SatValPlane(
 
 @Composable
 private fun HueSlider(
-    hue: Float,
+    hue: () -> Float,
     onHueChange: (Float) -> Unit,
     onDragStart: () -> Unit,
     onDragEnd: () -> Unit,
@@ -981,17 +1026,20 @@ private fun HueSlider(
     val hueColors = remember {
         listOf(0f, 60f, 120f, 180f, 240f, 300f, 360f).map { Color.hsv(it, 1f, 1f) }
     }
+    val currentOnHueChange by rememberUpdatedState(onHueChange)
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
     Canvas(
         modifier = modifier.then(
             if (enabled) {
                 Modifier.pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown()
-                        onDragStart()
+                        currentOnDragStart()
                         try {
                             fun update(pos: Offset) {
                                 val frac = (pos.x / size.width).coerceIn(0f, 1f)
-                                onHueChange(frac * 360f)
+                                currentOnHueChange(frac * 360f)
                             }
                             update(down.position)
                             drag(down.id) { change ->
@@ -999,13 +1047,14 @@ private fun HueSlider(
                                 change.consume()
                             }
                         } finally {
-                            onDragEnd()
+                            currentOnDragEnd()
                         }
                     }
                 }
             } else Modifier
         )
     ) {
+        val hue = hue()
         val trackHeight = size.height * 0.5f
         val trackTop = (size.height - trackHeight) / 2f
         val corner = CornerRadius(trackHeight / 2f, trackHeight / 2f)
@@ -1033,9 +1082,9 @@ private fun HueSlider(
     }
 }
 
-private data class Hsv(val h: Float, val s: Float, val v: Float)
+internal data class Hsv(val h: Float, val s: Float, val v: Float)
 
-private fun Color.toHsv(): Hsv {
+internal fun Color.toHsv(): Hsv {
     val r = red
     val g = green
     val b = blue
