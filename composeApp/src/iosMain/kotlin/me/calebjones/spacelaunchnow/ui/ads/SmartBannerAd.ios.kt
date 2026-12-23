@@ -278,7 +278,9 @@ actual fun SmartBannerAd(
                     covered = isAdCovered(),
                     isNavigationPlacement = placementType == AdPlacementType.NAVIGATION,
                     usesSlotHandler = slotHandler != null,
-                    isLoading = adState == AdState.LOADING
+                    // A reload of a banner that already showed a creative is not a first load:
+                    // the old creative may still be on screen, so it hides too
+                    isLoading = adState == AdState.LOADING && !retryPolicy.hasShown(availableAd)
                 )
             ) {
                 Spacer(modifier = modifier.fillMaxWidth().height(bannerHeight + 8.dp))

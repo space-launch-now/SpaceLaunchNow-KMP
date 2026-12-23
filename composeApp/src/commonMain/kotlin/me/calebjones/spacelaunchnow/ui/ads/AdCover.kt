@@ -41,8 +41,8 @@ internal object AdCoverMath {
      *
      * - The shared nav banner is gated by its scaffold ([AdCoverGate]), so it is skipped here
      *   unless it runs on an inline slot handler.
-     * - A banner that is still loading stays mounted: on iOS the AdView in composition is what
-     *   starts the load. It shows no creative yet, so nothing sits under the overlay.
+     * - A banner on its first load ([isLoading]) stays mounted: on iOS the AdView in composition
+     *   is what starts the load. It shows no creative yet, so nothing sits under the overlay.
      */
     fun hidesInlineBanner(
         covered: Boolean,
