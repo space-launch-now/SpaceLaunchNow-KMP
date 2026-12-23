@@ -78,6 +78,11 @@ class NotificationRepositoryImpl(
     // Single source of truth - all UI observes this
     // Start with isLoading=true to prevent flash of default values before persistence loads
     private val _state = MutableStateFlow(NotificationState.DEFAULT.copy(isLoading = true))
+
+    // True once _state holds what is on disk. Until then _state is DEFAULT, and a setter that
+    // built on it would persist DEFAULT over the user's filters (the "settings changed back to
+    // all launches" report). Guarded by stateMutex.
+    private var stateLoaded = false
     override val state: StateFlow<NotificationState> = _state.asStateFlow()
 
     private val reconciler = V6SubscriptionReconciler(
@@ -202,6 +207,7 @@ class NotificationRepositoryImpl(
             // Protect state assignment with mutex to prevent race with concurrent updateState calls
             stateMutex.withLock {
                 _state.value = persistedState
+                stateLoaded = true
             }
 
             summaryFallbackJob?.cancel()
@@ -225,7 +231,8 @@ class NotificationRepositoryImpl(
             }
         } catch (e: Exception) {
             log.e(e) { "Failed to initialize NotificationRepository" }
-            // On failure, clear loading state so UI isn't stuck on spinner
+            // On failure, clear loading state so UI isn't stuck on spinner. stateLoaded stays
+            // false: the next setter re-reads storage instead of persisting this DEFAULT.
             _state.value = NotificationState.DEFAULT
         }
     }
@@ -327,6 +334,12 @@ class NotificationRepositoryImpl(
     private suspend fun updateState(update: (NotificationState) -> NotificationState) {
         stateMutex.withLock {
             try {
+                // Build on what is on disk until initialize() has loaded it. A setter that runs
+                // first (or after a failed load) would otherwise persist DEFAULT over the filters.
+                if (!stateLoaded) {
+                    _state.value = storage.getState()
+                    stateLoaded = true
+                }
                 val oldState = _state.value
                 val newState = update(oldState)
 
