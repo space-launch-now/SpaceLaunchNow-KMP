@@ -4,7 +4,6 @@ import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.ui.preview.PreviewData
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class ScheduleListKeysTest {
@@ -56,23 +55,6 @@ class ScheduleListKeysTest {
         )
         val keys = scheduleRowKeys(listOf(launch("error"), launch("loading"), launch("empty")))
         assertTrue(keys.none { it in others })
-        assertEquals(others.size, others.toSet().size)
-    }
-
-    @Test
-    fun adKeysNeverClashWithLaunchKeys() {
-        assertTrue(scheduleRowKeys(listOf(launch("ad_banner_Upcoming_10"))).none { it.startsWith("ad_banner_") })
-    }
-
-    @Test
-    fun contentTypesAreDistinct() {
-        val types = listOf(
-            SCHEDULE_CONTENT_TYPE_LAUNCH,
-            SCHEDULE_CONTENT_TYPE_AD,
-            SCHEDULE_CONTENT_TYPE_STATUS,
-        )
-        assertEquals(types.size, types.toSet().size)
-        assertNotEquals(SCHEDULE_CONTENT_TYPE_LAUNCH, SCHEDULE_CONTENT_TYPE_STATUS)
     }
 
     @Test

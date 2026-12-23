@@ -53,7 +53,7 @@ class ScheduleRowKeysUiTest {
         assertEquals(withRepeats.size, onAllNodes(hasTestTag(TestTags.LAUNCH_LIST_ITEM)).fetchSemanticsNodes().size)
     }
 
-    /** The control: keying on the bare id, as the task first asked, crashes on the same list. */
+    /** The control: keying on the bare id crashes on the same list. */
     @Test
     fun theBareIdKeyCrashesOnTheSameList() {
         assertFailsWith<IllegalArgumentException> {
