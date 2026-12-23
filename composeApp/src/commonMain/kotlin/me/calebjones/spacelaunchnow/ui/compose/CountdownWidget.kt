@@ -55,6 +55,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.countdown_label_minutes
 import spacelaunchnow_kmp.composeapp.generated.resources.countdown_label_seconds
 import kotlin.math.abs
 import kotlin.time.Clock.System
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -290,8 +291,33 @@ private val FINAL_LAUNCH_STATUS_IDS = setOf(3, 4, 7)
 internal fun isCountdownShown(days: Int, precisionId: Int?, statusId: Int?): Boolean =
     days < 30 && precisionId in 0..4 && statusId !in FINAL_LAUNCH_STATUS_IDS
 
+/** Longest single sleep while waiting for a far-out launch to come within 30 days. */
+private val MAX_FAR_OUT_SLEEP = 6.hours
+
 /**
- * Ticks once per second and returns the current [CountdownState] for [launchTime].
+ * How long to wait before the countdown state needs recomputing, or null when nothing
+ * can change without new inputs (the effect is keyed on them, so it restarts then).
+ *
+ * The rule mirrors [isCountdownShown], using the same whole-second day maths as
+ * [rememberCountdownState]:
+ * - imprecise net time or a final status: never shown, so null;
+ * - shown now (under 30 whole days from the launch, before or after it): tick in 1 second;
+ * - 30 or more days before the launch: sleep until it crosses to under 30 days, in steps
+ *   of at most [MAX_FAR_OUT_SLEEP] so a long delay stays safe and the clock is re-read;
+ * - 30 or more days after the launch: never shown again, so null.
+ */
+internal fun nextCountdownDelay(remaining: Duration, precisionId: Int?, statusId: Int?): Duration? {
+    if (precisionId !in 0..4 || statusId in FINAL_LAUNCH_STATUS_IDS) return null
+    val totalSeconds = remaining.inWholeSeconds
+    val days = (abs(totalSeconds) / 86400).toInt()
+    if (isCountdownShown(days, precisionId, statusId)) return 1.seconds
+    if (totalSeconds < 0) return null
+    return (remaining - 30.days).coerceIn(1.seconds, MAX_FAR_OUT_SLEEP)
+}
+
+/**
+ * Returns the current [CountdownState] for [launchTime]. It ticks once per second only
+ * while digits are shown and sleeps otherwise (see [nextCountdownDelay]).
  * See [isCountdownShown] for when callers get digits and when they fall back to a date.
  */
 @Composable
@@ -303,11 +329,15 @@ private fun rememberCountdownState(
     val remainingTime = remember { mutableStateOf(launchTime - System.now()) }
     val isFinal = status?.id in FINAL_LAUNCH_STATUS_IDS
 
-    LaunchedEffect(launchTime, isFinal) {
-        // Nothing is shown for a final status, so do not tick.
-        while (!isFinal) {
-            remainingTime.value = launchTime - System.now()
-            delay(1.seconds)
+    val precisionId = precision?.id
+    val statusId = status?.id
+
+    LaunchedEffect(launchTime, precisionId, isFinal) {
+        while (true) {
+            val remaining = launchTime - System.now()
+            remainingTime.value = remaining
+            val next = nextCountdownDelay(remaining, precisionId, statusId) ?: break
+            delay(next)
         }
     }
 
