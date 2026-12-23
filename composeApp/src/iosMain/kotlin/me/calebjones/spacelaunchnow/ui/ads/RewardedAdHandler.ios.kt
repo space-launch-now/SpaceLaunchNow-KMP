@@ -11,9 +11,8 @@ import cocoapods.Google_Mobile_Ads_SDK.GADRequest
 import cocoapods.Google_Mobile_Ads_SDK.GADRewardedAd
 import kotlinx.cinterop.ExperimentalForeignApi
 import me.calebjones.spacelaunchnow.LocalContextFactory
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.getPlatform
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasAdFree
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.koinInject
 import platform.UIKit.UIViewController
@@ -42,7 +41,7 @@ actual fun RewardedAdHandler(
     if (!shouldShow) return
 
     val contextFactory = LocalContextFactory.current
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
 
     val subscriptionRepo =
         koinInject<me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository>()

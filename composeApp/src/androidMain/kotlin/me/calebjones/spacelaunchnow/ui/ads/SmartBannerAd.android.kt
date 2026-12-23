@@ -50,10 +50,9 @@ import me.calebjones.spacelaunchnow.LocalPreloadedMediumRectangleAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationLargeBannerAd
 import me.calebjones.spacelaunchnow.LocalPreloadedNavigationLeaderboardAd
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.getOrientation
 import me.calebjones.spacelaunchnow.getPlatform
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasAdFree
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
@@ -85,7 +84,7 @@ actual fun SmartBannerAd(
     slot: InlineAdSlot?
 ) {
     val contextFactory = LocalContextFactory.current
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
 
     // Early return if user has ad-free or not on mobile platform
     if (hasAdFree || !getPlatform().type.isMobile || contextFactory == null) {
