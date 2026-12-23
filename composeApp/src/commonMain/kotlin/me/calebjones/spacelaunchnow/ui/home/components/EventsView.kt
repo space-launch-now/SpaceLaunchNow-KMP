@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -60,6 +61,9 @@ fun EventsView(
     state: ViewState<List<Event>>,
     navController: NavController,
 ) {
+    // Hoisted so the carousel keeps its scroll position when the state branch changes
+    // (for example Loaded -> Loading with data on pull-to-refresh).
+    val listState = rememberLazyListState()
     Column {
         when {
             // STATE 4: Error State - show error with retry OR data with error indicator
@@ -86,10 +90,11 @@ fun EventsView(
                         // Show stale events
                         LazyRow(
                             modifier = Modifier.fillMaxWidth(),
+                            state = listState,
                             contentPadding = PaddingValues(horizontal = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            items(state.data) { event ->
+                            items(state.data, key = { it.id }) { event ->
                                 EventItem(event = event, navController = navController)
                             }
                         }
@@ -105,10 +110,11 @@ fun EventsView(
                 Box {
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
+                        state = listState,
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(state.data) { event ->
+                        items(state.data, key = { it.id }) { event ->
                             EventItem(event = event, navController = navController)
                         }
                     }
@@ -122,10 +128,11 @@ fun EventsView(
             state.data.isNotEmpty() && state.error == null -> {
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
+                    state = listState,
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(state.data) { event ->
+                    items(state.data, key = { it.id }) { event ->
                         EventItem(event = event, navController = navController)
                     }
                 }

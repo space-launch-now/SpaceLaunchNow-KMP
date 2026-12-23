@@ -12,12 +12,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
@@ -37,6 +41,9 @@ import me.calebjones.spacelaunchnow.util.LaunchSharingService
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Clock
+
+private const val REFRESH_START_TIMEOUT_MS = 1_000L
+private const val REFRESH_MAX_MS = 30_000L
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -122,8 +129,21 @@ fun HomeScreen(navController: NavController) {
         ).minOrNull()
     }
 
-    // Simplified pull-to-refresh state
+    // Pull-to-refresh state: true from the request until the loaders it started finish.
     var isRefreshing by remember { mutableStateOf(false) }
+    val isAnyViewLoadingState = rememberUpdatedState(isAnyViewLoading)
+    LaunchedEffect(isRefreshing) {
+        if (isRefreshing) {
+            // Wait briefly for a loader to start, then for all of them to finish.
+            withTimeoutOrNull(REFRESH_START_TIMEOUT_MS) {
+                snapshotFlow { isAnyViewLoadingState.value }.first { it }
+            }
+            withTimeoutOrNull(REFRESH_MAX_MS) {
+                snapshotFlow { isAnyViewLoadingState.value }.first { !it }
+            }
+            isRefreshing = false
+        }
+    }
 
     // Get current day/month for This Day in History refresh
     val currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
@@ -141,7 +161,6 @@ fun HomeScreen(navController: NavController) {
         eventsViewModel.refresh()
         statsViewModel.refresh()
         historyViewModel.refresh(day = currentDay, month = currentMonth)
-        isRefreshing = false
     }
 
     // Initial load of all sections
@@ -153,12 +172,12 @@ fun HomeScreen(navController: NavController) {
         feedViewModel.loadUpdates()
         feedViewModel.loadArticles()
         eventsViewModel.loadEvents()
-        // Stats, history, and previous launches are deferred — they load when their sections scroll into view
+        // Stats and previous launches load once from ResponsiveHomeContent; history loads below
     }
 
     // Load history launches based on current date
     // NOTE: kept here as a fallback for tablet layout (history section visible above fold on wide screens).
-    // On phone, history is also lazily triggered from within ResponsiveHomeContent.
+    // History loads here on every layout.
     LaunchedEffect(currentDay, currentMonth) {
         if (historyState.data.count == 0 && !historyState.isLoading && historyState.error == null) {
             historyViewModel.loadHistoryLaunches(day = currentDay, month = currentMonth)
@@ -173,7 +192,6 @@ fun HomeScreen(navController: NavController) {
         eventsViewModel.refresh()
         statsViewModel.refresh()
         historyViewModel.refresh(day = currentDay, month = currentMonth)
-        isRefreshing = false
     }
 
     // Simplified UI - single offline banner at top of content, each view handles its own loading/error states
