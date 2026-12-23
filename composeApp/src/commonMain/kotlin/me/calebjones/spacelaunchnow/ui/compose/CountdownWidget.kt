@@ -89,7 +89,7 @@ fun BuildLaunchCountdown() {
 
 @Composable
 fun LaunchCountdown(
-    launchTime: Instant,
+    launchTime: Instant?,
     status: LaunchStatus?,
     precision: NetPrecision?
 ) {
@@ -134,8 +134,11 @@ fun LaunchCountdown(
             }
         }
 
-        // Countdown display
-        CountdownDisplay(launchTime = launchTime, precision = precision, status = status)
+        // Countdown display. A launch with no NET has nothing to count down to, so only the
+        // status pill shows (the card header already reads "TBD").
+        if (launchTime != null) {
+            CountdownDisplay(launchTime = launchTime, precision = precision, status = status)
+        }
     }
 
     // Status Information Dialog

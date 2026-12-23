@@ -217,7 +217,7 @@ fun NextLaunchItemView(
 
                 // Comprehensive countdown section with status, timer, and launch window
                 LaunchCountdown(
-                    launchTime = launch.net!!,
+                    launchTime = launch.net,
                     status = launch.status,
                     precision = launch.netPrecision
                 )
