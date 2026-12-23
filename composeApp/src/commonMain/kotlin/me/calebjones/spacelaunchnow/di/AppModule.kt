@@ -88,6 +88,7 @@ import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchesViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.NewsEventsViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.NextUpViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.OnboardingPaywallViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.OnboardingViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.PreloadViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.RocketViewModel
@@ -154,6 +155,7 @@ val appModule = module {
     viewModelOf(::LaunchViewModel)
     viewModelOf(::NextUpViewModel)
     viewModelOf(::OnboardingViewModel)
+    viewModelOf(::OnboardingPaywallViewModel)
     viewModelOf(::PreloadViewModel)
 
     // App rating ViewModel - using standard viewModel DSL
