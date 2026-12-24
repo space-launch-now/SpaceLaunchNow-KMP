@@ -149,8 +149,8 @@
     <ID>UnstableCollections:LandingDetailsCard.kt:List&lt;RocketStage&gt;</ID>
     <ID>UnstableCollections:LaunchDetailView.kt:List&lt;Article&gt;</ID>
     <ID>UnstableCollections:LaunchDetailView.kt:List&lt;Event&gt;</ID>
-    <ID>UnstableCollections:LaunchListWidget.kt:List&lt;Launch&gt;</ID>
     <ID>UnstableCollections:LaunchListView.kt:List&lt;ProgramSummary&gt;?</ID>
+    <ID>UnstableCollections:LaunchListWidget.kt:List&lt;Launch&gt;</ID>
     <ID>UnstableCollections:LaunchUpdatesSection.kt:List&lt;Update&gt;</ID>
     <ID>UnstableCollections:MissionTimelineCard.kt:List&lt;MissionTimelineRow&gt;</ID>
     <ID>UnstableCollections:NewsEventsFilterBottomSheet.kt:List&lt;EventType&gt;</ID>

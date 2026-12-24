@@ -3,7 +3,6 @@ package me.calebjones.spacelaunchnow.ui.settings
 import androidx.compose.ui.platform.testTag
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import me.calebjones.spacelaunchnow.ui.ads.AdCoveringAlertDialog
-import me.calebjones.spacelaunchnow.ui.ads.AdCoveringExposedDropdownMenu
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,13 +25,9 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Watch
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -151,7 +146,6 @@ import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_data
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_data_updates_title
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_early_release
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_main_wear_early_release_body
-import spacelaunchnow_kmp.composeapp.generated.resources.settings_theme_tab_label
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_theme_title
 import spacelaunchnow_kmp.composeapp.generated.resources.settings_units_title
 

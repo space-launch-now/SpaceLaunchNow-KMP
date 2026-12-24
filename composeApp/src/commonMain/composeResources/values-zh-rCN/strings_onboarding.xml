@@ -31,9 +31,7 @@
     <!-- News and events page. Text under the title. One or two lines. -->
     <string name="onboarding_news_subtitle">阅读最新航天新闻，关注从发射到太空行走的直播活动。</string>
     <!-- Explore page. Page title. One line. -->
-    <string name="onboarding_explore_title">探索太空</string>
     <!-- Explore page. Text under the title. One or two lines. -->
-    <string name="onboarding_explore_subtitle">通过详尽的档案和数据，深入了解航天世界。</string>
     <!-- Widgets page. Page title. One line. -->
     <string name="onboarding_widgets_title">小组件一目了然</string>
     <!-- Widgets page, iOS. Text under the title. One or two lines. -->
@@ -45,25 +43,16 @@
     <!-- Widget picture on the widgets page. Status badge on the sample widget, small caps. -->
     <string name="onboarding_widget_go_for_launch_badge">GO FOR LAUNCH</string>
     <!-- Widget picture on the widgets page. Very short status next to a rocket icon. -->
-    <string name="onboarding_widget_go">Go</string>
     <!-- Widget picture on the widgets page. Heading of the sample Android widget. -->
     <string name="onboarding_widget_upcoming_launches">即将进行的发射</string>
     <!-- Notification filters page. Page title. One line. -->
-    <string name="onboarding_filters_title">自定义通知</string>
     <!-- Notification filters page. Text under the title. One or two lines. -->
-    <string name="onboarding_filters_subtitle">选择你想了解的机构、地点和活动。</string>
     <!-- Notification filters page. Section heading above sample timing switches. One or two words. -->
-    <string name="onboarding_filters_timing">定时提醒</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_florida">佛罗里达</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_texas">德克萨斯</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_california">加利福尼亚</string>
     <!-- Notification filters page. Sample switch label. Alert one day before a launch. -->
-    <string name="onboarding_filters_24h">发射前 24 小时</string>
     <!-- Notification filters page. Sample switch label. Alert ten minutes before a launch. -->
-    <string name="onboarding_filters_10min">发射前 10 分钟</string>
     <!-- Notification permission page. Title when notifications are already on. One line. -->
     <string name="onboarding_permission_title_granted">一切就绪！</string>
     <!-- Notification permission page. Title when the app asks for permission. One line. -->
