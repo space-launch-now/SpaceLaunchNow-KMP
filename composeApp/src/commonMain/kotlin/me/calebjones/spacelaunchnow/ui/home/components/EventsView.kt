@@ -34,7 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Solid
@@ -198,7 +198,7 @@ fun EventItem(event: Event, navController: NavController) {
                 ) {
                     // Event image with icon fallback
                     val image = event.imageUrl
-                    SubcomposeAsyncImage(
+                    PlaceholderAsyncImage(
                         model = image,
                         contentDescription = stringResource(Res.string.common_event_image),
                         modifier = Modifier
@@ -322,7 +322,7 @@ fun EventItem(event: Event, navController: NavController) {
         ) {
             // Event image with icon fallback
             val image = event.imageUrl
-            SubcomposeAsyncImage(
+            PlaceholderAsyncImage(
                 model = image,
                 contentDescription = stringResource(Res.string.common_event_image),
                 modifier = Modifier

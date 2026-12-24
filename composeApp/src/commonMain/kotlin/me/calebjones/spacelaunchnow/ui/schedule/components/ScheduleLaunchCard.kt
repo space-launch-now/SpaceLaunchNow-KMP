@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,7 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.ui.preview.PreviewData
 import me.calebjones.spacelaunchnow.domain.model.Launch
@@ -71,13 +72,15 @@ fun ScheduleLaunchView(
     ) {
         val imageUrl = launch.thumbnailUrl ?: launch.imageUrl
         val useUtc = LocalUseUtc.current
-        val dateText = DateTimeUtil.dateWithPrecisionFallback(launch, useUtc).resolve()
+        val dateText = remember(launch, useUtc) {
+            DateTimeUtil.dateWithPrecisionFallback(launch, useUtc)
+        }.resolve()
         val title = launch.name ?: stringResource(Res.string.schedule_launch_unknown_name)
         val location = launch.pad?.location?.name ?: stringResource(Res.string.schedule_launch_unknown_location)
         val mission = launch.provider.name
 
         if (imageUrl != null) {
-            SubcomposeAsyncImage(
+            PlaceholderAsyncImage(
                 model = imageUrl,
                 contentDescription = null,
                 loading = { RocketIconPlaceholder() },

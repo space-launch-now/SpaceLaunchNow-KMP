@@ -19,13 +19,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import me.calebjones.spacelaunchnow.domain.model.LauncherDetail
 import me.calebjones.spacelaunchnow.domain.model.Spacecraft
@@ -58,7 +57,7 @@ internal fun SpacecraftGridCard(
             // Background image
             val imageUrl = spacecraft.imageUrl
             if (imageUrl != null) {
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = spacecraft.name,
                     modifier = Modifier.fillMaxSize(),
@@ -100,11 +99,7 @@ internal fun SpacecraftGridCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-                        )
-                    )
+                    .background(VehicleGridCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -151,7 +146,7 @@ internal fun LauncherGridCard(
             // Background image
             val imageUrl = launcher.imageUrl
             if (imageUrl != null) {
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = launcher.serialNumber,
                     modifier = Modifier.fillMaxSize(),
@@ -194,11 +189,7 @@ internal fun LauncherGridCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-                        )
-                    )
+                    .background(VehicleGridCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
