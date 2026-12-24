@@ -26,6 +26,7 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.Card
+import androidx.wear.compose.material3.FilledTonalButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material3.CircularProgressIndicator
@@ -55,6 +56,7 @@ fun LaunchListScreen(
     LaunchListContent(
         uiState = uiState,
         onLaunchClick = onLaunchClick,
+        onSettingsClick = onSettingsClick,
     )
 }
 
@@ -62,6 +64,7 @@ fun LaunchListScreen(
 private fun LaunchListContent(
     uiState: LaunchListUiState,
     onLaunchClick: (String) -> Unit,
+    onSettingsClick: () -> Unit,
 ) {
     val columnState = rememberTransformingLazyColumnState()
     val transformationSpec = rememberTransformationSpec()
@@ -94,6 +97,8 @@ private fun LaunchListContent(
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                SettingsButton(onClick = onSettingsClick)
             }
         } else {
             TransformingLazyColumn(
@@ -128,9 +133,32 @@ private fun LaunchListContent(
                         transformation = SurfaceTransformation(transformationSpec)
                     )
                 }
+                item {
+                    SettingsButton(
+                        onClick = onSettingsClick,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .transformedHeight(this, transformationSpec),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
             }
         }
     }
+}
+
+@Composable
+private fun SettingsButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        transformation = transformation,
+        label = { Text(text = stringResource(R.string.settings)) },
+    )
 }
 
 @Composable
