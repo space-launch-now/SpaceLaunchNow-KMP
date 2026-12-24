@@ -44,7 +44,7 @@ as its own unit so it can be reviewed and, if needed, disclosed on its own timel
 
 ## Platform reality — the single most common planning error
 
-This container is **Linux**. `composeApp/build.gradle.kts:69-71` declares `iosArm64()` and
+This container is **Linux**. `composeApp/build.gradle.kts` declares `iosArm64()` and
 `iosSimulatorArm64()`, which are Kotlin/Native targets requiring Xcode.
 
 - **Verifiable here:** `commonMain`, `androidMain`, `desktopMain`, `wearApp`
