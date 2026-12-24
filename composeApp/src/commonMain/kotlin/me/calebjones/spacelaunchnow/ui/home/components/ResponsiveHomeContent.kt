@@ -140,6 +140,14 @@ fun ResponsiveHomeContent(
     // Create modified state for deduped featured launch
     val dedupedFeaturedState = featuredLaunchState.copy(data = dedupedFeaturedLaunch)
     
+    // One-shot loaders for the deferred sections. They run once per screen composition,
+    // not per lazy item, so scrolling a section back into view does not reload it.
+    LaunchedEffect(Unit) { onStatsVisible() }
+    LaunchedEffect(isTabletOrDesktop) {
+        // The last-launch card only shows on tablet/desktop layouts.
+        if (isTabletOrDesktop) onPreviousLaunchesVisible()
+    }
+
     // Dialog state for Updates info
     var showUpdatesInfoDialog by remember { mutableStateOf(false) }
     
@@ -210,9 +218,6 @@ fun ResponsiveHomeContent(
             if (useWideHeroLayout) {
                 // Wide layout: Last Launch + History (left) + Next Up (right)
                 item(key = "hero_cards_row") {
-                    LaunchedEffect(Unit) {
-                        onPreviousLaunchesVisible()
-                    }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -254,9 +259,6 @@ fun ResponsiveHomeContent(
                     )
                 }
                 item(key = "last_launch_card") {
-                    LaunchedEffect(Unit) {
-                        onPreviousLaunchesVisible()
-                    }
                     LastLaunchCard(
                         previousLaunch = previousLaunchesState.data.firstOrNull(),
                         navController = navController,
@@ -283,11 +285,8 @@ fun ResponsiveHomeContent(
             )
         }
 
-        // Quick Stats — loads when this section scrolls into view
+        // Quick Stats — loaded once by the effect at the top of this composable
         item(key = "quick_stats") {
-            LaunchedEffect(Unit) {
-                onStatsVisible()
-            }
             QuickStatsSection(
                 next24HoursCount = next24HoursCount,
                 nextWeekCount = nextWeekCount,

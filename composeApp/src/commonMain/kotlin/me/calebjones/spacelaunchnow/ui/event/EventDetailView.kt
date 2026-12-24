@@ -32,7 +32,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +48,7 @@ import coil3.compose.SubcomposeAsyncImage
 import com.valentinilk.shimmer.shimmer
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.domain.mapper.launchStatusLabel
+import me.calebjones.spacelaunchnow.domain.model.Agency
 import me.calebjones.spacelaunchnow.domain.model.AstronautSummary
 import me.calebjones.spacelaunchnow.domain.model.Event
 import me.calebjones.spacelaunchnow.domain.model.ExpeditionSummary
@@ -67,10 +67,8 @@ import me.calebjones.spacelaunchnow.ui.compose.SharedDetailScaffold
 import me.calebjones.spacelaunchnow.ui.layout.rememberAdaptiveLayoutState
 import me.calebjones.spacelaunchnow.ui.detail.compose.components.VideoPlayerCard
 import me.calebjones.spacelaunchnow.ui.state.VideoPlayerState
-import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.util.DateTimeUtil.formatLaunchDateTime
 import me.calebjones.spacelaunchnow.util.parseIsoDurationToHumanReadable
-import org.koin.compose.viewmodel.koinViewModel
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_agencies
@@ -113,7 +111,9 @@ fun EventDetailView(
     onAstronautClick: ((Int) -> Unit)? = null,
     onSpaceStationClick: ((Int) -> Unit)? = null,
     onOpenUrl: (String) -> Unit = {},
-    onExternalVideoOpened: ((String, String) -> Unit)? = null
+    onExternalVideoOpened: ((String, String) -> Unit)? = null,
+    agencyDetails: Map<Int, Agency> = emptyMap(),
+    onFetchAgency: (Int) -> Unit = {}
 ) {
     val logoUrl = event.agencies.firstOrNull()?.let { it.socialLogo ?: it.logoUrl }
 
@@ -141,7 +141,9 @@ fun EventDetailView(
                 onAstronautClick = onAstronautClick,
                 onSpaceStationClick = onSpaceStationClick,
                 onOpenUrl = onOpenUrl,
-                onExternalVideoOpened = onExternalVideoOpened
+                onExternalVideoOpened = onExternalVideoOpened,
+                agencyDetails = agencyDetails,
+                onFetchAgency = onFetchAgency
             )
         }
     } else {
@@ -164,6 +166,8 @@ fun EventDetailView(
                 onSpaceStationClick = onSpaceStationClick,
                 onOpenUrl = onOpenUrl,
                 onExternalVideoOpened = onExternalVideoOpened,
+                agencyDetails = agencyDetails,
+                onFetchAgency = onFetchAgency,
                 // The hero header already shows the event image full-width
                 showFeatureImage = false
             )
@@ -184,6 +188,8 @@ private fun EventDetailContentInBody(
     onSpaceStationClick: ((Int) -> Unit)? = null,
     onOpenUrl: (String) -> Unit = {},
     onExternalVideoOpened: ((String, String) -> Unit)? = null,
+    agencyDetails: Map<Int, Agency> = emptyMap(),
+    onFetchAgency: (Int) -> Unit = {},
     showFeatureImage: Boolean = true
 ) {
     val isCollapsed = LocalDetailScaffoldCollapsed.current
@@ -251,7 +257,7 @@ private fun EventDetailContentInBody(
 
         // Agencies
         event.agencies.takeIf { it.isNotEmpty() }?.let { list ->
-            AgenciesCard(list, onAgencyClick = onAgencyClick)
+            AgenciesCard(list, agencyDetails = agencyDetails, onFetchAgency = onFetchAgency, onAgencyClick = onAgencyClick)
             Spacer(Modifier.height(16.dp))
         }
         // Astronauts
@@ -393,7 +399,12 @@ private fun EventLinksCard(event: Event, onOpenUrl: (String) -> Unit = {}) {
 }
 
 @Composable
-private fun AgenciesCard(agencies: List<Provider>, onAgencyClick: ((Int) -> Unit)? = null) {
+private fun AgenciesCard(
+    agencies: List<Provider>,
+    agencyDetails: Map<Int, Agency>,
+    onFetchAgency: (Int) -> Unit,
+    onAgencyClick: ((Int) -> Unit)? = null
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -410,6 +421,8 @@ private fun AgenciesCard(agencies: List<Provider>, onAgencyClick: ((Int) -> Unit
             agencies.forEach { agency ->
                 AgencyRowWithLogo(
                     agency = agency,
+                    detailed = agencyDetails[agency.id],
+                    onFetchAgency = onFetchAgency,
                     onClick = { onAgencyClick?.invoke(agency.id) }
                 )
             }
@@ -418,14 +431,15 @@ private fun AgenciesCard(agencies: List<Provider>, onAgencyClick: ((Int) -> Unit
 }
 
 @Composable
-private fun AgencyRowWithLogo(agency: Provider, onClick: () -> Unit) {
-    val launchViewModel = koinViewModel<LaunchViewModel>()
-    val agencyMap by launchViewModel.agencyDataMap.collectAsState()
-    val detailed = agencyMap[agency.id]
-
+private fun AgencyRowWithLogo(
+    agency: Provider,
+    detailed: Agency?,
+    onFetchAgency: (Int) -> Unit,
+    onClick: () -> Unit
+) {
     LaunchedEffect(agency.id) {
         if (detailed == null) {
-            launchViewModel.fetchAgencyData(agency.id)
+            onFetchAgency(agency.id)
         }
     }
 

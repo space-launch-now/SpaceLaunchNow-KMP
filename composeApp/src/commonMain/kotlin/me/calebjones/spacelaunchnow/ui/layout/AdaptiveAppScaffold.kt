@@ -39,8 +39,6 @@ import me.calebjones.spacelaunchnow.ui.ads.AdCoverGate
 import me.calebjones.spacelaunchnow.ui.ads.SmartBannerAd
 import me.calebjones.spacelaunchnow.ui.layout.phone.LocalSharedTransitionScope
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
-import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowTheme
-import me.calebjones.spacelaunchnow.ui.viewmodel.ThemeOption
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -72,7 +70,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun AdaptiveAppScaffold(
     navController: NavHostController,
-    themeOption: ThemeOption = ThemeOption.System,
     onTabSelected: ((String) -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
@@ -84,140 +81,138 @@ fun AdaptiveAppScaffold(
     val showNavigation = NavigationRouteConfig.shouldShowNavigation(currentRoute)
     val showAds = NavigationRouteConfig.shouldShowAds(currentRoute)
 
-    SpaceLaunchNowTheme(themeOption = themeOption) {
-        SharedTransitionLayout {
-            CompositionLocalProvider(LocalSharedTransitionScope provides this) {
-                val layoutState = rememberAdaptiveLayoutState()
-                val showCompactNavBar = showNavigation && layoutState.isCompact
+    SharedTransitionLayout {
+        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+            val layoutState = rememberAdaptiveLayoutState()
+            val showCompactNavBar = showNavigation && layoutState.isCompact
 
-                Column(modifier = Modifier.fillMaxSize()) {
-                    // Main content area with optional navigation.
-                    // `content()` (the NavHost) is called from exactly one place, at the same
-                    // composition position for every route and layout. Showing or hiding the
-                    // rail, or the status-bar padding, must never move it: a move disposes the
-                    // NavHost and drops its saved state (scroll position, rememberSaveable) and
-                    // any running transition (Tasks#2200).
-                    Box(modifier = Modifier.weight(1f)) {
-                        Row(modifier = Modifier.fillMaxSize()) {
-                            if (showNavigation && !layoutState.isCompact) {
-                                // Tablet/Desktop: ModalWideNavigationRail with expand/collapse toggle
-                                val railState = rememberWideNavigationRailState(
-                                    initialValue = WideNavigationRailValue.Collapsed
-                                )
-                                val headerDescription =
-                                    if (railState.targetValue == WideNavigationRailValue.Expanded) {
-                                        "Collapse rail"
-                                    } else {
-                                        "Expand rail"
-                                    }
-                                ModalWideNavigationRail(
-                                    state = railState,
-                                    expandedHeaderTopPadding = 64.dp,
-                                    header = {
-                                        Column(
-                                            modifier = Modifier.padding(start = 24.dp),
-                                            horizontalAlignment = Alignment.CenterHorizontally
-                                        ) {
-                                            Image(
-                                                painter = painterResource(Res.drawable.launcher),
-                                                contentDescription = stringResource(Res.string.common_app_name),
-                                                contentScale = ContentScale.Fit,
-                                                modifier = Modifier
-                                                    .size(48.dp)
-                                            )
-                                        }
-                                    },
-                                ) {
-                                    mainNavigationItems.forEach { tab ->
-                                        WideNavigationRailItem(
-                                            selected = currentBaseRoute == tab.route::class.qualifiedName,
-                                            onClick = {
-                                                onTabSelected?.invoke(tab.analyticsName)
-                                                navController.navigate(tab.route) {
-                                                    launchSingleTop = true
-                                                    restoreState = true
-                                                }
-                                            },
-                                            icon = {
-                                                Icon(
-                                                    tab.icon,
-                                                    contentDescription = stringResource(tab.contentDescription)
-                                                )
-                                            },
-                                            label = { Text(stringResource(tab.label)) },
-                                            railExpanded = railState.targetValue == WideNavigationRailValue.Expanded
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Main content area with optional navigation.
+                // `content()` (the NavHost) is called from exactly one place, at the same
+                // composition position for every route and layout. Showing or hiding the
+                // rail, or the status-bar padding, must never move it: a move disposes the
+                // NavHost and drops its saved state (scroll position, rememberSaveable) and
+                // any running transition (Tasks#2200).
+                Box(modifier = Modifier.weight(1f)) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        if (showNavigation && !layoutState.isCompact) {
+                            // Tablet/Desktop: ModalWideNavigationRail with expand/collapse toggle
+                            val railState = rememberWideNavigationRailState(
+                                initialValue = WideNavigationRailValue.Collapsed
+                            )
+                            val headerDescription =
+                                if (railState.targetValue == WideNavigationRailValue.Expanded) {
+                                    "Collapse rail"
+                                } else {
+                                    "Expand rail"
+                                }
+                            ModalWideNavigationRail(
+                                state = railState,
+                                expandedHeaderTopPadding = 64.dp,
+                                header = {
+                                    Column(
+                                        modifier = Modifier.padding(start = 24.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Image(
+                                            painter = painterResource(Res.drawable.launcher),
+                                            contentDescription = stringResource(Res.string.common_app_name),
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier
+                                                .size(48.dp)
                                         )
                                     }
-                                }
-                            }
-                            // Phone: banner + nav bar sit below this weighted space.
-                            // Detail/system screens (no navigation) draw edge to edge.
-                            Surface(
-                                color = MaterialTheme.colorScheme.background,
-                                modifier = Modifier.weight(1f).fillMaxSize()
+                                },
                             ) {
-                                Box(
-                                    modifier = if (showNavigation) {
-                                        Modifier.statusBarsPadding()
-                                    } else {
-                                        Modifier
-                                    },
-                                    // Detail screens fill the Surface, as they did when content()
-                                    // sat directly inside it. Tab routes keep loose constraints.
-                                    propagateMinConstraints = !showNavigation
-                                ) {
-                                    content()
+                                mainNavigationItems.forEach { tab ->
+                                    WideNavigationRailItem(
+                                        selected = currentBaseRoute == tab.route::class.qualifiedName,
+                                        onClick = {
+                                            onTabSelected?.invoke(tab.analyticsName)
+                                            navController.navigate(tab.route) {
+                                                launchSingleTop = true
+                                                restoreState = true
+                                            }
+                                        },
+                                        icon = {
+                                            Icon(
+                                                tab.icon,
+                                                contentDescription = stringResource(tab.contentDescription)
+                                            )
+                                        },
+                                        label = { Text(stringResource(tab.label)) },
+                                        railExpanded = railState.targetValue == WideNavigationRailValue.Expanded
+                                    )
                                 }
                             }
                         }
-                    }
-
-                    // Persistent banner ad — single instance stays in composition across
-                    // all navigations so the ad is never destroyed/recreated on screen changes.
-                    // Positioned above the NavigationBar on compact (phone) layouts.
-                    if (showAds) {
-                        // Leaves composition while a sheet, dialog, menu or the keyboard covers it
-                        AdCoverGate {
-                            SmartBannerAd(
-                                modifier = if (!showCompactNavBar) {
-                                    // No NavigationBar below — banner needs system nav bar inset
-                                    Modifier.padding(
-                                        bottom = WindowInsets.navigationBars.asPaddingValues()
-                                            .calculateBottomPadding()
-                                    )
+                        // Phone: banner + nav bar sit below this weighted space.
+                        // Detail/system screens (no navigation) draw edge to edge.
+                        Surface(
+                            color = MaterialTheme.colorScheme.background,
+                            modifier = Modifier.weight(1f).fillMaxSize()
+                        ) {
+                            Box(
+                                modifier = if (showNavigation) {
+                                    Modifier.statusBarsPadding()
                                 } else {
                                     Modifier
                                 },
-                                placementType = AdPlacementType.NAVIGATION,
-                                showCard = false,
-                                // Each navigation may load a fresh ad, subject to the reload floor
-                                refreshKey = navBackStackEntry?.id ?: currentRoute,
-                            )
+                                // Detail screens fill the Surface, as they did when content()
+                                // sat directly inside it. Tab routes keep loose constraints.
+                                propagateMinConstraints = !showNavigation
+                            ) {
+                                content()
+                            }
                         }
                     }
+                }
 
-                    // Bottom NavigationBar — only for compact (phone) layouts with main tabs
-                    if (showCompactNavBar) {
-                        NavigationBar {
-                            mainNavigationItems.forEach { tab ->
-                                NavigationBarItem(
-                                    icon = {
-                                        Icon(
-                                            tab.icon,
-                                            contentDescription = stringResource(tab.contentDescription)
-                                        )
-                                    },
-                                    label = { Text(stringResource(tab.label)) },
-                                    selected = currentRoute == tab.route::class.qualifiedName,
-                                    onClick = {
-                                        onTabSelected?.invoke(tab.analyticsName)
-                                        navController.navigate(tab.route) {
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    }
+                // Persistent banner ad — single instance stays in composition across
+                // all navigations so the ad is never destroyed/recreated on screen changes.
+                // Positioned above the NavigationBar on compact (phone) layouts.
+                if (showAds) {
+                    // Leaves composition while a sheet, dialog, menu or the keyboard covers it
+                    AdCoverGate {
+                        SmartBannerAd(
+                            modifier = if (!showCompactNavBar) {
+                                // No NavigationBar below — banner needs system nav bar inset
+                                Modifier.padding(
+                                    bottom = WindowInsets.navigationBars.asPaddingValues()
+                                        .calculateBottomPadding()
                                 )
-                            }
+                            } else {
+                                Modifier
+                            },
+                            placementType = AdPlacementType.NAVIGATION,
+                            showCard = false,
+                            // Each navigation may load a fresh ad, subject to the reload floor
+                            refreshKey = navBackStackEntry?.id ?: currentRoute,
+                        )
+                    }
+                }
+
+                // Bottom NavigationBar — only for compact (phone) layouts with main tabs
+                if (showCompactNavBar) {
+                    NavigationBar {
+                        mainNavigationItems.forEach { tab ->
+                            NavigationBarItem(
+                                icon = {
+                                    Icon(
+                                        tab.icon,
+                                        contentDescription = stringResource(tab.contentDescription)
+                                    )
+                                },
+                                label = { Text(stringResource(tab.label)) },
+                                selected = currentRoute == tab.route::class.qualifiedName,
+                                onClick = {
+                                    onTabSelected?.invoke(tab.analyticsName)
+                                    navController.navigate(tab.route) {
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            )
                         }
                     }
                 }

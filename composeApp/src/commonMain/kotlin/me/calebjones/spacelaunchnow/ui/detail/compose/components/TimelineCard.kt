@@ -50,6 +50,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.launch_detail_timeline_
 @Composable
 fun TimelineCard(timeline: List<TimelineEntry>, net: Instant? = null) {
     var expanded by remember { mutableStateOf(false) }
+    val now by rememberMinuteNow()
     Card(
         modifier = Modifier.fillMaxWidth().testTag(TestTags.LAUNCH_DETAIL_TIMELINE_CARD),
         shape = RoundedCornerShape(16.dp),
@@ -65,13 +66,13 @@ fun TimelineCard(timeline: List<TimelineEntry>, net: Instant? = null) {
             ) {
                 val displayItems = if (expanded) timeline else timeline.take(4)
                 displayItems.forEachIndexed { idx, event ->
-                    val hasPassed = remember(net, event.relativeTime) {
-                        net?.let { DateTimeUtil.isTimelineEventPassed(event.relativeTime, it) } ?: false
+                    val hasPassed = remember(net, event.relativeTime, now) {
+                        net?.let { DateTimeUtil.isTimelineEventPassed(event.relativeTime, it, now) } ?: false
                     }
                     // Check if the next event has also passed (to color the bottom connector)
-                    val nextHasPassed = remember(net, displayItems) {
+                    val nextHasPassed = remember(net, displayItems, now) {
                         if (idx < displayItems.lastIndex) {
-                            net?.let { DateTimeUtil.isTimelineEventPassed(displayItems[idx + 1].relativeTime, it) } ?: false
+                            net?.let { DateTimeUtil.isTimelineEventPassed(displayItems[idx + 1].relativeTime, it, now) } ?: false
                         } else false
                     }
                     TimelineEventRow(

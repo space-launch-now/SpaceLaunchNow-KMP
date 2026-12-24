@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -25,6 +26,7 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.Card
+import androidx.wear.compose.material3.FilledTonalButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material3.CircularProgressIndicator
@@ -41,6 +43,8 @@ import me.calebjones.spacelaunchnow.wear.ui.theme.wearHorizontalPadding
 import me.calebjones.spacelaunchnow.wear.viewmodel.LaunchListUiState
 import me.calebjones.spacelaunchnow.wear.viewmodel.LaunchListViewModel
 import me.calebjones.spacelaunchnow.wear.util.formatWearCountdown
+import me.calebjones.spacelaunchnow.wear.util.rememberMinuteTick
+import kotlin.time.Instant
 
 @Composable
 fun LaunchListScreen(
@@ -52,6 +56,7 @@ fun LaunchListScreen(
     LaunchListContent(
         uiState = uiState,
         onLaunchClick = onLaunchClick,
+        onSettingsClick = onSettingsClick,
     )
 }
 
@@ -59,10 +64,12 @@ fun LaunchListScreen(
 private fun LaunchListContent(
     uiState: LaunchListUiState,
     onLaunchClick: (String) -> Unit,
+    onSettingsClick: () -> Unit,
 ) {
     val columnState = rememberTransformingLazyColumnState()
     val transformationSpec = rememberTransformationSpec()
     val hPadding = wearHorizontalPadding()
+    val now = rememberMinuteTick()
     ScreenScaffold(scrollState = columnState) { contentPadding ->
         if (uiState.isLoading && uiState.launches.isEmpty()) {
             Column(
@@ -90,6 +97,8 @@ private fun LaunchListContent(
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                SettingsButton(onClick = onSettingsClick)
             }
         } else {
             TransformingLazyColumn(
@@ -115,6 +124,7 @@ private fun LaunchListContent(
                 items(uiState.launches, key = { it.id }) { launch ->
                     LaunchCard(
                         launch = launch,
+                        now = now,
                         onClick = { onLaunchClick(launch.id) },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -123,21 +133,45 @@ private fun LaunchListContent(
                         transformation = SurfaceTransformation(transformationSpec)
                     )
                 }
+                item {
+                    SettingsButton(
+                        onClick = onSettingsClick,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .transformedHeight(this, transformationSpec),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
+private fun SettingsButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        transformation = transformation,
+        label = { Text(text = stringResource(R.string.settings)) },
+    )
+}
+
+@Composable
 private fun LaunchCard(
     launch: CachedLaunch,
+    now: State<Instant>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation,
 ) {
     val title = remember(launch) { formatWearTitle(launch) }
     val resources = LocalContext.current.resources
-    val countdown = remember(launch) { formatWearCountdown(resources, launch.net) }
+    val countdown = remember(launch.net, now.value) { formatWearCountdown(resources, launch.net, now.value) }
 
     Card(
         onClick = onClick,

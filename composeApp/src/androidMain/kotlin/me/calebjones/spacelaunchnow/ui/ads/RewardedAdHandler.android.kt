@@ -13,9 +13,8 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import me.calebjones.spacelaunchnow.LocalContextFactory
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.getPlatform
-import me.calebjones.spacelaunchnow.ui.subscription.rememberHasFeature
+import me.calebjones.spacelaunchnow.ui.subscription.rememberHasAdFree
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.koinInject
 
@@ -42,7 +41,7 @@ actual fun RewardedAdHandler(
     if (!shouldShow) return
 
     val activity = LocalContextFactory.current?.getActivity() as? Activity
-    val hasAdFree by rememberHasFeature(PremiumFeature.AD_FREE)
+    val hasAdFree by rememberHasAdFree()
 
     val subscriptionRepo =
         koinInject<me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository>()

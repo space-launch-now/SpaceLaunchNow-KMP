@@ -292,12 +292,13 @@ object DateTimeUtil {
      *
      * @param relativeTime ISO-8601 duration string relative to NET (e.g., "-PT38M", "PT2H30M")
      * @param net The launch NET (Network Event Time) as an Instant
+     * @param now The time to compare against; defaults to the current time
      * @return true if the event time is in the past, false otherwise. Returns false if parsing fails.
      */
-    fun isTimelineEventPassed(relativeTime: String?, net: Instant): Boolean {
+    fun isTimelineEventPassed(relativeTime: String?, net: Instant, now: Instant = System.now()): Boolean {
         val offsetSeconds = parseDurationToSeconds(relativeTime) ?: return false
         val eventTime = net + offsetSeconds.seconds
-        return eventTime <= System.now()
+        return eventTime <= now
     }
 
     /**

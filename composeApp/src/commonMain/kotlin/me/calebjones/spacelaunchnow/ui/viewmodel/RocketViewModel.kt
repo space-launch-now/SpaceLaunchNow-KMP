@@ -42,9 +42,6 @@ class RocketViewModel(
     private val _uiState = MutableStateFlow(RocketListUiState())
     val uiState: StateFlow<RocketListUiState> = _uiState.asStateFlow()
 
-    private val _rocketDetails = MutableStateFlow<VehicleConfig?>(null)
-    val rocketDetails: StateFlow<VehicleConfig?> = _rocketDetails
-
     init {
         loadRockets()
         loadFilterOptions()
@@ -372,32 +369,6 @@ class RocketViewModel(
             )
         }
         refresh()
-    }
-
-    /**
-     * Fetch rocket details by ID.
-     */
-    fun fetchRocketDetails(id: Int) {
-        viewModelScope.launch {
-            log.d { "Fetching rocket details for id: $id" }
-            _uiState.update { it.copy(error = null, isLoading = true) }
-
-            val result = repository.getRocketDetailsDomain(id)
-            result.onSuccess { rocket ->
-                log.i { "Successfully loaded rocket details: ${rocket.name}" }
-                _rocketDetails.value = rocket
-                _uiState.update { it.copy(isLoading = false) }
-                analyticsManager.track(AnalyticsEvent.RocketViewed(rocket.id))
-            }.onFailure { exception ->
-                log.e(exception) { "Failed to fetch rocket details for id: $id" }
-                _uiState.update { 
-                    it.copy(
-                        error = exception.toUserMessage(),
-                        isLoading = false
-                    )
-                }
-            }
-        }
     }
 
     companion object {

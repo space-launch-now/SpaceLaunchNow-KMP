@@ -145,7 +145,7 @@ fun HolidayOfferSheetHost(
         HolidayOfferSheetContent(
             product = monthlyProduct,
             canClose = countdown.canClose,
-            closeProgress = countdown.progress,
+            closeProgress = { countdown.progress }, // read in draw, so a tick does not recompose the sheet
             isProcessing = uiState.isProcessing,
             errorMessage = uiState.errorMessage,
             onSubscribe = {
@@ -165,7 +165,7 @@ fun HolidayOfferSheetHost(
 fun HolidayOfferSheetContent(
     product: ProductInfo,
     canClose: Boolean = true,
-    closeProgress: Float = 1f,
+    closeProgress: () -> Float = { 1f },
     isProcessing: Boolean = false,
     errorMessage: String? = null,
     onSubscribe: () -> Unit = {},
@@ -191,7 +191,7 @@ fun HolidayOfferSheetContent(
                     }
                 } else {
                     CircularProgressIndicator(
-                        progress = { closeProgress },
+                        progress = closeProgress,
                         modifier = Modifier
                             .size(24.dp)
                             .semantics { contentDescription = loadingDescription },
@@ -309,7 +309,7 @@ private fun HolidayOfferSheetThreeMonthsPreview() {
 @Composable
 private fun HolidayOfferSheetCountdownPreview() {
     SpaceLaunchNowPreviewTheme {
-        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = 0.4f)
+        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = { 0.4f })
     }
 }
 
@@ -317,6 +317,6 @@ private fun HolidayOfferSheetCountdownPreview() {
 @Composable
 private fun HolidayOfferSheetCountdownDarkPreview() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
-        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = 0.4f)
+        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = { 0.4f })
     }
 }
