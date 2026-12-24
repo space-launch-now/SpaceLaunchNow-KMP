@@ -20,13 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import me.calebjones.spacelaunchnow.domain.model.SpacecraftConfig
 import me.calebjones.spacelaunchnow.domain.model.VehicleConfig
@@ -59,7 +58,7 @@ internal fun SpacecraftConfigCard(
         Box(modifier = Modifier.fillMaxSize()) {
             // Background image
             config.imageUrl?.let { imageUrl ->
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = config.name,
                     modifier = Modifier.fillMaxSize(),
@@ -88,11 +87,7 @@ internal fun SpacecraftConfigCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
-                        )
-                    )
+                    .background(VehicleConfigCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -142,7 +137,7 @@ internal fun LauncherConfigCard(
         Box(modifier = Modifier.fillMaxSize()) {
             // Background image
             config.imageUrl?.let { imageUrl ->
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = imageUrl,
                     contentDescription = config.name,
                     modifier = Modifier.fillMaxSize(),
@@ -171,11 +166,7 @@ internal fun LauncherConfigCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
-                        )
-                    )
+                    .background(VehicleConfigCardScrim)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

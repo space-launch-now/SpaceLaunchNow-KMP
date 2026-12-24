@@ -27,7 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,7 +109,7 @@ fun WeatherPremiumBadge() {
 
 @Composable
 private fun hasPaidWeatherDetails(): Boolean {
-    val subscription by koinInject<SubscriptionRepository>().state.collectAsState()
+    val subscription by koinInject<SubscriptionRepository>().state.collectAsStateWithLifecycle()
     return subscription.hasFeature(PremiumFeature.WEATHER_DETAILS)
 }
 

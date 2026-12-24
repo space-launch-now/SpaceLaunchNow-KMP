@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,7 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Solid
@@ -64,6 +65,9 @@ fun EventListItem(
     modifier: Modifier = Modifier
 ) {
     val useUtc = LocalUseUtc.current
+    val dateText = remember(event.date, useUtc) {
+        event.date?.let { DateTimeUtil.formatLaunchDate(it, useUtc) }
+    }
 
     Card(
         onClick = onClick,
@@ -83,7 +87,7 @@ fun EventListItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Event image
-            SubcomposeAsyncImage(
+            PlaceholderAsyncImage(
                 model = event.imageUrl,
                 contentDescription = stringResource(Res.string.app_newsevents_event_item_image_description, event.name.toString()),
                 modifier = Modifier
@@ -176,10 +180,9 @@ fun EventListItem(
                     )
 
                     // Event date
-                    val date = event.date
-                    if (date != null) {
+                    if (dateText != null) {
                         Text(
-                            text = DateTimeUtil.formatLaunchDate(date, useUtc),
+                            text = dateText,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.labelSmall
                         )

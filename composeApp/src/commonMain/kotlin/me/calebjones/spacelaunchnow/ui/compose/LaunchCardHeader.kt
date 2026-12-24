@@ -39,7 +39,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -48,6 +47,7 @@ import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.ui.preview.PreviewData
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import me.calebjones.spacelaunchnow.util.DateTimeUtil
+import me.calebjones.spacelaunchnow.util.LocalizedText
 import me.calebjones.spacelaunchnow.util.resolve
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import spacelaunchnow_kmp.composeapp.generated.resources.app_compose_launch_card_header_agency_logo_description
@@ -115,14 +115,17 @@ fun LaunchCardHeaderOverlay(
         }
     }
 
-    // relativeLaunchDateTime(...).resolve() reads string resources, so it runs in composition, not in remember.
-    val formattedDate = launch.net?.let {
-        if (useRelativeTime) {
-            DateTimeUtil.relativeLaunchDateTime(it, useUtc).resolve()
-        } else {
-            DateTimeUtil.formatLaunchDateTime(it, useUtc)
+    // Build the text once per input; resolve() reads string resources, so it runs in composition.
+    val launchDate = remember(launch.net, useRelativeTime, useUtc) {
+        launch.net?.let {
+            if (useRelativeTime) {
+                DateTimeUtil.relativeLaunchDateTime(it, useUtc)
+            } else {
+                LocalizedText.Plain(DateTimeUtil.formatLaunchDateTime(it, useUtc))
+            }
         }
-    } ?: stringResource(Res.string.common_tbd)
+    }
+    val formattedDate = launchDate?.resolve() ?: stringResource(Res.string.common_tbd)
 
     Row(
         modifier = modifier.padding(contentPadding),
@@ -130,7 +133,7 @@ fun LaunchCardHeaderOverlay(
     ) {
         // Circular Agency Logo (if enabled and available) - always top-aligned
         if (showAgencyLogo && launch.provider.socialLogo != null) {
-            SubcomposeAsyncImage(
+            PlaceholderAsyncImage(
                 model = launch.provider.socialLogo,
                 contentDescription = stringResource(Res.string.app_compose_launch_card_header_agency_logo_description),
                 modifier = Modifier

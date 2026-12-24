@@ -1,49 +1,41 @@
 package me.calebjones.spacelaunchnow.ui.rockets
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHandler
 import me.calebjones.spacelaunchnow.ui.rockets.compose.RocketDetailErrorView
 import me.calebjones.spacelaunchnow.ui.rockets.compose.RocketDetailLoadingView
 import me.calebjones.spacelaunchnow.ui.rockets.compose.RocketDetailView
-import me.calebjones.spacelaunchnow.ui.viewmodel.RocketViewModel
-import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
+import me.calebjones.spacelaunchnow.ui.viewmodel.RocketDetailViewModel
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun RocketDetailScreen(
     rocketId: Int,
     onNavigateBack: () -> Unit
 ) {
-    val viewModel = koinViewModel<RocketViewModel>()
-    val uiState by viewModel.uiState.collectAsState()
-    val rocketDetails by viewModel.rocketDetails.collectAsState()
-
-    val log = SpaceLogger.getLogger("RocketDetailScreen")
-
-    LaunchedEffect(rocketId) {
-        if (rocketDetails?.id != rocketId) {
-            viewModel.fetchRocketDetails(rocketId)
-        }
-    }
+    val viewModel = koinViewModel<RocketDetailViewModel> { parametersOf(rocketId) }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     // Interstitial ad handler (shows every 4th detail view visit)
     InterstitialAdHandler()
 
+    val error = uiState.error
+    val rocket = uiState.rocket
     when {
-        uiState.error != null -> {
+        error != null -> {
             RocketDetailErrorView(
-                errorMessage = uiState.error!!,
-                onRetry = { viewModel.fetchRocketDetails(rocketId) },
+                errorMessage = error,
+                onRetry = viewModel::retry,
                 onNavigateBack = onNavigateBack
             )
         }
 
-        rocketDetails != null -> {
+        rocket != null -> {
             RocketDetailView(
-                rocket = rocketDetails!!,
+                rocket = rocket,
                 onNavigateBack = onNavigateBack
             )
         }

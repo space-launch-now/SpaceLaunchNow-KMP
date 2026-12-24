@@ -28,6 +28,11 @@ Thanks for taking the time to contribute to SpaceLaunchNow-KMP.
 - Compile desktop: `./gradlew compileKotlinDesktop`
 - Tests: `./gradlew test`
 - Android debug install: `./gradlew installDebug`
+- Compose lint: `./gradlew detekt`
+
+### Compose lint
+
+`./gradlew detekt` runs the [Compose rules](https://mrmans0n.github.io/compose-rules/) on `composeApp` and `wearApp` sources. It runs in PR validation. Config is in `config/detekt/detekt.yml`. Findings that existed when the check was added are in `config/detekt/baseline.xml`, so only new findings fail. After you fix baseline findings, regenerate it with `./gradlew detektBaseline` and commit the smaller file. Do not use the baseline to hide new findings.
 
 ## Pull requests
 

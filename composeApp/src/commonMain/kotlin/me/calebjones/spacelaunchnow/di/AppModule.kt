@@ -83,6 +83,8 @@ import me.calebjones.spacelaunchnow.ui.viewmodel.EventsViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.FeaturedLaunchViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.FeedViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.HistoryViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.HomeUpgradeRowViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchWeatherViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchCarouselViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchesViewModel
@@ -107,6 +109,7 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import me.calebjones.spacelaunchnow.ui.viewmodel.RocketDetailViewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.includes
@@ -191,6 +194,7 @@ val appModule = module {
     }
     viewModelOf(::SpaceStationViewModel)
     viewModelOf(::RocketViewModel)
+    viewModel { (rocketId: Int) -> RocketDetailViewModel(get(), get(), rocketId) }
     singleOf(::LaunchCache)
 
     // Launch weather (Tasks#1691): the public Terminus weather route, whichever backend serves the launch.
@@ -457,6 +461,10 @@ val appModule = module {
 
     // SubscriptionViewModel - now uses BillingManager (Phase 7 complete!)
     viewModelOf(::SubscriptionViewModel)
+
+    // Lookups moved out of reusable UI (Tasks#2225)
+    viewModelOf(::HomeUpgradeRowViewModel)
+    viewModel { (launchId: String) -> LaunchWeatherViewModel(launchId, get(), get(), get(), get()) }
 
     single { AppSettingsViewModel(appPreferences = get()) }
     viewModelOf(::SettingsViewModel)

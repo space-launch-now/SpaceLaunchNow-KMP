@@ -35,6 +35,21 @@ internal object AdCoverMath {
     fun down(count: Int): Int = if (count > 0) count - 1 else 0
 
     fun isCovered(count: Int): Boolean = count > 0
+
+    /**
+     * Whether an inline banner swaps its AdView for blank space while [covered].
+     *
+     * - The shared nav banner is gated by its scaffold ([AdCoverGate]), so it is skipped here
+     *   unless it runs on an inline slot handler.
+     * - A banner on its first load ([isLoading]) stays mounted: on iOS the AdView in composition
+     *   is what starts the load. It shows no creative yet, so nothing sits under the overlay.
+     */
+    fun hidesInlineBanner(
+        covered: Boolean,
+        isNavigationPlacement: Boolean,
+        usesSlotHandler: Boolean,
+        isLoading: Boolean
+    ): Boolean = covered && !isLoading && (usesSlotHandler || !isNavigationPlacement)
 }
 
 /** Counts the overlays that are up now. Backed by Compose state, so readers recompose. */

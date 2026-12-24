@@ -17,7 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -66,8 +66,8 @@ fun PreloadScreen(
     preloadViewModel: PreloadViewModel = koinViewModel(),
     appPreferences: AppPreferences = koinInject()
 ) {
-    val preloadState by preloadViewModel.preloadState.collectAsState()
-    val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsState(initial = null)
+    val preloadState by preloadViewModel.preloadState.collectAsStateWithLifecycle()
+    val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsStateWithLifecycle(initialValue = null)
 
     // Hold the screen for at least 1s so the splash doesn't flash by on fast devices.
     var minDurationElapsed by remember { mutableStateOf(false) }

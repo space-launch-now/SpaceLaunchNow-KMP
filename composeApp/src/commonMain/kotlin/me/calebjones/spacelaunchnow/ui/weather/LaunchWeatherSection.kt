@@ -2,32 +2,28 @@ package me.calebjones.spacelaunchnow.ui.weather
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.launch
 import me.calebjones.spacelaunchnow.LocalUseUtc
-import me.calebjones.spacelaunchnow.analytics.core.AnalyticsManager
-import me.calebjones.spacelaunchnow.analytics.events.AnalyticsEvent
 import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
-import me.calebjones.spacelaunchnow.data.model.UnitPreference
-import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
-import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.domain.model.LaunchWeather
-import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
-import org.koin.compose.koinInject
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchWeatherViewModel
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 /**
  * The weather line of one launch and its details sheet (Tasks#1691). It reads the public Terminus
  * weather route once per launch and draws nothing while there is no reading: a launch with
  * `"weather": null`, a server without the route (404) and a failed call all leave the card as it
  * was, with no placeholder and no error.
+ *
+ * The reading, the unit system and the analytics events come from [LaunchWeatherViewModel];
+ * [LaunchWeatherSectionContent] draws them.
  *
  * @param onNavigateToPaywall opens the paywall for the Get Premium button of the locked sheet.
  */
@@ -37,18 +33,39 @@ fun LaunchWeatherSection(
     onNavigateToPaywall: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    val repository = koinInject<LaunchWeatherRepository>()
-    val weather by produceState<LaunchWeather?>(initialValue = null, launch.id) {
-        value = repository.getLaunchWeather(launch.id)
-    }
+    val viewModel = koinViewModel<LaunchWeatherViewModel>(key = launch.id) { parametersOf(launch.id) }
+    val weather by viewModel.weather.collectAsStateWithLifecycle()
+    val system by viewModel.system.collectAsStateWithLifecycle(initialValue = viewModel.initialSystem)
+    LaunchWeatherSectionContent(
+        launch = launch,
+        weather = weather,
+        system = system,
+        onSheetOpened = viewModel::onSheetOpened,
+        onLockedViewed = viewModel::onLockedViewed,
+        onGetPremiumTapped = viewModel::onGetPremiumTapped,
+        onWatchAdTapped = viewModel::onWatchAdTapped,
+        onSystemChange = viewModel::onSystemChange,
+        onNavigateToPaywall = onNavigateToPaywall,
+        modifier = modifier
+    )
+}
+
+/** The stateless weather line and sheet: draws nothing while [weather] is null. */
+@Composable
+fun LaunchWeatherSectionContent(
+    launch: Launch,
+    weather: LaunchWeather?,
+    system: MeasurementSystem,
+    onSheetOpened: () -> Unit,
+    onLockedViewed: () -> Unit,
+    onGetPremiumTapped: () -> Unit,
+    onWatchAdTapped: () -> Unit,
+    onSystemChange: (MeasurementSystem) -> Unit,
+    onNavigateToPaywall: (() -> Unit)?,
+    modifier: Modifier = Modifier
+) {
     val reading = weather ?: return
 
-    val preferences = koinInject<AppPreferences>()
-    val deviceCountry = koinInject<AppEnvironmentInfo>().country
-    val units by preferences.unitsFlow.collectAsState(initial = UnitPreference.DEVICE)
-    val system = units.resolve(deviceCountry)
-    val analytics = koinInject<AnalyticsManager>()
-    val scope = rememberCoroutineScope()
     val useUtc = LocalUseUtc.current
     var showSheet by remember(launch.id) { mutableStateOf(false) }
 
@@ -56,22 +73,22 @@ fun LaunchWeatherSection(
         weather = reading,
         system = system,
         onClick = {
-            analytics.track(AnalyticsEvent.WeatherDetailsAction(ACTION_SHEET_OPENED))
+            onSheetOpened()
             showSheet = true
         },
         modifier = modifier
     )
 
     if (showSheet) {
-        val actions = remember(analytics, onNavigateToPaywall) {
+        val actions = remember(onLockedViewed, onGetPremiumTapped, onWatchAdTapped, onNavigateToPaywall) {
             WeatherDetailsActions(
-                onLockedViewed = { analytics.track(AnalyticsEvent.WeatherDetailsAction(ACTION_LOCKED_VIEWED)) },
+                onLockedViewed = onLockedViewed,
                 onGetPremium = {
-                    analytics.track(AnalyticsEvent.WeatherDetailsAction(ACTION_GET_PREMIUM_TAPPED))
+                    onGetPremiumTapped()
                     showSheet = false
                     onNavigateToPaywall?.invoke()
                 },
-                onWatchAd = { analytics.track(AnalyticsEvent.WeatherDetailsAction(ACTION_WATCH_AD_TAPPED)) }
+                onWatchAd = onWatchAdTapped
             )
         }
         val padZone = remember(launch.pad?.location?.timezoneName) { padTimeZone(launch.pad?.location?.timezoneName) }
@@ -82,13 +99,7 @@ fun LaunchWeatherSection(
                 weather = reading,
                 subtitle = subtitle,
                 system = system,
-                onSystemChange = { chosen ->
-                    scope.launch {
-                        preferences.updateUnits(
-                            if (chosen == MeasurementSystem.METRIC) UnitPreference.METRIC else UnitPreference.IMPERIAL
-                        )
-                    }
-                },
+                onSystemChange = onSystemChange,
                 onDismiss = { showSheet = false },
                 badge = { WeatherPremiumBadge() },
                 source = {

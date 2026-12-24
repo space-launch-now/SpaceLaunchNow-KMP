@@ -18,7 +18,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -59,23 +59,23 @@ fun LaunchDetailScreen(
 
     // Check if we have pre-loaded detailed data in cache
     val cachedLaunchDetailed = remember(launchId) { launchCache.getCachedLaunch(launchId) }
-    val launchDetails by viewModel.launchDetails.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
-    val error by viewModel.error.collectAsState()
-    val videoPlayerState by viewModel.videoPlayerState.collectAsState()
+    val launchDetails by viewModel.launchDetails.collectAsStateWithLifecycle()
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val videoPlayerState by viewModel.videoPlayerState.collectAsStateWithLifecycle()
 
     // Related news state
-    val relatedNews by viewModel.relatedNews.collectAsState()
-    val isNewsLoading by viewModel.isNewsLoading.collectAsState()
-    val newsError by viewModel.newsError.collectAsState()
+    val relatedNews by viewModel.relatedNews.collectAsStateWithLifecycle()
+    val isNewsLoading by viewModel.isNewsLoading.collectAsStateWithLifecycle()
+    val newsError by viewModel.newsError.collectAsStateWithLifecycle()
 
     // Related events state
-    val relatedEvents by viewModel.relatedEvents.collectAsState()
-    val isEventsLoading by viewModel.isEventsLoading.collectAsState()
-    val eventsError by viewModel.eventsError.collectAsState()
+    val relatedEvents by viewModel.relatedEvents.collectAsStateWithLifecycle()
+    val isEventsLoading by viewModel.isEventsLoading.collectAsStateWithLifecycle()
+    val eventsError by viewModel.eventsError.collectAsStateWithLifecycle()
 
     // Stale-while-revalidate state: shows progress bar when refreshing with stale data
-    val isRefreshingWithStaleData by viewModel.isRefreshingWithStaleData.collectAsState()
+    val isRefreshingWithStaleData by viewModel.isRefreshingWithStaleData.collectAsStateWithLifecycle()
 
     // Determine current launch data. Prefer the live ViewModel state — it carries
     // both the initial cached preview (set via setLaunchDetails on entry) and any
@@ -87,7 +87,7 @@ fun LaunchDetailScreen(
 
     // Pull-to-refresh state — driven by ViewModel.isRefreshing, which spans the full
     // refreshLaunchDetails+news+events flow and resets in a finally block.
-    val isRefreshing by viewModel.isRefreshing.collectAsState()
+    val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
     val pullRefreshState = rememberPullToRefreshState()
 
     // Handle loading logic

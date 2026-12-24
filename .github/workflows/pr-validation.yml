@@ -108,6 +108,10 @@ jobs:
         run: ./gradlew :androidApp:lint --parallel --continue
         continue-on-error: true
 
+      # Compose lint (detekt + compose-rules). Existing findings are in config/detekt/baseline.xml; new ones fail.
+      - name: Run Compose lint
+        run: ./gradlew detekt
+
       # Same command as the release workflow's "Run unit tests" step, and it blocks the PR.
       # basic-ads 1.2.x ships Java 26 bytecode, so the JDK above must stay at 26 or newer.
       - name: Run unit tests

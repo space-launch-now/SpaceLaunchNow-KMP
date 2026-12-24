@@ -23,7 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -101,14 +101,14 @@ fun LiveOnboardingScreen(
     }
     val pages = remember(resolvedVariant) { pagesFor(resolvedVariant) }
     val pagerState = rememberPagerState(pageCount = { pages.size })
-    val nextLaunch by nextUpViewModel.nextLaunch.collectAsState()
+    val nextLaunch by nextUpViewModel.nextLaunch.collectAsStateWithLifecycle()
 
-    val upcomingLaunches by onboardingViewModel.upcomingLaunches.collectAsState()
-    val previousLaunches by onboardingViewModel.previousLaunches.collectAsState()
-    val articles by onboardingViewModel.articles.collectAsState()
-    val astronauts by onboardingViewModel.astronauts.collectAsState()
-    val rockets by onboardingViewModel.rockets.collectAsState()
-    val agencies by onboardingViewModel.agencies.collectAsState()
+    val upcomingLaunches by onboardingViewModel.upcomingLaunches.collectAsStateWithLifecycle()
+    val previousLaunches by onboardingViewModel.previousLaunches.collectAsStateWithLifecycle()
+    val articles by onboardingViewModel.articles.collectAsStateWithLifecycle()
+    val astronauts by onboardingViewModel.astronauts.collectAsStateWithLifecycle()
+    val rockets by onboardingViewModel.rockets.collectAsStateWithLifecycle()
+    val agencies by onboardingViewModel.agencies.collectAsStateWithLifecycle()
 
     val isLastPage = pagerState.currentPage == pages.lastIndex
     val isFirstPage = pagerState.currentPage == 0

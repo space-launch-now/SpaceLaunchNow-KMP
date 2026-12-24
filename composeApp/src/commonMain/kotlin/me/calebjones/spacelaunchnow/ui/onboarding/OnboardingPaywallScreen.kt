@@ -80,7 +80,6 @@ import me.calebjones.spacelaunchnow.ui.viewmodel.OnboardingPaywallViewModel
 import me.calebjones.spacelaunchnow.ui.viewmodel.ProductType
 import me.calebjones.spacelaunchnow.ui.viewmodel.SubscriptionViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
@@ -130,7 +129,7 @@ private val SpaceDeepPurple = Color(0xFF2A1060)
 
 @Composable
 fun OnboardingPaywallScreen(
-    viewModel: SubscriptionViewModel = koinInject(),
+    viewModel: SubscriptionViewModel = koinViewModel(),
     nextUpViewModel: NextUpViewModel = koinViewModel(),
     onboardingPaywallViewModel: OnboardingPaywallViewModel = koinViewModel(),
     onComplete: () -> Unit

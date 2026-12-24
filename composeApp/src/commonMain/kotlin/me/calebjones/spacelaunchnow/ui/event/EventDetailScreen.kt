@@ -2,7 +2,7 @@ package me.calebjones.spacelaunchnow.ui.event
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.navigation.NavController
@@ -13,6 +13,7 @@ import me.calebjones.spacelaunchnow.navigation.LaunchDetail
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHandler
 import me.calebjones.spacelaunchnow.ui.viewmodel.EventViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchViewModel
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -24,11 +25,14 @@ fun EventDetailScreen(
 ) {
     val log = SpaceLogger.getLogger("EventDetailScreen")
     val viewModel = koinViewModel<EventViewModel>()
+    // The agency details are read once here and passed down, not looked up per agency row.
+    val launchViewModel = koinViewModel<LaunchViewModel>()
+    val agencyDetails by launchViewModel.agencyDataMap.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
-    val eventDetails by viewModel.eventDetails.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
-    val error by viewModel.error.collectAsState()
-    val videoPlayerState by viewModel.videoPlayerState.collectAsState()
+    val eventDetails by viewModel.eventDetails.collectAsStateWithLifecycle()
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val videoPlayerState by viewModel.videoPlayerState.collectAsStateWithLifecycle()
 
     LaunchedEffect(eventId) {
         if (eventDetails?.id != eventId && !isLoading) {
@@ -82,7 +86,9 @@ fun EventDetailScreen(
                 },
                 onExternalVideoOpened = { videoUrl, videoSource ->
                     viewModel.trackVideoOpened(videoUrl, videoSource)
-                }
+                },
+                agencyDetails = agencyDetails,
+                onFetchAgency = launchViewModel::fetchAgencyData
             )
         }
 

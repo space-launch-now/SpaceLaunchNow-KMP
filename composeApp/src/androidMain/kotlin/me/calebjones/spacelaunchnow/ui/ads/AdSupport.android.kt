@@ -3,6 +3,7 @@ package me.calebjones.spacelaunchnow.ui.ads
 import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidedValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -154,11 +155,17 @@ actual fun WithPreloadedAds(
     shouldPreloadAds: Boolean,
     content: @Composable () -> Unit
 ) {
-    if (!shouldPreloadAds) {
-        content()
-        return
-    }
+    // One content() call site: consent turning shouldPreloadAds on changes only the providers
+    // around it, so the app subtree keeps its navigation and scroll state.
+    val providers: Array<ProvidedValue<*>> =
+        if (shouldPreloadAds) rememberPreloadedAdProviders() else emptyArray()
+    CompositionLocalProvider(*providers) { content() }
+}
 
+/** Starts the preloaded banners and returns the locals that hand them to the app. */
+@OptIn(DependsOnGoogleMobileAds::class)
+@Composable
+private fun rememberPreloadedAdProviders(): Array<ProvidedValue<*>> {
     // One list of preloaded handlers: load, code reporting, display-change reload and destroy
     // all walk it, so a new slot cannot be added to one path and missed in another.
     val handlers = PreloadedBannerSlot.entries.associateWith { rememberPreloadedBanner(it) }
@@ -201,7 +208,7 @@ actual fun WithPreloadedAds(
     val preloadedFullBannerAd = preloadedLargeBannerAd
     val preloadedFluidAd = preloadedBannerAd
 
-    CompositionLocalProvider(
+    return arrayOf(
         LocalPreloadedBannerAd provides preloadedBannerAd,
         LocalPreloadedLargeBannerAd provides preloadedLargeBannerAd,
         LocalPreloadedMediumRectangleAd provides preloadedMediumRectangleAd,
@@ -212,9 +219,7 @@ actual fun WithPreloadedAds(
         LocalPreloadedFullBannerAd provides preloadedFullBannerAd,
         LocalPreloadedFluidAd provides preloadedFluidAd
         // Interstitial + rewarded intentionally omitted — loaded on-demand by their handlers.
-    ) {
-        content()
-    }
+    )
 }
 
 /**

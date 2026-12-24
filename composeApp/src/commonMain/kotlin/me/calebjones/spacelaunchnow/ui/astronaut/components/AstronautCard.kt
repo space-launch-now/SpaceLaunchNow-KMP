@@ -32,7 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
+import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
 import com.valentinilk.shimmer.shimmer
 import me.calebjones.spacelaunchnow.domain.model.AstronautListItem
 import me.calebjones.spacelaunchnow.ui.components.StatusChip
@@ -92,7 +92,7 @@ fun AstronautCard(
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
-                SubcomposeAsyncImage(
+                PlaceholderAsyncImage(
                     model = astronaut.thumbnailUrl ?: astronaut.imageUrl,
                     contentDescription = null, // Described in parent semantics
                     modifier = Modifier

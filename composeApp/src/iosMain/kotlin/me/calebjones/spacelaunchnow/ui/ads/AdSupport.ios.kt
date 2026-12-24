@@ -2,6 +2,7 @@ package me.calebjones.spacelaunchnow.ui.ads
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidedValue
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -148,11 +149,17 @@ actual fun WithPreloadedAds(
     shouldPreloadAds: Boolean,
     content: @Composable () -> Unit
 ) {
-    if (!shouldPreloadAds) {
-        content()
-        return
-    }
+    // One content() call site: consent turning shouldPreloadAds on changes only the providers
+    // around it, so the app subtree keeps its navigation and scroll state.
+    val providers: Array<ProvidedValue<*>> =
+        if (shouldPreloadAds) rememberPreloadedAdProviders() else emptyArray()
+    CompositionLocalProvider(*providers) { content() }
+}
 
+/** Starts the preloaded banners and returns the locals that hand them to the app. */
+@OptIn(DependsOnGoogleMobileAds::class)
+@Composable
+private fun rememberPreloadedAdProviders(): Array<ProvidedValue<*>> {
     // Primary banner ad (most common - used in content areas)
     val preloadedBannerAd = rememberPreloadedBanner(AdSize.BANNER, "BANNER")
 
@@ -173,7 +180,7 @@ actual fun WithPreloadedAds(
     val preloadedFullBannerAd = preloadedLargeBannerAd
     val preloadedFluidAd = preloadedBannerAd
 
-    CompositionLocalProvider(
+    return arrayOf(
         LocalPreloadedBannerAd provides preloadedBannerAd,
         LocalPreloadedLargeBannerAd provides preloadedLargeBannerAd,
         LocalPreloadedMediumRectangleAd provides preloadedMediumRectangleAd,
@@ -184,9 +191,7 @@ actual fun WithPreloadedAds(
         LocalPreloadedFullBannerAd provides preloadedFullBannerAd,
         LocalPreloadedFluidAd provides preloadedFluidAd
         // Interstitial + rewarded intentionally omitted — loaded on-demand by their handlers.
-    ) {
-        content()
-    }
+    )
 }
 
 /**

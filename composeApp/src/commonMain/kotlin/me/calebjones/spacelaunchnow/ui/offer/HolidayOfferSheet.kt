@@ -52,6 +52,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_close
 import spacelaunchnow_kmp.composeapp.generated.resources.offer_benefit_more
@@ -81,7 +82,7 @@ fun HolidayOfferSheetHost(
     isOnHome: Boolean,
     onSeeAllPlans: () -> Unit,
     controller: HolidayOfferController = koinInject(),
-    viewModel: SubscriptionViewModel = koinInject(),
+    viewModel: SubscriptionViewModel = koinViewModel(),
 ) {
     val subscriptionState by viewModel.subscriptionState.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
@@ -144,7 +145,7 @@ fun HolidayOfferSheetHost(
         HolidayOfferSheetContent(
             product = monthlyProduct,
             canClose = countdown.canClose,
-            closeProgress = countdown.progress,
+            closeProgress = { countdown.progress }, // read in draw, so a tick does not recompose the sheet
             isProcessing = uiState.isProcessing,
             errorMessage = uiState.errorMessage,
             onSubscribe = {
@@ -164,7 +165,7 @@ fun HolidayOfferSheetHost(
 fun HolidayOfferSheetContent(
     product: ProductInfo,
     canClose: Boolean = true,
-    closeProgress: Float = 1f,
+    closeProgress: () -> Float = { 1f },
     isProcessing: Boolean = false,
     errorMessage: String? = null,
     onSubscribe: () -> Unit = {},
@@ -190,7 +191,7 @@ fun HolidayOfferSheetContent(
                     }
                 } else {
                     CircularProgressIndicator(
-                        progress = { closeProgress },
+                        progress = closeProgress,
                         modifier = Modifier
                             .size(24.dp)
                             .semantics { contentDescription = loadingDescription },
@@ -308,7 +309,7 @@ private fun HolidayOfferSheetThreeMonthsPreview() {
 @Composable
 private fun HolidayOfferSheetCountdownPreview() {
     SpaceLaunchNowPreviewTheme {
-        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = 0.4f)
+        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = { 0.4f })
     }
 }
 
@@ -316,6 +317,6 @@ private fun HolidayOfferSheetCountdownPreview() {
 @Composable
 private fun HolidayOfferSheetCountdownDarkPreview() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
-        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = 0.4f)
+        HolidayOfferSheetContent(product = previewMonthly, canClose = false, closeProgress = { 0.4f })
     }
 }

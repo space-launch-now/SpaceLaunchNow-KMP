@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -23,8 +25,14 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,8 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import me.calebjones.spacelaunchnow.domain.mapper.launchStatusLabel
 import me.calebjones.spacelaunchnow.domain.model.Launch
 import me.calebjones.spacelaunchnow.LocalUseUtc
@@ -49,14 +55,18 @@ import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_launch_fail_reason
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_launch_image_description
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_timeline_error
+import spacelaunchnow_kmp.composeapp.generated.resources.starship_timeline_show_more
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_timeline_title
 import spacelaunchnow_kmp.composeapp.generated.resources.starship_timeline_upcoming
 
 /**
  * Timeline view displaying the complete Starship program history
  * Shows next launch (highlighted) at top, then previous launches in reverse chronological order
+ *
+ * Used on tablet and desktop, inside a scrolling parent. It draws a Column, so it shows only
+ * [TABLET_TIMELINE_INITIAL_ROWS] launches until the user taps "Show more". Phone uses
+ * [starshipHistoryTimelineItems], which feeds a LazyColumn.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StarshipHistoryTimeline(
     nextLaunch: Launch?,
@@ -65,14 +75,19 @@ fun StarshipHistoryTimeline(
     modifier: Modifier = Modifier
 ) {
     val isLargeScreen = rememberAdaptiveLayoutState().isMediumOrLarger
-    
+
     // On tablets, constrain timeline width and center it for better readability
     val timelineModifier = if (isLargeScreen) {
         Modifier.widthIn(max = 600.dp) // Max width for timeline on tablets
     } else {
         Modifier.fillMaxWidth()
     }
-    
+
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val history = historyLaunchesState.data
+    val maxRows = if (showAll) Int.MAX_VALUE else TABLET_TIMELINE_INITIAL_ROWS
+    val entries = remember(history, maxRows) { buildTimelineEntries(history, maxRows) }
+
     Box(
         modifier = modifier.fillMaxWidth(),
         contentAlignment = if (isLargeScreen) Alignment.Center else Alignment.TopStart
@@ -80,97 +95,179 @@ fun StarshipHistoryTimeline(
         Column(
             modifier = timelineModifier
         ) {
-        // Section header
-        Text(
-            text = stringResource(Res.string.starship_timeline_title),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
+            TimelineTitle()
 
-        // Show next launch card (highlighted) if available
-        if (nextLaunch != null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                NextLaunchTimelineCard(
-                    launch = nextLaunch,
-                    onClick = { onLaunchClick(nextLaunch.id) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
-
-        // Loading state
-        if (historyLaunchesState.isLoading && historyLaunchesState.data.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(32.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                LoadingIndicator()
-            }
-        }
-
-        // Error state
-        if (historyLaunchesState.error != null && historyLaunchesState.data.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.starship_timeline_error, historyLaunchesState.error.orEmpty()),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(16.dp)
-            )
-        }
-
-        // History launches grouped by year
-        if (historyLaunchesState.data.isNotEmpty()) {
-            val launchesByYear = historyLaunchesState.data.groupBy { launch ->
-                launch.net?.toLocalDateTime(TimeZone.UTC)?.year ?: 0
+            if (nextLaunch != null) {
+                NextLaunchRow(nextLaunch = nextLaunch, onLaunchClick = onLaunchClick)
             }
 
-            val yearKeys = launchesByYear.keys.toList()
-            launchesByYear.entries.forEachIndexed { yearIndex, (year, launches) ->
-                val isFirstYear = yearIndex == 0
-                val isLastYear = yearIndex == yearKeys.size - 1
+            if (historyLaunchesState.showsLoading) {
+                TimelineLoading()
+            }
 
-                // Year divider with timeline connector
-                YearDivider(
-                    year = year,
-                    isFirst = isFirstYear,
-                    isLast = isLastYear && launches.isEmpty()
-                )
+            if (historyLaunchesState.showsError) {
+                TimelineError(message = historyLaunchesState.error.orEmpty())
+            }
 
-                // Timeline cards for this year
-                launches.forEachIndexed { index, launch ->
-                    val isLastInYear = index == launches.size - 1
-                    val isLastOverall = isLastInYear && isLastYear
+            entries.forEach { entry ->
+                key(entry.key) {
+                    TimelineEntryContent(entry = entry, onLaunchClick = onLaunchClick)
+                }
+            }
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        // Timeline connector outside card - fills full height of row
-                        TimelineConnector(
-                            showTopLine = true,
-                            showBottomLine = !isLastOverall
-                        )
-
-                        HistoryTimelineCard(
-                            launch = launch,
-                            onClick = { onLaunchClick(launch.id) },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+            if (!showAll && history.size > TABLET_TIMELINE_INITIAL_ROWS) {
+                TextButton(
+                    onClick = { showAll = true },
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) {
+                    Text(text = stringResource(Res.string.starship_timeline_show_more))
                 }
             }
         }
     }
+}
+
+/**
+ * Phone version of the timeline: every entry is its own lazy item with a stable key.
+ *
+ * The caller's LazyColumn must not use `verticalArrangement = spacedBy(...)`, because a gap
+ * between items would break the connector lines. Each item here spaces itself like the
+ * Column version does. [modifier] is applied to every item (for horizontal padding).
+ */
+internal fun LazyListScope.starshipHistoryTimelineItems(
+    nextLaunch: Launch?,
+    historyLaunchesState: ViewState<List<Launch>>,
+    onLaunchClick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val history = historyLaunchesState.data
+
+    item(key = "starship-timeline-title", contentType = "timeline-title") {
+        TimelineTitle(modifier = modifier)
+    }
+
+    if (nextLaunch != null) {
+        item(key = "starship-next-launch", contentType = "timeline-next") {
+            NextLaunchRow(
+                nextLaunch = nextLaunch,
+                onLaunchClick = onLaunchClick,
+                modifier = modifier
+            )
+        }
+    }
+
+    if (historyLaunchesState.showsLoading) {
+        item(key = "starship-timeline-loading", contentType = "timeline-loading") {
+            TimelineLoading(modifier = modifier)
+        }
+    }
+
+    if (historyLaunchesState.showsError) {
+        item(key = "starship-timeline-error", contentType = "timeline-error") {
+            TimelineError(message = historyLaunchesState.error.orEmpty(), modifier = modifier)
+        }
+    }
+
+    items(
+        items = buildTimelineEntries(history),
+        key = { it.key },
+        contentType = { it::class }
+    ) { entry ->
+        TimelineEntryContent(entry = entry, onLaunchClick = onLaunchClick, modifier = modifier)
+    }
+}
+
+private val ViewState<List<Launch>>.showsLoading: Boolean
+    get() = isLoading && data.isEmpty()
+
+private val ViewState<List<Launch>>.showsError: Boolean
+    get() = error != null && data.isEmpty()
+
+@Composable
+private fun TimelineTitle(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(Res.string.starship_timeline_title),
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.Bold,
+        modifier = modifier.padding(bottom = 16.dp)
+    )
+}
+
+@Composable
+private fun NextLaunchRow(
+    nextLaunch: Launch,
+    onLaunchClick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        NextLaunchTimelineCard(
+            launch = nextLaunch,
+            onClick = { onLaunchClick(nextLaunch.id) },
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun TimelineLoading(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(32.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        LoadingIndicator()
+    }
+}
+
+@Composable
+private fun TimelineError(message: String, modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(Res.string.starship_timeline_error, message),
+        color = MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = modifier.padding(16.dp)
+    )
+}
+
+@Composable
+private fun TimelineEntryContent(
+    entry: TimelineEntry,
+    onLaunchClick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (entry) {
+        is TimelineEntry.YearHeader -> YearDivider(
+            year = entry.year,
+            isFirst = entry.isFirst,
+            isLast = false,
+            modifier = modifier
+        )
+
+        is TimelineEntry.LaunchRow -> Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Timeline connector outside card - fills full height of row
+            TimelineConnector(
+                showTopLine = true,
+                showBottomLine = !entry.isLast
+            )
+
+            HistoryTimelineCard(
+                launch = entry.launch,
+                onClick = { onLaunchClick(entry.launch.id) },
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 }
 
@@ -361,13 +458,14 @@ private fun HistoryTimelineCard(
 private fun YearDivider(
     year: Int,
     isFirst: Boolean,
-    isLast: Boolean
+    isLast: Boolean,
+    modifier: Modifier = Modifier
 ) {
     // Dot is centered vertically in the row
     val dotSize = 16.dp
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

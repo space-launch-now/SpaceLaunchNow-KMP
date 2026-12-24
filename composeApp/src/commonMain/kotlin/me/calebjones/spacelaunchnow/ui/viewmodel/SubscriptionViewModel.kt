@@ -67,6 +67,9 @@ class SubscriptionViewModel(
         DatadogLogger.info(event.name, event.toParameters())
     }
 
+    /** The RevenueCat app user ID for support, or null when billing has none. */
+    fun getAppUserId(): String? = billingManager.getAppUserId()
+
     fun trackPaywallViewed(source: String) {
         trackFunnelStep(AnalyticsEvent.PaywallViewed(source = source, dimensions = funnelDimensions()))
     }
