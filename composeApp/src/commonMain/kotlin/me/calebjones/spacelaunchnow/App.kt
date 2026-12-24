@@ -325,8 +325,6 @@ fun SpaceLaunchNowApp(
             // null = DataStore still initializing; defer NavHost until resolved.
             val liveOnboardingCompleted by appPreferences.liveOnboardingCompletedFlow.collectAsStateWithLifecycle(initialValue = null)
             val onboardingPaywallShown by appPreferences.onboardingPaywallV1ShownFlow.collectAsStateWithLifecycle(initialValue = null)
-            val subscriptionViewModel: SubscriptionViewModel = koinViewModel()
-            val subscriptionState by subscriptionViewModel.subscriptionState.collectAsStateWithLifecycle()
             // Lock startRoute once DataStore values resolve — prevents NavHost from
             // getting a different startDestination on recomposition after the deep link
             // is consumed (which would reset the navigation back-stack).
