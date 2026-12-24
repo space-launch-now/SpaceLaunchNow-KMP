@@ -31,9 +31,7 @@
     <!-- News and events page. Text under the title. One or two lines. -->
     <string name="onboarding_news_subtitle">Lee las últimas noticias espaciales y sigue eventos en directo, desde lanzamientos hasta paseos espaciales.</string>
     <!-- Explore page. Page title. One line. -->
-    <string name="onboarding_explore_title">Explora el espacio</string>
     <!-- Explore page. Text under the title. One or two lines. -->
-    <string name="onboarding_explore_subtitle">Sumérgete en el mundo de los vuelos espaciales con perfiles y datos detallados.</string>
     <!-- Widgets page. Page title. One line. -->
     <string name="onboarding_widgets_title">Widgets de un vistazo</string>
     <!-- Widgets page, iOS. Text under the title. One or two lines. -->
@@ -45,25 +43,16 @@
     <!-- Widget picture on the widgets page. Status badge on the sample widget, small caps. -->
     <string name="onboarding_widget_go_for_launch_badge">GO FOR LAUNCH</string>
     <!-- Widget picture on the widgets page. Very short status next to a rocket icon. -->
-    <string name="onboarding_widget_go">Go</string>
     <!-- Widget picture on the widgets page. Heading of the sample Android widget. -->
     <string name="onboarding_widget_upcoming_launches">Próximos lanzamientos</string>
     <!-- Notification filters page. Page title. One line. -->
-    <string name="onboarding_filters_title">Personaliza las notificaciones</string>
     <!-- Notification filters page. Text under the title. One or two lines. -->
-    <string name="onboarding_filters_subtitle">Elige de qué agencias, ubicaciones y eventos quieres recibir avisos.</string>
     <!-- Notification filters page. Section heading above sample timing switches. One or two words. -->
-    <string name="onboarding_filters_timing">Alertas de tiempo</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_florida">Florida</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_texas">Texas</string>
     <!-- Notification filters page. Sample location checkbox label. US state name. -->
-    <string name="onboarding_filters_california">California</string>
     <!-- Notification filters page. Sample switch label. Alert one day before a launch. -->
-    <string name="onboarding_filters_24h">24 h antes del lanzamiento</string>
     <!-- Notification filters page. Sample switch label. Alert ten minutes before a launch. -->
-    <string name="onboarding_filters_10min">10 min antes del lanzamiento</string>
     <!-- Notification permission page. Title when notifications are already on. One line. -->
     <string name="onboarding_permission_title_granted">¡Todo listo!</string>
     <!-- Notification permission page. Title when the app asks for permission. One line. -->

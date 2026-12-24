@@ -40,11 +40,9 @@ import me.calebjones.spacelaunchnow.data.model.OnboardingVariant
 import me.calebjones.spacelaunchnow.data.model.resolveOnboardingVariant
 import me.calebjones.spacelaunchnow.data.repository.RemoteConfigRepository
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
-import me.calebjones.spacelaunchnow.ui.onboarding.pages.ExplorePage
 import me.calebjones.spacelaunchnow.ui.onboarding.pages.LaunchCardPage
 import me.calebjones.spacelaunchnow.ui.onboarding.pages.NewsEventsPage
 import me.calebjones.spacelaunchnow.ui.onboarding.pages.NotificationPermissionPage
-import me.calebjones.spacelaunchnow.ui.onboarding.pages.SchedulePage
 import me.calebjones.spacelaunchnow.ui.onboarding.pages.WelcomePage
 import me.calebjones.spacelaunchnow.ui.onboarding.pages.WidgetsPage
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme

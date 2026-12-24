@@ -23,7 +23,6 @@
     <!-- Content description of a launch image on a card. %1$s is the launch title. Read by screen readers. -->
     <string name="home_launch_image_for_title_description">Imagen del lanzamiento de %1$s</string>
     <!-- Error message in the home launch list when launches fail to load. One or two lines. -->
-    <string name="home_launches_error">No se pudieron cargar los lanzamientos</string>
     <!-- Content description of the live launch card. %1$s is the launch title, %2$s the status name. Read by screen readers. -->
     <string name="home_live_launch_description">Lanzamiento en vuelo: %1$s. Estado: %2$s. Toca para ver los detalles.</string>
     <!-- Heading of the error card shown when the next launch fails to load. One line. -->

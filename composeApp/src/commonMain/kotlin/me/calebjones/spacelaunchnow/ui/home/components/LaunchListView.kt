@@ -2,29 +2,16 @@ package me.calebjones.spacelaunchnow.ui.home.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FilterAlt
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -32,12 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -59,9 +41,6 @@ import me.calebjones.spacelaunchnow.domain.model.LaunchStatus
 import me.calebjones.spacelaunchnow.domain.model.Mission
 import me.calebjones.spacelaunchnow.domain.model.ProgramSummary
 import me.calebjones.spacelaunchnow.navigation.LaunchDetail
-import me.calebjones.spacelaunchnow.navigation.NotificationSettings
-import me.calebjones.spacelaunchnow.ui.compose.EmptyStateCard
-import me.calebjones.spacelaunchnow.ui.compose.LaunchListShimmer
 import me.calebjones.spacelaunchnow.ui.icons.CustomIcons
 import me.calebjones.spacelaunchnow.ui.icons.RocketLaunch
 import me.calebjones.spacelaunchnow.ui.preview.PreviewData
@@ -73,119 +52,10 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_launch_placeholder
-import spacelaunchnow_kmp.composeapp.generated.resources.common_retry
 import spacelaunchnow_kmp.composeapp.generated.resources.home_launch_image_description
-import spacelaunchnow_kmp.composeapp.generated.resources.home_launches_error
 
 // Constants for layout dimensions
 private val CARD_HEIGHT = 200.dp
-private val CARD_SPACING = 16.dp
-private val CONTENT_PADDING = 16.dp
-private val CARD_PEEK_AMOUNT = 48.dp // Amount of next card to show peeking
-
-@Composable
-fun LaunchListView(
-    combinedLaunches: List<Launch>,
-    upcomingStartIndex: Int,
-    carouselError: String?,
-    isCarouselLoading: Boolean,
-    onRetry: () -> Unit,
-    navController: NavController,
-) {
-    BoxWithConstraints {
-        val screenWidth = maxWidth
-        
-        // Calculate card width to show peek of next card
-        // Card width = screen width - content padding - spacing - peek amount
-        // This ensures the next card is visible peeking from the right edge
-        val cardWidth = screenWidth - CONTENT_PADDING - CARD_SPACING - CARD_PEEK_AMOUNT
-
-        val error = carouselError
-        val isLoading = isCarouselLoading
-
-        val scrollState = rememberLazyListState()
-        val coroutineScope = rememberCoroutineScope()
-
-        // Track if we're currently dragging
-        var isDragging by remember { mutableStateOf(false) }
-
-        // Track if we've scrolled to position to prevent repeated scrolling
-        var hasScrolledToPosition by remember { mutableStateOf(false) }
-
-        // NOTE: We don't need to call loadLaunches here because HomeScreen already calls it
-        // in its LaunchedEffect(Unit). The ViewModel is shared, so data flows automatically.
-
-        // Scroll to center the first upcoming launch card - only once after data loads
-        LaunchedEffect(combinedLaunches.isNotEmpty(), upcomingStartIndex) {
-            if (!hasScrolledToPosition && combinedLaunches.isNotEmpty() && upcomingStartIndex > 0) {
-                // Scroll to the first upcoming launch
-                scrollState.scrollToItem(upcomingStartIndex)
-                hasScrolledToPosition = true
-            }
-        }
-
-        if (error != null) {
-            LaunchListErrorCard(
-                error = error!!,
-                onRetry = onRetry
-            )
-        } else if (combinedLaunches.isNotEmpty()) {
-            LazyRow(
-                modifier = Modifier.fillMaxWidth().draggable(
-                    orientation = Orientation.Horizontal,
-                    state = rememberDraggableState { delta ->
-                        isDragging = true
-                        coroutineScope.launch {
-                            scrollState.scrollBy(-delta)
-                        }
-                    },
-                    onDragStopped = {
-                        // When dragging stops, snap to the closest item
-                        isDragging = false
-                        coroutineScope.launch {
-                            val itemWidth = 340 + 16 // Card width (340dp) + spacing (16dp)
-                            val firstVisibleItemIndex = scrollState.firstVisibleItemIndex
-                            val firstVisibleItemOffset = scrollState.firstVisibleItemScrollOffset
-
-                            // Calculate if we should snap forward or backward
-                            val snapForward = firstVisibleItemOffset > itemWidth / 2
-
-                            if (snapForward) {
-                                // Snap to the next item
-                                scrollState.animateScrollToItem(firstVisibleItemIndex + 1)
-                            } else {
-                                // Snap to the current item
-                                scrollState.animateScrollToItem(firstVisibleItemIndex)
-                            }
-                        }
-                    }
-                ),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                state = scrollState,
-
-                ) {
-                items(
-                    count = combinedLaunches.size,
-                    // Use compound key with index to handle any remaining edge cases with duplicates
-                    key = { index -> "${combinedLaunches[index].id}_$index" }
-                ) { index ->
-                    LaunchItemView(
-                        launch = combinedLaunches[index],
-                        navController = navController,
-                        modifier = Modifier.size(width = cardWidth, height = CARD_HEIGHT)
-                    )
-                }
-            }
-        } else if (isLoading) {
-            // Only show shimmer on initial load (no data)
-            LaunchListShimmer()
-        } else if (!isLoading && combinedLaunches.isEmpty() && error == null) {
-            // Empty state - no launches match filters
-            EmptyStateCard(navController = navController)
-        }
-    }
-}
 
 @Composable
 fun LaunchItemView(
@@ -429,52 +299,6 @@ fun ProgramChip(
                 ),
                 maxLines = 1
             )
-        }
-    }
-}
-
-@Composable
-fun LaunchListErrorCard(
-    error: String,
-    onRetry: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = stringResource(Res.string.home_launches_error),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onErrorContainer
-            )
-            Text(
-                text = error,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f)
-            )
-
-            Button(
-                onClick = onRetry,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                ),
-                modifier = Modifier.padding(top = 4.dp)
-            ) {
-                Text(stringResource(Res.string.common_retry))
-            }
         }
     }
 }

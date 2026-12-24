@@ -675,44 +675,6 @@ private fun ThemeSettingRow(
 }
 
 @Composable
-private fun PremiumFeaturePrompt(
-    onUpgradeClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Icon(
-            Icons.Default.Palette,
-            contentDescription = null,
-            modifier = Modifier.size(72.dp),
-            tint = MaterialTheme.colorScheme.primary
-        )
-        Spacer(Modifier.height(24.dp))
-        Text(
-            stringResource(Res.string.common_premium_feature),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(Res.string.settings_theme_unlock_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(Modifier.height(24.dp))
-        Button(onClick = onUpgradeClick) {
-            Text(stringResource(Res.string.common_upgrade_to_premium))
-        }
-    }
-}
-
-@Composable
 private fun ColorPalette(
     selectedColor: Color?,
     onColorSelected: (Color) -> Unit,
