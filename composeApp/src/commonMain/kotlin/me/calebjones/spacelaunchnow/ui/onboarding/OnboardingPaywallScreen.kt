@@ -557,24 +557,6 @@ fun OnboardingContent(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun OnboardingPerkRow(icon: ImageVector, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(18.dp)
-        )
-        Spacer(modifier = Modifier.width(10.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.85f)
-        )
-    }
-}
-
-@Composable
 private fun OnboardingPerkCard(
     icon: ImageVector,
     title: String,
@@ -624,107 +606,6 @@ private fun OnboardingPerkCard(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.65f)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun OnboardingPricingCard(
-    label: String,
-    price: String,
-    subLabel: String,
-    badge: String?,
-    isHighlighted: Boolean,
-    trialLabel: String?,
-    isProcessing: Boolean,
-    onClick: () -> Unit
-) {
-    val cardContainerColor = if (isHighlighted) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        Color.White.copy(alpha = 0.08f)
-    }
-    val textColor = if (isHighlighted) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        Color.White
-    }
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = !isProcessing, onClick = onClick),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = cardContainerColor),
-        elevation = if (isHighlighted) CardDefaults.cardElevation(defaultElevation = 6.dp)
-        else CardDefaults.cardElevation(defaultElevation = 0.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = textColor
-                    )
-                    if (badge != null) {
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(MaterialTheme.colorScheme.primary)
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = badge,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimary,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            )
-                        }
-                    }
-                }
-                if (trialLabel != null) {
-                    Text(
-                        text = trialLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = textColor.copy(alpha = 0.75f)
-                    )
-                    Text(
-                        text = subLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = textColor.copy(alpha = 0.5f)
-                    )
-                } else {
-                    Text(
-                        text = subLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = textColor.copy(alpha = 0.75f)
-                    )
-                }
-            }
-            if (isProcessing) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(24.dp),
-                    strokeWidth = 2.dp,
-                    color = textColor
-                )
-            } else {
-                Text(
-                    text = price,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = textColor
                 )
             }
         }

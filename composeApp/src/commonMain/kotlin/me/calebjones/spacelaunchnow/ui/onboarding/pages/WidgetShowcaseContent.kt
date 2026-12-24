@@ -10,12 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.RocketLaunch
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,7 +31,6 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.common_go_for_launch
-import spacelaunchnow_kmp.composeapp.generated.resources.onboarding_widget_go
 import spacelaunchnow_kmp.composeapp.generated.resources.onboarding_widget_go_for_launch_badge
 import spacelaunchnow_kmp.composeapp.generated.resources.onboarding_widget_next_launch
 import spacelaunchnow_kmp.composeapp.generated.resources.onboarding_widget_upcoming_launches
@@ -89,112 +85,10 @@ private fun SectionLabel(text: String) {
  * Mockup of the iOS accessory rectangular lock screen widget.
  * Shows launch name, countdown, and agency in a compact horizontal layout.
  */
-@Composable
-fun LockScreenWidgetMockup(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(WidgetSurface.copy(alpha = 0.8f))
-            .padding(12.dp)
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                // i18n-ignore: widget mockup sample data
-                text = "Falcon 9 Block 5",
-                style = MaterialTheme.typography.bodySmall,
-                color = WidgetTextPrimary,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Schedule,
-                    contentDescription = null,
-                    modifier = Modifier.size(12.dp),
-                    tint = WidgetAccent
-                )
-                Text(
-                    // i18n-ignore: widget mockup sample data
-                    text = "2d 5hr",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = WidgetAccent,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            Text(
-                // i18n-ignore: widget mockup sample data
-                text = "SpaceX",
-                style = MaterialTheme.typography.labelSmall,
-                color = WidgetTextSecondary
-            )
-        }
-    }
-}
-
 /**
  * Mockup of the iOS system small home screen widget.
  * Shows a compact tile with status indicator, launch name, and countdown.
  */
-@Composable
-fun HomeScreenWidgetSmallMockup(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .size(150.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(WidgetDark)
-            .padding(14.dp)
-    ) {
-        Column(
-            verticalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.matchParentSize()
-        ) {
-            // Status row
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.RocketLaunch,
-                    contentDescription = null,
-                    modifier = Modifier.size(12.dp),
-                    tint = WidgetAccent
-                )
-                Text(
-                    text = stringResource(Res.string.onboarding_widget_go),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = WidgetAccent,
-                    fontWeight = FontWeight.Medium
-                )
-            }
-
-            // Launch name
-            Text(
-                // i18n-ignore: widget mockup sample data
-                text = "Starlink Group 12-5",
-                style = MaterialTheme.typography.bodySmall,
-                color = WidgetTextPrimary,
-                fontWeight = FontWeight.Medium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            // Countdown
-            Text(
-                // i18n-ignore: widget mockup sample data
-                text = "2d 5hr",
-                style = MaterialTheme.typography.titleMedium,
-                color = WidgetTextPrimary,
-                fontWeight = FontWeight.Bold
-            )
-        }
-    }
-}
-
 /**
  * Mockup of the iOS system medium home screen widget.
  * Matches the actual SpaceLaunchNow iOS "Next Launch" widget:
