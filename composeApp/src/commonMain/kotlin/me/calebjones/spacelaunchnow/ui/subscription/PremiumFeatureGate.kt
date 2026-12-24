@@ -28,7 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -306,7 +306,7 @@ fun PremiumFeatureButton(
     content: @Composable RowScope.() -> Unit
 ) {
     val subscriptionRepo = koinInject<SubscriptionRepository>()
-    val subscriptionState by subscriptionRepo.state.collectAsState()
+    val subscriptionState by subscriptionRepo.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     var isVerifying by remember { mutableStateOf(false) }
@@ -398,7 +398,7 @@ fun PremiumBadge(
 @Composable
 fun rememberIsPremium(): State<Boolean> {
     val subscriptionRepo = koinInject<SubscriptionRepository>()
-    val subscriptionState by subscriptionRepo.state.collectAsState()
+    val subscriptionState by subscriptionRepo.state.collectAsStateWithLifecycle()
     return remember(subscriptionState) {
         derivedStateOf {
             subscriptionState.isSubscribed
@@ -413,12 +413,12 @@ fun rememberIsPremium(): State<Boolean> {
 @Composable
 fun rememberHasFeature(feature: PremiumFeature): State<Boolean> {
     val subscriptionRepo = koinInject<SubscriptionRepository>()
-    val subscriptionState by subscriptionRepo.state.collectAsState()
+    val subscriptionState by subscriptionRepo.state.collectAsStateWithLifecycle()
     val temporaryAccess =
         koinInject<me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess>()
 
     // Observe the access change trigger to recompose when temporary access changes
-    val accessChangeTrigger by temporaryAccess.accessChangeTrigger.collectAsState()
+    val accessChangeTrigger by temporaryAccess.accessChangeTrigger.collectAsStateWithLifecycle()
 
     // Calculate initial value from current subscription state to avoid showing ads on cold start
     val initialHasAccess = remember(subscriptionState, feature) {

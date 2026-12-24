@@ -2,7 +2,7 @@ package me.calebjones.spacelaunchnow.ui.agencies
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import me.calebjones.spacelaunchnow.ui.ads.InterstitialAdHandler
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
@@ -20,9 +20,9 @@ fun AgencyDetailScreen(
 ) {
     val log = SpaceLogger.getLogger("AgencyDetailScreen")
     val viewModel = koinViewModel<AgencyViewModel>()
-    val agencyDetails by viewModel.agencyDetails.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
-    val error by viewModel.error.collectAsState()
+    val agencyDetails by viewModel.agencyDetails.collectAsStateWithLifecycle()
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
 
     LaunchedEffect(agencyId) {
         if (agencyDetails?.id != agencyId && !isLoading) {

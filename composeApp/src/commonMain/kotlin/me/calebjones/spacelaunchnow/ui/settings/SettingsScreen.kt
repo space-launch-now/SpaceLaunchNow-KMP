@@ -44,7 +44,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -170,13 +169,13 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appPreferences: AppPreferences = koinInject()
-    val debugMenuUnlocked by appPreferences.debugMenuUnlockedFlow.collectAsState(initial = false)
+    val debugMenuUnlocked by appPreferences.debugMenuUnlockedFlow.collectAsStateWithLifecycle(initialValue = false)
     val coroutineScope = rememberCoroutineScope()
 
     // App rating for feedback dialog
     val appRatingViewModel: me.calebjones.spacelaunchnow.ui.viewmodel.AppRatingViewModel =
         koinViewModel()
-    val shouldShowFeedback by appRatingViewModel.shouldShowFeedbackDialog.collectAsState()
+    val shouldShowFeedback by appRatingViewModel.shouldShowFeedbackDialog.collectAsStateWithLifecycle()
 
     // Units (launch weather): Device default follows the country of the device
     val deviceCountry = koinInject<AppEnvironmentInfo>().country

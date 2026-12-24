@@ -2,7 +2,7 @@ package me.calebjones.spacelaunchnow.ui.weather
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,8 +34,8 @@ fun LaunchWeatherSection(
     modifier: Modifier = Modifier
 ) {
     val viewModel = koinViewModel<LaunchWeatherViewModel>(key = launch.id) { parametersOf(launch.id) }
-    val weather by viewModel.weather.collectAsState()
-    val system by viewModel.system.collectAsState(initial = viewModel.initialSystem)
+    val weather by viewModel.weather.collectAsStateWithLifecycle()
+    val system by viewModel.system.collectAsStateWithLifecycle(initialValue = viewModel.initialSystem)
     LaunchWeatherSectionContent(
         launch = launch,
         weather = weather,
