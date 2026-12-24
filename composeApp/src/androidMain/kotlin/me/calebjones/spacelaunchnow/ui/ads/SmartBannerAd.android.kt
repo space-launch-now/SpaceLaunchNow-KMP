@@ -304,7 +304,13 @@ actual fun SmartBannerAd(
             // Something covers the screen (sheet, dialog, menu, keyboard): show blank space of
             // the reserved height instead of the AdView. The nav banner is also gated by its
             // scaffold; the check is safe when both apply.
-            if (isAdCovered() && (slotHandler != null || placementType != AdPlacementType.NAVIGATION)) {
+            if (AdCoverMath.hidesInlineBanner(
+                    covered = isAdCovered(),
+                    isNavigationPlacement = placementType == AdPlacementType.NAVIGATION,
+                    usesSlotHandler = slotHandler != null,
+                    isLoading = false // LOADING shows the shimmer above and never reaches here
+                )
+            ) {
                 Spacer(modifier = modifier.fillMaxWidth().height(bannerHeight + 8.dp))
             } else BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
                 val chrome = BannerFrame.chromeFor(

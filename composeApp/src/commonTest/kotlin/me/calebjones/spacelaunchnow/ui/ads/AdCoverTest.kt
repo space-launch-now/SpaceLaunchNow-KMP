@@ -31,6 +31,38 @@ class AdCoverTest {
     }
 
     @Test
+    fun inlineBannerHidesWhileCovered() {
+        assertTrue(hides(covered = true, nav = false, slot = false, loading = false))
+        assertTrue(hides(covered = true, nav = false, slot = true, loading = false))
+    }
+
+    @Test
+    fun inlineBannerStaysWhenNotCovered() {
+        assertFalse(hides(covered = false, nav = false, slot = false, loading = false))
+        assertFalse(hides(covered = false, nav = false, slot = true, loading = false))
+    }
+
+    @Test
+    fun sharedNavBannerLeavesTheCoverToItsScaffold() {
+        assertFalse(hides(covered = true, nav = true, slot = false, loading = false))
+        assertTrue(hides(covered = true, nav = true, slot = true, loading = false))
+    }
+
+    @Test
+    fun loadingBannerStaysMountedUnderACover() {
+        assertFalse(hides(covered = true, nav = false, slot = false, loading = true))
+        assertFalse(hides(covered = true, nav = false, slot = true, loading = true))
+    }
+
+    private fun hides(covered: Boolean, nav: Boolean, slot: Boolean, loading: Boolean) =
+        AdCoverMath.hidesInlineBanner(
+            covered = covered,
+            isNavigationPlacement = nav,
+            usesSlotHandler = slot,
+            isLoading = loading
+        )
+
+    @Test
     fun stateFollowsRaiseAndLower() {
         val state = AdCoverState()
         assertFalse(state.isCovered)
