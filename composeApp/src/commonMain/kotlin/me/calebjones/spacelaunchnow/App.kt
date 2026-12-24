@@ -117,6 +117,7 @@ import me.calebjones.spacelaunchnow.util.logging.PushDiagnostics
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import me.calebjones.spacelaunchnow.util.logging.checkPlayServicesAvailability
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 
 private val log by lazy { SpaceLogger.getLogger("App") }
@@ -352,7 +353,7 @@ fun SpaceLaunchNowApp(
             InterstitialAdHost()
 
             // App rating integration - shows enjoyment dialog first, then native review or feedback
-            val appRatingViewModel: AppRatingViewModel = koinInject()
+            val appRatingViewModel: AppRatingViewModel = koinViewModel()
             // recordAppLaunch must be called on the same instance whose StateFlow the UI observes
             LaunchedEffect(Unit) {
                 appRatingViewModel.recordAppLaunch()

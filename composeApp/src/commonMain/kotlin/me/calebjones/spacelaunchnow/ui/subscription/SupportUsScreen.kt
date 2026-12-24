@@ -85,6 +85,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import me.calebjones.spacelaunchnow.data.storage.TemporaryPremiumAccess
 import androidx.compose.material.icons.filled.LockClock
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.launcher
 import org.jetbrains.compose.resources.stringResource
@@ -170,7 +171,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.support_us_user_id_unav
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SupportUsScreen(
-    viewModel: SubscriptionViewModel = koinInject(),
+    viewModel: SubscriptionViewModel = koinViewModel(),
     source: String = PaywallSource.SUPPORT_US.value,
     onNavigateBack: () -> Unit = {}
 ) {

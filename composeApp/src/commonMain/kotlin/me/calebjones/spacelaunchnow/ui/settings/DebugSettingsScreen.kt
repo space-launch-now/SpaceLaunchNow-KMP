@@ -83,6 +83,7 @@ import me.calebjones.spacelaunchnow.util.BuildConfig
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 enum class DebugTab {
     System,
@@ -95,8 +96,8 @@ enum class DebugTab {
 fun DebugSettingsScreen(
     onNavigateBack: () -> Unit = {},
     onNavigateToLiveOnboarding: () -> Unit = {},
-    debugViewModel: DebugSettingsViewModel = koinInject(),
-    settingsViewModel: SettingsViewModel = koinInject()
+    debugViewModel: DebugSettingsViewModel = koinViewModel(),
+    settingsViewModel: SettingsViewModel = koinViewModel()
 ) {
     val log = SpaceLogger.getLogger("DebugSettingsScreen")
     val appPreferences = koinInject<me.calebjones.spacelaunchnow.data.storage.AppPreferences>()
