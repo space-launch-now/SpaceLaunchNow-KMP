@@ -68,10 +68,10 @@ class LaunchStatsYearViewModel(
         _year.value?.let { load(it, forceRefresh = true) }
     }
 
-    /** Filters the list to [month] (1 to 12), or the whole year for null. */
+    /** Filters the list to [month] (1 to 12), or the whole year for null. The same month again retries a failed list. */
     fun selectMonth(month: Int?) {
         val year = _year.value ?: return
-        if (month == _launches.value.month) return
+        if (month == _launches.value.month && _launches.value.error == null) return
         loadLaunches(year, month, forceRefresh = false)
     }
 

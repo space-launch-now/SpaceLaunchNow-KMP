@@ -46,6 +46,8 @@ import me.calebjones.spacelaunchnow.navigation.Screen
 import me.calebjones.spacelaunchnow.navigation.Settings
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.navigation.Starship
+import me.calebjones.spacelaunchnow.navigation.LaunchStats
+import me.calebjones.spacelaunchnow.navigation.LaunchStatsYear
 import me.calebjones.spacelaunchnow.navigation.SupportUs
 import me.calebjones.spacelaunchnow.navigation.ThemeCustomization
 import me.calebjones.spacelaunchnow.ui.about.AboutLibrariesScreen
@@ -101,6 +103,8 @@ fun PhoneLayout(
         Astronauts::class.qualifiedName -> false
         SpaceStationDetail::class.qualifiedName -> false // Hide for SpaceStationDetail
         Starship::class.qualifiedName -> false // Hide for Starship
+        LaunchStats::class.qualifiedName -> false
+        LaunchStatsYear::class.qualifiedName -> false
         NotificationSettings::class.qualifiedName -> false // Hide for NotificationSettings
         DebugSettings::class.qualifiedName -> false // Hide for DebugSettings
         AboutLibraries::class.qualifiedName -> false // Hide for AboutLibrariesScreen
@@ -174,6 +178,8 @@ private fun PhoneContentWrapper(
         Rockets::class.qualifiedName,
         Astronauts::class.qualifiedName,
         Starship::class.qualifiedName,
+        LaunchStats::class.qualifiedName,
+        LaunchStatsYear::class.qualifiedName,
         AstronautDetail::class.qualifiedName,
         SpaceStationDetail::class.qualifiedName,
         FullscreenVideo::class.qualifiedName,

@@ -1,0 +1,350 @@
+package me.calebjones.spacelaunchnow.ui.stats
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import me.calebjones.spacelaunchnow.domain.stats.OutcomeRow
+import me.calebjones.spacelaunchnow.domain.stats.PaceSummary
+import me.calebjones.spacelaunchnow.domain.stats.StatsMath
+import me.calebjones.spacelaunchnow.domain.stats.YearRow
+import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
+import spacelaunchnow_kmp.composeapp.generated.resources.Res
+import spacelaunchnow_kmp.composeapp.generated.resources.stats_year_count
+
+private val AXIS_GUTTER = 30.dp
+private val AXIS_FOOT = 20.dp
+
+private fun axisStyle(color: Color) = TextStyle(fontSize = 11.sp, color = color)
+
+private fun DrawScope.label(measurer: TextMeasurer, text: String, x: Float, y: Float, style: TextStyle, alignEnd: Boolean = false, center: Boolean = false) {
+    val layout = measurer.measure(text, style)
+    val left = when {
+        alignEnd -> x - layout.size.width
+        center -> x - layout.size.width / 2f
+        else -> x
+    }
+    drawText(layout, topLeft = Offset(left, y - layout.size.height / 2f))
+}
+
+/**
+ * Launches per year, each bar stacked by [values] (bottom of the stack first). A tap picks a year.
+ * The [selected] bar keeps its colour; the others fade while one is picked.
+ */
+@Composable
+fun YearBarsChart(
+    years: StatsList<YearRow>,
+    values: (YearRow) -> List<Int>,
+    tones: StatsList<Int>,
+    selected: Int?,
+    onSelect: (Int) -> Unit,
+    description: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = statsPalette()
+    val measurer = rememberTextMeasurer()
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    val axis = MaterialTheme.colorScheme.outline
+    val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
+    val max = remember(years) { StatsMath.scaleMax(years.items.map { it.total }) }
+    val ticks = remember(years) { StatsMath.yearTicks(years.items) }
+    val select by rememberUpdatedState(onSelect)
+    Canvas(
+        modifier
+            .fillMaxWidth()
+            .height(260.dp)
+            .semantics { contentDescription = description }
+            .pointerInput(years) {
+                detectTapGestures { offset ->
+                    val left = AXIS_GUTTER.toPx()
+                    val slot = (size.width - left) / years.items.size
+                    val index = ((offset.x - left) / slot).toInt()
+                    years.items.getOrNull(index)?.let { select(it.year) }
+                }
+            }
+    ) {
+        val left = AXIS_GUTTER.toPx()
+        val bottom = size.height - AXIS_FOOT.toPx()
+        val plotH = bottom
+        val slot = (size.width - left) / years.items.size
+        val gap = if (slot > 6.dp.toPx()) 1.dp.toPx() else 0.5f
+        StatsMath.gridSteps(max).forEach { v ->
+            val y = bottom - plotH * v / max
+            drawLine(grid, Offset(left, y), Offset(size.width, y), 1.dp.toPx())
+            label(measurer, v.toString(), left - 6.dp.toPx(), y, style, alignEnd = true)
+        }
+        years.items.forEachIndexed { i, row ->
+            var top = bottom
+            val alpha = if (selected == null || selected == row.year) 1f else 0.35f
+            values(row).forEachIndexed { s, n ->
+                if (n > 0) {
+                    val h = plotH * n / max
+                    drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(left + i * slot, top - h), Size(slot - gap, h))
+                    top -= h
+                }
+            }
+        }
+        drawLine(axis, Offset(left, bottom), Offset(size.width, bottom), 1.dp.toPx())
+        ticks.forEach { (year, index) ->
+            label(measurer, year.toString(), left + index * slot + slot / 2, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
+        }
+    }
+}
+
+/** A line of a cumulative count, x by day of year over [days] days. */
+private fun DrawScope.paceLine(values: List<Int>, days: Int, max: Int, left: Float, bottom: Float, color: Color, width: Float, dashed: Boolean) {
+    if (values.isEmpty()) return
+    val w = size.width - left - 40.dp.toPx()
+    val path = Path()
+    values.forEachIndexed { i, v ->
+        val x = left + w * i / (days - 1).coerceAtLeast(1)
+        val y = bottom - bottom * v / max
+        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    }
+    drawPath(
+        path, color,
+        style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(8f, 6f)) else null)
+    )
+}
+
+/** This year's launches day by day against last year's (dashed). */
+@Composable
+fun PaceChart(pace: PaceSummary, description: String, modifier: Modifier = Modifier) {
+    val monthInitials = monthNames().map { it.take(3) }
+    val palette = statsPalette()
+    val measurer = rememberTextMeasurer()
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
+    val max = remember(pace) { StatsMath.scaleMax(listOf(pace.total, pace.previousTotal)) }
+    Canvas(modifier.fillMaxWidth().aspectRatio(2.2f).semantics { contentDescription = description }) {
+        val left = 0f
+        val bottom = size.height - AXIS_FOOT.toPx()
+        val days = maxOf(pace.previous.size, 365)
+        StatsMath.gridSteps(max).forEach { v ->
+            val y = bottom - bottom * v / max
+            drawLine(grid, Offset(left, y), Offset(size.width - 40.dp.toPx(), y), 1.dp.toPx())
+            label(measurer, v.toString(), size.width - 36.dp.toPx(), y, style)
+        }
+        paceLine(pace.previous, days, max, left, bottom, palette.previousLine, 2.dp.toPx(), dashed = true)
+        paceLine(pace.current, days, max, left, bottom, palette.tone(1), 3.dp.toPx(), dashed = false)
+        val w = size.width - left - 40.dp.toPx()
+        val endX = left + w * (pace.current.size - 1) / (days - 1)
+        val endY = bottom - bottom * pace.total / max
+        drawCircle(palette.tone(1), 5.dp.toPx(), Offset(endX, endY))
+        listOf(0, 6, 11).forEach { m ->
+            label(measurer, monthInitials[m], left + w * m / 11f, bottom + AXIS_FOOT.toPx() / 2, style, center = m == 6, alignEnd = m == 11)
+        }
+    }
+}
+
+/** The key of [PaceChart]: this year solid, last year dashed, each with its count. */
+@Composable
+fun PaceLegend(year: Int, total: Int, previousTotal: Int, modifier: Modifier = Modifier) {
+    val palette = statsPalette()
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+        PaceKey(palette.tone(1), dashed = false, text = stringResource(Res.string.stats_year_count, year, fmt(total)), strong = true)
+        PaceKey(palette.previousLine, dashed = true, text = stringResource(Res.string.stats_year_count, year - 1, fmt(previousTotal)), strong = false)
+    }
+}
+
+@Composable
+private fun PaceKey(color: Color, dashed: Boolean, text: String, strong: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Canvas(Modifier.size(width = 20.dp, height = 8.dp)) {
+            drawLine(
+                color, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 3.dp.toPx(),
+                pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(6f, 4f)) else null
+            )
+        }
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = if (strong) FontWeight.SemiBold else FontWeight.Normal,
+            color = if (strong) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/** Success rate per year, 0 to 100 %. */
+@Composable
+fun SuccessRateChart(rows: StatsList<OutcomeRow>, description: String, modifier: Modifier = Modifier) {
+    val outcomes = rows.items
+    val palette = statsPalette()
+    val measurer = rememberTextMeasurer()
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
+    Canvas(modifier.fillMaxWidth().height(180.dp).semantics { contentDescription = description }) {
+        if (outcomes.size < 2) return@Canvas
+        val left = AXIS_GUTTER.toPx()
+        val bottom = size.height - AXIS_FOOT.toPx()
+        listOf(0, 25, 50, 75, 100).forEach { v ->
+            val y = bottom - bottom * v / 100f
+            drawLine(grid, Offset(left, y), Offset(size.width, y), 1.dp.toPx())
+            label(measurer, "$v%", left - 6.dp.toPx(), y, style, alignEnd = true)
+        }
+        val first = outcomes.first().year
+        val span = (outcomes.last().year - first).coerceAtLeast(1)
+        val w = size.width - left
+        val path = Path()
+        outcomes.forEachIndexed { i, o ->
+            val x = left + w * (o.year - first) / span
+            val y = bottom - bottom * o.rate.toFloat() / 100f
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path, palette.tone(3), style = Stroke(2.dp.toPx(), join = StrokeJoin.Round))
+        val step = if (span > 40) 20 else if (span > 12) 5 else 1
+        outcomes.filter { (it.year - first) % step == 0 || it == outcomes.last() }.distinctBy { it.year }.forEach { o ->
+            if (o != outcomes.last() && outcomes.last().year - o.year < step / 2) return@forEach
+            val x = left + w * (o.year - first) / span
+            label(measurer, o.year.toString(), x, bottom + AXIS_FOOT.toPx() / 2, style, center = o != outcomes.last(), alignEnd = o == outcomes.last())
+        }
+    }
+}
+
+/** A year's launches per month, stacked by country. A tap picks a month; the others fade. */
+@Composable
+fun MonthBarsChart(
+    months: StatsList<List<Int>>,
+    tones: StatsList<Int>,
+    selected: Int?,
+    onSelect: (Int) -> Unit,
+    description: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = statsPalette()
+    val measurer = rememberTextMeasurer()
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
+    val count = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+    val monthLabels = monthNames().map { it.take(1) }
+    val totals = remember(months) { months.items.map { it.sum() } }
+    val max = remember(totals) { StatsMath.scaleMax(totals, step = 10) }
+    val select by rememberUpdatedState(onSelect)
+    Canvas(
+        modifier.fillMaxWidth().height(200.dp)
+            .semantics { contentDescription = description }
+            .pointerInput(months) {
+                detectTapGestures { offset -> select(((offset.x / (size.width / 12f)).toInt().coerceIn(0, 11)) + 1) }
+            }
+    ) {
+        val bottom = size.height - AXIS_FOOT.toPx()
+        val top = 14.dp.toPx()
+        val plotH = bottom - top
+        val slot = size.width / 12f
+        val barW = slot * 0.7f
+        drawLine(grid, Offset(0f, bottom), Offset(size.width, bottom), 1.dp.toPx())
+        months.items.forEachIndexed { i, values ->
+            val alpha = if (selected == null || selected == i + 1) 1f else 0.3f
+            var y = bottom
+            val x = i * slot + (slot - barW) / 2
+            values.forEachIndexed { s, n ->
+                if (n > 0) {
+                    val h = plotH * n / max
+                    drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(x, y - h), Size(barW, h))
+                    y -= h
+                }
+            }
+            if (totals[i] > 0) label(measurer, totals[i].toString(), x + barW / 2, y - 8.dp.toPx(), count, center = true)
+            label(measurer, monthLabels[i], x + barW / 2, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
+        }
+    }
+}
+
+/**
+ * Every day of [year] as a square, a column per week (Monday first), shaded by its launches.
+ * Days of a month other than [selected] fade while one is picked.
+ */
+@Composable
+fun DayHeatmap(year: Int, days: StatsList<Int>, selected: Int?, description: String, modifier: Modifier = Modifier) {
+    val palette = statsPalette()
+    val empty = MaterialTheme.colorScheme.surfaceVariant
+    val lead = remember(year) { LocalDate(year, 1, 1).dayOfWeek.ordinal - DayOfWeek.MONDAY.ordinal }
+    val columns = remember(year) { (StatsMath.daysInYear(year) + lead + 6) / 7 }
+    Column(modifier) {
+        Canvas(Modifier.fillMaxWidth().aspectRatio(columns / 7f).semantics { contentDescription = description }) {
+            val step = size.width / columns
+            val cell = step * 0.82f
+            val radius = CornerRadius(cell * 0.2f)
+            days.items.forEachIndexed { index, n ->
+                val col = (index + lead) / 7
+                val row = (index + lead) % 7
+                val month = StatsMath.dateOf(year, index).month.ordinal + 1
+                val base = when {
+                    n <= 0 -> empty
+                    n == 1 -> palette.tone(1).copy(alpha = 0.45f)
+                    n == 2 -> palette.tone(1).copy(alpha = 0.75f)
+                    else -> palette.tone(1)
+                }
+                val color = if (selected != null && selected != month) base.copy(alpha = base.alpha * 0.25f) else base
+                drawRoundRect(color, Offset(col * step, row * step), Size(cell, cell), radius)
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun StatsChartsPreview() {
+    SpaceLaunchNowPreviewTheme {
+        ChartsPreviewBody()
+    }
+}
+
+@Preview
+@Composable
+private fun StatsChartsDarkPreview() {
+    SpaceLaunchNowPreviewTheme(isDark = true) {
+        ChartsPreviewBody()
+    }
+}
+
+@Composable
+private fun ChartsPreviewBody() {
+    val model = StatsPreviewData.model
+    Column(Modifier.padding(16.dp)) {
+        YearBarsChart(model.years.stable(), { it.country }, COUNTRY_SERIES.map { it.tone }.stable(), 2026, {}, "")
+        PaceChart(model.pace()!!, "")
+        PaceLegend(2026, model.pace()!!.total, model.pace()!!.previousTotal)
+        SuccessRateChart(model.outcomes().stable(), "")
+        MonthBarsChart(model.monthsOf(2026).country.stable(), COUNTRY_SERIES.map { it.tone }.stable(), 3, {}, "")
+        DayHeatmap(2026, StatsPreviewData.days.stable(), null, "")
+    }
+}

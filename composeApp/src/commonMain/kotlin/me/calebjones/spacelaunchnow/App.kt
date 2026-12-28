@@ -63,6 +63,8 @@ import me.calebjones.spacelaunchnow.navigation.Schedule
 import me.calebjones.spacelaunchnow.navigation.Settings
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.navigation.Starship
+import me.calebjones.spacelaunchnow.navigation.LaunchStats
+import me.calebjones.spacelaunchnow.navigation.LaunchStatsYear
 import me.calebjones.spacelaunchnow.navigation.SupportUs
 import me.calebjones.spacelaunchnow.navigation.ThemeCustomization
 import me.calebjones.spacelaunchnow.navigation.openWebLink
@@ -103,6 +105,8 @@ import me.calebjones.spacelaunchnow.ui.settings.NotificationSettingsScreen
 import me.calebjones.spacelaunchnow.ui.settings.SettingsScreen
 import me.calebjones.spacelaunchnow.ui.settings.ThemeCustomizationScreen
 import me.calebjones.spacelaunchnow.ui.starship.StarshipScreen
+import me.calebjones.spacelaunchnow.ui.stats.LaunchStatsScreen
+import me.calebjones.spacelaunchnow.ui.stats.LaunchStatsYearScreen
 import me.calebjones.spacelaunchnow.ui.subscription.SupportUsScreen
 import me.calebjones.spacelaunchnow.ui.subscription.LocalHasAdFree
 import me.calebjones.spacelaunchnow.ui.subscription.rememberAdFreeState
@@ -643,6 +647,20 @@ fun SpaceLaunchNowApp(
                             }
                             composableWithCompositionLocal<Starship> {
                                 StarshipScreen(navController = navController)
+                            }
+                            composableWithCompositionLocal<LaunchStats> {
+                                LaunchStatsScreen(
+                                    onBack = { navController.popBackStack() },
+                                    onOpenYear = { year -> navController.navigate(LaunchStatsYear(year)) }
+                                )
+                            }
+                            composableWithCompositionLocal<LaunchStatsYear> { backStackEntry ->
+                                val route = backStackEntry.toRoute<LaunchStatsYear>()
+                                LaunchStatsYearScreen(
+                                    year = route.year,
+                                    onBack = { navController.popBackStack() },
+                                    onOpenLaunch = { id -> navController.navigate(LaunchDetail(id)) }
+                                )
                             }
                             composableWithCompositionLocal<NewsEvents> { backStackEntry ->
                                 val newsEvents = backStackEntry.toRoute<NewsEvents>()

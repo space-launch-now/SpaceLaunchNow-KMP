@@ -18,8 +18,7 @@ import kotlin.time.Clock
 internal fun statsCurrentYear(clock: Clock = Clock.System): Int = clock.now().toLocalDateTime(TimeZone.UTC).year
 
 /**
- * The launch statistics hub (Tasks#2318): the all-years snapshot and this year's daily counts.
- * The days are optional: when they fail, the hub still draws everything else.
+ * The launch statistics hub (Tasks#2318): the all-years snapshot.
  */
 class LaunchStatsViewModel(
     private val repository: LaunchStatsRepository
@@ -28,10 +27,6 @@ class LaunchStatsViewModel(
 
     private val _model = MutableStateFlow(ViewState<StatsModel?>(data = null, isLoading = true))
     val model: StateFlow<ViewState<StatsModel?>> = _model.asStateFlow()
-
-    /** Launches per day of this year; null until read or when the read failed. */
-    private val _days = MutableStateFlow<List<Int>?>(null)
-    val days: StateFlow<List<Int>?> = _days.asStateFlow()
 
     init {
         load(forceRefresh = false)
@@ -55,11 +50,6 @@ class LaunchStatsViewModel(
                     log.e(e) { "Launch stats failed" }
                     _model.update { it.copy(isLoading = false, isUserInitiated = false, error = e.message ?: "error") }
                 }
-        }
-        viewModelScope.launch {
-            repository.getYearDays(year, forceRefresh)
-                .onSuccess { _days.value = it.data.counts }
-                .onFailure { e -> log.w { "Days of $year failed: ${e.message}" } }
         }
     }
 
