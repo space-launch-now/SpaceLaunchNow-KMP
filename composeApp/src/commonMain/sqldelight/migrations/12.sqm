@@ -1,0 +1,8 @@
+-- Adds LaunchStatsCache: the Terminus launch statistics responses (see LaunchStatsCache.sq).
+
+CREATE TABLE LaunchStatsCache (
+    cache_key  TEXT NOT NULL PRIMARY KEY,
+    body_json  TEXT NOT NULL,
+    cached_at  INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+);

@@ -1,0 +1,22 @@
+-- LaunchStatsCache: the Terminus launch statistics, one row per response (the all-years snapshot,
+-- or the days of one year). body_json is the raw response text; the repository decodes it.
+
+CREATE TABLE LaunchStatsCache (
+    cache_key  TEXT NOT NULL PRIMARY KEY,
+    body_json  TEXT NOT NULL,
+    cached_at  INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+);
+
+getFresh:
+SELECT body_json, cached_at FROM LaunchStatsCache WHERE cache_key = ? AND expires_at > ?;
+
+getStale:
+SELECT body_json, cached_at FROM LaunchStatsCache WHERE cache_key = ?;
+
+upsert:
+INSERT OR REPLACE INTO LaunchStatsCache(cache_key, body_json, cached_at, expires_at)
+VALUES (?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM LaunchStatsCache;
