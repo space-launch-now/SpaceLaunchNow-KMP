@@ -84,6 +84,7 @@
     <string name="starship_timeline_error">加载历史记录出错：%1$s</string>
     <!-- Starship timeline. Badge on the next launch card. Capital letters, one word, max 10 chars. -->
     <string name="starship_timeline_upcoming">即将到来</string>
+    <!-- Starship timeline. Button that shows the rest of the launches on tablet and desktop. -->
     <!-- Starship timeline. Screen reader description of a launch picture. -->
     <string name="starship_launch_image_description">发射图片</string>
     <!-- Starship timeline. Line on a failed launch. %1$s is the failure reason. Keep the warning sign. -->

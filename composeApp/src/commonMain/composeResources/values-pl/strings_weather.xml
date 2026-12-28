@@ -45,6 +45,10 @@
     <string name="weather_fact_rain_chance">Deszcz %1$s</string>
     <!-- One more fact in the weather line: cloud cover. %1$s is a percent with its sign, such as "40%". -->
     <string name="weather_fact_cloud_cover">Zachmurzenie %1$s</string>
+    <!-- The weather line of a pre-launch notification (24 hour, 1 hour, 10 minute and 1 minute notices). %1$s is the parts joined with dots, such as "Drizzle · 26°C · wind 8 km/h · rain 92%". -->
+    <!-- Wind in the notification weather line. %1$d is the speed, %2$s is the unit (km/h or mph). Lower case. -->
+    <!-- Chance of rain in the notification weather line. %1$s is a percent with its sign, such as "92%". Lower case. -->
+    <!-- Cloud cover in the notification weather line. %1$s is a percent with its sign, such as "40%". Lower case. -->
     <!-- Spoken label of the whole weather line for a screen reader, with one more fact. %1$s is the label such as "Forecast at liftoff", %2$s is the sky words, %3$s is the temperature with its unit, %4$s is the wind text, %5$s is one more fact such as "Rain 92%". -->
     <string name="weather_line_a11y">%1$s. %2$s, %3$s. Wiatr %4$s. %5$s. Otwiera szczegóły pogody.</string>
     <!-- Spoken label of the whole weather line for a screen reader, with no more fact. Same parts as the string above, without the fifth. -->

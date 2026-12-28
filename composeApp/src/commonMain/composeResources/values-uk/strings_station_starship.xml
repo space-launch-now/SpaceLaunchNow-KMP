@@ -84,6 +84,7 @@
     <string name="starship_timeline_error">Помилка завантаження історії: %1$s</string>
     <!-- Starship timeline. Badge on the next launch card. Capital letters, one word, max 10 chars. -->
     <string name="starship_timeline_upcoming">СКОРО</string>
+    <!-- Starship timeline. Button that shows the rest of the launches on tablet and desktop. -->
     <!-- Starship timeline. Screen reader description of a launch picture. -->
     <string name="starship_launch_image_description">Зображення запуску</string>
     <!-- Starship timeline. Line on a failed launch. %1$s is the failure reason. Keep the warning sign. -->
