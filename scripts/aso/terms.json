@@ -1,0 +1,19 @@
+{
+  "app": {
+    "trackId": 1399715731,
+    "bundleId": "me.spacelaunchnow.spacelaunchnow",
+    "country": "us"
+  },
+  "competitors": [{ "key": "nsf", "label": "Next Spaceflight", "match": "^Next Spaceflight" }],
+  "terms": [
+    "rocket launch",
+    "spacex launch",
+    "launch tracker",
+    "rocket launch tracker",
+    "space launch",
+    "space launch schedule",
+    "nasa launch",
+    "starship",
+    "artemis"
+  ]
+}
