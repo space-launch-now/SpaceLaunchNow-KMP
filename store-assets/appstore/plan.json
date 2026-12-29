@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "status": "PROPOSAL: not approved. Tasks#2269 needs a yes from Caleb on captions, order and screens before anything goes to a store.",
+  "sizes": {
+    "iphone": { "w": 1290, "h": 2796, "note": "iPhone 6.9 inch set. Apple accepts 1290x2796 for it." },
+    "ipad": { "w": 2064, "h": 2752, "note": "iPad 13 inch set." }
+  },
+  "shots": [
+    {
+      "id": "01-schedule",
+      "headline": "Every launch, counted down",
+      "accent": "counted down",
+      "sub": "The rocket launch schedule, with live countdowns",
+      "screen": "Home tab: next launch with photo, status pill and countdown",
+      "capture": "Home tab, scrolled to the top. Pick a launch with status Go, a photo and a running countdown.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/home/HomeScreen.kt"
+    },
+    {
+      "id": "02-alerts",
+      "headline": "Alerts before liftoff",
+      "accent": "Alerts",
+      "sub": "Get a notification when a launch changes or lifts off",
+      "screen": "Notification banner on the lock screen, or Settings > Notifications",
+      "capture": "Send a real test notification for the chosen launch and capture the lock screen. Fallback: the notification settings screen.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/settings/NotificationSettingsScreen.kt"
+    },
+    {
+      "id": "03-live-video",
+      "headline": "Watch launches live",
+      "accent": "live",
+      "sub": "Launch video plays right in the app",
+      "screen": "Launch detail with the video player, or the fullscreen player",
+      "capture": "Open the chosen launch. Capture the video player at the top of the detail page with the stream playing. Check that the link opens the right stream first.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/detail/compose/components/VideoPlayer.kt"
+    },
+    {
+      "id": "04-filters",
+      "headline": "Find any launch fast",
+      "accent": "fast",
+      "sub": "Filter the schedule by agency, rocket or location",
+      "screen": "Schedule tab with the filter sheet open",
+      "capture": "Schedule tab, Upcoming. Open the filter sheet, pick one agency and one rocket so the chips show.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/schedule/ScheduleFilterState.kt"
+    },
+    {
+      "id": "05-starship",
+      "headline": "Starship, all in one place",
+      "accent": "Starship",
+      "sub": "Overview, vehicles, events and flight history",
+      "screen": "Starship page, Overview tab",
+      "capture": "Explore tab, Starship. Overview tab, scrolled to the top.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/starship/StarshipScreen.kt"
+    },
+    {
+      "id": "06-widgets",
+      "headline": "Widgets for your Home Screen",
+      "accent": "Widgets",
+      "sub": "The next launch at a glance. Premium",
+      "screen": "iPhone Home Screen with the Next Up and Launch List widgets",
+      "capture": "On a Premium account, add the Next Up widget and the Launch List widget to a clean Home Screen. Capture the Home Screen.",
+      "premium": true,
+      "proof": "iosApp/LaunchWidget/NextUpWidget.swift (all three iOS widgets show a Premium upsell when the user has no access)"
+    },
+    {
+      "id": "07-astronauts",
+      "headline": "Know who is flying",
+      "accent": "who",
+      "sub": "Astronaut profiles and crew assignments",
+      "screen": "Astronaut list or one astronaut profile",
+      "capture": "Explore tab, Astronauts. The list at the top, or the profile of an astronaut on a current mission.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/astronaut/AstronautListScreen.kt"
+    },
+    {
+      "id": "08-rockets",
+      "headline": "Every rocket explained",
+      "accent": "rocket",
+      "sub": "From Falcon 9 and Starship to Ariane 6 and Vulcan",
+      "screen": "Rocket list, or the Falcon 9 page",
+      "capture": "Explore tab, Rockets. The list at the top, or the Falcon 9 detail page.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/rockets/RocketListScreen.kt"
+    },
+    {
+      "id": "09-mission",
+      "headline": "Every mission in detail",
+      "accent": "detail",
+      "sub": "Payload, orbit, launch pad and booster landings",
+      "screen": "Launch detail, scrolled to the mission facts",
+      "capture": "Open the chosen launch. Scroll so the mission, rocket, pad and landing sections show.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/detail/LaunchDetailScreen.kt"
+    },
+    {
+      "id": "10-news",
+      "headline": "News and launch events",
+      "accent": "events",
+      "sub": "Space news and launch events in one feed",
+      "screen": "News & Events tab",
+      "capture": "News & Events tab, the News list at the top.",
+      "premium": false,
+      "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/newsevents"
+    }
+  ]
+}
