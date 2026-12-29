@@ -23,11 +23,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
-import com.materialkolor.ktx.harmonizeWithPrimary
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import com.materialkolor.hct.Hct
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -60,23 +61,27 @@ data class StatsPalette(val tones: List<Color>, val previousLine: Color) {
     fun tone(tone: Int): Color = tones[(tone - 1).coerceIn(0, tones.lastIndex)]
 }
 
-// Tones 2 to 5 of the Tycho Stats design, Night and Day. Tone 1 is the theme's primary colour.
-private val NightAccents = listOf(Color(0xFFE76624), Color(0xFF00A888), Color(0xFFD28E05), Color(0xFFE24D8B))
-private val DayAccents = listOf(Color(0xFFF47230), Color(0xFF00B894), Color(0xFFF2A600), Color(0xFFEE7FAC))
+// Hue steps, in degrees from the primary hue, for tones 2 to 5. Each tone is at least 72 degrees
+// from tone 1 and from every other tone, so the series stay apart whatever colour the user picks.
+private val AccentHueSteps = listOf(144.0, 216.0, 72.0, 288.0)
+private const val ACCENT_CHROMA = 60.0
+private const val ACCENT_TONE_DARK = 72.0
+private const val ACCENT_TONE_LIGHT = 52.0
 
 /**
- * The chart palette for the current theme. Tone 1 is the primary colour. The other tones keep
- * their own hues, so the series stay apart, but are shifted toward the primary colour to match it.
+ * The chart palette for the current theme. Tone 1 is the primary colour. Tones 2 to 5 take the
+ * same chroma and lightness at hues spread around the colour wheel from the primary hue.
  */
 @Composable
 fun statsPalette(): StatsPalette {
     val scheme = MaterialTheme.colorScheme
     return remember(scheme) {
-        val accents = if (scheme.surface.luminance() < 0.5f) NightAccents else DayAccents
-        StatsPalette(
-            tones = listOf(scheme.primary) + accents.map { scheme.harmonizeWithPrimary(it) },
-            previousLine = scheme.outline
-        )
+        val primaryHue = Hct.fromInt(scheme.primary.toArgb()).hue
+        val tone = if (scheme.surface.luminance() < 0.5f) ACCENT_TONE_DARK else ACCENT_TONE_LIGHT
+        val accents = AccentHueSteps.map { step ->
+            Color(Hct.from((primaryHue + step) % 360.0, ACCENT_CHROMA, tone).toInt())
+        }
+        StatsPalette(tones = listOf(scheme.primary) + accents, previousLine = scheme.outline)
     }
 }
 
@@ -217,7 +222,7 @@ fun StatTile(value: String, label: String, modifier: Modifier = Modifier, up: Bo
             fontSize = 40.sp,
             lineHeight = 40.sp,
             fontWeight = FontWeight.Light,
-            color = if (up) statsPalette().tone(3) else MaterialTheme.colorScheme.onSurface
+            color = if (up) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
         )
         Text(
             label,

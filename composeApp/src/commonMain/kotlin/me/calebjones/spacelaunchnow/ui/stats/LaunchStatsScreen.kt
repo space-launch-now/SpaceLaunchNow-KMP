@@ -257,7 +257,7 @@ private fun SelectedYearPanel(model: StatsModel, year: Int, grouping: StatsGroup
                         Text(
                             deltaText(delta),
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (delta.diff > 0) palette.tone(3) else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (delta.diff > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
