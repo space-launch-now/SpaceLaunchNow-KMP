@@ -52,12 +52,6 @@ class WidgetFilterSnapshotTest {
     }
 
     @Test
-    fun hideTbdFollowsTheSetting() {
-        assertTrue(WidgetFilterSnapshot.from(NotificationState(hideTbdLaunches = true)).hideTbd)
-        assertEquals(false, WidgetFilterSnapshot.from(NotificationState(hideTbdLaunches = false)).hideTbd)
-    }
-
-    @Test
     fun keysMatchTheSwiftReader() {
         // iosApp/LaunchWidget/TerminusLaunchClient.swift repeats these three names.
         assertEquals("widget_filter_agency_ids", WidgetFilterSnapshot.Keys.AGENCY_IDS)

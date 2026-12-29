@@ -28,7 +28,8 @@ final class TerminusLaunchClientTests: XCTestCase {
          "location_name":"Wenchang Space Launch Site, People's Republic of China"},
         {"id":"no-net","name":"Row without a launch time","status":{"name":"Go"},"net":null,
          "launch_service_provider":{"name":"Nobody"},"location_name":"Nowhere"},
-        {"id":"bare","name":"Row with only the required fields","net":"2026-12-01T10:00:00Z"}
+        {"id":"bare","name":"Row with only the required fields","net":"2026-12-01T10:00:00Z"},
+        {"id":"nameless","net":"2026-12-02T10:00:00Z"}
         ]}
         """
 
@@ -60,18 +61,25 @@ final class TerminusLaunchClientTests: XCTestCase {
         let rows = try TerminusLaunchClient.decode(Data(page.utf8))
 
         XCTAssertFalse(rows.contains { $0.id == "no-net" })
-        XCTAssertEqual(rows.count, 3)
+        XCTAssertEqual(rows.count, 4)
     }
 
     func testDecodeFillsTheSameDefaultsAsBefore() throws {
         let rows = try TerminusLaunchClient.decode(Data(page.utf8))
 
-        let bare = try XCTUnwrap(rows.last)
+        let bare = try XCTUnwrap(rows.first { $0.id == "bare" })
         XCTAssertEqual(bare.agency, "Unknown")
         XCTAssertNil(bare.agencyAbbrev)
         XCTAssertEqual(bare.location, "Unknown Location")
         XCTAssertEqual(bare.status, "Unknown")
         XCTAssertNil(bare.imageUrl)
+    }
+
+    func testARowWithNoNameDoesNotFailThePage() throws {
+        let rows = try TerminusLaunchClient.decode(Data(page.utf8))
+
+        let nameless = try XCTUnwrap(rows.first { $0.id == "nameless" })
+        XCTAssertEqual(nameless.name, "")
     }
 
     func testDecodeThrowsOnABodyThatIsNotAMiniList() {
@@ -88,8 +96,9 @@ final class TerminusLaunchClientTests: XCTestCase {
     func testURLWithNoFiltersAsksForTheNextTen() {
         let url = TerminusLaunchClient.miniListURL(filters: .none)
 
-        XCTAssertEqual(url.host, "terminus.spacelaunchnow.app")
-        XCTAssertEqual(url.path, "/api/v1/launches/mini/")
+        let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        XCTAssertEqual(components?.host, "terminus.spacelaunchnow.app")
+        XCTAssertEqual(components?.path, "/api/v1/launches/mini/")
         XCTAssertEqual(query(url), ["limit": "10", "upcoming": "true", "ordering": "net"])
     }
 
@@ -186,12 +195,23 @@ final class TerminusLaunchClientTests: XCTestCase {
 
         let rows = try await TerminusLaunchClient.fetchUpcoming(filters: filters, session: stubbedSession())
 
-        XCTAssertEqual(rows.count, 3)
+        XCTAssertEqual(rows.count, 4)
         let request = try XCTUnwrap(StubProtocol.lastRequest)
         XCTAssertEqual(query(try XCTUnwrap(request.url))["lsp__id"], "121")
         XCTAssertTrue(request.value(forHTTPHeaderField: "User-Agent")?.hasPrefix("SpaceLaunchNow-v") == true)
         XCTAssertEqual(request.value(forHTTPHeaderField: "Accept"), "application/json")
         XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"), "Terminus needs no key")
+    }
+
+    func testFetchThrowsOnAClientError() async {
+        StubProtocol.handler = { _ in (404, Data()) }
+
+        do {
+            _ = try await TerminusLaunchClient.fetchUpcoming(filters: .none, session: stubbedSession())
+            XCTFail("a 404 must throw")
+        } catch {
+            XCTAssertEqual(error as? TerminusLaunchClientError, .badStatus(404))
+        }
     }
 
     func testFetchThrowsOnAServerError() async {

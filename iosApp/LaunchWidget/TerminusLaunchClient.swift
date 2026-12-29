@@ -88,10 +88,8 @@ enum TerminusLaunchClient {
         filters: WidgetLaunchFilters,
         baseURL: URL = TerminusLaunchClient.baseURL
     ) -> URL {
-        var components = URLComponents(
-            url: baseURL.appendingPathComponent("api/v1/launches/mini/"),
-            resolvingAgainstBaseURL: false
-        )!
+        var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false)!
+        components.path = "/api/v1/launches/mini/"
         var items = [
             URLQueryItem(name: "limit", value: String(limit)),
             URLQueryItem(name: "upcoming", value: "true"),
@@ -158,7 +156,7 @@ enum TerminusLaunchClient {
 
     private struct Row: Decodable {
         let id: String
-        let name: String
+        let name: String?
         let net: String?
         let status: Status?
         let image: Image?
@@ -185,7 +183,7 @@ enum TerminusLaunchClient {
             guard let net, let launchTime = TerminusDate.parse(net) else { return nil }
             return TerminusLaunch(
                 id: id,
-                name: name,
+                name: name ?? "",
                 agency: launchServiceProvider?.name ?? "Unknown",
                 agencyAbbrev: launchServiceProvider?.abbrev,
                 location: locationName ?? "Unknown Location",

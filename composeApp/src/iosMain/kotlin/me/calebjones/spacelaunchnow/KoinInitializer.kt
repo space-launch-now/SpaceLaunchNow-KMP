@@ -1,77 +1,15 @@
 package me.calebjones.spacelaunchnow
 
 import kotlinx.coroutines.launch
-import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.data.notifications.IosPushMessagingBridge
 import me.calebjones.spacelaunchnow.data.notifications.v6.ReconcileTrigger
-import me.calebjones.spacelaunchnow.data.repository.LaunchRepository
-import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.data.storage.NotificationHistoryStorage
-import me.calebjones.spacelaunchnow.util.logging.logger
-import me.calebjones.spacelaunchnow.di.koinConfig
-import me.calebjones.spacelaunchnow.util.initializeBuildConfig
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
-import org.koin.core.Koin
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-import org.koin.core.context.startKoin
 import org.koin.mp.KoinPlatform.getKoin
-
-// Global holder for Koin instance
-private var koinInstance: Koin? = null
-
-/**
- * Initialize Koin for iOS. The widget extension no longer links this framework (Tasks#2326); it
- * fetches its own launches in Swift.
- * SpaceLogger must be initialized before Koin because KoinHelper's constructor
- * calls logger(), which requires SpaceLogger to be ready.
- */
-fun initKoin() {
-    if (koinInstance == null) {
-        // SpaceLogger must be initialized before any Kotlin code that calls logger()
-        initializeBuildConfig()
-        // Intentionally no DiagnosticsLog store here: extension runs in a separate process; sharing the snapshot file would clobber the main app's log.
-        SpaceLogger.initialize()
-
-        val app = startKoin(koinConfig)
-        koinInstance = app.koin
-
-        // Note: IosPushMessagingBridge now uses KoinComponent with by inject()
-        // so it automatically gets NotificationHistoryStorage when Koin starts
-    }
-}
-
-/**
- * Helper class to access Koin dependencies from Swift
- * This avoids complex ObjC interop issues
- */
-class KoinHelper : KoinComponent {
-    private val log = logger()
-    
-    val launchRepository: LaunchRepository by inject()
-    val subscriptionRepository: SubscriptionRepository by inject()
-
-    /**
-     * Check if the user has access to the ADVANCED_WIDGETS premium feature
-     * This is used by iOS as a general subscription check (widget access gating
-     * uses shared UserDefaults via WidgetAccessSharer instead)
-     */
-    suspend fun hasWidgetAccess(): Boolean {
-        return try {
-            subscriptionRepository.hasFeature(PremiumFeature.ADVANCED_WIDGETS)
-        } catch (e: Exception) {
-            false // Default to locked if check fails
-        }
-    }
-    
-    companion object {
-        fun instance(): KoinHelper = KoinHelper()
-    }
-}
 
 /**
  * Called from Swift (e.g. `AppDelegate.application(_:didFinishLaunchingWithOptions:)`)
- * after `initKoin()` and after RevenueCat has been configured by `IosBillingManager`.
+ * after Koin has started and after RevenueCat has been configured by `IosBillingManager`.
  */
 fun startRevenueCatAttributesSyncer() {
     val koin = getKoin()

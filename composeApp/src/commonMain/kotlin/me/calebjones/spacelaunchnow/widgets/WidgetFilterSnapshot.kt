@@ -4,20 +4,20 @@ import me.calebjones.spacelaunchnow.data.model.NotificationState
 import me.calebjones.spacelaunchnow.data.services.LaunchFilterService
 
 /**
- * The launch filters the iOS widget needs, as plain lists (Tasks#2326).
+ * The agency and location filters the iOS widget needs, as plain lists (Tasks#2326).
  *
  * The iOS widget no longer links the Kotlin framework, so it cannot read the DataStore file or
  * call [LaunchFilterService]. The app computes the final id lists here and writes them to the
  * widget's App Group ([Keys]); the widget reads the lists and puts them on the request as they
- * are. An empty list means "no filter".
+ * are. An empty list means "no filter". The "hide TBD" setting is a separate key, because it
+ * lives in the app settings and not in [NotificationState].
  *
  * The key names are repeated in `iosApp/LaunchWidget/TerminusLaunchClient.swift`
- * (`WidgetLaunchFilters`); change both together.
+ * (`WidgetLaunchFilters.Keys`); change both together.
  */
 data class WidgetFilterSnapshot(
     val agencyIds: List<Int>,
     val locationIds: List<Int>,
-    val hideTbd: Boolean,
 ) {
     object Keys {
         const val AGENCY_IDS = "widget_filter_agency_ids"
@@ -33,7 +33,6 @@ data class WidgetFilterSnapshot(
         ): WidgetFilterSnapshot = WidgetFilterSnapshot(
             agencyIds = filterService.getAgencyIds(state).orEmpty(),
             locationIds = filterService.getLocationIds(state).orEmpty(),
-            hideTbd = state.hideTbdLaunches,
         )
     }
 }

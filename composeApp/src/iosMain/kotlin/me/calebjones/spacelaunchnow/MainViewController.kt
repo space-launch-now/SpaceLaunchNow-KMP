@@ -17,6 +17,7 @@ import me.calebjones.spacelaunchnow.di.koinConfig
 import me.calebjones.spacelaunchnow.util.initializeBuildConfig
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
 import me.calebjones.spacelaunchnow.util.logging.setupCrashlyticsExceptionHook
+import me.calebjones.spacelaunchnow.widgets.WidgetFilterSharer
 import org.koin.core.context.startKoin
 import org.koin.mp.KoinPlatform.getKoin
 
@@ -129,6 +130,13 @@ fun MainViewController() = ComposeUIViewController {
         SpaceLogger.initialize()
         startKoin(koinConfig)
         koinInitialized = true
+
+        // Keep the iOS widget's copy of the "hide TBD launches" switch current (Tasks#2326).
+        try {
+            WidgetFilterSharer.observeHideTbd(getKoin().get<AppPreferences>())
+        } catch (e: Exception) {
+            log.e(e) { "Failed to start the widget filter sync" }
+        }
 
         // Always initialize Datadog; whether logs UPLOAD is governed by TrackingConsent,
         // which DiagnosticLevelController derives from the user's Diagnostic Logging setting.

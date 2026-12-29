@@ -73,6 +73,11 @@ object NSEPreferenceBridge {
      * Set.contains() lookups without knowing the [NotificationAgency.additionalIds] rules.
      */
     fun syncToUserDefaults(state: NotificationState) {
+        // The iOS widget reads the same filters from its own App Group, because the release widget
+        // cannot open the group below (Tasks#2326). Every save and refresh passes through here, and
+        // the widget copy must not depend on this group opening.
+        WidgetFilterSharer.sync(state)
+
         val userDefaults = NSUserDefaults(suiteName = APP_GROUP)
         if (userDefaults == null) {
             log.e { "Failed to get NSUserDefaults for app group: $APP_GROUP" }
@@ -107,10 +112,6 @@ object NSEPreferenceBridge {
         userDefaults.setBool(state.hasCompletedV6Changeover, forKey = KEY_V6_CHANGEOVER_COMPLETE)
 
         userDefaults.synchronize()
-
-        // The iOS widget reads the same filters from its own App Group, because the release widget
-        // cannot open the group above (Tasks#2326). Every save and refresh passes through here.
-        WidgetFilterSharer.sync(state)
 
         // Debug, Kermit-only: the write-side twin of startup_state.
         DiagnosticEvents.emit(
