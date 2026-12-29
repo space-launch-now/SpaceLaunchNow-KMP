@@ -16,6 +16,7 @@ on:
   pull_request:
     paths:
       - 'scripts/aso/**'
+      - 'scripts/appstore-iap/asc.mjs'
       - '.github/workflows/aso-weekly.yml'
 
 permissions:

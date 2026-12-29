@@ -120,7 +120,7 @@ export function weekStart(isoDate) {
   return d.toISOString().slice(0, 10);
 }
 
-const addDays = (isoDate, n) => {
+export const addDays = (isoDate, n) => {
   const d = new Date(`${isoDate}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
@@ -192,7 +192,7 @@ export function flagLines(weekly, { dropPct = 25 } = {}) {
 
 /** The analytics report requests of the app: [{ id, accessType, stopped }]. */
 export async function listRequests(client, appId) {
-  const data = await client.list(`/v1/apps/${appId}/analyticsReportRequests?limit=200`);
+  const data = await client.list(`/v1/apps/${appId}/analyticsReportRequests`);
   return data.map((d) => ({
     id: d.id,
     accessType: d.attributes?.accessType,
@@ -221,11 +221,11 @@ export async function createOngoingRequest(client, appId) {
 /** The DAILY instances of the engagement report of one request: [{ id, processingDate }], oldest first. */
 export async function dailyInstances(client, requestId) {
   const reports = await client.list(
-    `/v1/analyticsReportRequests/${requestId}/reports?filter[category]=APP_STORE_ENGAGEMENT&limit=200`,
+    `/v1/analyticsReportRequests/${requestId}/reports?filter[category]=APP_STORE_ENGAGEMENT`,
   );
   const report = reports.find((r) => r.attributes?.name === REPORT_NAME);
   if (!report) return { report: null, instances: [] };
-  const data = await client.list(`/v1/analyticsReports/${report.id}/instances?filter[granularity]=DAILY&limit=200`);
+  const data = await client.list(`/v1/analyticsReports/${report.id}/instances?filter[granularity]=DAILY`);
   const instances = data
     .map((d) => ({ id: d.id, processingDate: d.attributes?.processingDate ?? '' }))
     .sort((a, b) => a.processingDate.localeCompare(b.processingDate));
@@ -234,7 +234,7 @@ export async function dailyInstances(client, requestId) {
 
 /** Downloads every segment of an instance and returns the report rows. */
 export async function instanceRows(client, instanceId, fetchFn = fetch) {
-  const segments = await client.list(`/v1/analyticsReportInstances/${instanceId}/segments?limit=200`);
+  const segments = await client.list(`/v1/analyticsReportInstances/${instanceId}/segments`);
   const rows = [];
   for (const seg of segments) {
     const url = seg.attributes?.url;

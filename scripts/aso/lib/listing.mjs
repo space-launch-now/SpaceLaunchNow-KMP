@@ -47,14 +47,14 @@ export async function liveListingFromAsc(client, appId, runDate) {
   );
   const live = versions.data?.[0];
   if (!live) throw new Error('no READY_FOR_SALE version');
-  const locs = await client.list(`/v1/appStoreVersions/${live.id}/appStoreVersionLocalizations?limit=200`);
+  const locs = await client.list(`/v1/appStoreVersions/${live.id}/appStoreVersionLocalizations`);
   const en = locs.find((l) => l.attributes?.locale === 'en-US') ?? locs[0];
-  const infos = await client.list(`/v1/apps/${appId}/appInfos?limit=10`);
+  const infos = await client.list(`/v1/apps/${appId}/appInfos`);
   const liveInfo = infos.find((i) => i.attributes?.appStoreState === 'READY_FOR_SALE') ?? infos[0];
   let name = '';
   let subtitle = '';
   if (liveInfo) {
-    const infoLocs = await client.list(`/v1/appInfos/${liveInfo.id}/appInfoLocalizations?limit=200`);
+    const infoLocs = await client.list(`/v1/appInfos/${liveInfo.id}/appInfoLocalizations`);
     const enInfo = infoLocs.find((l) => l.attributes?.locale === 'en-US') ?? infoLocs[0];
     name = enInfo?.attributes?.name ?? '';
     subtitle = enInfo?.attributes?.subtitle ?? '';

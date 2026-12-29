@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } fr
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toCsv, fromCsv } from './lib/csv.mjs';
-import { AscClient, tokenFnFromEnv } from './lib/asc.mjs';
+import { createClient, tokenFromEnv } from '../appstore-iap/asc.mjs';
 import {
   DAILY_COLUMNS,
   WEEKLY_COLUMNS,
@@ -25,6 +25,7 @@ import {
   normalizeDaily,
   weeklyFromDaily,
   flagLines,
+  addDays,
   listRequests,
   createOngoingRequest,
   dailyInstances,
@@ -56,11 +57,6 @@ const readCsv = (file) => (existsSync(file) ? fromCsv(readFileSync(file, 'utf8')
 const out = (line = '') => {
   console.log(line);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`);
-};
-const daysBefore = (isoDate, n) => {
-  const d = new Date(`${isoDate}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - n);
-  return d.toISOString().slice(0, 10);
 };
 
 async function recordRank({ args, client, config, runDate, dir }) {
@@ -112,7 +108,7 @@ async function recordAnalytics({ args, client, config, dir, runDate }) {
   requests.sort((a, b) => Number(a.accessType === 'ONGOING') - Number(b.accessType === 'ONGOING'));
 
   const lastDate = daily.length ? daily[daily.length - 1].date : '';
-  const cutoff = lastDate ? daysBefore(lastDate, RE_FETCH_DAYS) : '';
+  const cutoff = lastDate ? addDays(lastDate, -RE_FETCH_DAYS) : '';
   for (const req of requests) {
     const { report, instances } = await dailyInstances(client, req.id);
     out(
@@ -140,7 +136,7 @@ async function recordAnalytics({ args, client, config, dir, runDate }) {
   if (flags.length === 0) out(`No week fell by more than ${DROP_PCT}% on the week before.`);
   for (const line of flags) out(line);
   // A flag of the last four weeks also goes to the job annotations. Older flags are history.
-  const recent = daysBefore(runDate, 28);
+  const recent = addDays(runDate, -28);
   weekly.filter((w) => w.flag === 'FALL' && w.week_start >= recent).forEach((w) => {
     console.log(`::warning::US App Store search impressions fell ${w.us_search_wow_pct}% in the week of ${w.week_start}`);
   });
@@ -154,7 +150,8 @@ async function main() {
 
   let client = null;
   try {
-    client = new AscClient({ tokenFn: tokenFnFromEnv() });
+    tokenFromEnv(); // fails now, in plain words, when a variable is missing or the key is empty
+    client = createClient({ getToken: () => tokenFromEnv() });
   } catch (err) {
     out(`note: ${err.message}. App Store Connect is skipped.`);
     if (args.requireKey) process.exitCode = 1;

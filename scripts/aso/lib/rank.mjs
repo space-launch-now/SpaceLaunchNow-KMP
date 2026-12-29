@@ -65,21 +65,7 @@ export async function fetchRanks({ config, runDate, listing, fetchFn = fetch, pa
         await sleep(pauseMs * (attempt + 1));
       }
     }
-    rows.push(
-      row ?? {
-        run_date: runDate,
-        country: config.app.country,
-        term,
-        sln_rank: '',
-        nsf_rank: '',
-        results: '',
-        first_result: '',
-        top3: '',
-        listing_id: listing?.listing_id ?? '',
-        live_version: listing?.version ?? '',
-        error: lastError,
-      },
-    );
+    rows.push(row ?? { ...rankRow({ term, results: [], config, runDate, listing }), results: '', error: lastError });
     await sleep(pauseMs);
   }
   return rows;

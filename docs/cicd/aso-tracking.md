@@ -17,7 +17,7 @@ Every Wednesday at 07:23 UTC (Apple's reports for the Sunday before need a day o
 | Live listing | App Store Connect: live version, its locales, name, subtitle, keywords. Falls back to the public lookup (version, name, description hash) | The `APPLE_API_*` secrets |
 | Daily series | App Store Connect analytics reports, `DAILY` instances of the engagement report | The `APPLE_API_*` secrets |
 
-The key is the same one that `ios-metadata.yml` uses. The job reads store data only. The one write is `create_request` (below).
+The key is the same one that `ios-metadata.yml` uses, and the client is the one in `scripts/appstore-iap/asc.mjs`. The job reads store data only. The one write is `create_request` (below).
 
 ## The files
 

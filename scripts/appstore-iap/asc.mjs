@@ -54,7 +54,7 @@ export function createClient({ fetchImpl = globalThis.fetch, getToken, baseUrl =
     const text = await res.text();
     if (!res.ok) {
       // The body holds Apple's error list; it holds no secrets.
-      throw new Error(`${method} ${path} failed: HTTP ${res.status} ${text.slice(0, 500)}`);
+      throw Object.assign(new Error(`${method} ${path} failed: HTTP ${res.status} ${text.slice(0, 500)}`), { status: res.status });
     }
     return text ? JSON.parse(text) : {};
   }

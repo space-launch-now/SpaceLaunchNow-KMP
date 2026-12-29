@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { toCsv, fromCsv } from '../lib/csv.mjs';
-import { AscClient, makeToken } from '../lib/asc.mjs';
+import { createClient, tokenFromEnv } from '../../appstore-iap/asc.mjs';
 import {
   parseReport,
   aggregateDaily,
@@ -135,10 +135,11 @@ test('a report with a renamed column stops the run instead of counting zero', ()
   assert.deepEqual(aggregateDaily([]), []);
 });
 
-test('makeToken signs an ES256 token that verifies', () => {
+test('the shared ASC helper signs an ES256 token from the three APPLE_API_* variables', () => {
   const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const pem = privateKey.export({ type: 'pkcs8', format: 'pem' });
-  const token = makeToken({ keyId: 'KEY1234567', issuerId: 'issuer-1', keyContent: Buffer.from(pem).toString('base64') });
+  const token = tokenFromEnv({ APPLE_API_KEY_ID: 'KEY1234567', APPLE_API_ISSUER_ID: 'issuer-1', APPLE_API_KEY_CONTENT: Buffer.from(pem).toString('base64') });
+  assert.throws(() => tokenFromEnv({ APPLE_API_KEY_ID: 'KEY1234567' }), /required/);
   const [h, p, s] = token.split('.');
   assert.deepEqual(JSON.parse(Buffer.from(h, 'base64url')), { alg: 'ES256', kid: 'KEY1234567', typ: 'JWT' });
   assert.equal(JSON.parse(Buffer.from(p, 'base64url')).aud, 'appstoreconnect-v1');
@@ -146,27 +147,29 @@ test('makeToken signs an ES256 token that verifies', () => {
   assert.equal(ok, true);
 });
 
-const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body, arrayBuffer: async () => Buffer.from(JSON.stringify(body)) });
+const json = (body, status = 200) => ({
+  ok: status < 400,
+  status,
+  json: async () => body,
+  text: async () => JSON.stringify(body),
+  arrayBuffer: async () => Buffer.from(JSON.stringify(body)),
+});
 
-test('AscClient.list follows links.next and retries a 429', async () => {
+test('the ASC client follows links.next, asks for 200 per page and puts the status on an error', async () => {
   const calls = [];
   const pages = {
-    '/v1/x': { data: [{ id: 1 }], links: { next: 'https://api.appstoreconnect.apple.com/v1/x?page=2' } },
+    '/v1/x?filter[a]=1&limit=200': { data: [{ id: 1 }], links: { next: 'https://api.appstoreconnect.apple.com/v1/x?page=2' } },
     '/v1/x?page=2': { data: [{ id: 2 }] },
   };
-  let throttled = false;
-  const fetchFn = async (url) => {
+  const fetchImpl = async (url) => {
     const path = url.replace('https://api.appstoreconnect.apple.com', '');
     calls.push(path);
-    if (path === '/v1/x?page=2' && !throttled) {
-      throttled = true;
-      return json({}, 429);
-    }
-    return json(pages[path]);
+    return path in pages ? json(pages[path]) : json({ errors: [{ code: 'CONFLICT' }] }, 409);
   };
-  const client = new AscClient({ tokenFn: () => 't', fetchFn, backoffMs: 1 });
-  assert.deepEqual((await client.list('/v1/x')).map((d) => d.id), [1, 2]);
-  assert.equal(calls.length, 3);
+  const client = createClient({ fetchImpl, getToken: () => 't' });
+  assert.deepEqual((await client.list('/v1/x?filter[a]=1')).map((d) => d.id), [1, 2]);
+  assert.equal(calls.length, 2);
+  await assert.rejects(client.post('/v1/y', {}), (err) => err.status === 409);
 });
 
 function fakeClient(routes) {
@@ -179,11 +182,11 @@ function fakeClient(routes) {
 
 test('dailyInstances picks the Standard engagement report and sorts by date', async () => {
   const client = fakeClient({
-    '/v1/analyticsReportRequests/R1/reports?filter[category]=APP_STORE_ENGAGEMENT&limit=200': [
+    '/v1/analyticsReportRequests/R1/reports?filter[category]=APP_STORE_ENGAGEMENT': [
       { id: 'rep-detailed', attributes: { name: 'App Store Discovery and Engagement Detailed' } },
       { id: 'rep-std', attributes: { name: 'App Store Discovery and Engagement Standard' } },
     ],
-    '/v1/analyticsReports/rep-std/instances?filter[granularity]=DAILY&limit=200': [
+    '/v1/analyticsReports/rep-std/instances?filter[granularity]=DAILY': [
       { id: 'i2', attributes: { processingDate: '2026-12-02' } },
       { id: 'i1', attributes: { processingDate: '2026-12-01' } },
     ],
@@ -194,7 +197,7 @@ test('dailyInstances picks the Standard engagement report and sorts by date', as
 
 test('instanceRows downloads each segment without an Authorization header', async () => {
   const text = `${HEADER}\n${line('2026-07-27', 'Impression', 'App Store search', '', 'US', 5)}\n`;
-  const client = fakeClient({ '/v1/analyticsReportInstances/i1/segments?limit=200': [{ attributes: { url: 'https://signed.example/seg1' } }] });
+  const client = fakeClient({ '/v1/analyticsReportInstances/i1/segments': [{ attributes: { url: 'https://signed.example/seg1' } }] });
   let seenOptions = 'none';
   const fetchFn = async (url, options) => {
     seenOptions = options;
@@ -250,11 +253,11 @@ test('listing id changes when the keywords or the live locales change, not when 
 test('liveListingFromAsc reads the live version, locales, name and subtitle', async () => {
   const routes = {
     '/v1/apps/1399715731/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=READY_FOR_SALE&limit=5': [{ id: 'v1', attributes: { versionString: '5.55.0' } }],
-    '/v1/appStoreVersions/v1/appStoreVersionLocalizations?limit=200': [
+    '/v1/appStoreVersions/v1/appStoreVersionLocalizations': [
       { attributes: { locale: 'en-US', keywords: 'spacex,nasa', description: 'text', promotionalText: '' } },
     ],
-    '/v1/apps/1399715731/appInfos?limit=10': [{ id: 'info1', attributes: { appStoreState: 'READY_FOR_SALE' } }],
-    '/v1/appInfos/info1/appInfoLocalizations?limit=200': [{ attributes: { locale: 'en-US', name: 'Space Launch Now', subtitle: 'Watch space launches live!' } }],
+    '/v1/apps/1399715731/appInfos': [{ id: 'info1', attributes: { appStoreState: 'READY_FOR_SALE' } }],
+    '/v1/appInfos/info1/appInfoLocalizations': [{ attributes: { locale: 'en-US', name: 'Space Launch Now', subtitle: 'Watch space launches live!' } }],
   };
   const listing = await liveListingFromAsc(fakeClient(routes), 1399715731, '2026-12-29');
   assert.deepEqual(
