@@ -192,7 +192,7 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
         }
 
         let filters = WidgetLaunchFilters.read(
-            from: UserDefaults(suiteName: "group.me.calebjones.spacelaunchnow"))
+            from: UserDefaults(suiteName: WidgetAppGroup.id))
 
         do {
             print("🚀 Widget: Fetching launches from Terminus...")
@@ -200,12 +200,12 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
             print("🚀 Widget: Got \(rows.count) launches")
 
             guard !rows.isEmpty else {
-                // The same message the widget showed before the change.
+                // Same wording as before the change; the list is empty here, so the count is 0.
                 return LaunchEntry(
                     date: Date(),
                     launches: [],
                     isPlaceholder: false,
-                    errorMessage: "API returned \(rows.count) items but 0 were valid",
+                    errorMessage: "API returned 0 items but 0 were valid",
                     hasWidgetAccess: true
                 )
             }
@@ -242,7 +242,7 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
     private static var imageCacheDir: URL {
         let container =
             FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.me.calebjones.spacelaunchnow"
+                forSecurityApplicationGroupIdentifier: WidgetAppGroup.id
             ) ?? FileManager.default.temporaryDirectory
         let cacheDir = container.appendingPathComponent("widget_image_cache")
         try? FileManager.default.createDirectory(at: cacheDir, withIntermediateDirectories: true)

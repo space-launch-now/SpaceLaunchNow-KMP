@@ -3,7 +3,8 @@
 //
 // Tests for the widget's own launch source (Tasks#2326). Unlike CacheKeyTests, these run the
 // real code: LaunchWidget/TerminusLaunchClient.swift is also a member of this test target
-// (Foundation only, so it compiles outside the extension).
+// with WidgetLaunchFilters.swift and WidgetLaunchCache.swift (Foundation only, so they compile
+// outside the extension).
 
 import Foundation
 import XCTest

@@ -47,7 +47,7 @@ struct WidgetAccessState {
     /// Read cached subscription state from the App Group UserDefaults.
     /// Returns `.locked` if the App Group container is unavailable.
     static func readFromCache() -> WidgetAccessState {
-        guard let defaults = UserDefaults(suiteName: "group.me.calebjones.spacelaunchnow") else {
+        guard let defaults = UserDefaults(suiteName: WidgetAppGroup.id) else {
             print("⚠️ Widget: Failed to open App Group UserDefaults — defaulting to locked")
             return .locked
         }

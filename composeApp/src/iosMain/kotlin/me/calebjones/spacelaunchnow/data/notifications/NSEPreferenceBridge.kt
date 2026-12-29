@@ -280,12 +280,13 @@ object NSEPreferenceBridge {
         }
         return expanded.toList()
     }
+}
 
-    private fun List<String>.toNSArray(): NSMutableArray {
-        val array = NSMutableArray()
-        forEach { item -> array.addObject(item) }
-        return array
-    }
+/** The strings as an NSArray, the form NSUserDefaults stores. Shared with the widget filter sharer. */
+internal fun List<String>.toNSArray(): NSMutableArray {
+    val array = NSMutableArray()
+    forEach { item -> array.addObject(item) }
+    return array
 }
 
 /** Snapshot of what the NSE reads from the App Group. null field = key MISSING. */

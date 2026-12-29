@@ -125,6 +125,8 @@
 				LockScreenWidget.swift,
 				NextUpWidget.swift,
 				TerminusLaunchClient.swift,
+				WidgetLaunchCache.swift,
+				WidgetLaunchFilters.swift,
 				WidgetAccessState.swift,
 			);
 			target = 3C2F71402E936FBD0026D5CD /* LaunchWidgetExtension */;
@@ -133,6 +135,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				TerminusLaunchClient.swift,
+				WidgetLaunchCache.swift,
+				WidgetLaunchFilters.swift,
 			);
 			target = E00001022F4A000100010002 /* LaunchWidgetTests */;
 		};

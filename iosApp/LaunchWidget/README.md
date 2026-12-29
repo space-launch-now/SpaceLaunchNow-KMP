@@ -12,8 +12,8 @@ in everything the app can reach, so the widget used to carry a second copy of th
 | Piece | File | What it does |
 |---|---|---|
 | Launch source | `TerminusLaunchClient.swift` | Calls `/api/v1/launches/mini/` on Terminus with `URLSession` and decodes the eight fields the widgets draw. Terminus needs no key or login. |
-| Last good page | `TerminusLaunchClient.swift` (`WidgetLaunchCache`) | Keeps the last page read for the same request in the App Group. A failed read draws that page instead of an error. |
-| Filters | `TerminusLaunchClient.swift` (`WidgetLaunchFilters`) | Reads the agency ids, location ids and hide-TBD flag the app wrote to the App Group. |
+| Last good page | `WidgetLaunchCache.swift` | Keeps the last page read for the same request in the App Group. A failed read draws that page instead of an error. |
+| Filters | `WidgetLaunchFilters.swift` | Reads the agency ids, location ids and hide-TBD flag the app wrote to the App Group. |
 | Premium gate | `WidgetAccessState.swift` | Reads the subscription cache from the App Group (unchanged). |
 | Timeline | `LaunchData.swift` | One provider for the list, next-launch and lock screen widgets. |
 
@@ -26,7 +26,8 @@ Group `group.me.calebjones.spacelaunchnow`. The three key names (`widget_filter_
 The widget uses the production Terminus host only. The Debug Settings host switch is app-only.
 
 Tests: `iosApp/LaunchWidgetTests/TerminusLaunchClientTests.swift` runs the real
-`TerminusLaunchClient.swift` (it is a member of the test target). Run them with
+`TerminusLaunchClient.swift`, `WidgetLaunchFilters.swift` and `WidgetLaunchCache.swift` (they are
+members of the test target). Run them with
 `xcodebuild test -project iosApp.xcodeproj -scheme iosApp -only-testing:LaunchWidgetTests` on a Mac.
 
 ## Adding a Swift file to the widget

@@ -53,7 +53,7 @@ class WidgetFilterSnapshotTest {
 
     @Test
     fun keysMatchTheSwiftReader() {
-        // iosApp/LaunchWidget/TerminusLaunchClient.swift repeats these three names.
+        // iosApp/LaunchWidget/WidgetLaunchFilters.swift repeats these three names.
         assertEquals("widget_filter_agency_ids", WidgetFilterSnapshot.Keys.AGENCY_IDS)
         assertEquals("widget_filter_location_ids", WidgetFilterSnapshot.Keys.LOCATION_IDS)
         assertEquals("widget_filter_hide_tbd", WidgetFilterSnapshot.Keys.HIDE_TBD)

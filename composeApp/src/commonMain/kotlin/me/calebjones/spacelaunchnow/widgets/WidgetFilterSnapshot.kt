@@ -12,7 +12,7 @@ import me.calebjones.spacelaunchnow.data.services.LaunchFilterService
  * are. An empty list means "no filter". The "hide TBD" setting is a separate key, because it
  * lives in the app settings and not in [NotificationState].
  *
- * The key names are repeated in `iosApp/LaunchWidget/TerminusLaunchClient.swift`
+ * The key names are repeated in `iosApp/LaunchWidget/WidgetLaunchFilters.swift`
  * (`WidgetLaunchFilters.Keys`); change both together.
  */
 data class WidgetFilterSnapshot(

@@ -7,49 +7,13 @@
 // to a few MB.
 //
 // This file uses Foundation only, so the LaunchWidgetTests target compiles it too.
+// The filters live in WidgetLaunchFilters.swift and the last-page cache in WidgetLaunchCache.swift.
 
 import Foundation
 
-// MARK: - Filters
-
-/// The user's launch filters, as the app writes them to the widget's App Group.
-///
-/// The app computes the final id lists (it expands grouped locations and honours "follow all
-/// launches") and writes them as string arrays. An empty list means "no filter". The key names
-/// are repeated in `WidgetFilterSnapshot.Keys` in Kotlin (commonMain/widgets); change both.
-struct WidgetLaunchFilters: Equatable {
-    let agencyIds: [Int]
-    let locationIds: [Int]
-    let hideTbd: Bool
-
-    static let none = WidgetLaunchFilters(agencyIds: [], locationIds: [], hideTbd: false)
-
-    enum Keys {
-        static let agencyIds = "widget_filter_agency_ids"
-        static let locationIds = "widget_filter_location_ids"
-        static let hideTbd = "widget_filter_hide_tbd"
-    }
-
-    /// Status ids shown when TBD (2) and TBC (8) are hidden. The same list as the Kotlin
-    /// repository (`TerminusLaunchRepositoryImpl.hideTbdStatusIds`).
-    static let statusIdsWithoutTbd = [1, 3, 4, 5, 6, 7, 9]
-
-    /// Reads the filters from the shared defaults. A missing key means no filter.
-    static func read(from defaults: UserDefaults?) -> WidgetLaunchFilters {
-        guard let defaults else { return .none }
-        return WidgetLaunchFilters(
-            agencyIds: ids(defaults.array(forKey: Keys.agencyIds)),
-            locationIds: ids(defaults.array(forKey: Keys.locationIds)),
-            hideTbd: defaults.bool(forKey: Keys.hideTbd)
-        )
-    }
-
-    private static func ids(_ raw: [Any]?) -> [Int] {
-        (raw ?? []).compactMap { item in
-            if let text = item as? String { return Int(text) }
-            return item as? Int
-        }
-    }
+/// The App Group both the app and the widget can open (the one in LaunchWidgetExtension.entitlements).
+enum WidgetAppGroup {
+    static let id = "group.me.calebjones.spacelaunchnow"
 }
 
 // MARK: - Launch row
@@ -211,47 +175,6 @@ enum TerminusLaunchClient {
                 imageUrl: image?.imageUrl
             )
         }
-    }
-}
-
-// MARK: - Last good page
-
-/// The last page the client read, kept in the widget's App Group so the widget can draw it when
-/// the next read fails. One file per widget request shape: a page for other filters is not used.
-struct WidgetLaunchCache {
-    let directory: URL
-
-    private struct Stored: Codable {
-        let url: String
-        let body: Data
-    }
-
-    /// The App Group container, or the temporary folder when the group cannot be opened.
-    static var appGroup: WidgetLaunchCache {
-        let container =
-            FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.me.calebjones.spacelaunchnow"
-            ) ?? FileManager.default.temporaryDirectory
-        return WidgetLaunchCache(directory: container.appendingPathComponent("widget_launch_cache"))
-    }
-
-    private var file: URL { directory.appendingPathComponent("last_page.json") }
-
-    func save(body: Data, for url: URL) {
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        guard let data = try? JSONEncoder().encode(Stored(url: url.absoluteString, body: body)) else {
-            return
-        }
-        try? data.write(to: file, options: .atomic)
-    }
-
-    /// The stored body, only when it was read for exactly this request.
-    func load(for url: URL) -> Data? {
-        guard let data = try? Data(contentsOf: file),
-            let stored = try? JSONDecoder().decode(Stored.self, from: data),
-            stored.url == url.absoluteString
-        else { return nil }
-        return stored.body
     }
 }
 

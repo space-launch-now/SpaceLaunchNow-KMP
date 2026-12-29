@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 import me.calebjones.spacelaunchnow.data.model.NotificationState
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
-import platform.Foundation.NSMutableArray
+import me.calebjones.spacelaunchnow.data.notifications.toNSArray
 import platform.Foundation.NSUserDefaults
 
 /**
@@ -17,11 +17,10 @@ import platform.Foundation.NSUserDefaults
  * This is the widget's own group (`group.me.calebjones.spacelaunchnow`, the one
  * [WidgetAccessSharer] fills), not the notification group: the release widget has no
  * entitlement for the other one. The widget reads the keys in
- * `iosApp/LaunchWidget/TerminusLaunchClient.swift`. When a value changes, the widget timelines
+ * `iosApp/LaunchWidget/WidgetLaunchFilters.swift`. When a value changes, the widget timelines
  * reload so the widget shows the new filter without waiting for its next refresh.
  */
 object WidgetFilterSharer {
-    private const val SUITE_NAME = "group.me.calebjones.spacelaunchnow"
     private val log = SpaceLogger.getLogger("WidgetFilterSharer")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -51,8 +50,8 @@ object WidgetFilterSharer {
     }
 
     private fun open(): NSUserDefaults? =
-        NSUserDefaults(suiteName = SUITE_NAME).also {
-            if (it == null) log.e { "Failed to open the widget App Group: $SUITE_NAME" }
+        NSUserDefaults(suiteName = WIDGET_APP_GROUP).also {
+            if (it == null) log.e { "Failed to open the widget App Group: $WIDGET_APP_GROUP" }
         }
 
     /** Writes [ids] as strings, as the notification bridge does. Returns true when the stored list differs. */
@@ -60,9 +59,7 @@ object WidgetFilterSharer {
         val wanted = ids.map { it.toString() }
         val stored = (defaults.arrayForKey(key) as? List<*>)?.map { it.toString() }
         if (stored == wanted) return false
-        val array = NSMutableArray()
-        wanted.forEach { array.addObject(it) }
-        defaults.setObject(array, forKey = key)
+        defaults.setObject(wanted.toNSArray(), forKey = key)
         return true
     }
 }
