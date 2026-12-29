@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.DayOfWeek
+import kotlin.math.roundToInt
 import kotlinx.datetime.LocalDate
 import me.calebjones.spacelaunchnow.domain.stats.OutcomeRow
 import me.calebjones.spacelaunchnow.domain.stats.PaceSummary
@@ -63,6 +65,11 @@ private val AXIS_FOOT = 20.dp
 private const val ZOOM_MILLIS = 450
 private const val HEATMAP_SWEEP_MILLIS = 900
 private const val SWAP_MILLIS = 700
+private const val MONTH_GROW_MILLIS = 650
+private const val MONTH_DIM_MILLIS = 200
+
+// How many months the soft front of the month bar growth covers.
+private const val MONTH_WAVE_WIDTH = 4f
 
 // How many bars the soft front of the series swap covers.
 private const val SWAP_WAVE_WIDTH = 12f
@@ -336,34 +343,66 @@ fun MonthBarsChart(
     val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
     val count = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
     val monthLabels = monthNames().map { it.take(1) }
-    val totals = remember(months) { months.items.map { it.sum() } }
+    val target = months.items
+    val totals = remember(months) { target.map { it.sum() } }
     val max = remember(totals) { StatsMath.scaleMax(totals, step = 10) }
     val select by rememberUpdatedState(onSelect)
+    // New counts (a first show, or another year) grow each bar from its old height, January first.
+    val committed = remember { mutableStateOf<List<List<Int>>?>(null) }
+    val start = remember { mutableStateOf<List<List<Int>>>(emptyList()) }
+    val grow = remember { Animatable(0f) }
+    var seen by remember { mutableStateOf(false) }
+    LaunchedEffect(target, seen) {
+        if (!seen) return@LaunchedEffect
+        grow.snapTo(0f)
+        start.value = committed.value.orEmpty()
+        committed.value = target
+        grow.animateTo(1f, tween(MONTH_GROW_MILLIS, easing = FastOutSlowInEasing))
+    }
+    // A picked month dims the others; the dimming fades rather than jumps.
+    val alphas = List(12) { i ->
+        animateFloatAsState(if (selected == null || selected == i + 1) 1f else 0.3f, tween(MONTH_DIM_MILLIS)).value
+    }
     Canvas(
         modifier.fillMaxWidth().height(200.dp)
+            .onFirstSeen(seen) { seen = true }
             .semantics { contentDescription = description }
             .pointerInput(months) {
                 detectTapGestures { offset -> select(((offset.x / (size.width / 12f)).toInt().coerceIn(0, 11)) + 1) }
             }
     ) {
+        // Before the effect starts the growth, the counts that showed last still show: no flash.
+        val waiting = committed.value != target
+        val from = if (waiting) committed.value.orEmpty() else start.value
+        val progress = if (waiting) 0f else grow.value
+        val fromMax = if (from.isEmpty()) max.toFloat() else StatsMath.scaleMax(from.map { it.sum() }, step = 10).toFloat()
+        val scale = fromMax + (max - fromMax) * progress
+        val front = progress * (12 + MONTH_WAVE_WIDTH)
         val bottom = size.height - AXIS_FOOT.toPx()
         val top = 14.dp.toPx()
         val plotH = bottom - top
         val slot = size.width / 12f
         val barW = slot * 0.7f
         drawLine(grid, Offset(0f, bottom), Offset(size.width, bottom), 1.dp.toPx())
-        months.items.forEachIndexed { i, values ->
-            val alpha = if (selected == null || selected == i + 1) 1f else 0.3f
+        target.forEachIndexed { i, values ->
+            val t = ((front - i) / MONTH_WAVE_WIDTH).coerceIn(0f, 1f)
+            val old = from.getOrNull(i).orEmpty()
             var y = bottom
+            var total = 0f
             val x = i * slot + (slot - barW) / 2
-            values.forEachIndexed { s, n ->
-                if (n > 0) {
-                    val h = plotH * n / max
-                    drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(x, y - h), Size(barW, h))
+            for (seg in 0 until maxOf(values.size, old.size)) {
+                val a = old.getOrElse(seg) { 0 }.toFloat()
+                val n = a + (values.getOrElse(seg) { 0 } - a) * t
+                total += n
+                if (n > 0f) {
+                    val h = plotH * n / scale
+                    val tone = tones.items.getOrElse(seg) { 1 }
+                    drawRect(palette.tone(tone).copy(alpha = alphas[i]), Offset(x, y - h), Size(barW, h))
                     y -= h
                 }
             }
-            if (totals[i] > 0) label(measurer, totals[i].toString(), x + barW / 2, y - 8.dp.toPx(), count, center = true)
+            val shownTotal = total.roundToInt()
+            if (shownTotal > 0) label(measurer, shownTotal.toString(), x + barW / 2, y - 8.dp.toPx(), count, center = true)
             label(measurer, monthLabels[i], x + barW / 2, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
         }
     }
@@ -392,12 +431,17 @@ fun DayHeatmap(
     val columns = (dayCount + lead + 6) / 7
     // The empty grid shows at once; the launch days then sweep in from January to December.
     val reveal = remember { Animatable(0f) }
-    LaunchedEffect(year, days) {
+    var seen by remember { mutableStateOf(false) }
+    LaunchedEffect(year, days, seen) {
         reveal.snapTo(0f)
-        if (days.items.isNotEmpty()) reveal.animateTo(1f, tween(HEATMAP_SWEEP_MILLIS, easing = FastOutSlowInEasing))
+        if (seen && days.items.isNotEmpty()) reveal.animateTo(1f, tween(HEATMAP_SWEEP_MILLIS, easing = FastOutSlowInEasing))
     }
     Column(modifier) {
-        Canvas(Modifier.fillMaxWidth().aspectRatio(columns / 7f).semantics { contentDescription = description }) {
+        Canvas(
+            Modifier.fillMaxWidth().aspectRatio(columns / 7f)
+                .onFirstSeen(seen) { seen = true }
+                .semantics { contentDescription = description }
+        ) {
             val step = size.width / columns
             val cell = step * 0.82f
             val radius = CornerRadius(cell * 0.2f)

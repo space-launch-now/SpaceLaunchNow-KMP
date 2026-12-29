@@ -25,6 +25,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
@@ -117,6 +119,13 @@ fun HeatKey(showCrewed: Boolean, modifier: Modifier = Modifier) {
 private fun KeySquare(color: Color, modifier: Modifier = Modifier) {
     Box(modifier.size(12.dp).background(color, RoundedCornerShape(2.dp)))
 }
+
+/**
+ * Calls [onSeen] once a third of this element is on screen, so an entrance animation plays where the
+ * reader can see it rather than below the fold. Does nothing once [seen].
+ */
+fun Modifier.onFirstSeen(seen: Boolean, onSeen: () -> Unit): Modifier =
+    if (seen) this else onGloballyPositioned { if (it.size.height > 0 && it.boundsInWindow().height >= it.size.height / 3f) onSeen() }
 
 /** A filled card in the style of the app's other cards (see ExploreCard). */
 @Composable
