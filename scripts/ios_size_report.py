@@ -12,12 +12,12 @@ code does not compress. So the raw size of the .app, not the zip size, is the nu
 to compare with the store size.
 """
 import collections
+import os
 import struct
 import sys
 import zipfile
 
 MH_MAGIC_64 = 0xFEEDFACF
-FAT_MAGIC = 0xCAFEBABE  # as read big-endian
 LC_SEGMENT_64 = 0x19
 LC_ENCRYPTION_INFO_64 = 0x2C
 LC_SYMTAB = 0x2
@@ -110,7 +110,7 @@ def main(argv):
 
     print("## iOS size report")
     print()
-    print(f"- File: `{ipa.split('/')[-1]}`, zip size {mb(sum(i.compress_size for i in files))} MB")
+    print(f"- File: `{os.path.basename(ipa)}`, zip size {mb(sum(i.compress_size for i in files))} MB")
     print(f"- **App folder, uncompressed: {mb(payload)} MB.** Compare this with the App Store size.")
     print(f"- Symbols folder: {mb(raw['Symbols folder (not in the download)'])} MB raw, "
           f"{mb(comp['Symbols folder (not in the download)'])} MB zipped. It is not in the download.")
@@ -134,7 +134,10 @@ def main(argv):
         if i.file_size < 100_000 or i.filename.startswith(("Symbols/", "Signatures/")):
             continue
         head = z.open(i).read(1 << 20)  # headers sit in the first megabyte
-        info = parse_macho(head)
+        try:
+            info = parse_macho(head)
+        except (struct.error, UnicodeDecodeError):
+            info = None  # a damaged header must not end the report
         if not info:
             continue
         s = info["segments"]
