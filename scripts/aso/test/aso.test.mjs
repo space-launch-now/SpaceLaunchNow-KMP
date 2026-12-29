@@ -208,6 +208,15 @@ test('instanceRows downloads each segment without an Authorization header', asyn
   assert.equal(seenOptions, undefined);
 });
 
+test('instanceRows reads a report of 300000 rows (no spread of a large array)', async () => {
+  const one = line('2026-07-27', 'Impression', 'App Store search', '', 'US', 5);
+  const text = `${HEADER}\n${Array(300000).fill(one).join('\n')}\n`;
+  const client = fakeClient({ '/v1/analyticsReportInstances/i1/segments': [{ attributes: { url: 'https://signed.example/seg1' } }] });
+  const fetchFn = async () => ({ ok: true, status: 200, arrayBuffer: async () => gzipSync(Buffer.from(text)) });
+  const rows = await instanceRows(client, 'i1', fetchFn);
+  assert.equal(rows.length, 300000);
+});
+
 test('createOngoingRequest treats a 409 as "exists"', async () => {
   const conflict = Object.assign(new Error('conflict'), { status: 409 });
   const client = fakeClient({ 'POST /v1/analyticsReportRequests': async () => { throw conflict; } });

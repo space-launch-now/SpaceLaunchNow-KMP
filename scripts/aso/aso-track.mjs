@@ -118,7 +118,9 @@ async function recordAnalytics({ args, client, config, dir, runDate }) {
     const wanted = instances.filter((i) => !cutoff || i.processingDate >= cutoff);
     if (wanted.length === 0) continue;
     const rows = [];
-    for (const inst of wanted) rows.push(...(await instanceRows(client, inst.id)));
+    for (const inst of wanted) {
+      for (const row of await instanceRows(client, inst.id)) rows.push(row);
+    }
     daily = mergeDaily(daily, aggregateDaily(rows));
     out(`  read ${wanted.length} instances (${wanted[0].processingDate} to ${wanted[wanted.length - 1].processingDate})`);
   }

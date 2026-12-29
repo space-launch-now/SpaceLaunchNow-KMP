@@ -11,6 +11,8 @@ It exists because the analytics snapshot of 2026-12-20 held weekly and monthly r
 
 Every Wednesday at 07:23 UTC (Apple's reports for the Sunday before need a day or two to arrive), by hand (`workflow_dispatch`), and on a pull request that changes `scripts/aso/`.
 
+On a pull request the job reads App Store Connect (read only), keeps no file and only warns when the record fails, so a fault never blocks the merge. A schedule or a run by hand fails when the record fails. Read the log of the `Record` step.
+
 | Step | What it reads | Needs |
 |---|---|---|
 | Rank record | iTunes Search API (US, `entity=software`, 200 results) for each term in `scripts/aso/terms.json` | Nothing |

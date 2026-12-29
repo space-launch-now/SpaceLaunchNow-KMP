@@ -242,7 +242,9 @@ export async function instanceRows(client, instanceId, fetchFn = fetch) {
     // The URL is signed. Send no Authorization header.
     const res = await fetchFn(url);
     if (!res.ok) throw new Error(`segment download -> ${res.status}`);
-    rows.push(...parseReport(Buffer.from(await res.arrayBuffer())));
+    // A loop, not push(...rows): a daily file holds far more rows than a call can take as arguments
+    // ("Maximum call stack size exceeded" on the first live run).
+    for (const row of parseReport(Buffer.from(await res.arrayBuffer()))) rows.push(row);
   }
   return rows;
 }
