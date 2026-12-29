@@ -56,13 +56,13 @@ private fun JsonElement.toSimPoint(): SimPoint? {
     val lat = obj["lat"].finiteNumber()?.takeIf { it in -90.0..90.0 } ?: return null
     val lon = obj["lon"].finiteNumber()?.takeIf { it in -180.0..180.0 } ?: return null
     val alt = obj["alt_km"].finiteNumber() ?: return null
-    return SimPoint(time, lat, lon, alt, lit = (obj["lit"] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull)
+    return SimPoint(time, lat, lon, alt, lit = obj["lit"].nonString()?.booleanOrNull)
 }
 
 private fun JsonElement?.toBoosterTracks(): List<SimBoosterTrack> =
     (this as? JsonArray).orEmpty().mapNotNull { element ->
         val obj = element as? JsonObject ?: return@mapNotNull null
-        val stage = (obj["stage"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull ?: return@mapNotNull null
+        val stage = obj["stage"].nonString()?.intOrNull ?: return@mapNotNull null
         val points = obj["points"].toSimPoints()
         if (points.size < MIN_TRACK_POINTS) null else SimBoosterTrack(stage, points)
     }
@@ -77,4 +77,8 @@ private fun JsonElement?.toSimEvents(): List<SimEvent> =
 
 /** A JSON number (integer or fraction) as a finite double; a string, a boolean, null or anything else gives `null`. */
 private fun JsonElement?.finiteNumber(): Double? =
-    (this as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull?.takeIf { it.isFinite() }
+    nonString()?.doubleOrNull?.takeIf { it.isFinite() }
+
+/** A JSON primitive that is not a string: a quoted value such as `"5"` or `"true"` is garbage here, not a number or a boolean. */
+private fun JsonElement?.nonString(): JsonPrimitive? =
+    (this as? JsonPrimitive)?.takeUnless { it.isString }
