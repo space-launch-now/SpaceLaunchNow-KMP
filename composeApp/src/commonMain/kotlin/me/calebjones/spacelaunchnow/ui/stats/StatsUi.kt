@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
+import com.materialkolor.ktx.harmonizeWithPrimary
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -49,25 +53,46 @@ data class StatsList<T>(val items: List<T>)
 
 fun <T> List<T>.stable(): StatsList<T> = StatsList(this)
 
-/** The five chart colours of the Tycho Stats design, Night and Day. */
+/** The five chart colours, taken from the app theme so they follow the user's colour choice. */
 @Immutable
 data class StatsPalette(val tones: List<Color>, val previousLine: Color) {
     /** The colour of chart tone 1 to 5. */
     fun tone(tone: Int): Color = tones[(tone - 1).coerceIn(0, tones.lastIndex)]
 }
 
-private val NightPalette = StatsPalette(
-    tones = listOf(Color(0xFF338CED), Color(0xFFE76624), Color(0xFF00A888), Color(0xFFD28E05), Color(0xFFE24D8B)),
-    previousLine = Color(0xFF7D8CA5)
-)
-private val DayPalette = StatsPalette(
-    tones = listOf(Color(0xFF257DE0), Color(0xFFF47230), Color(0xFF00B894), Color(0xFFF2A600), Color(0xFFEE7FAC)),
-    previousLine = Color(0xFF7A8496)
-)
+// Tones 2 to 5 of the Tycho Stats design, Night and Day. Tone 1 is the theme's primary colour.
+private val NightAccents = listOf(Color(0xFFE76624), Color(0xFF00A888), Color(0xFFD28E05), Color(0xFFE24D8B))
+private val DayAccents = listOf(Color(0xFFF47230), Color(0xFF00B894), Color(0xFFF2A600), Color(0xFFEE7FAC))
 
-/** The palette for the current theme, picked from the surface so the app's own dark setting counts. */
+/**
+ * The chart palette for the current theme. Tone 1 is the primary colour. The other tones keep
+ * their own hues, so the series stay apart, but are shifted toward the primary colour to match it.
+ */
 @Composable
-fun statsPalette(): StatsPalette = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) NightPalette else DayPalette
+fun statsPalette(): StatsPalette {
+    val scheme = MaterialTheme.colorScheme
+    return remember(scheme) {
+        val accents = if (scheme.surface.luminance() < 0.5f) NightAccents else DayAccents
+        StatsPalette(
+            tones = listOf(scheme.primary) + accents.map { scheme.harmonizeWithPrimary(it) },
+            previousLine = scheme.outline
+        )
+    }
+}
+
+/** A filled card in the style of the app's other cards (see ExploreCard). */
+@Composable
+fun StatsCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+    val colors = CardDefaults.cardColors(
+        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    )
+    if (onClick != null) {
+        Card(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.medium, colors = colors) { content() }
+    } else {
+        Card(modifier = modifier, shape = MaterialTheme.shapes.medium, colors = colors) { content() }
+    }
+}
 
 fun fmt(n: Int): String = NumberFormatUtil.formatNumber(n)
 

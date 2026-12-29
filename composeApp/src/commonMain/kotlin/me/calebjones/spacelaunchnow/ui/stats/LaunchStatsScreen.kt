@@ -30,7 +30,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -249,7 +248,7 @@ private fun SelectedYearPanel(model: StatsModel, year: Int, grouping: StatsGroup
     val series = if (grouping == StatsGrouping.COUNTRY) COUNTRY_SERIES else model.providerSeries
     val values = if (grouping == StatsGrouping.COUNTRY) row.country else row.provider
     val palette = statsPalette()
-    OutlinedCard(modifier.fillMaxWidth()) {
+    StatsCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -435,7 +434,7 @@ private fun RecordsSection(model: StatsModel, onOpenYear: (Int) -> Unit, modifie
 
 @Composable
 private fun RecordCard(label: String, value: String, year: Int?, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
-    OutlinedCard(modifier, shape = RoundedCornerShape(8.dp)) {
+    StatsCard(modifier) {
         Column(Modifier.padding(16.dp)) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)

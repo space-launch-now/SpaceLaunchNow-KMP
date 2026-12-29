@@ -1,7 +1,9 @@
 package me.calebjones.spacelaunchnow.ui.stats
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -27,7 +29,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -398,15 +399,15 @@ private fun LaunchRow(launch: Launch, onOpenLaunch: (String) -> Unit) {
 private fun YearNeighbours(model: StatsModel, year: Int, onYear: (Int) -> Unit, onAllYears: () -> Unit, modifier: Modifier = Modifier) {
     val previous = model.row(year - 1)
     val next = model.row(year + 1)
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         if (previous != null) {
-            YearCard("← " + stringResource(Res.string.stats_previous_year), stringResource(Res.string.stats_year_count, previous.year, launchesText(previous.total)), Modifier.weight(1f)) { onYear(previous.year) }
+            YearCard("← " + stringResource(Res.string.stats_previous_year), stringResource(Res.string.stats_year_count, previous.year, launchesText(previous.total)), Modifier.weight(1f).fillMaxHeight()) { onYear(previous.year) }
         } else {
             Spacer(Modifier.weight(1f))
         }
-        YearCard(stringResource(Res.string.stats_all_years), stringResource(Res.string.stats_years_span), Modifier.weight(1f), onClick = onAllYears)
+        YearCard(stringResource(Res.string.stats_all_years), stringResource(Res.string.stats_years_span), Modifier.weight(1f).fillMaxHeight(), onClick = onAllYears)
         if (next != null) {
-            YearCard(stringResource(Res.string.stats_next_year) + " →", stringResource(Res.string.stats_year_count, next.year, launchesText(next.total)), Modifier.weight(1f)) { onYear(next.year) }
+            YearCard(stringResource(Res.string.stats_next_year) + " →", stringResource(Res.string.stats_year_count, next.year, launchesText(next.total)), Modifier.weight(1f).fillMaxHeight()) { onYear(next.year) }
         } else {
             Spacer(Modifier.weight(1f))
         }
@@ -415,7 +416,7 @@ private fun YearNeighbours(model: StatsModel, year: Int, onYear: (Int) -> Unit, 
 
 @Composable
 private fun YearCard(kicker: String, title: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    OutlinedCard(modifier.clickable(onClick = onClick), shape = RoundedCornerShape(8.dp)) {
+    StatsCard(modifier, onClick = onClick) {
         Column(Modifier.padding(12.dp)) {
             Text(kicker, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
