@@ -6,10 +6,16 @@ plugins {
 
 // -Pglobe=on|off picks the globe or the baseline. The application id carries it so both can be installed.
 val globe = providers.gradleProperty("globe").getOrElse("on")
+// -Pcompile372: the real compileSdk 37.2 (CI). Without it: compile against the installed 37.0 and skip the AAR metadata check.
+val real372 = providers.gradleProperty("compile372").isPresent
 
 android {
     namespace = "spike.app"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    if (real372) {
+        compileSdk { version = release(37) { minorApiLevel = 2 } }
+    } else {
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+    }
     defaultConfig {
         applicationId = "spike.globe.${if (globe == "on") "route" else "baseline"}"
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -43,4 +49,4 @@ dependencies {
 
 // Spike only: android-37.2 is not installed on this machine, so compile against 37.0 and skip the AAR metadata check.
 // Compose 1.13.0 and MapLibre Compose 0.22.0 both ask for 37.1+/37.2. A real adoption sets compileSdk 37.2.
-tasks.configureEach { if (name.contains("AarMetadata")) enabled = false }
+if (!real372) tasks.configureEach { if (name.contains("AarMetadata")) enabled = false }

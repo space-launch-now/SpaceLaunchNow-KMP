@@ -26,7 +26,7 @@ jobs:
           mkdir -p out
           for r in a b; do
             for g in on off; do
-              (cd spike/route-$r && ./gradlew :androidApp:assembleRelease -Pglobe=$g --console=plain)
+              (cd spike/route-$r && ./gradlew :androidApp:assembleRelease -Pglobe=$g -Pcompile372 --console=plain)
               mkdir -p out/$r-$g
               cp spike/route-$r/androidApp/build/outputs/apk/release/*.apk out/$r-$g/
             done
