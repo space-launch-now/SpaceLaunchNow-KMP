@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.calebjones.spacelaunchnow.ui.compose.PlaceholderAsyncImage
+import me.calebjones.spacelaunchnow.ui.home.components.LaunchStatusChip
 import me.calebjones.spacelaunchnow.LocalUseUtc
 import me.calebjones.spacelaunchnow.ui.preview.PreviewData
 import me.calebjones.spacelaunchnow.domain.model.Launch
@@ -53,6 +54,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.schedule_launch_unknown
  * - Launch service provider
  * - Location
  * - Date with precision formatting
+ * - Launch status chip below the date
  *
  * Used in Schedule screen and Astronaut flight history.
  */
@@ -139,7 +141,7 @@ fun ScheduleLaunchView(
         Column(
             modifier = Modifier.fillMaxHeight(),
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.Top
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
                 text = dateText,
@@ -148,6 +150,7 @@ fun ScheduleLaunchView(
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.End
             )
+            LaunchStatusChip(status = launch.status)
         }
     }
 }
