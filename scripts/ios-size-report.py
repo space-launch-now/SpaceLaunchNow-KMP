@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print a size report for an iOS .ipa as Markdown (Tasks#2272).
 
-Usage: python3 -I scripts/ios_size_report.py <path-to.ipa> [--top N]
+Usage: python3 -I scripts/ios-size-report.py <path-to.ipa> [--top N]
 
 Reads the .ipa as a zip and the Mach-O headers inside it. It needs no Xcode tool and
 no signing key, so it also runs on a laptop with an .ipa from a past run.
@@ -22,6 +22,10 @@ LC_SEGMENT_64 = 0x19
 LC_ENCRYPTION_INFO_64 = 0x2C
 LC_SYMTAB = 0x2
 MIN_SECTION = 500_000  # list only sections above this many bytes
+SYMBOLS = "Symbols folder (not in the download)"
+SIGNATURES = "Signatures"
+OTHER = "other"
+NOT_IN_APP = (SYMBOLS, SIGNATURES, OTHER)  # parts that are not in the app folder
 
 
 def mb(n):
@@ -31,12 +35,12 @@ def mb(n):
 def classify(path):
     """Name the part of the bundle a zip entry belongs to."""
     if path.startswith("Symbols/"):
-        return "Symbols folder (not in the download)"
+        return SYMBOLS
     if path.startswith("Signatures/"):
-        return "Signatures"
+        return SIGNATURES
     app = next((p for p in path.split("/") if p.endswith(".app")), None)
     if not app:
-        return "other"
+        return OTHER
     rest = path.split(app + "/", 1)[1]
     if rest.startswith("PlugIns/"):
         ext = rest.split("/")[1]
@@ -91,6 +95,86 @@ def parse_macho(data):
     return {"segments": segs, "sections": secs, "crypt": crypt, "nsyms": nsyms}
 
 
+def short(name):
+    """Path of a file inside the .app folder."""
+    return name.split(".app/", 1)[-1]
+
+
+def sum_by_part(files):
+    raw, comp = collections.Counter(), collections.Counter()
+    for i in files:
+        key = classify(i.filename)
+        raw[key] += i.file_size
+        comp[key] += i.compress_size
+    return raw, comp
+
+
+def scan_executables(z, files):
+    """Yield (zip entry, Mach-O info) for each executable of 100 KB or more."""
+    for i in files:
+        if i.file_size < 100_000 or classify(i.filename) in (SYMBOLS, SIGNATURES):
+            continue
+        head = z.open(i).read(1 << 20)  # headers sit in the first megabyte
+        try:
+            info = parse_macho(head)
+        except (struct.error, UnicodeDecodeError):
+            info = None  # a damaged header must not end the report
+        if info:
+            yield i, info
+
+
+def print_summary(ipa, files, raw, comp, payload):
+    print("## iOS size report")
+    print()
+    print(f"- File: `{os.path.basename(ipa)}`, zip size {mb(sum(i.compress_size for i in files))} MB")
+    print(f"- **App folder, uncompressed: {mb(payload)} MB.** Compare this with the App Store size.")
+    print(f"- Symbols folder: {mb(raw[SYMBOLS])} MB raw, {mb(comp[SYMBOLS])} MB zipped. "
+          "It is not in the download.")
+
+
+def print_parts(raw, comp, payload):
+    print()
+    print("### By part")
+    print()
+    print("| Part | MB raw | MB zipped | Share of app folder |")
+    print("|---|---:|---:|---:|")
+    for k, v in sorted(raw.items(), key=lambda x: -x[1]):
+        if k not in NOT_IN_APP:
+            print(f"| {k} | {mb(v)} | {mb(comp[k])} | {100 * v / payload:.1f}% |")
+
+
+def print_executables(executables):
+    print()
+    print("### Executables (Mach-O)")
+    print()
+    print("| File | MB | __TEXT | __DATA* | __LINKEDIT | Code encrypted |")
+    print("|---|---:|---:|---:|---:|---|")
+    for i, info in executables:
+        s = info["segments"]
+        data = sum(v for k, v in s.items() if k.startswith("__DATA"))
+        crypt = info["crypt"]
+        enc = "yes" if crypt and crypt[2] else ("no (the store encrypts it)" if crypt else "n/a")
+        print(f"| {short(i.filename)} | {mb(i.file_size)} | {mb(s.get('__TEXT', 0))} | "
+              f"{mb(data)} | {mb(s.get('__LINKEDIT', 0))} | {enc} |")
+    print()
+    for i, info in executables:
+        if info["sections"]:
+            parts = ", ".join(f"`{n}` {mb(sz)}" for n, sz in sorted(info["sections"], key=lambda x: -x[1]))
+            print(f"- `{short(i.filename)}` sections over {MIN_SECTION // 1000} KB: {parts}; "
+                  f"{info['nsyms']} symbols left")
+
+
+def print_largest(files, top_n):
+    print()
+    print(f"### {top_n} largest files in the app folder")
+    print()
+    print("| File | MB raw | MB zipped |")
+    print("|---|---:|---:|")
+    app_files = [i for i in files if classify(i.filename) not in NOT_IN_APP]
+    for i in sorted(app_files, key=lambda i: -i.file_size)[:top_n]:
+        print(f"| {short(i.filename)} | {mb(i.file_size)} | {mb(i.compress_size)} |")
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -99,69 +183,13 @@ def main(argv):
     ipa = argv[1]
     z = zipfile.ZipFile(ipa)
     files = [i for i in z.infolist() if not i.is_dir()]
+    raw, comp = sum_by_part(files)
+    payload = sum(v for k, v in raw.items() if k not in NOT_IN_APP)
 
-    raw, comp = collections.Counter(), collections.Counter()
-    for i in files:
-        key = classify(i.filename)
-        raw[key] += i.file_size
-        comp[key] += i.compress_size
-    skip = ("Symbols folder (not in the download)", "Signatures", "other")
-    payload = sum(v for k, v in raw.items() if k not in skip)
-
-    print("## iOS size report")
-    print()
-    print(f"- File: `{os.path.basename(ipa)}`, zip size {mb(sum(i.compress_size for i in files))} MB")
-    print(f"- **App folder, uncompressed: {mb(payload)} MB.** Compare this with the App Store size.")
-    print(f"- Symbols folder: {mb(raw['Symbols folder (not in the download)'])} MB raw, "
-          f"{mb(comp['Symbols folder (not in the download)'])} MB zipped. It is not in the download.")
-    print()
-    print("### By part")
-    print()
-    print("| Part | MB raw | MB zipped | Share of app folder |")
-    print("|---|---:|---:|---:|")
-    for k, v in sorted(raw.items(), key=lambda x: -x[1]):
-        if k in skip:
-            continue
-        print(f"| {k} | {mb(v)} | {mb(comp[k])} | {100 * v / payload:.1f}% |")
-
-    print()
-    print("### Executables (Mach-O)")
-    print()
-    print("| File | MB | __TEXT | __DATA* | __LINKEDIT | Code encrypted |")
-    print("|---|---:|---:|---:|---:|---|")
-    details = []
-    for i in files:
-        if i.file_size < 100_000 or i.filename.startswith(("Symbols/", "Signatures/")):
-            continue
-        head = z.open(i).read(1 << 20)  # headers sit in the first megabyte
-        try:
-            info = parse_macho(head)
-        except (struct.error, UnicodeDecodeError):
-            info = None  # a damaged header must not end the report
-        if not info:
-            continue
-        s = info["segments"]
-        data = sum(v for k, v in s.items() if k.startswith("__DATA"))
-        crypt = info["crypt"]
-        enc = "yes" if crypt and crypt[2] else ("no (the store encrypts it)" if crypt else "n/a")
-        print(f"| {i.filename.split('.app/', 1)[-1]} | {mb(i.file_size)} | {mb(s.get('__TEXT', 0))} | "
-              f"{mb(data)} | {mb(s.get('__LINKEDIT', 0))} | {enc} |")
-        details.append((i.filename, info))
-    print()
-    for name, info in details:
-        if info["sections"]:
-            parts = ", ".join(f"`{n}` {mb(sz)}" for n, sz in sorted(info["sections"], key=lambda x: -x[1]))
-            print(f"- `{name.split('.app/', 1)[-1]}` sections over {MIN_SECTION // 1000} KB: {parts}; "
-                  f"{info['nsyms']} symbols left")
-
-    print()
-    print(f"### {top_n} largest files in the app folder")
-    print()
-    print("| File | MB raw | MB zipped |")
-    print("|---|---:|---:|")
-    app_files = [i for i in files if classify(i.filename) not in skip]
-    for i in sorted(app_files, key=lambda i: -i.file_size)[:top_n]:
-        print(f"| {i.filename.split('.app/', 1)[-1]} | {mb(i.file_size)} | {mb(i.compress_size)} |")
+    print_summary(ipa, files, raw, comp, payload)
+    print_parts(raw, comp, payload)
+    print_executables(list(scan_executables(z, files)))
+    print_largest(files, top_n)
     return 0
 
 

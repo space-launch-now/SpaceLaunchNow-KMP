@@ -215,7 +215,7 @@ jobs:
       - name: iOS size report
         continue-on-error: true
         run: |
-          python3 -I scripts/ios_size_report.py "$RUNNER_TEMP/SpaceLaunchNow.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -I scripts/ios-size-report.py "$RUNNER_TEMP/SpaceLaunchNow.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # ==================== CRASHLYTICS dSYM UPLOAD ====================
       - name: Upload dSYMs to Firebase Crashlytics
