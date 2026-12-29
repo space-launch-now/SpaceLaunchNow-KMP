@@ -57,3 +57,17 @@ python3 scripts/check-encoding.py
 ```
 
 To repair a file, restore the correct characters and save the file as UTF-8. On Windows PowerShell 5.1, `Get-Content` and `Set-Content` without `-Encoding utf8` cause this damage.
+
+# iOS size report
+
+`ios-size-report.py` prints what takes the space in a built `.ipa`: the app folder by part, each
+executable by segment, and the largest files. The iOS release workflow runs it after the build
+(step "iOS size report") and shows it on the run summary page.
+
+```bash
+python3 -I scripts/ios-size-report.py path/to/SpaceLaunchNow.ipa [--top 15]
+```
+
+It needs only Python 3 and the `.ipa`. Compare the "App folder, uncompressed" line with the App
+Store size: the store encrypts executable code, so the download is close to the uncompressed size.
+The `Symbols` folder in the `.ipa` is not in the download and is left out of that total.
