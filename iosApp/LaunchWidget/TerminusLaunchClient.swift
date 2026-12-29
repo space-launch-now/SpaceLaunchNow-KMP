@@ -122,12 +122,31 @@ enum TerminusLaunchClient {
 
     // MARK: Fetch
 
+    /// Reads the next launches. A failed read (no network, a bad status, a body that does not
+    /// decode) falls back to the last page this same request read, when [cache] holds one, so a
+    /// flaky connection does not blank the widget. With no cached page the error is thrown.
     static func fetchUpcoming(
         limit: Int = defaultLimit,
         filters: WidgetLaunchFilters,
-        session: URLSession = .shared
+        session: URLSession = .shared,
+        cache: WidgetLaunchCache? = .appGroup
     ) async throws -> [TerminusLaunch] {
-        var request = URLRequest(url: miniListURL(limit: limit, filters: filters))
+        let url = miniListURL(limit: limit, filters: filters)
+        do {
+            let data = try await read(url, session: session)
+            let rows = try decode(data)
+            cache?.save(body: data, for: url)
+            return rows
+        } catch {
+            if let cached = cache?.load(for: url), let rows = try? decode(cached) {
+                return rows
+            }
+            throw error
+        }
+    }
+
+    private static func read(_ url: URL, session: URLSession) async throws -> Data {
+        var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(userAgent(), forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
@@ -139,7 +158,7 @@ enum TerminusLaunchClient {
         guard (200..<300).contains(http.statusCode) else {
             throw TerminusLaunchClientError.badStatus(http.statusCode)
         }
-        return try decode(data)
+        return data
     }
 
     // MARK: Decode
@@ -192,6 +211,47 @@ enum TerminusLaunchClient {
                 imageUrl: image?.imageUrl
             )
         }
+    }
+}
+
+// MARK: - Last good page
+
+/// The last page the client read, kept in the widget's App Group so the widget can draw it when
+/// the next read fails. One file per widget request shape: a page for other filters is not used.
+struct WidgetLaunchCache {
+    let directory: URL
+
+    private struct Stored: Codable {
+        let url: String
+        let body: Data
+    }
+
+    /// The App Group container, or the temporary folder when the group cannot be opened.
+    static var appGroup: WidgetLaunchCache {
+        let container =
+            FileManager.default.containerURL(
+                forSecurityApplicationGroupIdentifier: "group.me.calebjones.spacelaunchnow"
+            ) ?? FileManager.default.temporaryDirectory
+        return WidgetLaunchCache(directory: container.appendingPathComponent("widget_launch_cache"))
+    }
+
+    private var file: URL { directory.appendingPathComponent("last_page.json") }
+
+    func save(body: Data, for url: URL) {
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        guard let data = try? JSONEncoder().encode(Stored(url: url.absoluteString, body: body)) else {
+            return
+        }
+        try? data.write(to: file, options: .atomic)
+    }
+
+    /// The stored body, only when it was read for exactly this request.
+    func load(for url: URL) -> Data? {
+        guard let data = try? Data(contentsOf: file),
+            let stored = try? JSONDecoder().decode(Stored.self, from: data),
+            stored.url == url.absoluteString
+        else { return nil }
+        return stored.body
     }
 }
 

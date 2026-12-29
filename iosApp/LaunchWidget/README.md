@@ -12,6 +12,7 @@ in everything the app can reach, so the widget used to carry a second copy of th
 | Piece | File | What it does |
 |---|---|---|
 | Launch source | `TerminusLaunchClient.swift` | Calls `/api/v1/launches/mini/` on Terminus with `URLSession` and decodes the eight fields the widgets draw. Terminus needs no key or login. |
+| Last good page | `TerminusLaunchClient.swift` (`WidgetLaunchCache`) | Keeps the last page read for the same request in the App Group. A failed read draws that page instead of an error. |
 | Filters | `TerminusLaunchClient.swift` (`WidgetLaunchFilters`) | Reads the agency ids, location ids and hide-TBD flag the app wrote to the App Group. |
 | Premium gate | `WidgetAccessState.swift` | Reads the subscription cache from the App Group (unchanged). |
 | Timeline | `LaunchData.swift` | One provider for the list, next-launch and lock screen widgets. |

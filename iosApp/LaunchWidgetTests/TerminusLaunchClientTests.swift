@@ -193,7 +193,8 @@ final class TerminusLaunchClientTests: XCTestCase {
         StubProtocol.handler = { [page] _ in (200, Data(page.utf8)) }
         let filters = WidgetLaunchFilters(agencyIds: [121], locationIds: [], hideTbd: false)
 
-        let rows = try await TerminusLaunchClient.fetchUpcoming(filters: filters, session: stubbedSession())
+        let rows = try await TerminusLaunchClient.fetchUpcoming(
+            filters: filters, session: stubbedSession(), cache: nil)
 
         XCTAssertEqual(rows.count, 4)
         let request = try XCTUnwrap(StubProtocol.lastRequest)
@@ -207,7 +208,8 @@ final class TerminusLaunchClientTests: XCTestCase {
         StubProtocol.handler = { _ in (404, Data()) }
 
         do {
-            _ = try await TerminusLaunchClient.fetchUpcoming(filters: .none, session: stubbedSession())
+            _ = try await TerminusLaunchClient.fetchUpcoming(
+                filters: .none, session: stubbedSession(), cache: nil)
             XCTFail("a 404 must throw")
         } catch {
             XCTAssertEqual(error as? TerminusLaunchClientError, .badStatus(404))
@@ -218,10 +220,64 @@ final class TerminusLaunchClientTests: XCTestCase {
         StubProtocol.handler = { _ in (503, Data()) }
 
         do {
-            _ = try await TerminusLaunchClient.fetchUpcoming(filters: .none, session: stubbedSession())
+            _ = try await TerminusLaunchClient.fetchUpcoming(
+                filters: .none, session: stubbedSession(), cache: nil)
             XCTFail("a 503 must throw")
         } catch {
             XCTAssertEqual(error as? TerminusLaunchClientError, .badStatus(503))
         }
+    }
+
+    // MARK: - Last good page
+
+    private func freshCache() -> WidgetLaunchCache {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("TerminusLaunchClientTests-\(UUID().uuidString)")
+        addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
+        return WidgetLaunchCache(directory: dir)
+    }
+
+    func testAFailedReadFallsBackToTheLastPageForTheSameRequest() async throws {
+        let cache = freshCache()
+        let session = stubbedSession()
+        StubProtocol.handler = { [page] _ in (200, Data(page.utf8)) }
+        let fresh = try await TerminusLaunchClient.fetchUpcoming(
+            filters: .none, session: session, cache: cache)
+
+        StubProtocol.handler = { _ in (503, Data()) }
+        let fallback = try await TerminusLaunchClient.fetchUpcoming(
+            filters: .none, session: session, cache: cache)
+
+        XCTAssertEqual(fallback, fresh)
+    }
+
+    func testTheFallbackIsNotUsedForOtherFilters() async throws {
+        let cache = freshCache()
+        let session = stubbedSession()
+        StubProtocol.handler = { [page] _ in (200, Data(page.utf8)) }
+        _ = try await TerminusLaunchClient.fetchUpcoming(filters: .none, session: session, cache: cache)
+
+        StubProtocol.handler = { _ in (503, Data()) }
+        let other = WidgetLaunchFilters(agencyIds: [121], locationIds: [], hideTbd: false)
+        do {
+            _ = try await TerminusLaunchClient.fetchUpcoming(filters: other, session: session, cache: cache)
+            XCTFail("a page for other filters must not be shown")
+        } catch {
+            XCTAssertEqual(error as? TerminusLaunchClientError, .badStatus(503))
+        }
+    }
+
+    func testABadBodyAfterAGoodReadFallsBackToo() async throws {
+        let cache = freshCache()
+        let session = stubbedSession()
+        StubProtocol.handler = { [page] _ in (200, Data(page.utf8)) }
+        let fresh = try await TerminusLaunchClient.fetchUpcoming(
+            filters: .none, session: session, cache: cache)
+
+        StubProtocol.handler = { _ in (200, Data("not json".utf8)) }
+        let fallback = try await TerminusLaunchClient.fetchUpcoming(
+            filters: .none, session: session, cache: cache)
+
+        XCTAssertEqual(fallback, fresh)
     }
 }
