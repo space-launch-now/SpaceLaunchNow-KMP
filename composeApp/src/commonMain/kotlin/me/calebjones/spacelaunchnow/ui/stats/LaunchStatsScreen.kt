@@ -504,7 +504,7 @@ private fun YearHeatmapRow(
 private fun YearHeatmap(year: Int, days: StatsList<Int>, crewed: StatsList<Int>, description: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         DayHeatmap(year, days, null, description, crewed = crewed)
-        if (crewed.items.isNotEmpty() && days.items.isNotEmpty()) CrewedKey(Modifier.padding(top = 8.dp))
+        HeatKey(showCrewed = crewed.items.isNotEmpty(), modifier = Modifier.padding(top = 8.dp))
     }
 }
 

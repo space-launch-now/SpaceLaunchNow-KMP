@@ -92,18 +92,30 @@ private val CrewedGoldDay = Color(0xFFC99A00)
 @Composable
 fun crewedGold(): Color = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) CrewedGoldNight else CrewedGoldDay
 
-/** The heatmap key entry for a crewed launch day: a gold square and its label. */
+/** The day heatmap key: none to 3 or more launches, then the gold crewed day when [showCrewed]. */
 @Composable
-fun CrewedKey(modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(12.dp).background(crewedGold(), RoundedCornerShape(2.dp)))
-        Text(
-            stringResource(Res.string.stats_heat_crewed),
-            modifier = Modifier.padding(start = 6.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+fun HeatKey(showCrewed: Boolean, modifier: Modifier = Modifier) {
+    val palette = statsPalette()
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(Res.string.stats_heat_none), style = MaterialTheme.typography.labelSmall, color = muted)
+        listOf(
+            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+            palette.tone(1).copy(alpha = 0.45f),
+            palette.tone(1).copy(alpha = 0.75f),
+            palette.tone(1)
+        ).forEach { KeySquare(it) }
+        Text(stringResource(Res.string.stats_heat_many), style = MaterialTheme.typography.labelSmall, color = muted)
+        if (showCrewed) {
+            KeySquare(crewedGold(), Modifier.padding(start = 12.dp))
+            Text(stringResource(Res.string.stats_heat_crewed), style = MaterialTheme.typography.labelSmall, color = muted)
+        }
     }
+}
+
+@Composable
+private fun KeySquare(color: Color, modifier: Modifier = Modifier) {
+    Box(modifier.size(12.dp).background(color, RoundedCornerShape(2.dp)))
 }
 
 /** A filled card in the style of the app's other cards (see ExploreCard). */
