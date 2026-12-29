@@ -1,0 +1,7 @@
+# Opens the app, then leaves it for the Home Screen so a banner shows on SpringBoard.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- pressKey: home
+- waitForAnimationToEnd:
+    timeout: 2000

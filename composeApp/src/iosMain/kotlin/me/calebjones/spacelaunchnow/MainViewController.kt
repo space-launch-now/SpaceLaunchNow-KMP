@@ -130,6 +130,11 @@ fun MainViewController() = ComposeUIViewController {
         startKoin(koinConfig)
         koinInitialized = true
 
+        // App Store screenshot run (Tasks#2269): debug builds only, and only when the simulator
+        // holds the `slnStoreScreenshots` default. Sets Premium, the Night theme and skips the
+        // first-run screens; may return a web link to open first.
+        applyStoreScreenshotMode()?.let { setWebLink(it) }
+
         // Always initialize Datadog; whether logs UPLOAD is governed by TrackingConsent,
         // which DiagnosticLevelController derives from the user's Diagnostic Logging setting.
         val loggingPrefsForController = try {

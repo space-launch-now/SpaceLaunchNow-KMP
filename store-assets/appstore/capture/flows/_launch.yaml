@@ -1,0 +1,20 @@
+# Shared first steps: start the app fresh and clear any system prompt.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      all: allow
+# System prompts a fresh simulator can still show. Each is optional.
+- tapOn:
+    text: "Allow"
+    optional: true
+- tapOn:
+    text: "Allow While Using App"
+    optional: true
+- tapOn:
+    text: "Ask App Not to Track"
+    optional: true
+- tapOn:
+    text: "Not Now"
+    optional: true

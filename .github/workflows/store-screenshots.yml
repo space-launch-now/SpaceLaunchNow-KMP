@@ -1,0 +1,261 @@
+name: Store screenshots
+
+# App Store screenshots and clips with no hand work (Tasks#2269).
+#
+# Builds the debug app for the iOS simulator (no signing), runs Maestro flows on an iPhone and an
+# iPad simulator at the App Store sizes, and saves the raw screens and clips as artifacts. A second
+# job renders the store-ready set with store-assets/appstore/render.mjs.
+#
+# It uploads nothing to App Store Connect, TestFlight or any store, and uses no signing or App Store
+# Connect secret. Run it by hand: a macOS run costs about 12 times an Android run.
+on:
+  # TEMPORARY proof trigger: a workflow that exists only on a branch cannot be dispatched. Remove
+  # this push trigger before the PR merges; after the merge, run the workflow by hand.
+  push:
+    branches: [task-2269-feat-store-screenshots]
+    paths:
+      - '.github/workflows/store-screenshots.yml'
+      - 'store-assets/appstore/capture/**'
+      - 'composeApp/src/iosMain/kotlin/me/calebjones/spacelaunchnow/StoreScreenshotMode.kt'
+  workflow_dispatch:
+    inputs:
+      ipad:
+        description: 'Also capture the iPad set'
+        required: false
+        type: boolean
+        default: true
+      clips:
+        description: 'Also record the six preview clips'
+        required: false
+        type: boolean
+        default: true
+
+env:
+  CI: true
+
+jobs:
+  capture:
+    name: Capture on the iOS simulator
+    runs-on: macos-26-xlarge
+    timeout-minutes: 90
+    env:
+      WANT_IPAD: ${{ github.event_name == 'push' && 'true' || inputs.ipad }}
+      WANT_CLIPS: ${{ github.event_name == 'push' && 'true' || inputs.clips }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: true
+
+      - name: Cache Kotlin Native
+        uses: actions/cache@v5
+        with:
+          path: ~/.konan
+          key: ${{ runner.os }}-konan-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-konan-
+
+      # DEBUG=true turns on the screenshot hook (StoreScreenshotMode.kt) and test ad units.
+      # Datadog is off, so the demo runs send no telemetry.
+      - name: Create .env file
+        run: |
+          cat > .env << EOF
+          API_KEY=${{ secrets.API_KEY }}
+          REVENUECAT_ANDROID_KEY=${{ secrets.REVENUECAT_ANDROID_KEY }}
+          REVENUECAT_IOS_KEY=${{ secrets.REVENUECAT_IOS_KEY }}
+          ANDROID_BANNER_AD_UNIT_ID=${{ secrets.ANDROID_BANNER_AD_UNIT_ID }}
+          IOS_BANNER_AD_UNIT_ID=${{ secrets.IOS_BANNER_AD_UNIT_ID }}
+          ANDROID_INTERSTITIAL_AD_UNIT_ID=${{ secrets.ANDROID_INTERSTITIAL_AD_UNIT_ID }}
+          IOS_INTERSTITIAL_AD_UNIT_ID=${{ secrets.IOS_INTERSTITIAL_AD_UNIT_ID }}
+          ANDROID_REWARDED_AD_UNIT_ID=${{ secrets.ANDROID_REWARDED_AD_UNIT_ID }}
+          IOS_REWARDED_AD_UNIT_ID=${{ secrets.IOS_REWARDED_AD_UNIT_ID }}
+          DATADOG_ENABLED=false
+          DATADOG_CLIENT_TOKEN=
+          DATADOG_APPLICATION_ID=
+          DATADOG_ENVIRONMENT=
+          MAPS_API_KEY=${{ secrets.MAPS_API_KEY }}
+          IOS_ADMOB_APP_ID=${{ secrets.IOS_ADMOB_APP_ID }}
+          TOTP_SECRET=${{ secrets.TOTP_SECRET_BASE32 }}
+          DEBUG=true
+          EOF
+
+      - name: Generate iOS Secrets.plist
+        run: |
+          chmod +x scripts/generate-ios-secrets.sh
+          ./scripts/generate-ios-secrets.sh
+
+      - name: Decode GoogleService-Info.plist
+        env:
+          FIREBASE_GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.FIREBASE_GOOGLE_SERVICE_INFO_PLIST }}
+        run: echo "$FIREBASE_GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > iosApp/iosApp/GoogleService-Info.plist
+
+      - name: Pick the simulators
+        id: sims
+        run: |
+          set -e
+          chmod +x store-assets/appstore/capture/*.sh store-assets/appstore/capture/pick-device.py
+          xcodebuild -version
+          IPHONE=$(store-assets/appstore/capture/pick-device.py '^iPhone \d+ Pro Max$')
+          echo "iphone=$IPHONE" >> "$GITHUB_OUTPUT"
+          if [ "$WANT_IPAD" = "true" ]; then
+            IPAD=$(store-assets/appstore/capture/pick-device.py '^iPad Pro 13-inch')
+            echo "ipad=$IPAD" >> "$GITHUB_OUTPUT"
+          fi
+
+      # No signing: the debug build runs on a simulator. Ad-hoc identity keeps the entitlements.
+      - name: Build the debug app for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.sims.outputs.iphone }}" \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | tail -n 40
+          APP=$(find "$RUNNER_TEMP/derived/Build/Products" -maxdepth 2 -name '*.app' | head -n 1)
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          echo "Built $APP"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.maestro/bin:$PATH"
+          maestro --version
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+
+      - name: Capture the iPhone set
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+        run: |
+          UDID="${{ steps.sims.outputs.iphone }}"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          CLIPS_ARG=""; [ "$WANT_CLIPS" = "true" ] && CLIPS_ARG="--clips"
+          store-assets/appstore/capture/run.sh iphone "$GITHUB_WORKSPACE/captured" $CLIPS_ARG
+        continue-on-error: true
+        id: iphone
+
+      - name: Capture the iPad set
+        if: ${{ env.WANT_IPAD == 'true' }}
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+        run: |
+          xcrun simctl shutdown "${{ steps.sims.outputs.iphone }}" || true
+          UDID="${{ steps.sims.outputs.ipad }}"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          store-assets/appstore/capture/run.sh ipad "$GITHUB_WORKSPACE/captured"
+        continue-on-error: true
+        id: ipad
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Captured"
+            echo
+            echo "iPhone step: \`${{ steps.iphone.outcome }}\`. iPad step: \`${{ steps.ipad.outcome }}\`."
+            echo
+            for f in $(find captured -name '*.png' -o -name '*.mov' | sort); do
+              case "$f" in
+                *.png) echo "- \`$f\` $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')";;
+                *) echo "- \`$f\`";;
+              esac
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the raw captures
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: appstore-raw
+          path: |
+            captured/**
+            !captured/logs/**
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: appstore-logs
+          path: |
+            captured/logs/**
+            ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      # The steps above do not fail the job, so the artifacts always upload. Fail here instead.
+      - name: Fail when a capture step failed
+        if: ${{ steps.iphone.outcome == 'failure' || steps.ipad.outcome == 'failure' }}
+        run: |
+          echo "A capture step failed. The artifacts hold what was captured; see appstore-logs."
+          exit 1
+
+  render:
+    name: Render the store-ready set
+    needs: capture
+    if: ${{ always() && needs.capture.result != 'cancelled' && needs.capture.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Download the raw captures
+        uses: actions/download-artifact@v7
+        with:
+          name: appstore-raw
+          path: raw-download
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install the renderer tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/render-tools"
+          cd "$RUNNER_TEMP/render-tools"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright sharp
+          npx playwright install --with-deps chromium
+
+      - name: Render
+        run: |
+          cd store-assets/appstore
+          for set in iphone ipad; do
+            src=$(find "$GITHUB_WORKSPACE/raw-download" -type d -name "$set" | head -n 1)
+            if [ -n "$src" ]; then
+              mkdir -p "raw/$set"
+              cp "$src/"*.png "raw/$set/" || true
+            fi
+          done
+          # Exit code 2 means a shot has no capture and was drawn as a DRAFT wireframe: keep going.
+          TYCHO_NODE_MODULES="$RUNNER_TEMP/render-tools/node_modules" \
+            node render.mjs --set both --out "$GITHUB_WORKSPACE/store-ready" --contact-sheet || [ $? -eq 2 ]
+
+      - name: Upload the store-ready set
+        uses: actions/upload-artifact@v6
+        with:
+          name: appstore-store-ready
+          path: store-ready/**
+          if-no-files-found: warn
+          retention-days: 14

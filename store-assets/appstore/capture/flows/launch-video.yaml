@@ -1,0 +1,18 @@
+# Shot 03 and clip 03: launch detail, the video card in view.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- tapOn:
+    id: "home_next_launch_card"
+- extendedWaitUntil:
+    visible:
+      id: "launch_detail_screen"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "launch_detail_video_card"
+    timeout: 30000
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ${SHOT}

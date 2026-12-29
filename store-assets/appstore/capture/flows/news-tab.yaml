@@ -1,0 +1,8 @@
+# Shot 10: News tab (News & Events).
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- tapOn: "News.*"
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: ${SHOT}

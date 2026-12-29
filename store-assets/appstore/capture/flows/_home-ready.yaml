@@ -1,0 +1,9 @@
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _launch.yaml
+- extendedWaitUntil:
+    visible:
+      id: "home_next_launch_card"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 4000

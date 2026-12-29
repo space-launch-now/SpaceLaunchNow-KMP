@@ -1,0 +1,7 @@
+# Shot 01 and clip 01: Home tab, next launch with its countdown.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- takeScreenshot: ${SHOT}
+- waitForAnimationToEnd:
+    timeout: 5000
