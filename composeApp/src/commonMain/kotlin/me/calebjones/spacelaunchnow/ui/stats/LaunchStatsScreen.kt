@@ -167,9 +167,9 @@ private fun StatsHubContent(model: StatsModel, stale: Boolean, onOpenYear: (Int)
         ChipRow(range, { range = it }, grouping, { grouping = it }, Modifier.padding(top = 20.dp))
         val series = if (grouping == StatsGrouping.COUNTRY) COUNTRY_SERIES else model.providerSeries
         StatsLegend(series.stable(), Modifier.padding(top = 16.dp))
-        val years = StatsMath.inRange(model.years, range).stable()
         YearBarsChart(
-            years = years,
+            years = model.years.stable(),
+            range = range,
             values = { if (grouping == StatsGrouping.COUNTRY) it.country else it.provider },
             tones = series.map { it.tone }.stable(),
             selected = selected,

@@ -45,13 +45,16 @@ object StatsMath {
         StatsRange.LAST_10 -> years.takeLast(10)
     }
 
+    /** The step between labelled years when [count] years are in view. */
+    fun tickEvery(count: Int): Int = when {
+        count > 40 -> 10
+        count > 12 -> 5
+        else -> 1
+    }
+
     /** Years labelled under the bars: every 10th of many, every 5th of some, each of a few. */
     fun yearTicks(years: List<YearRow>): List<Pair<Int, Int>> {
-        val every = when {
-            years.size > 40 -> 10
-            years.size > 12 -> 5
-            else -> 1
-        }
+        val every = tickEvery(years.size)
         return years.mapIndexedNotNull { index, y -> if (y.year % every == 0) y.year to index else null }
     }
 

@@ -1,5 +1,8 @@
 package me.calebjones.spacelaunchnow.ui.stats
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +30,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
@@ -43,6 +47,7 @@ import kotlinx.datetime.LocalDate
 import me.calebjones.spacelaunchnow.domain.stats.OutcomeRow
 import me.calebjones.spacelaunchnow.domain.stats.PaceSummary
 import me.calebjones.spacelaunchnow.domain.stats.StatsMath
+import me.calebjones.spacelaunchnow.domain.stats.StatsRange
 import me.calebjones.spacelaunchnow.domain.stats.YearRow
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
 import org.jetbrains.compose.resources.stringResource
@@ -52,6 +57,7 @@ import spacelaunchnow_kmp.composeapp.generated.resources.stats_year_count
 
 private val AXIS_GUTTER = 30.dp
 private val AXIS_FOOT = 20.dp
+private const val ZOOM_MILLIS = 450
 
 private fun axisStyle(color: Color) = TextStyle(fontSize = 11.sp, color = color)
 
@@ -77,16 +83,24 @@ fun YearBarsChart(
     selected: Int?,
     onSelect: (Int) -> Unit,
     description: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    range: StatsRange = StatsRange.ALL
 ) {
     val palette = statsPalette()
     val measurer = rememberTextMeasurer()
     val grid = MaterialTheme.colorScheme.outlineVariant
     val axis = MaterialTheme.colorScheme.outline
     val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
-    val max = remember(years) { StatsMath.scaleMax(years.items.map { it.total }) }
-    val ticks = remember(years) { StatsMath.yearTicks(years.items) }
+    // The chart always holds every year. A range is a run of the latest years, so changing the
+    // range moves the first year in view and the scale, and both animate: the chart zooms.
+    val inView = remember(years, range) { StatsMath.inRange(years.items, range) }
+    val firstTarget = (years.items.size - inView.size).toFloat()
+    val first by animateFloatAsState(firstTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing), label = "first year")
+    val maxTarget = remember(inView) { StatsMath.scaleMax(inView.map { it.total }).toFloat() }
+    val max by animateFloatAsState(maxTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing), label = "scale")
+    val every = StatsMath.tickEvery(inView.size)
     val select by rememberUpdatedState(onSelect)
+    val firstNow by rememberUpdatedState(first)
     Canvas(
         modifier
             .fillMaxWidth()
@@ -95,36 +109,43 @@ fun YearBarsChart(
             .pointerInput(years) {
                 detectTapGestures { offset ->
                     val left = AXIS_GUTTER.toPx()
-                    val slot = (size.width - left) / years.items.size
-                    val index = ((offset.x - left) / slot).toInt()
-                    years.items.getOrNull(index)?.let { select(it.year) }
+                    val slot = (size.width - left) / (years.items.size - firstNow)
+                    val index = (firstNow + (offset.x - left) / slot).toInt()
+                    if (offset.x >= left) years.items.getOrNull(index)?.let { select(it.year) }
                 }
             }
     ) {
         val left = AXIS_GUTTER.toPx()
         val bottom = size.height - AXIS_FOOT.toPx()
         val plotH = bottom
-        val slot = (size.width - left) / years.items.size
+        val slot = (size.width - left) / (years.items.size - first)
         val gap = if (slot > 6.dp.toPx()) 1.dp.toPx() else 0.5f
-        StatsMath.gridSteps(max).forEach { v ->
+        StatsMath.gridSteps(max.toInt()).forEach { v ->
             val y = bottom - plotH * v / max
             drawLine(grid, Offset(left, y), Offset(size.width, y), 1.dp.toPx())
             label(measurer, v.toString(), left - 6.dp.toPx(), y, style, alignEnd = true)
         }
-        years.items.forEachIndexed { i, row ->
-            var top = bottom
-            val alpha = if (selected == null || selected == row.year) 1f else 0.35f
-            values(row).forEachIndexed { s, n ->
-                if (n > 0) {
-                    val h = plotH * n / max
-                    drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(left + i * slot, top - h), Size(slot - gap, h))
-                    top -= h
+        clipRect(left = left, top = 0f, right = size.width, bottom = bottom) {
+            years.items.forEachIndexed { i, row ->
+                val x = left + (i - first) * slot
+                if (x + slot < left) return@forEachIndexed
+                var top = bottom
+                val alpha = if (selected == null || selected == row.year) 1f else 0.35f
+                values(row).forEachIndexed { s, n ->
+                    if (n > 0) {
+                        val h = plotH * n / max
+                        drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(x, top - h), Size(slot - gap, h))
+                        top -= h
+                    }
                 }
             }
         }
         drawLine(axis, Offset(left, bottom), Offset(size.width, bottom), 1.dp.toPx())
-        ticks.forEach { (year, index) ->
-            label(measurer, year.toString(), left + index * slot + slot / 2, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
+        years.items.forEachIndexed { i, row ->
+            val x = left + (i - first) * slot + slot / 2
+            if (row.year % every == 0 && x >= left && x <= size.width) {
+                label(measurer, row.year.toString(), x, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
+            }
         }
     }
 }
