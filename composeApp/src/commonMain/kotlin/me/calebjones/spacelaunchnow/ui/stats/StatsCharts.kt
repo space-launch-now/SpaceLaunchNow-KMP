@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -61,6 +62,10 @@ private val AXIS_GUTTER = 30.dp
 private val AXIS_FOOT = 20.dp
 private const val ZOOM_MILLIS = 450
 private const val HEATMAP_SWEEP_MILLIS = 900
+private const val SWAP_MILLIS = 700
+
+// How many bars the soft front of the series swap covers.
+private const val SWAP_WAVE_WIDTH = 12f
 
 // How many week columns the soft front of the heatmap sweep covers.
 private const val HEATMAP_SWEEP_WIDTH = 6f
@@ -90,10 +95,27 @@ fun YearBarsChart(
     onSelect: (Int) -> Unit,
     description: String,
     modifier: Modifier = Modifier,
-    range: StatsRange = StatsRange.ALL
+    range: StatsRange = StatsRange.ALL,
+    seriesKey: Any = Unit
 ) {
     val palette = statsPalette()
     val measurer = rememberTextMeasurer()
+    // A new [seriesKey] (country or provider) swaps the series: each bar fills with the new
+    // segments from the bottom up, in a wave from left to right. A year's total is the same in both.
+    val series = BarSeries(seriesKey, values, tones)
+    val latest by rememberUpdatedState(series)
+    val committed = remember { mutableStateOf(series) }
+    val previous = remember { mutableStateOf<BarSeries?>(null) }
+    val swap = remember { Animatable(1f) }
+    LaunchedEffect(seriesKey) {
+        val from = committed.value
+        committed.value = latest
+        if (from.key == seriesKey) return@LaunchedEffect
+        previous.value = from
+        swap.snapTo(0f)
+        swap.animateTo(1f, tween(SWAP_MILLIS, easing = FastOutSlowInEasing))
+        previous.value = null
+    }
     val grid = MaterialTheme.colorScheme.outlineVariant
     val axis = MaterialTheme.colorScheme.outline
     val style = axisStyle(MaterialTheme.colorScheme.onSurfaceVariant)
@@ -131,18 +153,23 @@ fun YearBarsChart(
             drawLine(grid, Offset(left, y), Offset(size.width, y), 1.dp.toPx())
             label(measurer, v.toString(), left - 6.dp.toPx(), y, style, alignEnd = true)
         }
+        val from = previous.value
+        val inViewCount = years.items.size - first
+        val front = swap.value * (inViewCount + SWAP_WAVE_WIDTH)
         clipRect(left = left, top = 0f, right = size.width, bottom = bottom) {
             years.items.forEachIndexed { i, row ->
                 val x = left + (i - first) * slot
                 if (x + slot < left) return@forEachIndexed
-                var top = bottom
                 val alpha = if (selected == null || selected == row.year) 1f else 0.35f
-                values(row).forEachIndexed { s, n ->
-                    if (n > 0) {
-                        val h = plotH * n / max
-                        drawRect(palette.tone(tones.items[s]).copy(alpha = alpha), Offset(x, top - h), Size(slot - gap, h))
-                        top -= h
-                    }
+                val bar = BarPlace(x, slot - gap, bottom, plotH, max, alpha)
+                if (from == null) {
+                    drawStack(row, series, palette, bar)
+                } else {
+                    // The share of this bar already filled with the new series, from the bottom.
+                    val filled = ((front - (i - first)) / SWAP_WAVE_WIDTH).coerceIn(0f, 1f)
+                    val line = bottom - plotH * row.total / max * filled
+                    clipRect(left = x, top = 0f, right = x + slot, bottom = line) { drawStack(row, from, palette, bar) }
+                    clipRect(left = x, top = line, right = x + slot, bottom = bottom) { drawStack(row, series, palette, bar) }
                 }
             }
         }
@@ -152,6 +179,24 @@ fun YearBarsChart(
             if (row.year % every == 0 && x >= left && x <= size.width) {
                 label(measurer, row.year.toString(), x, bottom + AXIS_FOOT.toPx() / 2, style, center = true)
             }
+        }
+    }
+}
+
+/** The series a year bar is stacked from: [key] names it, so a new key animates the swap. */
+private class BarSeries(val key: Any, val values: (YearRow) -> List<Int>, val tones: StatsList<Int>)
+
+/** Where one year bar is drawn and how strong. */
+private class BarPlace(val x: Float, val width: Float, val bottom: Float, val height: Float, val max: Float, val alpha: Float)
+
+private fun DrawScope.drawStack(row: YearRow, series: BarSeries, palette: StatsPalette, bar: BarPlace) {
+    var top = bar.bottom
+    series.values(row).forEachIndexed { s, n ->
+        if (n > 0) {
+            val h = bar.height * n / bar.max
+            val tone = series.tones.items.getOrElse(s) { 1 }
+            drawRect(palette.tone(tone).copy(alpha = bar.alpha), Offset(bar.x, top - h), Size(bar.width, h))
+            top -= h
         }
     }
 }

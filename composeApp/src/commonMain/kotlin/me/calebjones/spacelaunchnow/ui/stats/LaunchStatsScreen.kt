@@ -183,6 +183,7 @@ private fun StatsHubContent(
         YearBarsChart(
             years = model.years.stable(),
             range = range,
+            seriesKey = grouping,
             values = { if (grouping == StatsGrouping.COUNTRY) it.country else it.provider },
             tones = series.map { it.tone }.stable(),
             selected = selected,
