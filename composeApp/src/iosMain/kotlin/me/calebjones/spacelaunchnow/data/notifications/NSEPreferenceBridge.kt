@@ -11,6 +11,7 @@ import co.touchlab.kermit.Severity
 import me.calebjones.spacelaunchnow.util.logging.DiagnosticEventKind
 import me.calebjones.spacelaunchnow.util.logging.DiagnosticEvents
 import me.calebjones.spacelaunchnow.util.logging.SpaceLogger
+import me.calebjones.spacelaunchnow.widgets.WidgetFilterSharer
 import platform.Foundation.NSMutableArray
 import platform.Foundation.NSUserDefaults
 
@@ -106,6 +107,10 @@ object NSEPreferenceBridge {
         userDefaults.setBool(state.hasCompletedV6Changeover, forKey = KEY_V6_CHANGEOVER_COMPLETE)
 
         userDefaults.synchronize()
+
+        // The iOS widget reads the same filters from its own App Group, because the release widget
+        // cannot open the group above (Tasks#2326). Every save and refresh passes through here.
+        WidgetFilterSharer.sync(state)
 
         // Debug, Kermit-only: the write-side twin of startup_state.
         DiagnosticEvents.emit(
