@@ -48,7 +48,13 @@ How the app gets into the right state: the debug build reads two simulator user 
 
 The data is the live API on the day of the run, so the launch shown is the next one. Captions live in `plan.json`: change them and run the **render** job again, with no new capture.
 
-Open items: the widgets shot (06) is a best-effort flow; the alert shot (02) is a banner over the Home Screen, not the lock screen.
+What the first runs (2026-12-29) showed:
+
+- 9 of 10 shots are captured on the iPhone and on the iPad. Shot 02 is a notification banner over the Home Screen (sent with `simctl push`), not the lock screen. The text of that banner is a sample in `capture/notification.apns`.
+- Shot 06 (widgets) is not captured. The flow `capture/flows/add-widgets.yaml` added Apple's own Maps and Calendar widgets, not ours, so it is off by default (`WIDGETS=yes` runs it). The shot stays a DRAFT.
+- Clips 01 to 05 are recorded (`video/NN.mov`, from the simulator). Clip 06 (Home Screen with the widgets) is not.
+- On the iPhone 17 Pro Max simulator (iOS 26.5) the Home, Schedule and News top bars draw under the status bar, so the title overlaps the time. Starship, astronauts and rockets do not. A plain `simctl launch` shows the same, so it is the app, not the capture. Shots 01, 04 and 10 carry it until the app is fixed.
+- The widget gallery shows the raw keys `widget_next_up_name` and `widget_next_up_description` where a name and a description should be.
 
 ## Render
 

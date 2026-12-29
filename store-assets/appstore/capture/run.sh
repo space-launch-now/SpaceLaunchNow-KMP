@@ -125,11 +125,16 @@ push_banner "$SHOTS/02-alerts.png"
 [ -s "$SHOTS/02-alerts.png" ] || FAILED="$FAILED 02-alerts"
 echo "::endgroup::"
 
-# Shot 06 (widgets) is a Home Screen shot. A flow that adds the widgets is best effort.
-BEFORE_WIDGETS="$FAILED"
-shot 06-widgets     add-widgets.yaml     ""
-WIDGET_MISSING="no"
-case "$FAILED" in *06-widgets*) WIDGET_MISSING="yes"; FAILED="$BEFORE_WIDGETS" ;; esac
+# Shot 06 (widgets) is a Home Screen shot. The flow that adds the widget (flows/add-widgets.yaml)
+# does not work yet: on 2026-12-29 it added Apple's Maps and Calendar widgets, not ours, so it is
+# off by default and the shot stays a DRAFT. Run with WIDGETS=yes to try it.
+WIDGET_MISSING="yes"
+if [ "${WIDGETS:-no}" = "yes" ]; then
+  BEFORE_WIDGETS="$FAILED"
+  shot 06-widgets add-widgets.yaml ""
+  WIDGET_MISSING="no"
+  case "$FAILED" in *06-widgets*) WIDGET_MISSING="yes"; FAILED="$BEFORE_WIDGETS" ;; esac
+fi
 
 # ---- clips ----------------------------------------------------------------------------------
 if [ "$CLIPS" = "yes" ]; then
@@ -149,7 +154,7 @@ if [ "$CLIPS" = "yes" ]; then
 fi
 
 echo "Shots saved:"; ls -1 "$SHOTS" || true
-[ "$WIDGET_MISSING" = "yes" ] && echo "::warning::06-widgets not captured (best-effort flow)"
+[ "$WIDGET_MISSING" = "yes" ] && echo "::warning::06-widgets not captured: the widget flow is off by default"
 if [ -n "$FAILED" ]; then
   echo "Missing:$FAILED"
   exit 1

@@ -9,14 +9,6 @@ name: Store screenshots
 # It uploads nothing to App Store Connect, TestFlight or any store, and uses no signing or App Store
 # Connect secret. Run it by hand: a macOS run costs about 12 times an Android run.
 on:
-  # TEMPORARY proof trigger: a workflow that exists only on a branch cannot be dispatched. Remove
-  # this push trigger before the PR merges; after the merge, run the workflow by hand.
-  push:
-    branches: [task-2269-feat-store-screenshots]
-    paths:
-      - '.github/workflows/store-screenshots.yml'
-      - 'store-assets/appstore/capture/**'
-      - 'composeApp/src/iosMain/kotlin/me/calebjones/spacelaunchnow/StoreScreenshotMode.kt'
   workflow_dispatch:
     inputs:
       ipad:
@@ -25,7 +17,7 @@ on:
         type: boolean
         default: true
       clips:
-        description: 'Also record the six preview clips'
+        description: 'Also record the preview clips (five: 01 to 05)'
         required: false
         type: boolean
         default: true
@@ -39,8 +31,8 @@ jobs:
     runs-on: macos-26-xlarge
     timeout-minutes: 90
     env:
-      WANT_IPAD: ${{ github.event_name == 'push' && 'true' || inputs.ipad }}
-      WANT_CLIPS: ${{ github.event_name == 'push' && 'true' || inputs.clips }}
+      WANT_IPAD: ${{ inputs.ipad }}
+      WANT_CLIPS: ${{ inputs.clips }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
