@@ -1,5 +1,6 @@
 package me.calebjones.spacelaunchnow.ui.stats
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -58,6 +60,10 @@ import spacelaunchnow_kmp.composeapp.generated.resources.stats_year_count
 private val AXIS_GUTTER = 30.dp
 private val AXIS_FOOT = 20.dp
 private const val ZOOM_MILLIS = 450
+private const val HEATMAP_SWEEP_MILLIS = 900
+
+// How many week columns the soft front of the heatmap sweep covers.
+private const val HEATMAP_SWEEP_WIDTH = 6f
 
 private fun axisStyle(color: Color) = TextStyle(fontSize = 11.sp, color = color)
 
@@ -316,26 +322,42 @@ fun MonthBarsChart(
 @Composable
 fun DayHeatmap(year: Int, days: StatsList<Int>, selected: Int?, description: String, modifier: Modifier = Modifier) {
     val palette = statsPalette()
-    val empty = MaterialTheme.colorScheme.surfaceVariant
+    // A faint tint of the text colour, so empty days show on the page and on a card alike.
+    val empty = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
     val lead = remember(year) { LocalDate(year, 1, 1).dayOfWeek.ordinal - DayOfWeek.MONDAY.ordinal }
-    val columns = remember(year) { (StatsMath.daysInYear(year) + lead + 6) / 7 }
+    val dayCount = remember(year) { StatsMath.daysInYear(year) }
+    val columns = (dayCount + lead + 6) / 7
+    // The empty grid shows at once; the launch days then sweep in from January to December.
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(year, days) {
+        reveal.snapTo(0f)
+        if (days.items.isNotEmpty()) reveal.animateTo(1f, tween(HEATMAP_SWEEP_MILLIS, easing = FastOutSlowInEasing))
+    }
     Column(modifier) {
         Canvas(Modifier.fillMaxWidth().aspectRatio(columns / 7f).semantics { contentDescription = description }) {
             val step = size.width / columns
             val cell = step * 0.82f
             val radius = CornerRadius(cell * 0.2f)
-            days.items.forEachIndexed { index, n ->
+            val front = reveal.value * (columns + HEATMAP_SWEEP_WIDTH)
+            for (index in 0 until dayCount) {
                 val col = (index + lead) / 7
                 val row = (index + lead) % 7
                 val month = StatsMath.dateOf(year, index).month.ordinal + 1
-                val base = when {
-                    n <= 0 -> empty
-                    n == 1 -> palette.tone(1).copy(alpha = 0.45f)
-                    n == 2 -> palette.tone(1).copy(alpha = 0.75f)
-                    else -> palette.tone(1)
+                val dim = selected != null && selected != month
+                drawRoundRect(if (dim) empty.copy(alpha = empty.alpha * 0.4f) else empty, Offset(col * step, row * step), Size(cell, cell), radius)
+                val n = days.items.getOrElse(index) { 0 }
+                if (n <= 0) continue
+                val shown = ((front - col) / HEATMAP_SWEEP_WIDTH).coerceIn(0f, 1f)
+                if (shown <= 0f) continue
+                val strength = when (n) {
+                    1 -> 0.45f
+                    2 -> 0.75f
+                    else -> 1f
                 }
-                val color = if (selected != null && selected != month) base.copy(alpha = base.alpha * 0.25f) else base
-                drawRoundRect(color, Offset(col * step, row * step), Size(cell, cell), radius)
+                val color = palette.tone(1).copy(alpha = strength * shown * if (dim) 0.25f else 1f)
+                val size = cell * (0.5f + 0.5f * shown)
+                val inset = (cell - size) / 2
+                drawRoundRect(color, Offset(col * step + inset, row * step + inset), Size(size, size), CornerRadius(size * 0.2f))
             }
         }
     }

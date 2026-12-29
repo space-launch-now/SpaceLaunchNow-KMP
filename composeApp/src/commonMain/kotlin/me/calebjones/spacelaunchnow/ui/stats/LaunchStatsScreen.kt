@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,6 +60,7 @@ import me.calebjones.spacelaunchnow.domain.stats.NamedCount
 import me.calebjones.spacelaunchnow.domain.stats.StatsGrouping
 import me.calebjones.spacelaunchnow.domain.stats.StatsMath
 import me.calebjones.spacelaunchnow.domain.stats.StatsModel
+import me.calebjones.spacelaunchnow.domain.model.stats.YearDays
 import me.calebjones.spacelaunchnow.domain.stats.StatsRange
 import me.calebjones.spacelaunchnow.domain.stats.YearDelta
 import me.calebjones.spacelaunchnow.ui.theme.SpaceLaunchNowPreviewTheme
@@ -92,6 +95,7 @@ fun LaunchStatsScreen(
     viewModel: LaunchStatsViewModel = koinViewModel()
 ) {
     val state by viewModel.model.collectAsStateWithLifecycle()
+    val days by viewModel.days.collectAsStateWithLifecycle()
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -113,7 +117,7 @@ fun LaunchStatsScreen(
         ) {
             val model = state.data
             when {
-                model != null -> StatsHubContent(model, state.isStale, onOpenYear)
+                model != null -> StatsHubContent(model, state.isStale, days, viewModel::showYear, onOpenYear)
                 state.error != null -> StatsError(onRetry = viewModel::refresh)
                 else -> StatsLoading()
             }
@@ -159,7 +163,13 @@ internal fun StatsPage(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun StatsHubContent(model: StatsModel, stale: Boolean, onOpenYear: (Int) -> Unit) {
+private fun StatsHubContent(
+    model: StatsModel,
+    stale: Boolean,
+    days: YearDays?,
+    onShowYear: (Int) -> Unit,
+    onOpenYear: (Int) -> Unit
+) {
     var range by rememberSaveable { mutableStateOf(StatsRange.ALL) }
     var grouping by rememberSaveable { mutableStateOf(StatsGrouping.COUNTRY) }
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -179,7 +189,15 @@ private fun StatsHubContent(model: StatsModel, stale: Boolean, onOpenYear: (Int)
             description = stringResource(Res.string.stats_chart_years_description),
             modifier = Modifier.padding(top = 16.dp)
         )
-        SelectedYearPanel(model, selected ?: model.currentYear, grouping, onOpenYear, Modifier.padding(top = 12.dp))
+        val shown = selected ?: model.currentYear
+        LaunchedEffect(shown) { onShowYear(shown) }
+        YearHeatmapRow(
+            year = shown,
+            days = days?.takeIf { it.year == shown }?.counts.orEmpty().stable(),
+            onOpenYear = onOpenYear,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        SelectedYearPanel(model, shown, grouping, Modifier.padding(top = 16.dp))
         ThisYearSection(model, onOpenYear, Modifier.padding(top = 40.dp))
         SuccessSection(model, Modifier.padding(top = 36.dp))
         CountryTable(model, Modifier.padding(top = 36.dp))
@@ -243,7 +261,7 @@ private fun ChipRow(
 
 /** The picked year's total, its change, and its counts per series. */
 @Composable
-private fun SelectedYearPanel(model: StatsModel, year: Int, grouping: StatsGrouping, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun SelectedYearPanel(model: StatsModel, year: Int, grouping: StatsGrouping, modifier: Modifier = Modifier) {
     val row = model.row(year) ?: return
     val current = year == model.currentYear
     val delta = YearDelta.of(row, model.row(year - 1), current, if (current) model.pace()?.ahead else null)
@@ -274,7 +292,6 @@ private fun SelectedYearPanel(model: StatsModel, year: Int, grouping: StatsGroup
                     }
                 }
             }
-            OpenYearButton(year, onOpenYear, Modifier.padding(top = 16.dp))
         }
     }
 }
@@ -450,7 +467,26 @@ private fun RecordCard(label: String, value: String, year: Int?, onOpenYear: (In
             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
-            if (year != null) OpenYearButton(year, onOpenYear, Modifier.padding(top = 16.dp))
+            if (year != null) OpenYearButton(year, onOpenYear, Modifier.padding(top = 16.dp).fillMaxWidth())
+        }
+    }
+}
+
+/** The year's day heatmap with the button that opens the year: side by side when wide, the button under it when narrow. */
+@Composable
+private fun YearHeatmapRow(year: Int, days: StatsList<Int>, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val description = stringResource(Res.string.stats_launch_days_description, year)
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        if (maxWidth >= 600.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                DayHeatmap(year, days, null, description, Modifier.weight(1f))
+                OpenYearButton(year, onOpenYear, Modifier.width(200.dp))
+            }
+        } else {
+            Column {
+                DayHeatmap(year, days, null, description)
+                OpenYearButton(year, onOpenYear, Modifier.padding(top = 16.dp).fillMaxWidth())
+            }
         }
     }
 }
@@ -458,7 +494,7 @@ private fun RecordCard(label: String, value: String, year: Int?, onOpenYear: (In
 /** The full-width button that opens a year's page. */
 @Composable
 private fun OpenYearButton(year: Int, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(onClick = { onOpenYear(year) }, modifier = modifier.fillMaxWidth()) {
+    FilledTonalButton(onClick = { onOpenYear(year) }, modifier = modifier) {
         Text(stringResource(Res.string.stats_open_year, year))
         Icon(
             Icons.AutoMirrored.Filled.ArrowForward,
@@ -472,7 +508,7 @@ private fun OpenYearButton(year: Int, onOpenYear: (Int) -> Unit, modifier: Modif
 @Composable
 private fun StatsHubPreview() {
     SpaceLaunchNowPreviewTheme {
-        StatsHubContent(StatsPreviewData.model, stale = false, onOpenYear = {})
+        StatsHubContent(StatsPreviewData.model, stale = false, days = YearDays(2026, StatsPreviewData.days), onShowYear = {}, onOpenYear = {})
     }
 }
 
@@ -480,6 +516,6 @@ private fun StatsHubPreview() {
 @Composable
 private fun StatsHubDarkPreview() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
-        StatsHubContent(StatsPreviewData.model, stale = true, onOpenYear = {})
+        StatsHubContent(StatsPreviewData.model, stale = true, days = null, onShowYear = {}, onOpenYear = {})
     }
 }

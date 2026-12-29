@@ -333,7 +333,7 @@ private fun HeatKey(modifier: Modifier = Modifier) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(Res.string.stats_heat_none), style = MaterialTheme.typography.labelSmall, color = muted)
-        listOf(MaterialTheme.colorScheme.surfaceVariant, palette.tone(1).copy(alpha = 0.45f), palette.tone(1).copy(alpha = 0.75f), palette.tone(1)).forEach {
+        listOf(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), palette.tone(1).copy(alpha = 0.45f), palette.tone(1).copy(alpha = 0.75f), palette.tone(1)).forEach {
             Box(Modifier.size(12.dp).background(it, RoundedCornerShape(2.dp)))
         }
         Text(stringResource(Res.string.stats_heat_many), style = MaterialTheme.typography.labelSmall, color = muted)
