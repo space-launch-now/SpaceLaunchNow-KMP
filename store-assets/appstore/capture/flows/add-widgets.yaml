@@ -22,8 +22,16 @@ appId: me.spacelaunchnow.spacelaunchnow
     point: "30%,28%"
 - waitForAnimationToEnd:
     timeout: 2000
-- tapOn: "Add Widget"
-- tapOn: "Done"
+- tapOn:
+    point: "50%,91%"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    text: "Done"
+    optional: true
+- pressKey: home
+- waitForAnimationToEnd:
+    timeout: 3000
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ${SHOT}-maestro
