@@ -1,4 +1,3 @@
-import ComposeApp
 import CryptoKit
 import Foundation
 import SwiftUI
@@ -117,6 +116,23 @@ struct LaunchData: Identifiable {
     }
 }
 
+extension LaunchData {
+    /// A row from the Terminus client. In an extension so the memberwise init stays.
+    init(_ launch: TerminusLaunch) {
+        self.init(
+            id: launch.id,
+            name: launch.name,
+            agency: launch.agency,
+            agencyAbbrev: launch.agencyAbbrev,
+            location: launch.location,
+            launchTime: launch.launchTime,
+            status: launch.status,
+            imageUrl: launch.imageUrl,
+            image: nil
+        )
+    }
+}
+
 // MARK: - Widget Provider
 struct LaunchProvider: WidgetKit.TimelineProvider {
     typealias Entry = LaunchEntry
@@ -154,81 +170,60 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
         }
     }
 
-    // Fetch launches from shared Kotlin code
+    // Fetch launches from Terminus (no shared Kotlin framework: the widget fetches in Swift)
     private func fetchLaunches() async -> LaunchEntry {
-        do {
-            print("🚀 Widget: Starting to fetch launches...")
+        // Check if user has widget access using fail-safe cache
+        print("🚀 Widget: Checking widget access...")
+        let accessState = WidgetAccessState.readFromCache()
+        print(
+            "🚀 Widget: Widget access: \(accessState.shouldShowUnlocked) (hasAccess=\(accessState.hasAccess), wasEverPremium=\(accessState.wasEverPremium), expiry=\(String(describing: accessState.subscriptionExpiry)))"
+        )
 
-            // Initialize Koin if needed
-            KoinInitializerKt.doInitKoin()
-            print("🚀 Widget: Koin initialized")
-
-            // Get helper
-            let helper = KoinHelper.Companion().instance()
-            print("🚀 Widget: Got helper")
-
-            // Check if user has widget access using fail-safe cache
-            print("🚀 Widget: Checking widget access...")
-            let accessState = WidgetAccessState.readFromCache()
-            print(
-                "🚀 Widget: Widget access: \(accessState.shouldShowUnlocked) (hasAccess=\(accessState.hasAccess), wasEverPremium=\(accessState.wasEverPremium), expiry=\(String(describing: accessState.subscriptionExpiry)))"
+        // If no access, return locked entry
+        if !accessState.shouldShowUnlocked {
+            print("🚀 Widget: User does not have widget access - showing paywall")
+            return LaunchEntry(
+                date: Date(),
+                launches: [],
+                isPlaceholder: false,
+                errorMessage: nil,
+                hasWidgetAccess: false
             )
+        }
 
-            // If no access, return locked entry
-            if !accessState.shouldShowUnlocked {
-                print("🚀 Widget: User does not have widget access - showing paywall")
+        let filters = WidgetLaunchFilters.read(
+            from: UserDefaults(suiteName: "group.me.calebjones.spacelaunchnow"))
+
+        do {
+            print("🚀 Widget: Fetching launches from Terminus...")
+            let rows = try await TerminusLaunchClient.fetchUpcoming(filters: filters)
+            print("🚀 Widget: Got \(rows.count) launches")
+
+            guard !rows.isEmpty else {
+                // The same message the widget showed before the change.
                 return LaunchEntry(
                     date: Date(),
                     launches: [],
                     isPlaceholder: false,
-                    errorMessage: nil,
-                    hasWidgetAccess: false
-                )
-            }
-
-            // Fetch launches - this calls the Kotlin wrapper that unwraps Result<T>
-            print("🚀 Widget: Calling fetchUpcomingLaunchesOrNull...")
-            let paginatedResult = try await helper.fetchUpcomingLaunchesOrNull(limit: 10)
-            print("🚀 Widget: Got result from fetchUpcomingLaunchesOrNull")
-
-            guard let paginatedResult = paginatedResult else {
-                let errorMsg = "fetchUpcomingLaunchesOrNull returned nil - API call failed"
-                print("🚀 Widget: \(errorMsg)")
-                return LaunchEntry(
-                    date: Date(),
-                    launches: [],
-                    isPlaceholder: false,
-                    errorMessage: errorMsg,
+                    errorMessage: "API returned \(rows.count) items but 0 were valid",
                     hasWidgetAccess: true
                 )
             }
 
-            print(
-                "🚀 Widget: Successfully got PaginatedResult with \(paginatedResult.results.count) launches"
-            )
-            var entry = processPaginatedResult(
-                paginatedResult,
-                hasAccess: accessState.shouldShowUnlocked
-            )
-
             // Download images for launches
-            var updatedLaunches = entry.launches
-            for i in updatedLaunches.indices {
-                if let urlString = updatedLaunches[i].imageUrl {
-                    updatedLaunches[i].image = await Self.downloadImage(
-                        from: urlString, maxSize: 200)
+            var launches = rows.map { LaunchData($0) }
+            for i in launches.indices {
+                if let urlString = launches[i].imageUrl {
+                    launches[i].image = await Self.downloadImage(from: urlString, maxSize: 200)
                 }
             }
-            entry = LaunchEntry(
-                date: entry.date,
-                launches: updatedLaunches,
-                isPlaceholder: entry.isPlaceholder,
-                errorMessage: entry.errorMessage,
-                hasWidgetAccess: entry.hasWidgetAccess
+            return LaunchEntry(
+                date: Date(),
+                launches: launches,
+                isPlaceholder: false,
+                errorMessage: nil,
+                hasWidgetAccess: true
             )
-
-            return entry
-
         } catch {
             let errorMsg = "Error: \(error.localizedDescription)"
             print("🚀 Widget error: \(errorMsg)")
@@ -237,7 +232,7 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
                 launches: [],
                 isPlaceholder: false,
                 errorMessage: errorMsg,
-                hasWidgetAccess: false
+                hasWidgetAccess: true
             )
         }
     }
@@ -300,63 +295,5 @@ struct LaunchProvider: WidgetKit.TimelineProvider {
             print("🖼️ Widget: Failed to download image: \(error.localizedDescription)")
             return nil
         }
-    }
-
-    // Helper to process the paginated result
-    private func processPaginatedResult(
-        _ paginatedResult: PaginatedResult<Launch>,
-        hasAccess: Bool
-    ) -> LaunchEntry {
-        let results = paginatedResult.results.compactMap { $0 as? Launch }
-        print("🚀 Widget: Got \(results.count) launches")
-
-        let launches = results.compactMap { launch -> LaunchData? in
-            guard let net = launch.net else {
-                print("🚀 Widget: Skipping launch with no NET time")
-                return nil
-            }
-
-            let name = launch.name
-
-            // Convert Kotlinx_datetimeInstant to Date
-            let launchDate = Date(timeIntervalSince1970: TimeInterval(net.epochSeconds))
-
-            let finalImageUrl = launch.imageUrl
-
-            print("🚀 Widget: Processing launch: \(name) at \(launchDate)")
-            print("🚀 Widget: Final image URL for \(name): \(finalImageUrl ?? "nil")")
-
-            return LaunchData(
-                id: launch.id,
-                name: name,
-                agency: launch.provider.name,
-                agencyAbbrev: launch.provider.abbrev,
-                location: launch.pad?.location?.name ?? "Unknown Location",
-                launchTime: launchDate,
-                status: launch.status?.name ?? "Unknown",
-                imageUrl: finalImageUrl,
-                image: nil
-            )
-        }
-
-        print("🚀 Widget: Successfully processed \(launches.count) launches")
-
-        if launches.isEmpty {
-            return LaunchEntry(
-                date: Date(),
-                launches: [],
-                isPlaceholder: false,
-                errorMessage: "API returned \(results.count) items but 0 were valid",
-                hasWidgetAccess: hasAccess
-            )
-        }
-
-        return LaunchEntry(
-            date: Date(),
-            launches: launches,
-            isPlaceholder: false,
-            errorMessage: nil,
-            hasWidgetAccess: hasAccess
-        )
     }
 }

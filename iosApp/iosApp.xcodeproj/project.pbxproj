@@ -11,26 +11,18 @@
 		058557BB273AAA24004C7B11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557BA273AAA24004C7B11 /* Assets.xcassets */; };
 		058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */; };
 		2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2152FB032600AC8F00CF470E /* iOSApp.swift */; };
-		3C2B8C842EB3C13800CB87C4 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 3C2B8C832EB3C13800CB87C4 /* GoogleMobileAds */; };
 		F2C59C471247366286DDEC8E /* MetaAdapterTarget in Frameworks */ = {isa = PBXBuildFile; productRef = A853768B3FC5FD9DC3D6CE25 /* MetaAdapterTarget */; };
 		3C2F71422E936FBD0026D5CD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F711B2E936F980026D5CD /* WidgetKit.framework */; };
 		3C2F71432E936FBD0026D5CD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F711D2E936F980026D5CD /* SwiftUI.framework */; };
-		3C2F71672E9379750026D5CD /* ComposeApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C2F71662E9379750026D5CD /* ComposeApp.framework */; };
 		3C35B95B2EA97E1B00E28A01 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 3C35B95A2EA97E1B00E28A01 /* GoogleMobileAds */; };
 		3C35B95E2EA97ED900E28A01 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 3C35B95D2EA97ED900E28A01 /* GoogleUserMessagingPlatform */; };
 		3C4393F12E956CDF005E97B3 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3C4393F02E956CDF005E97B3 /* LaunchScreen.storyboard */; };
 		3C5462FC2E9446F60032E227 /* LaunchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3C2F71412E936FBD0026D5CD /* LaunchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		3C5463142E946EBF0032E227 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3C9137E42E9008320095D5AB /* Secrets.plist */; };
 		F9AF02702F4B000100010001 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = F9AF02712F4B000100010002 /* FirebaseMessaging */; };
 		3C7AFD342EADADF0002FEDEE /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 3C7AFD332EADADF0002FEDEE /* FirebaseMessaging */; };
 		F9FC00012F0E000100000001 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00002F0E000100000001 /* FirebaseCrashlytics */; };
 
 		F9FC00072F0E000700000007 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00082F0E000800000008 /* FirebaseRemoteConfig */; };
-		F9FC00032F0E000300000003 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00042F0E000400000004 /* FirebaseCrashlytics */; };
-		F9FC00052F0E000500000005 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00062F0E000600000006 /* FirebaseRemoteConfig */; };
-		F9FC00142F0E001400000014 /* GULAppDelegateSwizzler in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00112F0E001100000011 /* GULAppDelegateSwizzler */; };
-		F9FC00152F0E001500000015 /* GULMethodSwizzler in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00122F0E001200000012 /* GULMethodSwizzler */; };
-		F9FC00162F0E001600000016 /* GULNetwork in Frameworks */ = {isa = PBXBuildFile; productRef = F9FC00132F0E001300000013 /* GULNetwork */; };
 		3C7AFD382EADC588002FEDEE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3C7AFD372EADC588002FEDEE /* GoogleService-Info.plist */; };
 		3C9137E52E9008320095D5AB /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3C9137E42E9008320095D5AB /* Secrets.plist */; };
 		3CC6E4C52EAC8A84002F6FE9 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = 3CC6E4C42EAC8A84002F6FE9 /* FirebaseAI */; };
@@ -50,13 +42,6 @@
 		F907BC512EC38A3F00C05E19 /* DatadogSessionReplay in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC502EC38A3F00C05E19 /* DatadogSessionReplay */; };
 		F907BC532EC38A3F00C05E19 /* DatadogTrace in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC522EC38A3F00C05E19 /* DatadogTrace */; };
 		F907BC552EC38A3F00C05E19 /* DatadogWebViewTracking in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC542EC38A3F00C05E19 /* DatadogWebViewTracking */; };
-		F907BC572EC38A4800C05E19 /* DatadogCore in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC562EC38A4800C05E19 /* DatadogCore */; };
-		F907BC592EC38A4800C05E19 /* DatadogCrashReporting in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC582EC38A4800C05E19 /* DatadogCrashReporting */; };
-		F907BC5D2EC38A4800C05E19 /* DatadogLogs in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC5C2EC38A4800C05E19 /* DatadogLogs */; };
-		F907BC5F2EC38A4800C05E19 /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC5E2EC38A4800C05E19 /* DatadogRUM */; };
-		F907BC612EC38A4800C05E19 /* DatadogSessionReplay in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC602EC38A4800C05E19 /* DatadogSessionReplay */; };
-		F907BC632EC38A4800C05E19 /* DatadogTrace in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC622EC38A4800C05E19 /* DatadogTrace */; };
-		F907BC652EC38A4800C05E19 /* DatadogWebViewTracking in Frameworks */ = {isa = PBXBuildFile; productRef = F907BC642EC38A4800C05E19 /* DatadogWebViewTracking */; };
 		F99496BC2F2A9B75009EACA3 /* V5NotificationData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99496B82F2A9B75009EACA3 /* V5NotificationData.swift */; };
 		F99496C02F2A9B75009EACA3 /* V5NotificationData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99496B82F2A9B75009EACA3 /* V5NotificationData.swift */; };
 		AA00CAFE00000000000000B1 /* NotificationAlertPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00CAFE00000000000000A1 /* NotificationAlertPolicy.swift */; };
@@ -109,7 +94,6 @@
 		3C2F711B2E936F980026D5CD /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		3C2F711D2E936F980026D5CD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		3C2F71412E936FBD0026D5CD /* LaunchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LaunchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		3C2F71662E9379750026D5CD /* ComposeApp.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ComposeApp.framework; path = "../composeApp/build/xcode-frameworks/Debug/iphonesimulator18.2/ComposeApp.framework"; sourceTree = "<group>"; };
 		3C4393F02E956CDF005E97B3 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		3C7AFD372EADC588002FEDEE /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		3C9137E42E9008320095D5AB /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
@@ -140,9 +124,17 @@
 				LaunchWidgetBundle.swift,
 				LockScreenWidget.swift,
 				NextUpWidget.swift,
+				TerminusLaunchClient.swift,
 				WidgetAccessState.swift,
 			);
 			target = 3C2F71402E936FBD0026D5CD /* LaunchWidgetExtension */;
+		};
+		E00001102F4A000100010010 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				TerminusLaunchClient.swift,
+			);
+			target = E00001022F4A000100010002 /* LaunchWidgetTests */;
 		};
 		F9AF02602F29DD7B00E31B3C /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -154,7 +146,7 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		3C2F711F2E936F980026D5CD /* LaunchWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3C5462F72E94397F0032E227 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = LaunchWidget; sourceTree = "<group>"; };
+		3C2F711F2E936F980026D5CD /* LaunchWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3C5462F72E94397F0032E227 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, E00001102F4A000100010010 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = LaunchWidget; sourceTree = "<group>"; };
 		E00001092F4A000100010009 /* LaunchWidgetTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LaunchWidgetTests; sourceTree = "<group>"; };
 		F9AF02572F29DD7B00E31B3C /* NotificationServiceExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (F9AF02602F29DD7B00E31B3C /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = NotificationServiceExtension; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -164,22 +156,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F907BC572EC38A4800C05E19 /* DatadogCore in Frameworks */,
-				F907BC612EC38A4800C05E19 /* DatadogSessionReplay in Frameworks */,
-				F907BC652EC38A4800C05E19 /* DatadogWebViewTracking in Frameworks */,
-				3C2B8C842EB3C13800CB87C4 /* GoogleMobileAds in Frameworks */,
-				3C2F71672E9379750026D5CD /* ComposeApp.framework in Frameworks */,
-				F907BC632EC38A4800C05E19 /* DatadogTrace in Frameworks */,
 				3C2F71432E936FBD0026D5CD /* SwiftUI.framework in Frameworks */,
-				F9FC00032F0E000300000003 /* FirebaseCrashlytics in Frameworks */,
-				F9FC00052F0E000500000005 /* FirebaseRemoteConfig in Frameworks */,
-				F9FC00142F0E001400000014 /* GULAppDelegateSwizzler in Frameworks */,
-				F9FC00152F0E001500000015 /* GULMethodSwizzler in Frameworks */,
-				F9FC00162F0E001600000016 /* GULNetwork in Frameworks */,
-				F907BC5F2EC38A4800C05E19 /* DatadogRUM in Frameworks */,
-				F907BC592EC38A4800C05E19 /* DatadogCrashReporting in Frameworks */,
-
-				F907BC5D2EC38A4800C05E19 /* DatadogLogs in Frameworks */,
 				3C2F71422E936FBD0026D5CD /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -239,7 +216,6 @@
 		42799AB246E5F90AF97AA0EF /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				3C2F71662E9379750026D5CD /* ComposeApp.framework */,
 				3C2F711B2E936F980026D5CD /* WidgetKit.framework */,
 				3C2F711D2E936F980026D5CD /* SwiftUI.framework */,
 			);
@@ -313,7 +289,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3C2F71542E936FBF0026D5CD /* Build configuration list for PBXNativeTarget "LaunchWidgetExtension" */;
 			buildPhases = (
-				3CCE53722E955EF000EBF3D4 /* ShellScript */,
 				3C2F713D2E936FBD0026D5CD /* Sources */,
 				3C2F713E2E936FBD0026D5CD /* Frameworks */,
 				3C2F713F2E936FBD0026D5CD /* Resources */,
@@ -324,19 +299,6 @@
 			);
 			name = LaunchWidgetExtension;
 			packageProductDependencies = (
-				3C2B8C832EB3C13800CB87C4 /* GoogleMobileAds */,
-				F907BC562EC38A4800C05E19 /* DatadogCore */,
-				F907BC582EC38A4800C05E19 /* DatadogCrashReporting */,
-				F907BC5C2EC38A4800C05E19 /* DatadogLogs */,
-				F907BC5E2EC38A4800C05E19 /* DatadogRUM */,
-				F907BC602EC38A4800C05E19 /* DatadogSessionReplay */,
-				F907BC622EC38A4800C05E19 /* DatadogTrace */,
-				F907BC642EC38A4800C05E19 /* DatadogWebViewTracking */,
-				F9FC00042F0E000400000004 /* FirebaseCrashlytics */,
-				F9FC00062F0E000600000006 /* FirebaseRemoteConfig */,
-				F9FC00112F0E001100000011 /* GULAppDelegateSwizzler */,
-				F9FC00122F0E001200000012 /* GULMethodSwizzler */,
-				F9FC00132F0E001300000013 /* GULNetwork */,
 			);
 			productName = LaunchWidgetExtension;
 			productReference = 3C2F71412E936FBD0026D5CD /* LaunchWidgetExtension.appex */;
@@ -501,7 +463,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3C5463142E946EBF0032E227 /* Secrets.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -536,24 +497,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		3CCE53722E955EF000EBF3D4 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\necho \"JAVA_HOME is: $JAVA_HOME\"\necho \"java location: $(which java)\"\njava -version\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
-		};
 		F36B1CEB2AD83DDC00CB74D5 /* Compile Kotlin Framework */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -668,7 +611,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LaunchWidget/Info.plist;
@@ -682,11 +624,6 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"-ObjC",
-					"-framework",
-					ComposeApp,
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = me.spacelaunchnow.spacelaunchnow.LaunchWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -710,7 +647,6 @@
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LaunchWidget/Info.plist;
@@ -724,11 +660,6 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"-ObjC",
-					"-framework",
-					ComposeApp,
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = me.spacelaunchnow.spacelaunchnow.LaunchWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore me.spacelaunchnow.spacelaunchnow.LaunchWidget";
@@ -1169,11 +1100,6 @@
 			package = 3CC6E4C32EAC8A84002F6FE9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseMessaging;
 		};
-		3C2B8C832EB3C13800CB87C4 /* GoogleMobileAds */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 3C35B9592EA97E1B00E28A01 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
-			productName = GoogleMobileAds;
-		};
 		3C35B95A2EA97E1B00E28A01 /* GoogleMobileAds */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3C35B9592EA97E1B00E28A01 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
@@ -1260,70 +1186,10 @@
 			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
 			productName = DatadogWebViewTracking;
 		};
-		F907BC562EC38A4800C05E19 /* DatadogCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogCore;
-		};
-		F907BC582EC38A4800C05E19 /* DatadogCrashReporting */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogCrashReporting;
-		};
-		F907BC5C2EC38A4800C05E19 /* DatadogLogs */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogLogs;
-		};
-		F907BC5E2EC38A4800C05E19 /* DatadogRUM */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogRUM;
-		};
-		F907BC602EC38A4800C05E19 /* DatadogSessionReplay */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogSessionReplay;
-		};
-		F907BC622EC38A4800C05E19 /* DatadogTrace */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogTrace;
-		};
-		F907BC642EC38A4800C05E19 /* DatadogWebViewTracking */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F907BC452EC389C800C05E19 /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
-			productName = DatadogWebViewTracking;
-		};
 		F9B127152F0C36A5005426E1 /* GoogleMaps */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = F9B127142F0C36A5005426E1 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
 			productName = GoogleMaps;
-		};
-		F9FC00042F0E000400000004 /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 3CC6E4C32EAC8A84002F6FE9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
-		};
-		F9FC00062F0E000600000006 /* FirebaseRemoteConfig */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 3CC6E4C32EAC8A84002F6FE9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseRemoteConfig;
-		};
-		F9FC00112F0E001100000011 /* GULAppDelegateSwizzler */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F9FC00102F0E001000000010 /* XCRemoteSwiftPackageReference "GoogleUtilities" */;
-			productName = GULAppDelegateSwizzler;
-		};
-		F9FC00122F0E001200000012 /* GULMethodSwizzler */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F9FC00102F0E001000000010 /* XCRemoteSwiftPackageReference "GoogleUtilities" */;
-			productName = GULMethodSwizzler;
-		};
-		F9FC00132F0E001300000013 /* GULNetwork */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F9FC00102F0E001000000010 /* XCRemoteSwiftPackageReference "GoogleUtilities" */;
-			productName = GULNetwork;
 		};
 		A853768B3FC5FD9DC3D6CE25 /* MetaAdapterTarget */ = {
 			isa = XCSwiftPackageProductDependency;
