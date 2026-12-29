@@ -9,4 +9,4 @@ appId: me.spacelaunchnow.spacelaunchnow
     timeout: 90000
 - waitForAnimationToEnd:
     timeout: 8000
-- takeScreenshot: ${SHOT}
+- takeScreenshot: ${SHOT}-maestro

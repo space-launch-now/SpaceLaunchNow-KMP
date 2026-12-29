@@ -3,7 +3,7 @@ appId: me.spacelaunchnow.spacelaunchnow
 ---
 - runFlow: _home-ready.yaml
 - tapOn:
-    id: "home_next_launch_card"
+    id: "home_next_launch_explore"
 - extendedWaitUntil:
     visible:
       id: "launch_detail_screen"
@@ -15,4 +15,4 @@ appId: me.spacelaunchnow.spacelaunchnow
     optional: true
 - waitForAnimationToEnd:
     timeout: 4000
-- takeScreenshot: ${SHOT}
+- takeScreenshot: ${SHOT}-maestro

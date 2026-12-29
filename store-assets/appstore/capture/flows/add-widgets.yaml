@@ -12,12 +12,17 @@ appId: me.spacelaunchnow.spacelaunchnow
     point: "50%,45%"
 - tapOn: "Edit"
 - tapOn: "Add Widget"
-- inputText: "Space Launch Now"
-- tapOn: "Space Launch Now"
+- waitForAnimationToEnd:
+    timeout: 6000
+- tapOn: "Search Widgets"
+- inputText: "SpaceLaunch"
+- waitForAnimationToEnd:
+    timeout: 6000
+- tapOn: "SpaceLaunchNow.*"
 - waitForAnimationToEnd:
     timeout: 2000
 - tapOn: "Add Widget"
 - tapOn: "Done"
 - waitForAnimationToEnd:
     timeout: 4000
-- takeScreenshot: ${SHOT}
+- takeScreenshot: ${SHOT}-maestro

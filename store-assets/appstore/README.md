@@ -12,7 +12,8 @@ Source for the App Store iPhone and iPad screenshots. Task: [Tasks#2269](https:/
 | `render.mjs` | Puts each raw device capture in the brand frame with its caption, at the App Store size. |
 | `video-shot-list.md` | Shot list for the 15 to 30 second preview video. |
 | `fonts/` | Schibsted Grotesk and IBM Plex Mono (OFL), from Contracts `brand/social/fonts`. |
-| `raw/iphone/`, `raw/ipad/` | Where the captures go, as `<shot id>.png`. Empty until captured. |
+| `raw/iphone/`, `raw/ipad/` | Where the captures go, as `<shot id>.png`. The workflow fills them; empty in git. |
+| `capture/` | The unattended capture on the iOS simulator (below). |
 
 The look follows the SLN Web Night theme (Contracts `brand/social/tokens.json`): canvas `#030916`, ink `#eef2f8`, muted `#9aa8bf`, accent `#6ab2ff`.
 
@@ -24,14 +25,30 @@ The look follows the SLN Web Night theme (Contracts `brand/social/tokens.json`):
 - No caption promises that notification filters hold. Reviews say the location filter does not hold. Shot 2 says only that alerts arrive.
 - The captions hold search words: "rocket launch schedule", "launch alerts", "launch video", "Starship", "widgets", "astronauts".
 
-## Capture
+## Capture (no hand work)
 
-One real device capture per shot, taken by hand. Apple wants real app screens, so there is no mock-up and no Android capture.
+A GitHub Actions job takes the raw screens and clips on an iOS simulator. Nobody holds a device.
 
-1. iPhone with a 6.9 inch screen (Pro Max). The capture is 1290x2796, 1320x2868 or 1260x2736; the renderer scales it. iPad: 13 inch, 2064x2752.
-2. A Premium account (no ads, widgets unlocked), English, Night theme, full battery, full signal, no personal notifications.
-3. One launch for shots 1, 3 and 9: a launch that is Go, has a photo and a live stream, and is well known. The schedule decides it on the day.
-4. Take the screenshot with the side button and volume up. Save it as `raw/iphone/<shot id>.png`. The "capture" line in `plan.json` says what to show.
+Run **Store screenshots** (`.github/workflows/store-screenshots.yml`) from the Actions tab. It needs a macOS runner and takes about 45 minutes. It builds the debug app for the simulator (no signing), boots an iPhone 17 Pro Max (1320x2868) and an iPad Pro 13-inch (2064x2752), runs the Maestro flows in `capture/flows/`, and saves:
+
+- `appstore-raw`: `iphone/<shot id>.png`, `ipad/<shot id>.png`, `video/<clip id>.mov`
+- `appstore-store-ready`: the rendered set (`node render.mjs`) and the contact sheets
+- `appstore-logs`: the Maestro logs and the build log
+
+It uploads nothing to a store and uses no signing or App Store Connect secret.
+
+How the app gets into the right state: the debug build reads two simulator user defaults, set by `capture/run.sh` with `defaults write`. `slnStoreScreenshots` turns on Premium (no ads), the Night theme and skips the first-run screens. `slnOpenWebLink` opens a screen at launch (Starship, astronauts, rockets). The code is `composeApp/src/iosMain/.../StoreScreenshotMode.kt`. It does nothing in a release build.
+
+| Where | What |
+|---|---|
+| `capture/run.sh` | Boots nothing itself. Sets the state, runs one flow per shot, records the clips, saves the files. |
+| `capture/flows/*.yaml` | One Maestro flow per shot. Change a flow to change which screen a shot shows. |
+| `capture/notification.apns` | The alert pushed for shot 02 with `simctl push`. |
+| `capture/pick-device.py` | Picks the newest simulator of a kind. |
+
+The data is the live API on the day of the run, so the launch shown is the next one. Captions live in `plan.json`: change them and run the **render** job again, with no new capture.
+
+Open items: the widgets shot (06) is a best-effort flow; the alert shot (02) is a banner over the Home Screen, not the lock screen.
 
 ## Render
 

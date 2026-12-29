@@ -42,18 +42,17 @@ set_defaults() { # <web link or empty>
 }
 
 # shot <id> <flow file> <web link or empty>
+# The picture comes from `simctl io screenshot` after the flow ends, so it is the real display
+# (status bar and Dynamic Island included). The flow also takes a Maestro picture, kept in the logs.
 shot() {
   local id="$1" flow="$2" link="$3"
   echo "::group::shot $SET/$id"
   set_defaults "$link"
-  ( cd "$SHOTS" && maestro test -e SHOT="$id" "$FLOWS/$flow" ) >"$LOGS/$id.log" 2>&1
+  ( cd "$LOGS" && maestro test -e SHOT="$id" "$FLOWS/$flow" ) >"$LOGS/$id.log" 2>&1
   local code=$?
   tail -n 25 "$LOGS/$id.log"
-  # Maestro may write the picture to its own test folder, not the working folder.
-  if [ ! -s "$SHOTS/$id.png" ]; then
-    local found
-    found="$(find "$HOME/.maestro/tests" -name "$id.png" -type f 2>/dev/null | tail -n 1)"
-    [ -n "$found" ] && cp "$found" "$SHOTS/$id.png"
+  if [ $code -eq 0 ]; then
+    sim io booted screenshot "$SHOTS/$id.png" >>"$LOGS/$id.log" 2>&1
   fi
   if [ $code -ne 0 ] || [ ! -s "$SHOTS/$id.png" ]; then
     echo "::warning::shot $SET/$id failed (maestro exit $code)"
@@ -69,7 +68,7 @@ clip() {
   local id="$1" flow="$2" link="$3"
   echo "::group::clip $SET/$id"
   set_defaults "$link"
-  sim io booted recordVideo --codec=h264 --force "$VIDEO/$id.mov" >"$LOGS/$id-record.log" 2>&1 &
+  xcrun simctl io booted recordVideo --codec=h264 --force "$VIDEO/$id.mov" >"$LOGS/$id-record.log" 2>&1 &
   local rec=$!
   sleep 2
   ( cd "$LOGS" && maestro test -e SHOT="$id" "$FLOWS/$flow" ) >"$LOGS/$id.log" 2>&1
@@ -98,6 +97,17 @@ push_banner() { # <out png or empty>
 sim status_bar booted override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --operatorName "" --batteryState charged --batteryLevel 100 || true
 sim ui booted appearance dark || true
+
+# The system asks for notification permission once. The app asks from Settings, so a flow taps through it.
+( cd "$LOGS" && maestro test "$FLOWS/grant-notifications.yaml" ) >"$LOGS/grant-notifications.log" 2>&1 || echo "::warning::could not grant notifications"
+tail -n 12 "$LOGS/grant-notifications.log"
+
+# Diagnostic: the same Home screen started with simctl, not Maestro, to tell a driver effect from an app layout fault.
+set_defaults ""
+sim terminate booted "$BUNDLE" >/dev/null 2>&1 || true
+sim launch booted "$BUNDLE" >>"$LOGS/diag.log" 2>&1 || true
+sleep 25
+sim io booted screenshot "$LOGS/diag-plain-launch-home.png" >>"$LOGS/diag.log" 2>&1 || true
 
 # ---- screenshots ----------------------------------------------------------------------------
 shot 01-schedule    home.yaml            ""
@@ -128,7 +138,7 @@ if [ "$CLIPS" = "yes" ]; then
   clip 05 open-link.yaml       "https://spacelaunchnow.app/starship"
   # 02 (the alert) and 06 (the Home Screen) are clips of the system, recorded by hand-off:
   set_defaults ""
-  sim io booted recordVideo --codec=h264 --force "$VIDEO/02.mov" >"$LOGS/02-record.log" 2>&1 &
+  xcrun simctl io booted recordVideo --codec=h264 --force "$VIDEO/02.mov" >"$LOGS/02-record.log" 2>&1 &
   rec=$!
   sleep 2
   push_banner ""
