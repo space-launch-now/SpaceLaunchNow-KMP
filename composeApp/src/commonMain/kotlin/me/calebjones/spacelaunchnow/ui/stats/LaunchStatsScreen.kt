@@ -42,6 +42,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -421,13 +423,22 @@ private fun RecordsSection(model: StatsModel, onOpenYear: (Int) -> Unit, modifie
             if (peak != null) add { m -> RecordCard(stringResource(Res.string.stats_record_peak), stringResource(Res.string.stats_record_year_value, peak.year, fmt(peak.total)), peak.year, onOpenYear, m) }
             add { m -> RecordCard(stringResource(Res.string.stats_record_all), stringResource(Res.string.stats_record_all_value, fmt(model.total), countries), null, onOpenYear, m) }
         }
-        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            cards.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { it(Modifier.weight(1f)) }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                }
-            }
+        EqualCardGrid(cards.stable(), Modifier.padding(top = 12.dp))
+    }
+}
+
+/** Two columns of cards, every card the width of a column and the height of the tallest card. */
+@Composable
+private fun EqualCardGrid(cards: StatsList<@Composable (Modifier) -> Unit>, modifier: Modifier = Modifier) {
+    Layout(content = { cards.items.forEach { it(Modifier) } }, modifier = modifier.fillMaxWidth()) { measurables, constraints ->
+        val gap = 12.dp.roundToPx()
+        val width = constraints.maxWidth
+        val column = (width - gap) / 2
+        val height = measurables.maxOfOrNull { it.maxIntrinsicHeight(column) } ?: 0
+        val placeables = measurables.map { it.measure(Constraints.fixed(column, height)) }
+        val rows = (placeables.size + 1) / 2
+        layout(width, (rows * height + (rows - 1).coerceAtLeast(0) * gap)) {
+            placeables.forEachIndexed { i, p -> p.place((i % 2) * (column + gap), (i / 2) * (height + gap)) }
         }
     }
 }
@@ -435,9 +446,10 @@ private fun RecordsSection(model: StatsModel, onOpenYear: (Int) -> Unit, modifie
 @Composable
 private fun RecordCard(label: String, value: String, year: Int?, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
     StatsCard(modifier) {
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
             if (year != null) {
                 TextButton(onClick = { onOpenYear(year) }, contentPadding = PaddingValues(0.dp)) {
                     Text(stringResource(Res.string.stats_open_year, year))
