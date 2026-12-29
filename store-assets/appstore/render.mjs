@@ -44,7 +44,10 @@ const C = {
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : dflt; };
 const plan = JSON.parse(fs.readFileSync(path.join(here, 'plan.json'), 'utf8'));
-const sets = opt('set', 'both') === 'both' ? ['iphone', 'ipad'] : [opt('set')];
+const sets = opt('set', 'both') === 'both' ? Object.keys(plan.sizes) : [opt('set')];
+for (const set of sets) {
+  if (!plan.sizes[set]) { console.error(`Unknown set "${set}". Use: ${Object.keys(plan.sizes).join(', ')}, both.`); process.exit(1); }
+}
 const outDir = path.resolve(opt('out', path.join(here, 'out')));
 const only = opt('only', '') ? opt('only').split(',') : null;
 const sheet = args.includes('--contact-sheet');
@@ -56,7 +59,7 @@ const headline = (s, accent) => (accent && s.includes(accent) ? esc(s).replace(e
 
 function html(shot, size, raw) {
   const u = size.w / 1290; // every length scales from the iPhone design
-  const dw = size.w === 1290 ? 1060 : 1380; // device width
+  const dw = size.deviceW; // device width, from plan.json
   const dh = Math.round(dw * (size.h / size.w));
   const screen = raw
     ? `<img src="data:image/png;base64,${fs.readFileSync(raw).toString('base64')}" style="width:100%;height:100%;object-fit:cover;object-position:top">`
@@ -70,19 +73,19 @@ function html(shot, size, raw) {
   .c{position:relative;width:${size.w}px;height:${size.h}px;overflow:hidden;font-family:SG,sans-serif;
      background:radial-gradient(${1300 * u}px ${1000 * u}px at 50% 0%,rgba(35,157,255,.30),transparent 62%),${C.canvas}}
   .txt{position:absolute;left:${90 * u}px;right:${90 * u}px;top:${150 * u}px}
-  h1{font-size:${size.w === 1290 ? 150 : 168}px;line-height:1.03;font-weight:800;letter-spacing:-.02em;color:${C.ink}}
+  h1{font-size:${size.headSize}px;line-height:1.03;font-weight:800;letter-spacing:-.02em;color:${C.ink}}
   h1 em{font-style:normal;color:${C.accent}}
-  p.sub{margin-top:${34 * u}px;font-size:${size.w === 1290 ? 56 : 64}px;line-height:1.25;color:${C.muted};font-weight:500}
+  p.sub{margin-top:${34 * u}px;font-size:${size.subSize}px;line-height:1.25;color:${C.muted};font-weight:500}
   .tag{position:absolute;right:${90 * u}px;top:${70 * u}px;font:500 ${34 * u}px PM,monospace;color:${C.premium};
      border:${3 * u}px solid ${C.premium};border-radius:99px;padding:${6 * u}px ${22 * u}px}
-  .dev{position:absolute;left:${(size.w - dw) / 2}px;top:${size.w === 1290 ? 840 : 900}px;width:${dw}px;height:${dh}px;
+  .dev{position:absolute;left:${(size.w - dw) / 2}px;top:${size.deviceTop}px;width:${dw}px;height:${dh}px;
      border-radius:${110 * u}px;background:#000;padding:${22 * u}px;border:${4 * u}px solid ${C.ruleStrong};
      box-shadow:0 0 ${160 * u}px rgba(35,157,255,.25)}
   .scr{width:100%;height:100%;border-radius:${90 * u}px;overflow:hidden;background:${C.panel}}
   .wire{position:relative;width:100%;height:100%;padding:${120 * u}px ${70 * u}px;font-family:SG;color:${C.muted}}
   .wire b{position:absolute;right:${50 * u}px;top:${50 * u}px;font:500 ${40 * u}px PM;color:${C.canvas};background:${C.accent};padding:${6 * u}px ${24 * u}px;border-radius:99px}
   .wire span{display:block;font:500 ${44 * u}px PM;color:${C.accent};margin-top:${40 * u}px}
-  .wire p{font-size:${64 * u}px;font-weight:700;color:${C.ink};margin:${20 * u}px 0 ${90 * u}px;line-height:1.15;position:static;left:auto}
+  .wire p{font-size:${64 * u}px;font-weight:700;color:${C.ink};margin:${20 * u}px 0 ${90 * u}px;line-height:1.15}
   .wire i{display:block;height:${150 * u}px;border-radius:${28 * u}px;background:${C.panel2};border:${2 * u}px solid ${C.rule};margin-bottom:${40 * u}px}
   </style><div class="c">
   ${shot.premium ? '<div class="tag">PREMIUM FEATURE</div>' : ''}

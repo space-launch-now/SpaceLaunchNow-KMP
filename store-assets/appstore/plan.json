@@ -2,8 +2,8 @@
   "version": 1,
   "status": "PROPOSAL: not approved. Tasks#2269 needs a yes from Caleb on captions, order and screens before anything goes to a store.",
   "sizes": {
-    "iphone": { "w": 1290, "h": 2796, "note": "iPhone 6.9 inch set. Apple accepts 1290x2796 for it." },
-    "ipad": { "w": 2064, "h": 2752, "note": "iPad 13 inch set." }
+    "iphone": { "w": 1290, "h": 2796, "headSize": 150, "subSize": 56, "deviceW": 1060, "deviceTop": 840, "note": "iPhone 6.9 inch set. Apple accepts 1290x2796 for it." },
+    "ipad": { "w": 2064, "h": 2752, "headSize": 168, "subSize": 64, "deviceW": 1380, "deviceTop": 900, "note": "iPad 13 inch set." }
   },
   "shots": [
     {
