@@ -102,17 +102,23 @@ fun YearBarsChart(
     val measurer = rememberTextMeasurer()
     // A new [seriesKey] (country or provider) swaps the series: each bar fills with the new
     // segments from the bottom up, in a wave from left to right. A year's total is the same in both.
-    val series = BarSeries(seriesKey, values, tones)
+    // The stacks are read once per key: a values lambda can read state, so calling it later would
+    // answer with the new series and the old bars would vanish from the swap.
+    val stacks = remember(years, seriesKey) { years.items.map(values) }
+    val series = BarSeries(seriesKey, stacks, tones)
     val latest by rememberUpdatedState(series)
     val committed = remember { mutableStateOf(series) }
     val previous = remember { mutableStateOf<BarSeries?>(null) }
     val swap = remember { Animatable(1f) }
     LaunchedEffect(seriesKey) {
         val from = committed.value
-        committed.value = latest
-        if (from.key == seriesKey) return@LaunchedEffect
-        previous.value = from
+        if (from.key == seriesKey) {
+            committed.value = latest
+            return@LaunchedEffect
+        }
         swap.snapTo(0f)
+        previous.value = from
+        committed.value = latest
         swap.animateTo(1f, tween(SWAP_MILLIS, easing = FastOutSlowInEasing))
         previous.value = null
     }
@@ -153,9 +159,12 @@ fun YearBarsChart(
             drawLine(grid, Offset(left, y), Offset(size.width, y), 1.dp.toPx())
             label(measurer, v.toString(), left - 6.dp.toPx(), y, style, alignEnd = true)
         }
-        val from = previous.value
+        // In the frame between the key change and the effect that starts the swap, the last series
+        // still shows, so the new one does not flash in before the wave.
+        val waiting = previous.value == null && committed.value.key != seriesKey
+        val from = previous.value ?: committed.value.takeIf { waiting }
         val inViewCount = years.items.size - first
-        val front = swap.value * (inViewCount + SWAP_WAVE_WIDTH)
+        val front = (if (waiting) 0f else swap.value) * (inViewCount + SWAP_WAVE_WIDTH)
         clipRect(left = left, top = 0f, right = size.width, bottom = bottom) {
             years.items.forEachIndexed { i, row ->
                 val x = left + (i - first) * slot
@@ -163,13 +172,13 @@ fun YearBarsChart(
                 val alpha = if (selected == null || selected == row.year) 1f else 0.35f
                 val bar = BarPlace(x, slot - gap, bottom, plotH, max, alpha)
                 if (from == null) {
-                    drawStack(row, series, palette, bar)
+                    drawStack(i, series, palette, bar)
                 } else {
                     // The share of this bar already filled with the new series, from the bottom.
                     val filled = ((front - (i - first)) / SWAP_WAVE_WIDTH).coerceIn(0f, 1f)
                     val line = bottom - plotH * row.total / max * filled
-                    clipRect(left = x, top = 0f, right = x + slot, bottom = line) { drawStack(row, from, palette, bar) }
-                    clipRect(left = x, top = line, right = x + slot, bottom = bottom) { drawStack(row, series, palette, bar) }
+                    clipRect(left = x, top = 0f, right = x + slot, bottom = line) { drawStack(i, from, palette, bar) }
+                    clipRect(left = x, top = line, right = x + slot, bottom = bottom) { drawStack(i, series, palette, bar) }
                 }
             }
         }
@@ -184,14 +193,14 @@ fun YearBarsChart(
 }
 
 /** The series a year bar is stacked from: [key] names it, so a new key animates the swap. */
-private class BarSeries(val key: Any, val values: (YearRow) -> List<Int>, val tones: StatsList<Int>)
+private class BarSeries(val key: Any, val stacks: List<List<Int>>, val tones: StatsList<Int>)
 
 /** Where one year bar is drawn and how strong. */
 private class BarPlace(val x: Float, val width: Float, val bottom: Float, val height: Float, val max: Float, val alpha: Float)
 
-private fun DrawScope.drawStack(row: YearRow, series: BarSeries, palette: StatsPalette, bar: BarPlace) {
+private fun DrawScope.drawStack(index: Int, series: BarSeries, palette: StatsPalette, bar: BarPlace) {
     var top = bar.bottom
-    series.values(row).forEachIndexed { s, n ->
+    series.stacks.getOrElse(index) { emptyList() }.forEachIndexed { s, n ->
         if (n > 0) {
             val h = bar.height * n / bar.max
             val tone = series.tones.items.getOrElse(s) { 1 }
