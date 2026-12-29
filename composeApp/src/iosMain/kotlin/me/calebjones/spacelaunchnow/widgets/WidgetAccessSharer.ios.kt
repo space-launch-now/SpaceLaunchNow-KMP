@@ -2,15 +2,20 @@ package me.calebjones.spacelaunchnow.widgets
 
 import platform.Foundation.NSUserDefaults
 
+/**
+ * The App Group the iOS widget can open (the one in `LaunchWidgetExtension.entitlements`). The
+ * Swift side repeats it as `WidgetAppGroup.id` in `iosApp/LaunchWidget/TerminusLaunchClient.swift`.
+ */
+internal const val WIDGET_APP_GROUP = "group.me.calebjones.spacelaunchnow"
+
 actual object WidgetAccessSharer {
-    private const val SUITE_NAME = "group.me.calebjones.spacelaunchnow"
 
     actual fun syncWidgetAccess(hasAccess: Boolean) {
         syncWidgetAccessCache(WidgetAccessCache(hasAccess = hasAccess))
     }
 
     actual fun syncWidgetAccessCache(cache: WidgetAccessCache) {
-        val defaults = NSUserDefaults(suiteName = SUITE_NAME) ?: return
+        val defaults = NSUserDefaults(suiteName = WIDGET_APP_GROUP) ?: return
 
         // Legacy key — kept for backward compatibility with older widget builds
         defaults.setBool(cache.hasAccess, forKey = "widget_has_access")
