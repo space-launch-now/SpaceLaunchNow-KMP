@@ -13,4 +13,3 @@ appId: me.spacelaunchnow.spacelaunchnow
     id: "launch_list_filter_button"
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: ${SHOT}-maestro

@@ -11,9 +11,10 @@
 #
 # How it works: the debug build reads user defaults `slnStoreScreenshots` (Premium, Night theme,
 # first-run screens skipped) and `slnOpenWebLink` (a screen to open at launch), which this script
-# sets with `defaults write` in the simulator. Maestro flows in flows/ then tap to the screen and
-# take the picture. A shot that fails is reported and skipped; the script exits 1 at the end if any
-# shot is missing, so the workflow shows red and still uploads what it has.
+# sets with `defaults write` in the simulator. A Maestro flow in flows/ taps to the screen. The
+# picture is then taken with `simctl io screenshot`, so it is the real display. A shot that fails is
+# reported and skipped; the script exits 1 at the end if any shot is missing, so the workflow shows
+# red and still uploads what it has.
 set -u
 
 SET="${1:?set: iphone or ipad}"
@@ -41,56 +42,59 @@ set_defaults() { # <web link or empty>
   fi
 }
 
-# shot <id> <flow file> <web link or empty>
-# The picture comes from `simctl io screenshot` after the flow ends, so it is the real display
-# (status bar and Dynamic Island included). The flow also takes a Maestro picture, kept in the logs.
-shot() {
-  local id="$1" flow="$2" link="$3"
-  echo "::group::shot $SET/$id"
-  set_defaults "$link"
-  ( cd "$LOGS" && maestro test -e SHOT="$id" "$FLOWS/$flow" ) >"$LOGS/$id.log" 2>&1
+# run_flow <log name> <flow file> <web link or empty>: set the demo state and run one Maestro flow.
+run_flow() {
+  set_defaults "$3"
+  ( cd "$LOGS" && maestro test "$FLOWS/$2" ) >"$LOGS/$1.log" 2>&1
   local code=$?
-  tail -n 25 "$LOGS/$id.log"
-  if [ $code -eq 0 ]; then
-    sim io booted screenshot "$SHOTS/$id.png" >>"$LOGS/$id.log" 2>&1
-  fi
-  if [ $code -ne 0 ] || [ ! -s "$SHOTS/$id.png" ]; then
-    echo "::warning::shot $SET/$id failed (maestro exit $code)"
-    # Keep what the screen showed, to see why it failed.
-    sim io booted screenshot "$LOGS/$id-failed.png" >/dev/null 2>&1 || true
-    FAILED="$FAILED $id"
-  fi
-  echo "::endgroup::"
+  tail -n 15 "$LOGS/$1.log"
+  return $code
 }
 
-# clip <id> <flow file> <web link or empty>: record the screen while the flow runs.
-clip() {
-  local id="$1" flow="$2" link="$3"
-  echo "::group::clip $SET/$id"
-  set_defaults "$link"
+# with_recording <clip id> <command...>: record the screen to <video>/<id>.mov while the command runs.
+# The recorder is started as a plain command (not a shell function) so the SIGINT reaches simctl.
+with_recording() {
+  local id="$1"; shift
   xcrun simctl io booted recordVideo --codec=h264 --force "$VIDEO/$id.mov" >"$LOGS/$id-record.log" 2>&1 &
   local rec=$!
   sleep 2
-  ( cd "$LOGS" && maestro test -e SHOT="$id" "$FLOWS/$flow" ) >"$LOGS/$id.log" 2>&1
+  "$@"
   local code=$?
   kill -INT "$rec" 2>/dev/null
   wait "$rec" 2>/dev/null
-  tail -n 15 "$LOGS/$id.log"
-  if [ $code -ne 0 ] || [ ! -s "$VIDEO/$id.mov" ]; then
-    echo "::warning::clip $id failed (maestro exit $code)"
-    FAILED="$FAILED clip-$id"
+  [ $code -eq 0 ] && [ -s "$VIDEO/$id.mov" ]
+}
+
+# shot <id> <flow file> <web link or empty>
+shot() {
+  echo "::group::shot $SET/$1"
+  if run_flow "$1" "$2" "$3"; then
+    sim io booted screenshot "$SHOTS/$1.png" >>"$LOGS/$1.log" 2>&1
+  fi
+  if [ ! -s "$SHOTS/$1.png" ]; then
+    echo "::warning::shot $SET/$1 failed"
+    sim io booted screenshot "$LOGS/$1-failed.png" >/dev/null 2>&1 || true # what the screen showed
+    FAILED="$FAILED $1"
   fi
   echo "::endgroup::"
 }
 
-# push_banner: leave the app, send a real notification payload through the simulator and
-# take the picture while the banner is on screen.
-push_banner() { # <out png or empty>
-  set_defaults ""
-  ( cd "$LOGS" && maestro test "$FLOWS/to-home-screen.yaml" ) >"$LOGS/to-home-screen.log" 2>&1 || true
+# clip <id> <flow file> <web link or empty>
+clip() {
+  echo "::group::clip $SET/$1"
+  with_recording "$1" run_flow "$1" "$2" "$3" || { echo "::warning::clip $1 failed"; FAILED="$FAILED clip-$1"; }
+  echo "::endgroup::"
+}
+
+# push_banner [out png] [seconds to wait after the shot]: leave the app, send a notification through the simulator and, when a
+# path is given, take the picture while the banner is on screen.
+push_banner() {
+  run_flow to-home-screen to-home-screen.yaml "" || true
   sim push booted "$BUNDLE" "$HERE/notification.apns" >>"$LOGS/push.log" 2>&1
   sleep 2
-  if [ -n "$1" ]; then sim io booted screenshot "$1" >>"$LOGS/push.log" 2>&1; fi
+  if [ -n "${1:-}" ]; then sim io booted screenshot "$1" >>"$LOGS/push.log" 2>&1; fi
+  sleep "${2:-0}"
+  return 0
 }
 
 # A clean, Apple-style status bar: 9:41, full battery, full signal, no carrier name.
@@ -98,17 +102,8 @@ sim status_bar booted override --time "9:41" --dataNetwork wifi --wifiMode activ
   --cellularMode active --cellularBars 4 --operatorName "" --batteryState charged --batteryLevel 100 || true
 sim ui booted appearance dark || true
 
-set_defaults ""
 # The system asks for notification permission once. The app asks from Settings, so a flow taps through it.
-( cd "$LOGS" && maestro test "$FLOWS/grant-notifications.yaml" ) >"$LOGS/grant-notifications.log" 2>&1 || echo "::warning::could not grant notifications"
-tail -n 12 "$LOGS/grant-notifications.log"
-
-# Diagnostic: the same Home screen started with simctl, not Maestro, to tell a driver effect from an app layout fault.
-set_defaults ""
-sim terminate booted "$BUNDLE" >/dev/null 2>&1 || true
-sim launch booted "$BUNDLE" >>"$LOGS/diag.log" 2>&1 || true
-sleep 25
-sim io booted screenshot "$LOGS/diag-plain-launch-home.png" >>"$LOGS/diag.log" 2>&1 || true
+run_flow grant-notifications grant-notifications.yaml "" || echo "::warning::could not grant notifications"
 
 # ---- screenshots ----------------------------------------------------------------------------
 shot 01-schedule    home.yaml            ""
@@ -125,16 +120,9 @@ push_banner "$SHOTS/02-alerts.png"
 [ -s "$SHOTS/02-alerts.png" ] || FAILED="$FAILED 02-alerts"
 echo "::endgroup::"
 
-# Shot 06 (widgets) is a Home Screen shot. The flow that adds the widget (flows/add-widgets.yaml)
-# does not work yet: on 2026-12-29 it added Apple's Maps and Calendar widgets, not ours, so it is
-# off by default and the shot stays a DRAFT. Run with WIDGETS=yes to try it.
-WIDGET_MISSING="yes"
-if [ "${WIDGETS:-no}" = "yes" ]; then
-  BEFORE_WIDGETS="$FAILED"
-  shot 06-widgets add-widgets.yaml ""
-  WIDGET_MISSING="no"
-  case "$FAILED" in *06-widgets*) WIDGET_MISSING="yes"; FAILED="$BEFORE_WIDGETS" ;; esac
-fi
+# Shot 06 (widgets) is not captured. A flow that adds our widget to the Home Screen is not built:
+# the first try added Apple's Maps and Calendar widgets instead. The shot stays a DRAFT.
+echo "::warning::06-widgets is not captured (no working flow yet)"
 
 # ---- clips ----------------------------------------------------------------------------------
 if [ "$CLIPS" = "yes" ]; then
@@ -142,19 +130,12 @@ if [ "$CLIPS" = "yes" ]; then
   clip 03 launch-video.yaml    ""
   clip 04 schedule-filter.yaml ""
   clip 05 open-link.yaml       "https://spacelaunchnow.app/starship"
-  # 02 (the alert) and 06 (the Home Screen) are clips of the system, recorded by hand-off:
-  set_defaults ""
-  xcrun simctl io booted recordVideo --codec=h264 --force "$VIDEO/02.mov" >"$LOGS/02-record.log" 2>&1 &
-  rec=$!
-  sleep 2
-  push_banner ""
-  sleep 4
-  kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null
-  [ -s "$VIDEO/02.mov" ] || FAILED="$FAILED clip-02"
+  echo "::group::clip $SET/02"
+  with_recording 02 push_banner "" 4 || { echo "::warning::clip 02 failed"; FAILED="$FAILED clip-02"; }
+  echo "::endgroup::"
 fi
 
 echo "Shots saved:"; ls -1 "$SHOTS" || true
-[ "$WIDGET_MISSING" = "yes" ] && echo "::warning::06-widgets not captured: the widget flow is off by default"
 if [ -n "$FAILED" ]; then
   echo "Missing:$FAILED"
   exit 1

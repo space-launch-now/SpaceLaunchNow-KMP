@@ -29,7 +29,7 @@ The look follows the SLN Web Night theme (Contracts `brand/social/tokens.json`):
 
 A GitHub Actions job takes the raw screens and clips on an iOS simulator. Nobody holds a device.
 
-Run **Store screenshots** (`.github/workflows/store-screenshots.yml`) from the Actions tab. It needs a macOS runner and takes about 45 minutes. It builds the debug app for the simulator (no signing), boots an iPhone 17 Pro Max (1320x2868) and an iPad Pro 13-inch (2064x2752), runs the Maestro flows in `capture/flows/`, and saves:
+Run **Store screenshots** (`.github/workflows/store-screenshots.yml`) from the Actions tab. It needs a macOS runner and takes about 40 minutes. It builds the debug app for the simulator (no signing), boots an iPhone 17 Pro Max (1320x2868) and an iPad Pro 13-inch (2064x2752), runs the Maestro flows in `capture/flows/`, and saves:
 
 - `appstore-raw`: `iphone/<shot id>.png`, `ipad/<shot id>.png`, `video/<clip id>.mov`
 - `appstore-store-ready`: the rendered set (`node render.mjs`) and the contact sheets
@@ -51,7 +51,8 @@ The data is the live API on the day of the run, so the launch shown is the next 
 What the first runs (2026-12-29) showed:
 
 - 9 of 10 shots are captured on the iPhone and on the iPad. Shot 02 is a notification banner over the Home Screen (sent with `simctl push`), not the lock screen. The text of that banner is a sample in `capture/notification.apns`.
-- Shot 06 (widgets) is not captured. The flow `capture/flows/add-widgets.yaml` added Apple's own Maps and Calendar widgets, not ours, so it is off by default (`WIDGETS=yes` runs it). The shot stays a DRAFT.
+- Shot 06 (widgets) is not captured. The one try at a flow added Apple's own Maps and Calendar widgets, not ours, so there is no widget flow. The shot stays a DRAFT.
+- Shot 03 shows the video card with its play button, not a playing stream, and the page is scrolled so text runs under the status bar.
 - Clips 01 to 05 are recorded (`video/NN.mov`, from the simulator). Clip 06 (Home Screen with the widgets) is not.
 - On the iPhone 17 Pro Max simulator (iOS 26.5) the Home, Schedule and News top bars draw under the status bar, so the title overlaps the time. Starship, astronauts and rockets do not. A plain `simctl launch` shows the same, so it is the app, not the capture. Shots 01, 04 and 10 carry it until the app is fixed.
 - The widget gallery shows the raw keys `widget_next_up_name` and `widget_next_up_description` where a name and a description should be.

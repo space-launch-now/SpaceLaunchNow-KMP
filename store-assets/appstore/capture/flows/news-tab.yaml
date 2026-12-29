@@ -5,4 +5,3 @@ appId: me.spacelaunchnow.spacelaunchnow
 - tapOn: "News.*"
 - waitForAnimationToEnd:
     timeout: 8000
-- takeScreenshot: ${SHOT}-maestro

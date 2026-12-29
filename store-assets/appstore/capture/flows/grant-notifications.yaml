@@ -22,4 +22,3 @@ appId: me.spacelaunchnow.spacelaunchnow
     optional: true
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: notifications-settings-maestro

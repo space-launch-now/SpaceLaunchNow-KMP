@@ -18,4 +18,3 @@ appId: me.spacelaunchnow.spacelaunchnow
     end: "50%,45%"
 - waitForAnimationToEnd:
     timeout: 4000
-- takeScreenshot: ${SHOT}-maestro

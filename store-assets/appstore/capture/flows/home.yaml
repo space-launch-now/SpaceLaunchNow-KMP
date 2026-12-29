@@ -2,6 +2,5 @@
 appId: me.spacelaunchnow.spacelaunchnow
 ---
 - runFlow: _home-ready.yaml
-- takeScreenshot: ${SHOT}-maestro
 - waitForAnimationToEnd:
     timeout: 5000

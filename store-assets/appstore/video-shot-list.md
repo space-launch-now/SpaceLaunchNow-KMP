@@ -4,7 +4,7 @@ Task: [Tasks#2269](https://github.com/ItsCalebJones/SpaceLaunchNow-Tasks/issues/
 
 **Length:** 24 seconds, in 6 shots. The store allows 15 to 30 seconds.
 **Sound:** none needed. A preview plays muted in search results, so every shot carries a burned-in caption, the same words as the screenshots. Add a quiet music bed only if Caleb wants one.
-**Source:** screen recordings from an iPhone (Control Centre, Screen Recording), portrait, on a Premium account, with the same launch as the screenshots. The video shows the app in use: no title cards of more than a second, no device frame.
+**Source:** screen recordings from the iOS simulator job (`capture/`), portrait, on a Premium account, with the same launch as the screenshots. The video shows the app in use: no title cards of more than a second, no device frame.
 **Size:** 886x1920 for the 6.9 inch set. Check the size in App Store Connect when uploading. H.264, 30 fps, at most 500 MB, 15 to 30 seconds.
 
 | # | Time | What the screen shows | Caption (burned in) |
@@ -20,11 +20,9 @@ The first 3 seconds decide whether a person keeps watching, so shot 1 opens on m
 
 ## Build
 
-The recordings are the only missing input. With them in `raw/video/01.mov` to `06.mov`:
+The simulator job records clips 01 to 05 (`capture/run.sh --clips`, artifact `appstore-raw`, `video/NN.mov`). Clip 06 (Home Screen with the widgets) is not recorded: the widget flow does not work yet. With the clips in `raw/video/`:
 
 ```
 ffmpeg -i raw/video/NN.mov -vf "scale=886:1920,drawtext=...caption..." -r 30 -c:v libx264 -pix_fmt yuv420p part-NN.mp4
 ffmpeg -f concat -safe 0 -i parts.txt -c copy preview.mp4
 ```
-
-No agent can record on a device from here, so the video waits for the recordings.
