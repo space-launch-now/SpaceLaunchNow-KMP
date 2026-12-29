@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch statistics hub and year screens (Tasks#2318), a port of the Tycho /stats/ pages. -->
+<resources>
+    <!-- Explore card -->
+    <string name="stats_explore_title">Launch Stats</string>
+    <string name="stats_explore_description">Orbital launches since 1957</string>
+    <string name="stats_explore_content_description">Open launch statistics</string>
+
+    <!-- Shared -->
+    <string name="stats_screen_title">Launch Stats</string>
+    <string name="stats_eyebrow">Launch statistics</string>
+    <string name="stats_eyebrow_data_to">Launch statistics · Data to %1$s</string>
+    <string name="stats_error">Launch statistics are not available right now.</string>
+    <string name="stats_stale">Showing saved statistics. They may be out of date.</string>
+    <string name="stats_credit">Data: Launch Library 2 by The Space Devs, updated every hour.</string>
+    <string name="stats_open_year">Open %1$d</string>
+    <plurals name="stats_launches">
+        <item quantity="one">%1$s launch</item>
+        <item quantity="other">%1$s launches</item>
+    </plurals>
+
+    <!-- Series -->
+    <string name="stats_series_united_states">United States</string>
+    <string name="stats_series_russia_ussr">Russia and USSR</string>
+    <string name="stats_series_china">China</string>
+    <string name="stats_series_europe">Europe</string>
+    <string name="stats_series_rest_of_world">Rest of world</string>
+    <string name="stats_series_everyone_else">Everyone else</string>
+    <string name="stats_unknown_site">Unknown site</string>
+
+    <!-- Countries -->
+    <string name="stats_country_us">United States</string>
+    <string name="stats_country_ru">Russia</string>
+    <string name="stats_country_su">Soviet Union</string>
+    <string name="stats_country_cn">China</string>
+    <string name="stats_country_fr">France</string>
+    <string name="stats_country_jp">Japan</string>
+    <string name="stats_country_in">India</string>
+    <string name="stats_country_nz">New Zealand</string>
+    <string name="stats_country_ir">Iran</string>
+    <string name="stats_country_il">Israel</string>
+    <string name="stats_country_it">Italy</string>
+    <string name="stats_country_kp">North Korea</string>
+    <string name="stats_country_kr">South Korea</string>
+    <string name="stats_country_au">Australia</string>
+    <string name="stats_country_mh">Marshall Islands</string>
+    <string name="stats_country_br">Brazil</string>
+    <string name="stats_country_no">Norway</string>
+    <string name="stats_country_gb">United Kingdom</string>
+    <string name="stats_country_de">Germany</string>
+    <string name="stats_country_es">Spain</string>
+    <string name="stats_country_se">Sweden</string>
+
+    <!-- Months -->
+    <string name="stats_month_1">January</string>
+    <string name="stats_month_2">February</string>
+    <string name="stats_month_3">March</string>
+    <string name="stats_month_4">April</string>
+    <string name="stats_month_5">May</string>
+    <string name="stats_month_6">June</string>
+    <string name="stats_month_7">July</string>
+    <string name="stats_month_8">August</string>
+    <string name="stats_month_9">September</string>
+    <string name="stats_month_10">October</string>
+    <string name="stats_month_11">November</string>
+    <string name="stats_month_12">December</string>
+
+    <!-- Hub: header and chart -->
+    <string name="stats_hub_title">Every Orbital Launch Since 1957</string>
+    <string name="stats_hub_lede_total">%1$s attempts to reach orbit, year by year.</string>
+    <string name="stats_hub_lede_peak">The Cold War peak of %1$d in %2$d stood until %3$d; %4$d set the record at %5$d.</string>
+    <string name="stats_hub_lede_busiest">%1$d is the busiest year, with %2$d.</string>
+    <string name="stats_hub_lede_tap">Tap a year to see its counts.</string>
+    <string name="stats_range_all">All time</string>
+    <string name="stats_range_2000">Since 2000</string>
+    <string name="stats_range_10">Last 10 years</string>
+    <string name="stats_grouping_country">By country</string>
+    <string name="stats_grouping_provider">By provider</string>
+    <string name="stats_chart_years_description">Orbital launch attempts per year, stacked by group</string>
+
+    <!-- Change on another year -->
+    <string name="stats_delta_up">▲ %1$s on %2$d</string>
+    <string name="stats_delta_down">▼ %1$s on %2$d</string>
+    <string name="stats_delta_level">Level with %1$d</string>
+    <string name="stats_delta_up_same_date">▲ %1$s on %2$d, same date</string>
+    <string name="stats_delta_down_same_date">▼ %1$s on %2$d, same date</string>
+    <string name="stats_delta_level_same_date">Level with %1$d, same date</string>
+    <string name="stats_delta_up_all">▲ %1$s on all of %2$d</string>
+    <string name="stats_delta_down_all">▼ %1$s on all of %2$d</string>
+    <string name="stats_delta_level_all">Level with all of %1$d</string>
+
+    <!-- Hub: this year -->
+    <string name="stats_this_year">This year</string>
+    <string name="stats_year_so_far">%1$d So Far</string>
+    <string name="stats_tile_attempts">orbital launch attempts</string>
+    <string name="stats_tile_attempts_ahead">orbital launch attempts, %1$s ahead of %2$d on the same date</string>
+    <string name="stats_tile_attempts_behind">orbital launch attempts, %1$s behind %2$d on the same date</string>
+    <string name="stats_tile_attempts_level">orbital launch attempts, level with %1$d on the same date</string>
+    <string name="stats_tile_us">from the United States, %1$d% of all launches</string>
+    <string name="stats_tile_china_more">from China, %1$s more than its %2$d total</string>
+    <string name="stats_tile_china_short">from China, %1$s short of its %2$d total</string>
+    <string name="stats_tile_china_level">from China, level with its %1$d total</string>
+    <plurals name="stats_tile_countries">
+        <item quantity="one">country launched toward orbit</item>
+        <item quantity="other">countries launched toward orbit</item>
+    </plurals>
+    <string name="stats_pace_title">Pace Against %1$d</string>
+    <string name="stats_pace_subtitle">Launches since January 1, day by day.</string>
+    <string name="stats_pace_description">%1$d has %2$s; %3$d had %4$s by the same date and finished at %5$s.</string>
+    <string name="stats_who_title">Who Launched</string>
+    <string name="stats_who_subtitle">Top providers in %1$d.</string>
+    <string name="stats_who_none">No launches yet this year.</string>
+
+    <!-- Hub: history -->
+    <string name="stats_success_title">Success Rate by Year</string>
+    <string name="stats_success_subtitle">Share of attempts that reached orbit. A partial failure counts as a miss.</string>
+    <string name="stats_success_description">Success rate of orbital launch attempts per year, from %1$d to %2$d</string>
+    <string name="stats_by_country">By Country</string>
+    <string name="stats_column_country">Country</string>
+    <string name="stats_column_since">Since 1957</string>
+    <string name="stats_records">Records</string>
+    <string name="stats_record_first">First attempt</string>
+    <string name="stats_record_first_sputnik">Sputnik 1, %1$s</string>
+    <string name="stats_record_busiest">Busiest year</string>
+    <string name="stats_record_peak">Cold War peak</string>
+    <string name="stats_record_year_value">%1$d, %2$s attempts</string>
+    <string name="stats_record_all">All time</string>
+    <string name="stats_record_all_value">%1$s from %2$d countries</string>
+
+    <!-- Year -->
+    <string name="stats_year_title">%1$d in Spaceflight</string>
+    <string name="stats_year_eyebrow_busiest">Launch statistics · Busiest year on record</string>
+    <string name="stats_year_eyebrow_first">Launch statistics · First year of the space age</string>
+    <string name="stats_year_eyebrow_rank">Launch statistics · #%1$d of %2$d years by launches</string>
+    <plurals name="stats_year_lede_had">
+        <item quantity="one">%2$d had %1$s orbital launch attempt.</item>
+        <item quantity="other">%2$d had %1$s orbital launch attempts.</item>
+    </plurals>
+    <plurals name="stats_year_lede_has">
+        <item quantity="one">%2$d has had %1$s orbital launch attempt so far.</item>
+        <item quantity="other">%2$d has had %1$s orbital launch attempts so far.</item>
+    </plurals>
+    <string name="stats_year_lede_record">That is the most of any year since 1957.</string>
+    <string name="stats_year_lede_first">It was the first year of the space age.</string>
+    <string name="stats_year_lede_more">That is %1$s more than %2$d.</string>
+    <string name="stats_year_lede_fewer">That is %1$s fewer than %2$d.</string>
+    <string name="stats_year_lede_level">That is level with %1$d.</string>
+    <string name="stats_year_lede_more_all">That is %1$s more than all of %2$d.</string>
+    <string name="stats_year_lede_fewer_all">That is %1$s fewer than all of %2$d.</string>
+    <string name="stats_year_lede_level_all">That is level with all of %1$d.</string>
+    <string name="stats_year_lede_country">%1$s flew the most, %2$d.</string>
+    <plurals name="stats_year_lede_countries">
+        <item quantity="one">%1$d country launched in all.</item>
+        <item quantity="other">%1$d countries launched in all.</item>
+    </plurals>
+    <string name="stats_year_lede_month">%1$s was the busiest month, with %2$d.</string>
+    <string name="stats_year_lede_day">The busiest day was %1$s, with %2$d.</string>
+    <string name="stats_tile_attempts_so_far">orbital launch attempts so far</string>
+    <string name="stats_tile_rank_value">#%1$d</string>
+    <string name="stats_tile_rank">of %1$d years by launches</string>
+    <string name="stats_tile_delta">on %1$d (%2$s)</string>
+    <string name="stats_tile_delta_all">on all of %1$d (%2$s)</string>
+    <string name="stats_tile_first_value">1st</string>
+    <string name="stats_tile_first">year of the space age</string>
+    <string name="stats_tile_active_days">days with at least one launch</string>
+    <string name="stats_by_provider">By Provider</string>
+    <string name="stats_year_providers_none">The data names only the providers most active today, and none of them flew in %1$d.</string>
+    <string name="stats_by_month">Month by Month</string>
+    <string name="stats_by_month_hint">Tap a month to list its launches. Tap it again for the whole year.</string>
+    <string name="stats_by_month_description">Orbital launch attempts per month of %1$d, stacked by country</string>
+    <string name="stats_launch_days">Launch Days</string>
+    <string name="stats_launch_days_description">Launches on each day of %1$d</string>
+    <string name="stats_heat_none">None</string>
+    <string name="stats_heat_many">3 or more</string>
+    <string name="stats_heat_crewed">Crewed</string>
+    <string name="stats_year_launches">Launches in %1$d</string>
+    <string name="stats_month_launches">Launches in %1$s %2$d</string>
+    <string name="stats_all_months">All</string>
+    <string name="stats_show_more">Show more</string>
+    <string name="stats_list_error">The launch list did not load.</string>
+    <string name="stats_list_empty">No launches.</string>
+    <string name="stats_all_years">All years</string>
+    <string name="stats_previous_year">Previous year</string>
+    <string name="stats_next_year">Next year</string>
+    <string name="stats_years_span">1957 to today</string>
+    <string name="stats_year_count">%1$d · %2$s</string>
+</resources>

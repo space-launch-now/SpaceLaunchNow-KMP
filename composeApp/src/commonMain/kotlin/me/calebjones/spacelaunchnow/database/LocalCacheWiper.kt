@@ -42,6 +42,7 @@ class LocalCacheWiper(
                     clearAllTle()
                 }
                 database.statsQueries.deleteAllStats()
+                database.launchStatsCacheQueries.deleteAll()
                 with(database.filterOptionsQueries) {
                     clearAllAgencies()
                     clearAllPrograms()

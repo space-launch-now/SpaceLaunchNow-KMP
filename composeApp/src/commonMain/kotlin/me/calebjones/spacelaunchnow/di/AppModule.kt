@@ -65,6 +65,13 @@ import me.calebjones.spacelaunchnow.navigation.WebLinkResolver
 import me.calebjones.spacelaunchnow.database.SpacecraftLocalDataSource
 import me.calebjones.spacelaunchnow.database.SpaceStationLocalDataSource
 import me.calebjones.spacelaunchnow.database.StatsLocalDataSource
+import me.calebjones.spacelaunchnow.database.LaunchStatsLocalDataSource
+import me.calebjones.spacelaunchnow.data.repository.LaunchStatsRepository
+import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusLaunchStatsRepositoryImpl
+import me.calebjones.spacelaunchnow.api.stats.LaunchStatsApi
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchStatsViewModel
+import me.calebjones.spacelaunchnow.ui.viewmodel.LaunchStatsYearViewModel
+import io.ktor.client.HttpClient
 import me.calebjones.spacelaunchnow.database.UpdateLocalDataSource
 import me.calebjones.spacelaunchnow.platform.AppEnvironmentInfo
 import me.calebjones.spacelaunchnow.platform.ContextFactory
@@ -141,6 +148,15 @@ val appModule = module {
     single { SpaceStationLocalDataSource(get(), get()) }
     single { FilterOptionsLocalDataSource(get(), get()) }
     single { StatsLocalDataSource(get(), get()) }
+    single { LaunchStatsLocalDataSource(get()) }
+    single<LaunchStatsRepository> {
+        TerminusLaunchStatsRepositoryImpl(
+            api = LaunchStatsApi(get<HttpClient>(), get<String>(named("TerminusBaseUrl"))),
+            cache = get(),
+            launchesApi = get(),
+            launchCache = get()
+        )
+    }
     single { TopicSubscriptionStore(get()) }
 
     single { WebLinkResolver(get(), get()) }
@@ -178,6 +194,8 @@ val appModule = module {
     viewModelOf(::NewsEventsViewModel)
     viewModelOf(::HistoryViewModel)
     viewModelOf(::StatsViewModel)
+    viewModelOf(::LaunchStatsViewModel)
+    viewModelOf(::LaunchStatsYearViewModel)
     viewModelOf(::StarshipViewModel)
 
     viewModelOf(::ScheduleViewModel)

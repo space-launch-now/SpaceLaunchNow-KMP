@@ -1,6 +1,7 @@
 package me.calebjones.spacelaunchnow.ui.explore
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Person
@@ -13,6 +14,7 @@ import me.calebjones.spacelaunchnow.navigation.NewsEvents
 import me.calebjones.spacelaunchnow.navigation.Rockets
 import me.calebjones.spacelaunchnow.navigation.SpaceStationDetail
 import me.calebjones.spacelaunchnow.navigation.Starship
+import me.calebjones.spacelaunchnow.navigation.LaunchStats
 import spacelaunchnow_kmp.composeapp.generated.resources.Res
 import spacelaunchnow_kmp.composeapp.generated.resources.app_explore_card_agencies_content_description
 import spacelaunchnow_kmp.composeapp.generated.resources.app_explore_card_agencies_description
@@ -32,6 +34,9 @@ import spacelaunchnow_kmp.composeapp.generated.resources.common_astronauts
 import spacelaunchnow_kmp.composeapp.generated.resources.common_news_and_events
 import spacelaunchnow_kmp.composeapp.generated.resources.common_rockets
 import spacelaunchnow_kmp.composeapp.generated.resources.common_starship
+import spacelaunchnow_kmp.composeapp.generated.resources.stats_explore_content_description
+import spacelaunchnow_kmp.composeapp.generated.resources.stats_explore_description
+import spacelaunchnow_kmp.composeapp.generated.resources.stats_explore_title
 
 object ExploreSections {
     val sections = listOf(
@@ -74,6 +79,14 @@ object ExploreSections {
             icon = Icons.Filled.RocketLaunch,
             route = Starship,
             contentDescription = Res.string.app_explore_card_starship_content_description
+        ),
+        ExploreSection(
+            id = "launch_stats",
+            title = Res.string.stats_explore_title,
+            description = Res.string.stats_explore_description,
+            icon = Icons.Filled.BarChart,
+            route = LaunchStats,
+            contentDescription = Res.string.stats_explore_content_description
         ),
         ExploreSection(
             id = "news_events",
