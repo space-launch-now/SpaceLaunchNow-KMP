@@ -22,6 +22,7 @@ import {
   WEEKLY_COLUMNS,
   aggregateDaily,
   mergeDaily,
+  normalizeDaily,
   weeklyFromDaily,
   flagLines,
   listRequests,
@@ -37,13 +38,14 @@ const DROP_PCT = 25;
 const RE_FETCH_DAYS = 14; // Apple can correct a day after the fact, so a run reads this far back again
 
 function parseArgs(argv) {
-  const args = { out: 'aso-out', createRequest: false, skipRank: false, skipAnalytics: false, pause: 1500 };
+  const args = { out: 'aso-out', createRequest: false, skipRank: false, skipAnalytics: false, requireKey: false, pause: 1500 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--out') args.out = argv[++i];
     else if (a === '--create-request') args.createRequest = true;
     else if (a === '--skip-rank') args.skipRank = true;
     else if (a === '--skip-analytics') args.skipAnalytics = true;
+    else if (a === '--require-key') args.requireKey = true;
     else if (a === '--pause') args.pause = Number(argv[++i]);
     else throw new Error(`unknown argument: ${a}`);
   }
@@ -90,10 +92,10 @@ async function recordRank({ args, client, config, runDate, dir }) {
   return ranks.filter((r) => r.error).length;
 }
 
-async function recordAnalytics({ args, client, config, dir }) {
+async function recordAnalytics({ args, client, config, dir, runDate }) {
   const appId = String(config.app.trackId);
   const dailyFile = join(dir, 'search-daily.csv');
-  let daily = readCsv(dailyFile);
+  let daily = normalizeDaily(readCsv(dailyFile)); // a CSV holds text; the counts must be numbers
 
   let requests = await listRequests(client, appId);
   out(`## Analytics report requests (app ${appId})`);
@@ -137,6 +139,11 @@ async function recordAnalytics({ args, client, config, dir }) {
   const flags = flagLines(weekly, { dropPct: DROP_PCT });
   if (flags.length === 0) out(`No week fell by more than ${DROP_PCT}% on the week before.`);
   for (const line of flags) out(line);
+  // A flag of the last four weeks also goes to the job annotations. Older flags are history.
+  const recent = daysBefore(runDate, 28);
+  weekly.filter((w) => w.flag === 'FALL' && w.week_start >= recent).forEach((w) => {
+    console.log(`::warning::US App Store search impressions fell ${w.us_search_wow_pct}% in the week of ${w.week_start}`);
+  });
 }
 
 async function main() {
@@ -150,9 +157,10 @@ async function main() {
     client = new AscClient({ tokenFn: tokenFnFromEnv() });
   } catch (err) {
     out(`note: ${err.message}. App Store Connect is skipped.`);
+    if (args.requireKey) process.exitCode = 1;
   }
 
-  let failed = false;
+  let failed = args.requireKey && !client;
   if (!args.skipRank) {
     const bad = await recordRank({ args, client, config, runDate, dir: args.out });
     if (bad > 0) {
@@ -162,7 +170,7 @@ async function main() {
   }
   if (!args.skipAnalytics && client) {
     try {
-      await recordAnalytics({ args, client, config, dir: args.out });
+      await recordAnalytics({ args, client, config, dir: args.out, runDate });
     } catch (err) {
       out(`error: ${err.message}`);
       failed = true;

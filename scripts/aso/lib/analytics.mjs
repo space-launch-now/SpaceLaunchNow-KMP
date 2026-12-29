@@ -27,6 +27,7 @@ export const WEEKLY_COLUMNS = [
   'us_search_wow_pct',
   'flag',
 ];
+const REQUIRED_REPORT_COLUMNS = ['Date', 'Event', 'Source Type', 'Engagement Type', 'Territory', 'Counts', 'Unique Counts'];
 const METRICS = ['impressions', 'impressions_unique', 'page_views', 'get_taps', 'open_taps', 'other_taps'];
 
 /** Report text (gzip or plain, tab or comma separated) to an array of objects keyed by the header. */
@@ -63,6 +64,11 @@ const count = (value) => {
  * Impressions, page views and taps are the `Counts` column. Get taps are Event "Tap" with Engagement Type "Get".
  */
 export function aggregateDaily(rows) {
+  // A renamed column would turn every count into 0 without a sound. Stop instead.
+  if (rows.length > 0) {
+    const missing = REQUIRED_REPORT_COLUMNS.filter((c) => !(c in rows[0]));
+    if (missing.length > 0) throw new Error(`report is missing the column(s): ${missing.join(', ')}`);
+  }
   const byKey = new Map();
   for (const row of rows) {
     const date = row.Date;
@@ -92,14 +98,18 @@ export function aggregateDaily(rows) {
   return [...byKey.values()];
 }
 
-/** The new rows replace every stored row of the dates they cover. Sorted by date, source, region. */
-export function mergeDaily(existing, incoming) {
-  const dates = new Set(incoming.map((r) => r.date));
-  const kept = existing.filter((r) => !dates.has(r.date));
+/** Daily rows with numeric counts (rows read from a CSV file hold strings), sorted by date, source, region. */
+export function normalizeDaily(rows) {
   const num = (r) => Object.fromEntries(METRICS.map((m) => [m, count(r[m])]));
-  return [...kept, ...incoming]
+  return rows
     .map((r) => ({ date: r.date, source: r.source, region: r.region, ...num(r) }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.source.localeCompare(b.source) || a.region.localeCompare(b.region));
+}
+
+/** The new rows replace every stored row of the dates they cover. */
+export function mergeDaily(existing, incoming) {
+  const dates = new Set(incoming.map((r) => r.date));
+  return normalizeDaily([...existing.filter((r) => !dates.has(r.date)), ...incoming]);
 }
 
 /** Monday of the week that holds `isoDate` (weeks start on Monday, as in Apple's weekly files). */
@@ -161,7 +171,7 @@ export function weeklyFromDaily(daily, { dropPct = 25, minBase = 100 } = {}) {
     if (complete && prev.us_search_impressions >= minBase) {
       const pct = ((w.us_search_impressions - prev.us_search_impressions) / prev.us_search_impressions) * 100;
       wow = pct.toFixed(1);
-      if (pct <= -dropPct) flag = 'FALL';
+      if (pct < -dropPct) flag = 'FALL';
     }
     const { dates, ...rest } = w;
     return { ...rest, days: dates.size, us_search_wow_pct: wow, flag };

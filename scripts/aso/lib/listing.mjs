@@ -43,7 +43,7 @@ function build(runDate, source, f) {
 /** Live listing through the App Store Connect API. Throws when the API refuses. */
 export async function liveListingFromAsc(client, appId, runDate) {
   const versions = await client.get(
-    `/v1/apps/${appId}/appStoreVersions?filter[appStoreState]=READY_FOR_SALE&limit=5`,
+    `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=READY_FOR_SALE&limit=5`,
   );
   const live = versions.data?.[0];
   if (!live) throw new Error('no READY_FOR_SALE version');

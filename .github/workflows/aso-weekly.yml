@@ -1,12 +1,12 @@
 name: ASO weekly record
 
-# Tasks#2278. Every Monday: read the daily App Store search series (App Store Connect analytics, read only)
+# Tasks#2278. Every Wednesday: read the daily App Store search series (App Store Connect analytics, read only)
 # and record the iTunes Search order of the nine search terms with the listing that was live.
 # The files go to SpaceLaunchNow-Contracts, kmp/aso-tracking/. See docs/cicd/aso-tracking.md.
 # The job output holds weeks, percents and ranks. The counts stay in the files, because this repo is public.
 on:
   schedule:
-    - cron: '23 7 * * 1'
+    - cron: '23 7 * * 3' # Wednesday, so Apple's reports for the Sunday before have arrived
   workflow_dispatch:
     inputs:
       create_request:
@@ -41,12 +41,8 @@ jobs:
     timeout-minutes: 30
     concurrency: aso-weekly
     env:
-      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-      APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
-      APPLE_API_KEY_CONTENT: ${{ secrets.APPLE_API_KEY_CONTENT }}
-      # A token that can push to SpaceLaunchNow-Contracts. Without it the job still runs and prints,
-      # but keeps no file. A pull request never pushes.
-      ASO_DATA_TOKEN: ${{ secrets.ASO_DATA_TOKEN }}
+      # True when a token that can push to SpaceLaunchNow-Contracts is set (secret ASO_DATA_TOKEN).
+      # Without it the job still runs and prints, but keeps no file. A pull request never gets the token.
       STORE_DATA: ${{ github.event_name != 'pull_request' && secrets.ASO_DATA_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v5
@@ -69,10 +65,14 @@ jobs:
       - name: Record
         id: record
         continue-on-error: true
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_CONTENT: ${{ secrets.APPLE_API_KEY_CONTENT }}
         run: |
           if [ "$STORE_DATA" = "true" ]; then out=contracts/kmp/aso-tracking; else out="$RUNNER_TEMP/aso"; fi
-          args=""
-          if [ "${{ inputs.create_request }}" = "true" ]; then args="--create-request"; fi
+          args="--require-key"
+          if [ "${{ inputs.create_request }}" = "true" ]; then args="$args --create-request"; fi
           node scripts/aso/aso-track.mjs --out "$out" $args
 
       - name: Save to Contracts

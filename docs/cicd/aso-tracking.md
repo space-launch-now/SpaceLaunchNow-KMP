@@ -9,7 +9,7 @@ It exists because the analytics snapshot of 2026-12-20 held weekly and monthly r
 
 ## What it runs
 
-Every Monday at 07:23 UTC, by hand (`workflow_dispatch`), and on a pull request that changes `scripts/aso/`.
+Every Wednesday at 07:23 UTC (Apple's reports for the Sunday before need a day or two to arrive), by hand (`workflow_dispatch`), and on a pull request that changes `scripts/aso/`.
 
 | Step | What it reads | Needs |
 |---|---|---|
@@ -34,19 +34,19 @@ They go to `SpaceLaunchNow-Contracts`, folder `kmp/aso-tracking/`, next to the a
 
 ## The fall flag
 
-A week is flagged when **App Store search impressions in the US** fall by more than 25% on the week before. The total is never used, because a browse spike (as on 2026-07-24 to 28) hides a search fall. Both weeks must hold all seven days, and the earlier week must hold at least 100 impressions. The job prints one line for each flagged week:
+A week is flagged when **App Store search impressions in the US** fall by more than 25% on the week before (a fall of exactly 25% is not flagged). The total is never used, because a browse spike (as on 2026-07-24 to 28) hides a search fall. Both weeks must hold all seven days, and the earlier week must hold at least 100 impressions. The job prints one line for each flagged week:
 
 ```
 FLAG week of 2026-07-27: US App Store search impressions -51.1% on the week of 2026-07-20 (limit -25%)
 ```
 
-The output holds the week and the percent only. This repo is public, so the counts stay in the files.
+The output holds the week and the percent only. This repo is public, so the counts stay in the files. A flag of the last four weeks is also a job annotation (`::warning::`); older flags are listed as history.
 
 ## First run
 
 1. Add the secret `ASO_DATA_TOKEN` (a token that can push to `SpaceLaunchNow-Contracts`). Without it the job still runs and prints, but keeps no file.
 2. Run the workflow by hand with `create_request` on. If the app has no `ONGOING` analytics request, it makes one. Apple fills the first daily instances within about two days. The old `ONE_TIME_SNAPSHOT` request holds weekly and monthly files only, and the job lists the `DAILY` instances of every request (zero for the snapshot).
-3. From then on the Monday run adds the week. It reads the last 14 days again on each run, because Apple can correct a day after the fact.
+3. From then on the Wednesday run adds the week. It reads the last 14 days again on each run, because Apple can correct a day after the fact.
 
 An `ONGOING` request stops when nobody reads it for a long time. The weekly run reads it, so it stays alive.
 
@@ -59,7 +59,7 @@ APPLE_API_KEY_ID=... APPLE_API_ISSUER_ID=... APPLE_API_KEY_CONTENT=<base64 .p8> 
   node scripts/aso/aso-track.mjs --out /tmp/aso          # the full run
 ```
 
-Options: `--create-request`, `--skip-rank`, `--skip-analytics`, `--pause <ms>` (wait between searches).
+Options: `--create-request`, `--require-key` (a missing key fails the run; the workflow sets it), `--skip-rank`, `--skip-analytics`, `--pause <ms>` (wait between searches).
 
 ## Limits
 

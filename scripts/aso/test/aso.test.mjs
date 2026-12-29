@@ -9,6 +9,7 @@ import {
   parseReport,
   aggregateDaily,
   mergeDaily,
+  normalizeDaily,
   weekStart,
   weeklyFromDaily,
   flagLines,
@@ -106,6 +107,32 @@ test('an incomplete week is never flagged', () => {
 test('a small base gives no percent', () => {
   const rows = series().map((r) => (r.source === 'search' ? { ...r, impressions: r.date >= '2026-07-27' ? 1 : 5 } : r));
   assert.equal(weeklyFromDaily(rows).filter((w) => w.flag).length, 0);
+});
+
+test('counts read back from a CSV file are numbers, so a run with no new days does not join strings', () => {
+  const stored = fromCsv(toCsv(['date', 'source', 'region', 'impressions', 'impressions_unique', 'page_views', 'get_taps', 'open_taps', 'other_taps'], series()));
+  const weekly = weeklyFromDaily(normalizeDaily(stored));
+  assert.deepEqual(weekly.filter((w) => w.flag).map((w) => w.week_start), ['2026-07-27']);
+  assert.equal(weekly[1].us_search_impressions, 8400);
+});
+
+test('a fall of exactly 25% is not flagged; more than 25% is', () => {
+  const rows = (perDay) => {
+    const out = [];
+    for (let d = new Date('2026-07-06T00:00:00Z'); d < new Date('2026-07-20T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) {
+      const date = d.toISOString().slice(0, 10);
+      out.push({ date, source: 'search', region: 'US', impressions: date < '2026-07-13' ? 100 : perDay, impressions_unique: 0, page_views: 0, get_taps: 0, open_taps: 0, other_taps: 0 });
+    }
+    return out;
+  };
+  assert.equal(weeklyFromDaily(rows(75)).filter((w) => w.flag).length, 0);
+  assert.equal(weeklyFromDaily(rows(74)).filter((w) => w.flag).length, 1);
+});
+
+test('a report with a renamed column stops the run instead of counting zero', () => {
+  const rows = parseReport(HEADER.replace('Counts', 'Count').replace('Count\tUnique', 'Count\tUnique') + '\n' + line('2026-07-27', 'Impression', 'App Store search', '', 'US', 5) + '\n');
+  assert.throws(() => aggregateDaily(rows), /missing the column/);
+  assert.deepEqual(aggregateDaily([]), []);
 });
 
 test('makeToken signs an ES256 token that verifies', () => {
@@ -207,6 +234,8 @@ test('fetchRanks keeps a row with the error when a term fails, and mergeRanks re
   const rows = await fetchRanks({ config, runDate: '2026-12-29', listing: null, fetchFn, pauseMs: 1, retries: 1 });
   assert.equal(rows[0].sln_rank, 1);
   assert.match(rows[1].error, /HTTP 503/);
+  const good = [{ run_date: '2026-12-29', term: 'rocket launch', sln_rank: 2, error: '' }];
+  assert.equal(mergeRanks(good, [{ run_date: '2026-12-29', term: 'rocket launch', sln_rank: '', error: 'HTTP 503' }])[0].sln_rank, 2);
   const merged = mergeRanks([{ run_date: '2026-12-29', term: 'old' }, { run_date: '2026-12-22', term: 'older' }], rows);
   assert.deepEqual(merged.map((r) => r.term), ['older', 'rocket launch', 'artemis']);
 });
@@ -220,7 +249,7 @@ test('listing id changes when the keywords or the live locales change, not when 
 
 test('liveListingFromAsc reads the live version, locales, name and subtitle', async () => {
   const routes = {
-    '/v1/apps/1399715731/appStoreVersions?filter[appStoreState]=READY_FOR_SALE&limit=5': [{ id: 'v1', attributes: { versionString: '5.55.0' } }],
+    '/v1/apps/1399715731/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=READY_FOR_SALE&limit=5': [{ id: 'v1', attributes: { versionString: '5.55.0' } }],
     '/v1/appStoreVersions/v1/appStoreVersionLocalizations?limit=200': [
       { attributes: { locale: 'en-US', keywords: 'spacex,nasa', description: 'text', promotionalText: '' } },
     ],

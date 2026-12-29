@@ -88,5 +88,10 @@ export async function fetchRanks({ config, runDate, listing, fetchFn = fetch, pa
 /** A run replaces the rows of its own date, so a second run on the same day does not double the record. */
 export function mergeRanks(existing, incoming) {
   const dates = new Set(incoming.map((r) => r.run_date));
-  return [...existing.filter((r) => !dates.has(r.run_date)), ...incoming];
+  // A failed term never replaces a good row of the same day.
+  const goodBefore = new Map(
+    existing.filter((r) => dates.has(r.run_date) && !r.error).map((r) => [`${r.run_date}|${r.term}`, r]),
+  );
+  const next = incoming.map((r) => (r.error && goodBefore.get(`${r.run_date}|${r.term}`)) || r);
+  return [...existing.filter((r) => !dates.has(r.run_date)), ...next];
 }
