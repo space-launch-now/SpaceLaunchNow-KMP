@@ -80,6 +80,27 @@ class WeatherNotificationLineTest {
         assertNull(PushWeather.fromMap(mapOf("notification_type" to "oneHour")))
     }
 
+    private suspend fun caption(data: Map<String, String>, system: MeasurementSystem = MeasurementSystem.METRIC) =
+        PushWeather.fromMap(data)?.let { WeatherNotificationLine.caption(it, system, EnglishWeatherLabels) }
+
+    @Test
+    fun `the caption has a symbol, no label and rain from 30 percent`() = runTest {
+        assertEquals("🌦️ Drizzle · 26°C · wind 8 km/h · rain 92%", caption(payload))
+    }
+
+    @Test
+    fun `the caption leaves cloud cover out`() = runTest {
+        assertEquals("☁️ Overcast · 55°F · wind 15 mph", caption(
+            mapOf("wx_code" to "3", "wx_temp_c" to "12.6", "wx_wind_ms" to "6.9", "wx_rain_pct" to "13", "wx_cloud_pct" to "100"),
+            MeasurementSystem.IMPERIAL
+        ))
+    }
+
+    @Test
+    fun `a caption with only cloud cover is null`() = runTest {
+        assertNull(caption(mapOf("wx_cloud_pct" to "100")))
+    }
+
     @Test
     fun `wx keys with nothing to show give no weather`() {
         assertNull(PushWeather.fromMap(mapOf("wx_state" to "forecast", "wx_code" to "abc", "wx_temp_c" to "")))

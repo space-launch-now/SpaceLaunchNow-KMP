@@ -5,6 +5,7 @@ import me.calebjones.spacelaunchnow.data.model.MeasurementSystem
 import me.calebjones.spacelaunchnow.data.model.PremiumFeature
 import me.calebjones.spacelaunchnow.data.repository.SubscriptionRepository
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
+import me.calebjones.spacelaunchnow.domain.weather.NotificationWeatherText
 import me.calebjones.spacelaunchnow.domain.weather.PushWeather
 import me.calebjones.spacelaunchnow.domain.weather.WeatherNotificationLabels
 import me.calebjones.spacelaunchnow.domain.weather.WeatherNotificationLine
@@ -27,12 +28,15 @@ class NotificationWeatherLineProvider(
 ) {
     private val log = logger()
 
-    suspend fun lineFor(notificationType: String, data: Map<String, String>): String? {
+    suspend fun weatherFor(notificationType: String, data: Map<String, String>): NotificationWeatherText? {
         if (!WeatherNotificationLine.isPreLaunchType(notificationType)) return null
         val weather = PushWeather.fromMap(data) ?: return null
         return try {
             if (!includeWeather() || !hasWeatherDetails()) return null
-            WeatherNotificationLine.build(weather, measurementSystem(), labels())
+            val system = measurementSystem()
+            val labels = labels()
+            val line = WeatherNotificationLine.build(weather, system, labels) ?: return null
+            NotificationWeatherText(line, WeatherNotificationLine.caption(weather, system, labels) ?: line)
         } catch (e: Exception) {
             e.rethrowIfCancellation()
             log.w(e) { "Weather line skipped: ${e.message}" }

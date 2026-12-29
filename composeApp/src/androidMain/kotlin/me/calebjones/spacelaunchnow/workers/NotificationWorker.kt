@@ -393,7 +393,7 @@ class NotificationWorker(
         trackReceipt(v5Payload.notificationType, "displayed")
 
         // Premium forecast line of the pre-launch notices (null for every other case)
-        val weatherLine = weatherLineProvider.lineFor(v5Payload.notificationType, dataMap)
+        val weather = weatherLineProvider.weatherFor(v5Payload.notificationType, dataMap)
 
         NotificationDisplayHelper.showV5Notification(
             context = applicationContext,
@@ -405,7 +405,7 @@ class NotificationWorker(
             } else {
                 LocalFilterPolicy.PASSTHROUGH_REASON
             },
-            weatherLine = weatherLine,
+            weather = weather,
         )
 
         // Save to history
@@ -422,7 +422,7 @@ class NotificationWorker(
             agencyId = v5Payload.lspId?.toString() ?: "",
             locationId = v5Payload.locationId?.toString() ?: "",
             displayedTitle = title,
-            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weatherLine),
+            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weather?.line),
             rawData = dataMap,
             wasFiltered = false
         )
@@ -486,14 +486,14 @@ class NotificationWorker(
         trackReceipt(notificationData.notificationType, "displayed")
 
         // Premium forecast line of the pre-launch notices (null for every other case)
-        val weatherLine = weatherLineProvider.lineFor(notificationData.notificationType, dataMap)
+        val weather = weatherLineProvider.weatherFor(notificationData.notificationType, dataMap)
 
         NotificationDisplayHelper.showNotification(
             context = applicationContext,
             notificationData = notificationData,
             title = title,
             serverBody = serverBody,
-            weatherLine = weatherLine
+            weather = weather
         )
 
         // Save to history
@@ -510,7 +510,7 @@ class NotificationWorker(
             agencyId = notificationData.agencyId,
             locationId = notificationData.locationId,
             displayedTitle = title,
-            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weatherLine),
+            displayedBody = NotificationDisplayHelper.withWeatherLine(body, weather?.line),
             rawData = dataMap,
             wasFiltered = false
         )

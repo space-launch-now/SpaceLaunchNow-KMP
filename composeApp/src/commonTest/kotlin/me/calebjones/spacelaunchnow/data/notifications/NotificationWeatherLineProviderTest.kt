@@ -28,34 +28,41 @@ class NotificationWeatherLineProviderTest {
     @Test
     fun `Premium with the switch on sees the line on all four notices`() = runTest {
         listOf("twentyFourHour", "oneHour", "tenMinutes", "oneMinute").forEach {
-            assertEquals(expected, provider().lineFor(it, payload), it)
+            assertEquals(expected, provider().weatherFor(it, payload)?.line, it)
         }
     }
 
     @Test
+    fun `the caption is short, and falls back to the line when it has nothing`() = runTest {
+        assertEquals("☀️ Clear · 20°C · wind 4 km/h", provider().weatherFor("oneHour", payload)?.caption)
+        val cloudOnly = provider().weatherFor("oneHour", mapOf("wx_cloud_pct" to "100"))
+        assertEquals("Forecast at liftoff: clouds 100%", cloudOnly?.caption)
+    }
+
+    @Test
     fun `a free user sees no line`() = runTest {
-        assertNull(provider(premium = false).lineFor("oneHour", payload))
+        assertNull(provider(premium = false).weatherFor("oneHour", payload))
     }
 
     @Test
     fun `the switch off hides the line`() = runTest {
-        assertNull(provider(include = false).lineFor("oneHour", payload))
+        assertNull(provider(include = false).weatherFor("oneHour", payload))
     }
 
     @Test
     fun `a push without wx keys is as today`() = runTest {
-        assertNull(provider().lineFor("oneHour", mapOf("notification_type" to "oneHour")))
+        assertNull(provider().weatherFor("oneHour", mapOf("notification_type" to "oneHour")))
     }
 
     @Test
     fun `other notification types never get the line`() = runTest {
         listOf("netstampChanged", "success", "failure", "inFlight", "webcastLive").forEach {
-            assertNull(provider().lineFor(it, payload), it)
+            assertNull(provider().weatherFor(it, payload), it)
         }
     }
 
     @Test
     fun `a failing premium check never breaks the notification`() = runTest {
-        assertNull(provider(fail = true).lineFor("oneHour", payload))
+        assertNull(provider(fail = true).weatherFor("oneHour", payload))
     }
 }

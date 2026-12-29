@@ -35,6 +35,7 @@ import me.calebjones.spacelaunchnow.data.model.NotificationData
 import me.calebjones.spacelaunchnow.data.model.NotificationTopic
 import me.calebjones.spacelaunchnow.data.model.SpaceLaunchNotificationChannel
 import me.calebjones.spacelaunchnow.data.storage.AppPreferences
+import me.calebjones.spacelaunchnow.domain.weather.NotificationWeatherText
 import me.calebjones.spacelaunchnow.util.LocaleUtil
 import org.koin.mp.KoinPlatformTools
 import java.text.DateFormat
@@ -536,7 +537,7 @@ object NotificationDisplayHelper {
         notificationData: NotificationData,
         title: String? = null,
         serverBody: String? = null,
-        weatherLine: String? = null
+        weather: NotificationWeatherText? = null
     ) {
         // Ensure channels exist
         createNotificationChannels(context)
@@ -554,7 +555,7 @@ object NotificationDisplayHelper {
         }
 
         // Known types: body from string resources with proper date formatting
-        val displayBody = withWeatherLine(launchBody(context, notificationData, serverBody), weatherLine)
+        val body = launchBody(context, notificationData, serverBody)
 
         // Create intent with launch data
         // Use launchUuid for navigation since API 2.4.0 requires UUID for launch details
@@ -579,11 +580,10 @@ object NotificationDisplayHelper {
         )
 
         // Build base notification
-        log.d("📱 [Notification] Building notification... Title: $displayTitle Body: $displayBody Channel: $channelId")
+        log.d("📱 [Notification] Building notification... Title: $displayTitle Body: $body Channel: $channelId")
 
         val notificationBuilder = NotificationCompat.Builder(context, channelId)
             .setContentTitle(displayTitle)
-            .setContentText(displayBody)
             .setSmallIcon(R.drawable.ic_rocket_notification)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
@@ -603,9 +603,9 @@ object NotificationDisplayHelper {
             imageBitmap = drawLiveBadge(context, imageBitmap)
         }
 
-        notificationBuilder.setLaunchStyle(imageBitmap, displayBody, weatherLine)
+        notificationBuilder.setLaunchContent(imageBitmap, body, weather)
         log.d(
-            "📱 [Notification] Style: ${launchNotificationStyle(imageBitmap != null, weatherLine)}" +
+            "📱 [Notification] Weather caption: ${weather?.caption}" +
                 (imageBitmap?.let { " bitmap ${it.width}x${it.height} ${it.config}" } ?: " (no image)")
         )
 
@@ -713,9 +713,8 @@ object NotificationDisplayHelper {
         title: String,
         body: String,
         reason: String = FilterDecisionEvent.REASON_FILTER_PASSED,
-        weatherLine: String? = null,
+        weather: NotificationWeatherText? = null,
     ) {
-        val displayBody = withWeatherLine(body, weatherLine)
         // Ensure channels exist
         createNotificationChannels(context)
 
@@ -754,7 +753,6 @@ object NotificationDisplayHelper {
         // Build base notification
         val notificationBuilder = NotificationCompat.Builder(context, channelId)
             .setContentTitle(displayTitle)
-            .setContentText(displayBody)
             .setSmallIcon(R.drawable.ic_rocket_notification)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
@@ -770,7 +768,7 @@ object NotificationDisplayHelper {
             imageBitmap = drawLiveBadge(context, imageBitmap)
         }
 
-        notificationBuilder.setLaunchStyle(imageBitmap, displayBody, weatherLine)
+        notificationBuilder.setLaunchContent(imageBitmap, body, weather)
 
         val notification = notificationBuilder.build()
 
