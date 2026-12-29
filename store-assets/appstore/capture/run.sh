@@ -98,6 +98,7 @@ sim status_bar booted override --time "9:41" --dataNetwork wifi --wifiMode activ
   --cellularMode active --cellularBars 4 --operatorName "" --batteryState charged --batteryLevel 100 || true
 sim ui booted appearance dark || true
 
+set_defaults ""
 # The system asks for notification permission once. The app asks from Settings, so a flow taps through it.
 ( cd "$LOGS" && maestro test "$FLOWS/grant-notifications.yaml" ) >"$LOGS/grant-notifications.log" 2>&1 || echo "::warning::could not grant notifications"
 tail -n 12 "$LOGS/grant-notifications.log"

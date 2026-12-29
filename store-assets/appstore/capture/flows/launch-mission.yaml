@@ -13,6 +13,9 @@ appId: me.spacelaunchnow.spacelaunchnow
       id: "launch_detail_mission_card"
     timeout: 30000
     optional: true
+- swipe:
+    start: "50%,75%"
+    end: "50%,55%"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ${SHOT}-maestro

@@ -18,7 +18,8 @@ appId: me.spacelaunchnow.spacelaunchnow
 - inputText: "SpaceLaunch"
 - waitForAnimationToEnd:
     timeout: 6000
-- tapOn: "SpaceLaunchNow.*"
+- tapOn:
+    point: "30%,28%"
 - waitForAnimationToEnd:
     timeout: 2000
 - tapOn: "Add Widget"
