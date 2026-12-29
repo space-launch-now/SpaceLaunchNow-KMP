@@ -504,15 +504,6 @@ object NotificationDisplayHelper {
         getString = { resId, args -> context.getString(resId, *args.toTypedArray()) },
     )
 
-    /** BigPictureStyle shows the summary text, not the content text, when expanded: put the whole body there. */
-    private fun NotificationCompat.BigPictureStyle.withWeatherSummary(
-        body: String,
-        weatherLine: String?
-    ): NotificationCompat.BigPictureStyle {
-        if (weatherLine != null) setSummaryText(body)
-        return this
-    }
-
     /** The body with the weather line as its second line; the body alone when there is no line. */
     internal fun withWeatherLine(body: String, weatherLine: String?): String =
         if (weatherLine.isNullOrBlank()) body else "$body\n$weatherLine"
@@ -612,28 +603,11 @@ object NotificationDisplayHelper {
             imageBitmap = drawLiveBadge(context, imageBitmap)
         }
 
-        if (imageBitmap != null) {
-            log.d("📱 [Notification] ✅ Setting large icon and BigPictureStyle")
-            log.d("📱 [Notification] Bitmap size: ${imageBitmap.width}x${imageBitmap.height}")
-            log.d("📱 [Notification] Bitmap config: ${imageBitmap.config}")
-
-            notificationBuilder
-                .setLargeIcon(imageBitmap)
-                .setStyle(
-                    NotificationCompat.BigPictureStyle()
-                        .bigPicture(imageBitmap)
-                        .bigLargeIcon(null as Bitmap?) // Hide large icon when expanded
-                        .withWeatherSummary(displayBody, weatherLine)
-                )
-            log.d("📱 [Notification] BigPictureStyle applied")
-        } else {
-            log.d("📱 [Notification] ❌ No image bitmap, using BigTextStyle fallback")
-            // Use BigTextStyle if no image available
-            notificationBuilder.setStyle(
-                NotificationCompat.BigTextStyle()
-                    .bigText(displayBody)
-            )
-        }
+        notificationBuilder.setLaunchStyle(imageBitmap, displayBody, weatherLine)
+        log.d(
+            "📱 [Notification] Style: ${launchNotificationStyle(imageBitmap != null, weatherLine)}" +
+                (imageBitmap?.let { " bitmap ${it.width}x${it.height} ${it.config}" } ?: " (no image)")
+        )
 
         log.d("📱 [Notification] Building final notification...")
         val notification = notificationBuilder.build()
@@ -796,21 +770,7 @@ object NotificationDisplayHelper {
             imageBitmap = drawLiveBadge(context, imageBitmap)
         }
 
-        if (imageBitmap != null) {
-            notificationBuilder
-                .setLargeIcon(imageBitmap)
-                .setStyle(
-                    NotificationCompat.BigPictureStyle()
-                        .bigPicture(imageBitmap)
-                        .bigLargeIcon(null as Bitmap?)
-                        .withWeatherSummary(displayBody, weatherLine)
-                )
-        } else {
-            notificationBuilder.setStyle(
-                NotificationCompat.BigTextStyle()
-                    .bigText(displayBody)
-            )
-        }
+        notificationBuilder.setLaunchStyle(imageBitmap, displayBody, weatherLine)
 
         val notification = notificationBuilder.build()
 
