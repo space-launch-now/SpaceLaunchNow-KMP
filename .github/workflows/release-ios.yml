@@ -210,6 +210,13 @@ jobs:
           echo "📦 IPA Size: $IPA_SIZE"
           echo "✅ IPA validation complete (signing verified by fastlane verify_build)"
 
+      # Tasks#2272: print what takes the space in the app, so a size jump shows in the run.
+      # Reads the IPA only; it never fails the release.
+      - name: iOS size report
+        continue-on-error: true
+        run: |
+          python3 -I scripts/ios-size-report.py "$RUNNER_TEMP/SpaceLaunchNow.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
+
       # ==================== CRASHLYTICS dSYM UPLOAD ====================
       - name: Upload dSYMs to Firebase Crashlytics
         run: |
