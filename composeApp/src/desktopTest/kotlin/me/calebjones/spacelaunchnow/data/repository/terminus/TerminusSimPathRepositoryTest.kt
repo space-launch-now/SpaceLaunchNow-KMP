@@ -142,6 +142,27 @@ class TerminusSimPathRepositoryTest {
     }
 
     @Test
+    fun `each launch id has its own cache entry`() = runTest {
+        val otherId = "11111111-2222-3333-4444-555555555555"
+        val bodies = mapOf(launchId to resource("viewing-detail-ussf-494.json"))
+            .plus(otherId to resource("viewing-detail-ussf-494.json").replace(launchId, otherId))
+        val f = repository(reply = { n -> HttpStatusCode.OK to bodies.getValue(if (n == 1) launchId else otherId) })
+
+        val first = assertIs<SimPathResult.Available>(f.repository.getSimPath(launchId, flightclubUrl))
+        val second = assertIs<SimPathResult.Available>(f.repository.getSimPath(otherId, flightclubUrl))
+        assertEquals(2, f.requests.size, "a second launch id is a cache miss")
+        assertEquals(
+            listOf("/api/v1/viewing/launches/$launchId/", "/api/v1/viewing/launches/$otherId/"),
+            f.requests.map { it.encodedPath }
+        )
+        assertEquals(launchId, first.path.launchId)
+        assertEquals(otherId, second.path.launchId)
+
+        assertEquals(first, f.repository.getSimPath(launchId, flightclubUrl))
+        assertEquals(2, f.requests.size, "a repeat of the first id inside the cache time makes no third request")
+    }
+
+    @Test
     fun `the last path stands in when a later call fails`() = runTest {
         var now = 0L
         val cache = TerminusMemoryCache(now = { now })

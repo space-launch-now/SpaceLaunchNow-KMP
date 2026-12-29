@@ -26,9 +26,6 @@ import me.calebjones.spacelaunchnow.data.repository.InfoRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.LaunchRepository
 import me.calebjones.spacelaunchnow.di.terminus.terminusApiModule
 import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
-import me.calebjones.spacelaunchnow.data.repository.NoSimulationSimPathRepository
-import me.calebjones.spacelaunchnow.data.repository.SimPathRepository
-import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusSimPathRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusLaunchWeatherRepositoryImpl
 import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherLineProvider
 import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
@@ -130,7 +127,7 @@ expect fun nativeConfig(): KoinAppDeclaration
 
 val koinConfig = koinConfiguration {
     includes(nativeConfig())
-    modules(networkModule, apiModule, terminusApiModule, launchRepositoryModule(), eventsUpdatesRepositoryModule(), filterRepositoryModule(), spaceRepositoryModule(), vehicleRepositoryModule(), appModule, debugModule, imageLoaderModule, analyticsModule)
+    modules(networkModule, apiModule, terminusApiModule, launchRepositoryModule(), eventsUpdatesRepositoryModule(), filterRepositoryModule(), spaceRepositoryModule(), vehicleRepositoryModule(), simPathRepositoryModule(), appModule, debugModule, imageLoaderModule, analyticsModule)
 }
 
 val appModule = module {
@@ -221,14 +218,6 @@ val appModule = module {
     // Launch weather (Tasks#1691): the public Terminus weather route, whichever backend serves the launch.
     single<LaunchWeatherRepository> {
         TerminusLaunchWeatherRepositoryImpl(launchesApi = get<me.calebjones.spacelaunchnow.api.terminus.apis.LaunchesApi>())
-    }
-
-    // Launch simulation flight path (Tasks#2300): only Terminus computes one; Launch Library has none.
-    single<SimPathRepository> {
-        when (get<DataBackend>()) {
-            DataBackend.LL -> NoSimulationSimPathRepository()
-            DataBackend.TERMINUS -> TerminusSimPathRepositoryImpl(viewingApi = get())
-        }
     }
 
     // Data source switch (LL or Terminus): resolved once per Koin graph (app-restart
