@@ -80,6 +80,7 @@ fun LaunchStatsYearScreen(
     val shownYear by viewModel.year.collectAsStateWithLifecycle()
     val state by viewModel.model.collectAsStateWithLifecycle()
     val days by viewModel.days.collectAsStateWithLifecycle()
+    val crewed by viewModel.crewed.collectAsStateWithLifecycle()
     val launches by viewModel.launches.collectAsStateWithLifecycle()
     val current = shownYear ?: year
     Scaffold(
@@ -107,6 +108,7 @@ fun LaunchStatsYearScreen(
                     model = model,
                     year = current,
                     days = days?.stable(),
+                    crewed = crewed.sorted().stable(),
                     launches = launches,
                     stale = state.isStale,
                     onYear = { viewModel.load(it) },
@@ -128,6 +130,7 @@ private fun StatsYearContent(
     model: StatsModel,
     year: Int,
     days: StatsList<Int>?,
+    crewed: StatsList<Int>,
     launches: YearLaunchesState,
     stale: Boolean,
     onYear: (Int) -> Unit,
@@ -158,8 +161,18 @@ private fun StatsYearContent(
         )
         if (days != null && days.items.isNotEmpty()) {
             StatsSectionTitle(stringResource(Res.string.stats_launch_days), modifier = Modifier.padding(top = 28.dp))
-            DayHeatmap(year, days, selectedMonth, stringResource(Res.string.stats_launch_days_description, year), Modifier.padding(top = 12.dp))
-            HeatKey(Modifier.padding(top = 8.dp))
+            DayHeatmap(
+                year = year,
+                days = days,
+                selected = selectedMonth,
+                description = stringResource(Res.string.stats_launch_days_description, year),
+                modifier = Modifier.padding(top = 12.dp),
+                crewed = crewed
+            )
+            Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                HeatKey()
+                if (crewed.items.isNotEmpty()) CrewedKey(Modifier.padding(start = 16.dp))
+            }
         }
 
         YearLaunchList(year, launches, onMonth, onMore, onOpenLaunch, Modifier.padding(top = 36.dp))
@@ -428,7 +441,7 @@ private fun YearCard(kicker: String, title: String, modifier: Modifier = Modifie
 @Composable
 private fun StatsYearPreview() {
     SpaceLaunchNowPreviewTheme {
-        StatsYearContent(StatsPreviewData.model, 2026, StatsPreviewData.days.stable(), YearLaunchesState(count = 0), false, {}, {}, {}, {}, {})
+        StatsYearContent(StatsPreviewData.model, 2026, StatsPreviewData.days.stable(), listOf(40, 120).stable(), YearLaunchesState(count = 0), false, {}, {}, {}, {}, {})
     }
 }
 
@@ -436,6 +449,6 @@ private fun StatsYearPreview() {
 @Composable
 private fun StatsYearDarkPreview() {
     SpaceLaunchNowPreviewTheme(isDark = true) {
-        StatsYearContent(StatsPreviewData.model, 1967, null, YearLaunchesState(month = 3, count = 0), true, {}, {}, {}, {}, {})
+        StatsYearContent(StatsPreviewData.model, 1967, null, StatsList(emptyList()), YearLaunchesState(month = 3, count = 0), true, {}, {}, {}, {}, {})
     }
 }

@@ -43,6 +43,11 @@ class LaunchStatsYearViewModel(
     private val _days = MutableStateFlow<List<Int>?>(null)
     val days: StateFlow<List<Int>?> = _days.asStateFlow()
 
+    private val _crewed = MutableStateFlow<Set<Int>>(emptySet())
+
+    /** The days of the year (0 is 1 January) with a crewed launch. */
+    val crewed: StateFlow<Set<Int>> = _crewed.asStateFlow()
+
     private val _launches = MutableStateFlow(YearLaunchesState())
     val launches: StateFlow<YearLaunchesState> = _launches.asStateFlow()
 
@@ -56,10 +61,14 @@ class LaunchStatsYearViewModel(
         if (_model.value.data == null || forceRefresh) loadModel(forceRefresh)
         daysJob?.cancel()
         _days.value = null
+        _crewed.value = emptySet()
         daysJob = viewModelScope.launch {
             repository.getYearDays(year, forceRefresh)
                 .onSuccess { if (_year.value == year) _days.value = it.data.counts }
                 .onFailure { e -> log.w { "Days of $year failed: ${e.message}" } }
+            repository.getYearCrewedDays(year, forceRefresh)
+                .onSuccess { if (_year.value == year) _crewed.value = it }
+                .onFailure { e -> log.w { "Crewed days of $year failed: ${e.message}" } }
         }
         loadLaunches(year, month = null, forceRefresh = forceRefresh)
     }

@@ -101,9 +101,9 @@ fun YearBarsChart(
     // range moves the first year in view and the scale, and both animate: the chart zooms.
     val inView = remember(years, range) { StatsMath.inRange(years.items, range) }
     val firstTarget = (years.items.size - inView.size).toFloat()
-    val first by animateFloatAsState(firstTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing), label = "first year")
+    val first by animateFloatAsState(firstTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing))
     val maxTarget = remember(inView) { StatsMath.scaleMax(inView.map { it.total }).toFloat() }
-    val max by animateFloatAsState(maxTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing), label = "scale")
+    val max by animateFloatAsState(maxTarget, tween(ZOOM_MILLIS, easing = FastOutSlowInEasing))
     val every = StatsMath.tickEvery(inView.size)
     val select by rememberUpdatedState(onSelect)
     val firstNow by rememberUpdatedState(first)
@@ -320,8 +320,17 @@ fun MonthBarsChart(
  * Days of a month other than [selected] fade while one is picked.
  */
 @Composable
-fun DayHeatmap(year: Int, days: StatsList<Int>, selected: Int?, description: String, modifier: Modifier = Modifier) {
+fun DayHeatmap(
+    year: Int,
+    days: StatsList<Int>,
+    selected: Int?,
+    description: String,
+    modifier: Modifier = Modifier,
+    crewed: StatsList<Int> = StatsList(emptyList())
+) {
     val palette = statsPalette()
+    val gold = crewedGold()
+    val crewedDays = remember(crewed) { crewed.items.toSet() }
     // A faint tint of the text colour, so empty days show on the page and on a card alike.
     val empty = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
     val lead = remember(year) { LocalDate(year, 1, 1).dayOfWeek.ordinal - DayOfWeek.MONDAY.ordinal }
@@ -354,7 +363,8 @@ fun DayHeatmap(year: Int, days: StatsList<Int>, selected: Int?, description: Str
                     2 -> 0.75f
                     else -> 1f
                 }
-                val color = palette.tone(1).copy(alpha = strength * shown * if (dim) 0.25f else 1f)
+                val fill = if (index in crewedDays) gold else palette.tone(1).copy(alpha = strength)
+                val color = fill.copy(alpha = fill.alpha * shown * if (dim) 0.25f else 1f)
                 val size = cell * (0.5f + 0.5f * shown)
                 val inset = (cell - size) / 2
                 drawRoundRect(color, Offset(col * step + inset, row * step + inset), Size(size, size), CornerRadius(size * 0.2f))

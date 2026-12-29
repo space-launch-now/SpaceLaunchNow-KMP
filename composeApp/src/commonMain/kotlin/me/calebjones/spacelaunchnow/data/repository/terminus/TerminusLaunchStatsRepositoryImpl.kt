@@ -87,6 +87,31 @@ internal class TerminusLaunchStatsRepositoryImpl(
         return result
     }
 
+    override suspend fun getYearCrewedDays(year: Int, forceRefresh: Boolean): Result<Set<Int>> {
+        // A year has had at most a few dozen crewed orbital launches, so one page holds them all.
+        val query = LaunchListQuery.of(
+            limit = CREWED_PAGE,
+            ordering = "net",
+            includeSuborbital = false,
+            isCrewed = true,
+            statusIds = ORBITAL_ATTEMPT_STATUS_IDS,
+            netGt = LocalDate(year, 1, 1).atStartOfDayIn(TimeZone.UTC) - 1.seconds,
+            netLt = LocalDate(year + 1, 1, 1).atStartOfDayIn(TimeZone.UTC)
+        )
+        return terminusCachedFetch(
+            what = "stats crewed launches ${query.logLabel}",
+            forceRefresh = forceRefresh,
+            readFresh = { launchCache?.getTerminusMiniList(query.key) },
+            readStale = { launchCache?.getTerminusMiniListStale(query.key) },
+            fetch = { query.fetchMini(launchesApi) },
+            store = { launchCache?.cacheTerminusMiniList(query.key, it) }
+        ).mapCatching { cached ->
+            cached.value.toDomain().results.mapNotNull { launch ->
+                launch.net?.toLocalDateTime(TimeZone.UTC)?.date?.takeIf { it.year == year }?.let { it.dayOfYear - 1 }
+            }.toSet()
+        }
+    }
+
     override suspend fun getYearLaunches(
         year: Int,
         month: Int?,
@@ -161,6 +186,9 @@ internal class TerminusLaunchStatsRepositoryImpl(
 
         /** A `failed: true` body: handled like a 5xx, so the last good copy answers. */
         private const val OUTAGE = 503
+
+        /** The page size of the crewed launches of one year. */
+        private const val CREWED_PAGE = 100
 
         /** Success, failure and partial failure: an orbital launch attempt with a known result (Tycho `ORBITAL_ATTEMPTS`). */
         val ORBITAL_ATTEMPT_STATUS_IDS = listOf(3, 4, 7)

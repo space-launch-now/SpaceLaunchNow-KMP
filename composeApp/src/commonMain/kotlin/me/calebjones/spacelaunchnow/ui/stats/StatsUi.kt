@@ -85,6 +85,27 @@ fun statsPalette(): StatsPalette {
     }
 }
 
+private val CrewedGoldNight = Color(0xFFFFC940)
+private val CrewedGoldDay = Color(0xFFC99A00)
+
+/** The gold of a day with a crewed launch on the heatmap. */
+@Composable
+fun crewedGold(): Color = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) CrewedGoldNight else CrewedGoldDay
+
+/** The heatmap key entry for a crewed launch day: a gold square and its label. */
+@Composable
+fun CrewedKey(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(12.dp).background(crewedGold(), RoundedCornerShape(2.dp)))
+        Text(
+            stringResource(Res.string.stats_heat_crewed),
+            modifier = Modifier.padding(start = 6.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
 /** A filled card in the style of the app's other cards (see ExploreCard). */
 @Composable
 fun StatsCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {

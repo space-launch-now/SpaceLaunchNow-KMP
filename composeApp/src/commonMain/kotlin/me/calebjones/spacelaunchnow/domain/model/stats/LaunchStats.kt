@@ -39,5 +39,8 @@ data class StatsPace(
 /** The first launch attempt: ISO date (`1957-10-04`) and the launch slug, if known. */
 data class FirstAttempt(val date: String, val slug: String?)
 
-/** Launches per day of one year, 1 January first, up to the day the data reaches. */
-data class YearDays(val year: Int, val counts: List<Int>)
+/**
+ * Launches per day of one year, 1 January first, up to the day the data reaches. [crewed] holds the
+ * days (0 is 1 January) with a crewed launch.
+ */
+data class YearDays(val year: Int, val counts: List<Int>, val crewed: Set<Int> = emptySet())

@@ -42,7 +42,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
@@ -194,6 +195,7 @@ private fun StatsHubContent(
         YearHeatmapRow(
             year = shown,
             days = days?.takeIf { it.year == shown }?.counts.orEmpty().stable(),
+            crewed = days?.takeIf { it.year == shown }?.crewed.orEmpty().sorted().stable(),
             onOpenYear = onOpenYear,
             modifier = Modifier.padding(top = 16.dp)
         )
@@ -474,33 +476,44 @@ private fun RecordCard(label: String, value: String, year: Int?, onOpenYear: (In
 
 /** The year's day heatmap with the button that opens the year: side by side when wide, the button under it when narrow. */
 @Composable
-private fun YearHeatmapRow(year: Int, days: StatsList<Int>, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun YearHeatmapRow(
+    year: Int,
+    days: StatsList<Int>,
+    crewed: StatsList<Int>,
+    onOpenYear: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val description = stringResource(Res.string.stats_launch_days_description, year)
     BoxWithConstraints(modifier.fillMaxWidth()) {
         if (maxWidth >= 600.dp) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                DayHeatmap(year, days, null, description, Modifier.weight(1f))
+                YearHeatmap(year, days, crewed, description, Modifier.weight(1f))
                 OpenYearButton(year, onOpenYear, Modifier.width(200.dp))
             }
         } else {
             Column {
-                DayHeatmap(year, days, null, description)
+                YearHeatmap(year, days, crewed, description)
                 OpenYearButton(year, onOpenYear, Modifier.padding(top = 16.dp).fillMaxWidth())
             }
         }
     }
 }
 
+/** The day heatmap with the crewed key under it when the year has a crewed launch. */
+@Composable
+private fun YearHeatmap(year: Int, days: StatsList<Int>, crewed: StatsList<Int>, description: String, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        DayHeatmap(year, days, null, description, crewed = crewed)
+        if (crewed.items.isNotEmpty() && days.items.isNotEmpty()) CrewedKey(Modifier.padding(top = 8.dp))
+    }
+}
+
 /** The full-width button that opens a year's page. */
 @Composable
 private fun OpenYearButton(year: Int, onOpenYear: (Int) -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(onClick = { onOpenYear(year) }, modifier = modifier) {
-        Text(stringResource(Res.string.stats_open_year, year))
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowForward,
-            contentDescription = null,
-            modifier = Modifier.padding(start = 8.dp).size(18.dp)
-        )
+    FilledTonalButton(onClick = { onOpenYear(year) }, modifier = modifier, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+        Icon(Icons.Filled.CalendarMonth, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Text(stringResource(Res.string.stats_open_year, year), Modifier.padding(start = ButtonDefaults.IconSpacing))
     }
 }
 

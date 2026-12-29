@@ -20,6 +20,9 @@ interface LaunchStatsRepository {
      */
     suspend fun getYearDays(year: Int, forceRefresh: Boolean = false): Result<DataResult<YearDays>>
 
+    /** The days of [year] (0 is 1 January, UTC) with a crewed orbital launch attempt. */
+    suspend fun getYearCrewedDays(year: Int, forceRefresh: Boolean = false): Result<Set<Int>>
+
     /**
      * One page of the orbital launch attempts of [year] (or of one [month], 1 to 12), oldest first.
      * The filter is the one the statistics count, so the count agrees with the charts.

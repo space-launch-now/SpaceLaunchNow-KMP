@@ -172,6 +172,7 @@
     <string name="stats_launch_days_description">Launches on each day of %1$d</string>
     <string name="stats_heat_none">None</string>
     <string name="stats_heat_many">3 or more</string>
+    <string name="stats_heat_crewed">Crewed</string>
     <string name="stats_year_launches">Launches in %1$d</string>
     <string name="stats_month_launches">Launches in %1$s %2$d</string>
     <string name="stats_all_months">All</string>

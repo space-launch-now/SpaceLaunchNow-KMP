@@ -62,6 +62,9 @@ class LaunchStatsViewModel(
             repository.getYearDays(year, forceRefresh)
                 .onSuccess { _days.value = it.data }
                 .onFailure { e -> log.w { "Days of $year failed: ${e.message}" } }
+            repository.getYearCrewedDays(year, forceRefresh)
+                .onSuccess { crewed -> _days.value?.takeIf { it.year == year }?.let { _days.value = it.copy(crewed = crewed) } }
+                .onFailure { e -> log.w { "Crewed days of $year failed: ${e.message}" } }
         }
     }
 
