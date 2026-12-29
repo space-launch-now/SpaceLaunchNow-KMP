@@ -1,0 +1,20 @@
+# Route B: what MapLibre Compose 0.22.0 asks for: Kotlin 2.5.0, Compose Multiplatform 1.13.0 (foundation 1.13.0), Java 25, compileSdk 37.2.
+[versions]
+agp = "9.5.1"
+android-compileSdk = "37"
+android-minSdk = "26"
+androidx-activityCompose = "1.13.0"
+compose-plugin = "1.13.0"
+kotlin = "2.5.0"
+maplibre-compose = "0.22.0"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activityCompose" }
+maplibre-compose = { group = "org.maplibre.compose", name = "maplibre-compose", version.ref = "maplibre-compose" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidKmpLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

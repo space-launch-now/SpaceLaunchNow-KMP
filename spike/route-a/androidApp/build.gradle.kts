@@ -1,0 +1,42 @@
+plugins {
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.jetbrainsCompose)
+    alias(libs.plugins.compose.compiler)
+}
+
+// -Pglobe=on|off picks the globe or the baseline. The application id carries it so both can be installed.
+val globe = providers.gradleProperty("globe").getOrElse("on")
+
+android {
+    namespace = "spike.app"
+    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    defaultConfig {
+        applicationId = "spike.globe.${if (globe == "on") "route" else "baseline"}"
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        targetSdk = 36
+        versionCode = 1
+        versionName = "spike"
+    }
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug") // spike only: installable, never shipped
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+}
+
+dependencies {
+    implementation(project(":shared"))
+    implementation(libs.androidx.activity.compose)
+}

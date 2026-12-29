@@ -1,0 +1,84 @@
+# THROWAWAY (Tasks#2299). Builds the globe spike for size numbers and phone-installable APKs. Never merge this file.
+name: Globe spike (throwaway)
+
+on:
+  push:
+    branches: [task-2299-test-globe-spike]
+    paths: ['spike/**', '.github/workflows/spike-globe.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android release APKs (A and B, with and without the globe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Build the four variants
+        run: |
+          mkdir -p out
+          for r in a b; do
+            for g in on off; do
+              (cd spike/route-$r && ./gradlew :androidApp:assembleRelease -Pglobe=$g --console=plain)
+              mkdir -p out/$r-$g
+              cp spike/route-$r/androidApp/build/outputs/apk/release/*.apk out/$r-$g/
+            done
+          done
+      - name: Sizes
+        run: |
+          {
+            echo "### Release APK sizes (R8 on, debug-signed, bytes)"
+            echo "| route | globe | arm64-v8a | universal |"
+            echo "|---|---|---|---|"
+            for d in out/*; do
+              echo "| $(basename $d | cut -d- -f1) | $(basename $d | cut -d- -f2) | $(stat -c%s $d/androidApp-arm64-v8a-release.apk) | $(stat -c%s $d/androidApp-universal-release.apk) |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: spike-apks
+          path: out/
+          retention-days: 14
+
+  ios:
+    name: iOS release framework size (proxy for the IPA delta)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Link a dynamic release framework for each variant
+        run: |
+          xcodebuild -version
+          mkdir -p out
+          for r in a b; do
+            for g in on off; do
+              (cd spike/route-$r && ./gradlew :shared:linkReleaseFrameworkIosArm64 -Pglobe=$g -PiosDynamic --console=plain) || echo "LINK FAILED $r $g" >> out/failures.txt
+              f=spike/route-$r/shared/build/bin/iosArm64/releaseFramework/Shared.framework
+              if [ -d "$f" ]; then
+                (cd $(dirname $f) && zip -qr -9 "$GITHUB_WORKSPACE/out/$r-$g.zip" Shared.framework)
+                echo "$r $g binary=$(stat -f%z $f/Shared) zipped=$(stat -f%z out/$r-$g.zip)" >> out/sizes.txt
+                rm -rf $f
+              fi
+            done
+          done
+          {
+            echo "### iOS arm64 release framework, dynamic (bytes). Proxy, not an IPA."
+            cat out/sizes.txt || true
+            cat out/failures.txt 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: spike-ios-sizes
+          path: out/
+          retention-days: 14

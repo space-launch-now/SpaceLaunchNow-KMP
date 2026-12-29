@@ -1,0 +1,18 @@
+# Route A: the app's own toolchain (libs.versions.toml in the repo root: AGP 9.5.1, Kotlin 2.4.21, Compose 1.12.2).
+[versions]
+agp = "9.5.1"
+android-compileSdk = "37"
+android-minSdk = "26"
+androidx-activityCompose = "1.13.0"
+compose-plugin = "1.12.2"
+kotlin = "2.4.21"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activityCompose" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidKmpLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
