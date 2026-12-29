@@ -463,7 +463,8 @@ sqldelight {
             // Version 10 adds StatsCache table (9.sqm)
             // Version 11 adds TopicSubscription table for V6 FCM subscriptions (10.sqm)
             // Version 12 adds TerminusFilterList table (11.sqm)
-            version = 12
+            // Version 13 adds LaunchStatsCache table (12.sqm)
+            version = 13
         }
     }
 }

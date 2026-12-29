@@ -94,6 +94,14 @@ data class SpaceStationDetail(val stationId: Int)
 @Serializable
 data object Starship
 
+/** The launch statistics hub (Tasks#2318). */
+@Serializable
+data object LaunchStats
+
+/** One year of launch statistics, 1957 to the current year. */
+@Serializable
+data class LaunchStatsYear(val year: Int)
+
 @Serializable
 data class NewsEvents(
     /** Index of the tab to open: 0 = News, 1 = Events. Defaults to News. */
