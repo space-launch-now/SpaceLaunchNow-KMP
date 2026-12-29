@@ -3,7 +3,7 @@
 <resources>
     <!-- Explore card -->
     <string name="stats_explore_title">Launch Stats</string>
-    <string name="stats_explore_description">Every orbital launch since 1957, by country, provider and year</string>
+    <string name="stats_explore_description">Orbital launches since 1957</string>
     <string name="stats_explore_content_description">Open launch statistics</string>
 
     <!-- Shared -->
