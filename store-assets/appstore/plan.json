@@ -70,7 +70,7 @@
       "id": "07-astronauts",
       "headline": "Know who is flying",
       "accent": "who",
-      "sub": "Astronaut profiles and crew assignments",
+      "sub": "Astronaut profiles and flight history",
       "screen": "Astronaut list or one astronaut profile",
       "capture": "Explore tab, Astronauts. The list at the top, or the profile of an astronaut on a current mission.",
       "premium": false,
@@ -90,7 +90,7 @@
       "id": "09-mission",
       "headline": "Every mission in detail",
       "accent": "detail",
-      "sub": "Payload, orbit, launch pad and booster landings",
+      "sub": "Orbit, launch pad and booster landings",
       "screen": "Launch detail, scrolled to the mission facts",
       "capture": "Open the chosen launch. Scroll so the mission, rocket, pad and landing sections show.",
       "premium": false,
@@ -101,8 +101,8 @@
       "headline": "News and launch events",
       "accent": "events",
       "sub": "Space news and launch events in one feed",
-      "screen": "News & Events tab",
-      "capture": "News & Events tab, the News list at the top.",
+      "screen": "News tab (News & Events)",
+      "capture": "News tab (titled News & Events), the News list at the top.",
       "premium": false,
       "proof": "composeApp/src/commonMain/kotlin/me/calebjones/spacelaunchnow/ui/newsevents"
     }

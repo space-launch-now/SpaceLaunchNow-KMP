@@ -40,7 +40,7 @@ node render.mjs --contact-sheet                 # both sets into ./out (ignored 
 node render.mjs --set iphone --only 01-schedule # one shot
 ```
 
-Needs Playwright and sharp. It uses a local install, else `SpaceLaunchNow-Tycho/node_modules` next to this repo, else `TYCHO_NODE_MODULES`. A shot with no raw capture is drawn as a labelled DRAFT wireframe, and the command exits with code 2. A DRAFT is never store-ready.
+Needs Playwright and sharp. It uses a local install, else a `SpaceLaunchNow-Tycho` checkout in a parent folder, else `TYCHO_NODE_MODULES`. A shot with no raw capture is drawn as a labelled DRAFT wireframe, and the command exits with code 2. A DRAFT is never store-ready.
 
 ## Upload
 

@@ -19,7 +19,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const TYCHO = process.env.TYCHO_NODE_MODULES || path.resolve(here, '../../../SpaceLaunchNow-Tycho/node_modules');
+// Walk up from this folder (a worktree sits one level deeper) to find a SpaceLaunchNow-Tycho checkout.
+function findTycho() {
+  for (let d = here, i = 0; i < 6; i++, d = path.dirname(d)) {
+    const hit = path.join(d, 'SpaceLaunchNow-Tycho', 'node_modules');
+    if (fs.existsSync(hit)) return hit;
+  }
+  return path.join(here, 'node_modules');
+}
+const TYCHO = process.env.TYCHO_NODE_MODULES || findTycho();
 function load(name) {
   try { return require(name); } catch { /* fall through */ }
   const pnpm = path.join(TYCHO, '.pnpm');
