@@ -9,6 +9,11 @@ name: Store screenshots
 # It uploads nothing to App Store Connect, TestFlight or any store, and uses no signing or App Store
 # Connect secret. Run it by hand: a macOS run costs about 12 times an Android run.
 on:
+  push:
+    branches: [task-2269-feat-store-screenshots]
+    paths:
+      - '.github/workflows/store-screenshots.yml'
+      - 'store-assets/appstore/capture/**'
   workflow_dispatch:
     inputs:
       ipad:
@@ -31,8 +36,8 @@ jobs:
     runs-on: macos-26-xlarge
     timeout-minutes: 90
     env:
-      WANT_IPAD: ${{ inputs.ipad }}
-      WANT_CLIPS: ${{ inputs.clips }}
+      WANT_IPAD: ${{ github.event_name == 'push' && 'true' || inputs.ipad }}
+      WANT_CLIPS: ${{ github.event_name == 'push' && 'true' || inputs.clips }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
