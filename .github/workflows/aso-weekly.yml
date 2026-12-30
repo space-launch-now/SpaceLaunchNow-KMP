@@ -1,0 +1,101 @@
+name: ASO weekly record
+
+# Tasks#2278. Every Wednesday: read the daily App Store search series (App Store Connect analytics, read only)
+# and record the iTunes Search order of the nine search terms with the listing that was live.
+# The files go to SpaceLaunchNow-Contracts, kmp/aso-tracking/. See docs/cicd/aso-tracking.md.
+# The job output holds weeks, percents and ranks. The counts stay in the files, because this repo is public.
+on:
+  schedule:
+    - cron: '23 7 * * 3' # Wednesday, so Apple's reports for the Sunday before have arrived
+  workflow_dispatch:
+    inputs:
+      create_request:
+        description: 'Create the ONGOING analytics report request if the app has none (run once)'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'scripts/aso/**'
+      - 'scripts/appstore-iap/asc.mjs'
+      - '.github/workflows/aso-weekly.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test "scripts/aso/test/*.test.mjs"
+
+  record:
+    name: Record the week
+    needs: test
+    # A pull request from a fork has no secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: aso-weekly
+    env:
+      # True when a token that can push to SpaceLaunchNow-Contracts is set (secret ASO_DATA_TOKEN).
+      # Without it the job still runs and prints, but keeps no file. A pull request never gets the token.
+      STORE_DATA: ${{ github.event_name != 'pull_request' && secrets.ASO_DATA_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Check out the data folder
+        if: env.STORE_DATA == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: space-launch-now/SpaceLaunchNow-Contracts
+          token: ${{ secrets.ASO_DATA_TOKEN }}
+          path: contracts
+
+      - name: No data token
+        if: env.STORE_DATA != 'true'
+        run: echo "::warning::No files are kept in this run (a pull request, or the ASO_DATA_TOKEN secret is not set)."
+
+      - name: Record
+        id: record
+        continue-on-error: true
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_CONTENT: ${{ secrets.APPLE_API_KEY_CONTENT }}
+        run: |
+          if [ "$STORE_DATA" = "true" ]; then out=contracts/kmp/aso-tracking; else out="$RUNNER_TEMP/aso"; fi
+          args="--require-key"
+          if [ "${{ inputs.create_request }}" = "true" ]; then args="$args --create-request"; fi
+          node scripts/aso/aso-track.mjs --out "$out" $args
+
+      - name: Save to Contracts
+        if: env.STORE_DATA == 'true'
+        working-directory: contracts
+        run: |
+          git config user.name "aso-weekly"
+          git config user.email "aso-weekly@users.noreply.github.com"
+          git add kmp/aso-tracking
+          if git diff --cached --quiet; then echo "No change to save."; exit 0; fi
+          git commit -m "chore(aso): weekly record $(date -u +%F)"
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+
+      # A schedule or a run by hand fails when the record failed. A pull request only warns: it reads
+      # App Store Connect for a look, keeps no file, and a red check there blocks the merge of this job.
+      # The log of the Record step holds the fault.
+      - name: Fail when the record failed
+        if: steps.record.outcome == 'failure'
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "::warning::The record step failed on this pull request. Read the log of the Record step."
+            exit 0
+          fi
+          echo "::error::The record step failed. Files that it could write were saved above."
+          exit 1
