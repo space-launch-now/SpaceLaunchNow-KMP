@@ -1,5 +1,5 @@
 # Asks the app for notification permission once, from Settings, and allows it, so a later
-# `simctl push` shows a banner. Every step is optional: a run that already has it just passes.
+# `simctl push` shows a banner. The permission taps are optional: a run that already has it just passes.
 appId: me.spacelaunchnow.spacelaunchnow
 ---
 - runFlow: _home-ready.yaml

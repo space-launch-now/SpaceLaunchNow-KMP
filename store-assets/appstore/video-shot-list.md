@@ -10,10 +10,10 @@ Task: [Tasks#2269](https://github.com/ItsCalebJones/SpaceLaunchNow-Tasks/issues/
 | # | Time | What the screen shows | Caption (burned in) |
 |---|---|---|---|
 | 1 | 0 to 4 s | Home tab. The next launch, the countdown ticking. | Every launch, counted down |
-| 2 | 4 to 8 s | A launch alert arrives on the lock screen. Swipe to open it. | Alerts before liftoff |
-| 3 | 8 to 13 s | Launch detail. The video player starts the stream. | Watch launches live |
-| 4 | 13 to 17 s | Schedule tab. Open the filter, pick an agency, the list changes. | Find any launch fast |
-| 5 | 17 to 21 s | Explore tab. Starship page, then astronauts. | Starship. Astronauts. Rockets. |
+| 2 | 4 to 8 s | A launch alert banner drops over the Home Screen (the recording shows the banner, not the lock screen). | Alerts before liftoff |
+| 3 | 8 to 13 s | Launch detail, scrolled to the video card (the clip shows its play button, not a playing stream). | Watch launches live |
+| 4 | 13 to 17 s | Schedule tab. Open the filter sheet (the clip does not pick an agency yet). | Find any launch fast |
+| 5 | 17 to 21 s | Explore tab. Starship page (the clip does not go on to astronauts). | Starship. Astronauts. Rockets. |
 | 6 | 21 to 24 s | Home Screen with the widgets, then the app icon. | Space Launch Now |
 
 The first 3 seconds decide whether a person keeps watching, so shot 1 opens on motion (the countdown) and the first caption is on screen at once. No claim without a source: the captions are the screenshot captions.

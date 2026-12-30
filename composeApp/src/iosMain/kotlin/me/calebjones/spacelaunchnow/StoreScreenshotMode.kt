@@ -12,7 +12,7 @@ import platform.Foundation.NSUserDefaults
 
 private val log by lazy { SpaceLogger.getLogger("StoreScreenshotMode") }
 
-/** App Store screenshot run (Tasks#2269). The workflow sets this key in the simulator with `defaults write`. */
+/** App Store screenshot run (Tasks#2269). `capture/run.sh` sets this key in the simulator with `defaults write`. */
 private const val ENABLED_KEY = "slnStoreScreenshots"
 
 /** Optional: a spacelaunchnow.app web link to open at launch, for example `https://spacelaunchnow.app/starship`. */

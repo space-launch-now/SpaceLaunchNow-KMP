@@ -42,7 +42,7 @@ How the app gets into the right state: the debug build reads two simulator user 
 | Where | What |
 |---|---|
 | `capture/run.sh` | Boots nothing itself. Sets the state, runs one flow per shot, records the clips, saves the files. |
-| `capture/flows/*.yaml` | One Maestro flow per shot. Change a flow to change which screen a shot shows. |
+| `capture/flows/*.yaml` | One Maestro flow per screen; files that start with `_` are shared steps. Change a flow to change which screen a shot shows. |
 | `capture/notification.apns` | The alert pushed for shot 02 with `simctl push`. |
 | `capture/pick-device.py` | Picks the newest simulator of a kind. |
 
