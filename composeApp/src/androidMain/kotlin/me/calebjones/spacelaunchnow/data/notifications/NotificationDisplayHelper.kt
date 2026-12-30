@@ -504,19 +504,6 @@ object NotificationDisplayHelper {
         getString = { resId, args -> context.getString(resId, *args.toTypedArray()) },
     )
 
-    /** BigPictureStyle shows the summary text, not the content text, when expanded: put the whole body there. */
-    private fun NotificationCompat.BigPictureStyle.withWeatherSummary(
-        body: String,
-        weatherLine: String?
-    ): NotificationCompat.BigPictureStyle {
-        if (weatherLine != null) setSummaryText(body)
-        return this
-    }
-
-    /** The body with the weather line as its second line; the body alone when there is no line. */
-    internal fun withWeatherLine(body: String, weatherLine: String?): String =
-        if (weatherLine.isNullOrBlank()) body else "$body\n$weatherLine"
-
     /**
      * The body text shown for a launch push, for callers that must store the same text
      * (the notification history).
@@ -544,8 +531,7 @@ object NotificationDisplayHelper {
         context: Context,
         notificationData: NotificationData,
         title: String? = null,
-        serverBody: String? = null,
-        weatherLine: String? = null
+        serverBody: String? = null
     ) {
         // Ensure channels exist
         createNotificationChannels(context)
@@ -563,7 +549,7 @@ object NotificationDisplayHelper {
         }
 
         // Known types: body from string resources with proper date formatting
-        val displayBody = withWeatherLine(launchBody(context, notificationData, serverBody), weatherLine)
+        val displayBody = launchBody(context, notificationData, serverBody)
 
         // Create intent with launch data
         // Use launchUuid for navigation since API 2.4.0 requires UUID for launch details
@@ -623,7 +609,6 @@ object NotificationDisplayHelper {
                     NotificationCompat.BigPictureStyle()
                         .bigPicture(imageBitmap)
                         .bigLargeIcon(null as Bitmap?) // Hide large icon when expanded
-                        .withWeatherSummary(displayBody, weatherLine)
                 )
             log.d("📱 [Notification] BigPictureStyle applied")
         } else {
@@ -739,9 +724,7 @@ object NotificationDisplayHelper {
         title: String,
         body: String,
         reason: String = FilterDecisionEvent.REASON_FILTER_PASSED,
-        weatherLine: String? = null,
     ) {
-        val displayBody = withWeatherLine(body, weatherLine)
         // Ensure channels exist
         createNotificationChannels(context)
 
@@ -780,7 +763,7 @@ object NotificationDisplayHelper {
         // Build base notification
         val notificationBuilder = NotificationCompat.Builder(context, channelId)
             .setContentTitle(displayTitle)
-            .setContentText(displayBody)
+            .setContentText(body)
             .setSmallIcon(R.drawable.ic_rocket_notification)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
@@ -803,12 +786,11 @@ object NotificationDisplayHelper {
                     NotificationCompat.BigPictureStyle()
                         .bigPicture(imageBitmap)
                         .bigLargeIcon(null as Bitmap?)
-                        .withWeatherSummary(displayBody, weatherLine)
                 )
         } else {
             notificationBuilder.setStyle(
                 NotificationCompat.BigTextStyle()
-                    .bigText(displayBody)
+                    .bigText(body)
             )
         }
 
