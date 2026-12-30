@@ -1,0 +1,11 @@
+{
+  "Simulator Target Bundle": "me.spacelaunchnow.spacelaunchnow",
+  "aps": {
+    "alert": {
+      "title": "Launch in 1 hour",
+      "subtitle": "Falcon 9 | Starlink Group",
+      "body": "Liftoff from Vandenberg Space Force Base. Watch live in the app."
+    },
+    "sound": "default"
+  }
+}

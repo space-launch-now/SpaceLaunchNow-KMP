@@ -1,0 +1,11 @@
+# Shots 05, 07, 08 and clip 05: a screen the app opens from a web link. The link is the user
+# default `slnOpenWebLink`, set by run.sh. The Home card goes away when the screen opens.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _launch.yaml
+- extendedWaitUntil:
+    notVisible:
+      id: "home_next_launch_card"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 8000

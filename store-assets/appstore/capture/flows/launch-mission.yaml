@@ -1,0 +1,20 @@
+# Shot 09: launch detail, scrolled to the mission facts.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- tapOn:
+    id: "home_next_launch_explore"
+- extendedWaitUntil:
+    visible:
+      id: "launch_detail_screen"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "launch_detail_mission_card"
+    timeout: 30000
+    optional: true
+- swipe:
+    start: "50%,75%"
+    end: "50%,55%"
+- waitForAnimationToEnd:
+    timeout: 3000

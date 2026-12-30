@@ -1,0 +1,15 @@
+# Shot 04 and clip 04: Schedule tab with the filter sheet open.
+appId: me.spacelaunchnow.spacelaunchnow
+---
+- runFlow: _home-ready.yaml
+- tapOn: "Schedule.*"
+- extendedWaitUntil:
+    visible:
+      id: "launch_list_screen"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "launch_list_filter_button"
+- waitForAnimationToEnd:
+    timeout: 3000
