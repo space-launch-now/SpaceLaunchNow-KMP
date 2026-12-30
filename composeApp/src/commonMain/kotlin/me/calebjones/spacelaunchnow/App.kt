@@ -2,7 +2,6 @@ package me.calebjones.spacelaunchnow
 
 import me.calebjones.spacelaunchnow.analytics.events.PaywallSource
 import androidx.compose.foundation.layout.Box
-import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -192,12 +191,6 @@ fun SpaceLaunchNowApp(
 
     val navController = rememberNavController()
 
-    // Keep the iOS notification extension in step with "Include weather", Units and Premium (Tasks#1811).
-    LaunchedEffect(Unit) {
-        withContext(Dispatchers.Default) {
-            KoinPlatform.getKoin().get<NotificationWeatherNseSync>().run()
-        }
-    }
 
     LaunchedEffect(Unit) {
         // Run all initialization on background thread to avoid blocking UI on iOS

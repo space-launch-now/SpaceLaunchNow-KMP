@@ -27,8 +27,6 @@ import me.calebjones.spacelaunchnow.data.repository.LaunchRepository
 import me.calebjones.spacelaunchnow.di.terminus.terminusApiModule
 import me.calebjones.spacelaunchnow.data.repository.LaunchWeatherRepository
 import me.calebjones.spacelaunchnow.data.repository.terminus.TerminusLaunchWeatherRepositoryImpl
-import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherLineProvider
-import me.calebjones.spacelaunchnow.data.notifications.NotificationWeatherNseSync
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepository
 import me.calebjones.spacelaunchnow.data.repository.NotificationRepositoryImpl
 import me.calebjones.spacelaunchnow.data.repository.RemoteConfigRepository
@@ -334,14 +332,6 @@ val appModule = module {
     single {
         val appDataStore = get<DataStore<Preferences>>(named("AppSettingsDataStore"))
         AppPreferences(appDataStore)
-    }
-
-    // Weather line of the pre-launch notifications (Tasks#1811)
-    single {
-        NotificationWeatherLineProvider.create(get(), get(), get())
-    }
-    single {
-        NotificationWeatherNseSync(get(), get(), get(), get())
     }
 
     // Premium theme customization preferences
